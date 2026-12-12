@@ -186,9 +186,9 @@ test('真实面板入口按千人/千结/千事/千窗/双丝网/设置映射视
   const autoHideApplies = [];
   let autoHideApplyStatus = 'applied';
   let calendarChatId = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', savedCalendar = null; const calendarChanges = [];
-  let axisCalendar = null;
+  let axisCalendar = null, axisApiAvailable = false;
   const calendarContextProvider = ({ includeAxis = false } = {}) => ({
-    chatId: calendarChatId, calendar: savedCalendar, axisCalendar: includeAxis ? axisCalendar : null,
+    chatId: calendarChatId, calendar: savedCalendar, axisCalendar: includeAxis ? axisCalendar : null, axisApiAvailable,
   });
   panel = entry.namespace.createPanel({ pluginUpdates, calendarContextProvider, onCalendarChange: async value => { calendarChanges.push(value); savedCalendar = value.calendar; }, settings, v3FoundationView, timeRuntime, memoryRuntime, peopleProfilesView, qianshiTimelineView, qianchuangView: { mount(target) { calls.push(['window-mount',target]); }, activate() { calls.push(['window-activate']); return Promise.resolve({status:'ready'}); }, deactivate() { calls.push(['window-deactivate']); } }, storageManagementView, memoryTransferViewFactory, documentRef, isSevenDaysLedgerInjectionEnabled: () => ledgerInjectionEnabled, onPluginEnabledChange: async value => { if (rejectPluginDisable && value === false) throw pluginDisableError; }, onPluginEnableFailure: (error, phase) => pluginFailures.push({ error, phase, settingsEnabled: settings.isEnabled() }), onTimeEvolutionChange: () => { timeChanges += 1; }, navigatorRef: { clipboard: { async writeText(value) { clipboardWrites.push(value); if (clipboardFail) throw new Error('clipboard denied'); } } }, dialog: { setAppearance(value) { dialogAppearances.push(value); }, confirm(options) { timeConfirms.push(options); dialogActive = true; return new Promise(resolve => { resolveTimeConfirm = result => { dialogActive = false; resolve(result); }; }); }, custom(options) { helpDialog = options; dialogActive = true; return Promise.resolve(true); }, closeAll() { resolveTimeConfirm?.(false); dialogActive = false; }, hasActive: () => dialogActive, cancelTop() { dialogCancels += 1; dialogActive = false; } }, onFabShowChange: value => { fabVisible = value; }, onAutoHideChange: async value => { autoHideApplies.push(value); return autoHideApplyStatus ? { status: autoHideApplyStatus } : undefined; } });
 
@@ -534,7 +534,13 @@ test('真实面板入口按千人/千结/千事/千窗/双丝网/设置映射视
   assert.equal(calendarChanges.length, 1, '未设轴历法不覆盖原选择');
   const missingTable = flatten(calendarRow).find(node => node.className === 'settings-result error');
   assert.match(missingTable.textContent, /历法管理/);
+  assert.match(missingTable.textContent, /更新构画/);
   assert.doesNotMatch(missingTable.textContent, /自定义历法/);
+  axisApiAvailable = true;
+  await follow.fire('change');
+  assert.match(missingTable.textContent, /启用构画/);
+  assert.doesNotMatch(missingTable.textContent, /更新构画|历法管理/);
+  assert.equal(calendarChanges.length, 1);
   assert.equal(fourInput.checked, true);
   axisCalendar = { months: 2, prefix: '古历', axis: [{name:'霜月',days:21},{name:'风月',days:40}] };
   const changed = follow.fire('change');

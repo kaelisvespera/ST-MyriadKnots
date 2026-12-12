@@ -20,7 +20,7 @@ export function sameAxis(a,b) {
 function readYear(message,live,tags,historical) {
   if (message?.is_user !== false || message.is_system || message.is_hidden || message.hidden || isMemoryExcludedMessage(message)) return null;
   const snap = live.axis ? message.extra?.gouhua_snapshot : null;
-  const table = snap?.v >= 2 ? axisFromDescriptor(snap.calendar) : null;
+  const table = snap?.v >= 2 ? axisFromDescriptor(snap.calendar,snap.anchor) : null;
   if (historical && !table) return null;
   const selected = selectAssistantMessage(message);
   if (!selected?.rawContent) return null;

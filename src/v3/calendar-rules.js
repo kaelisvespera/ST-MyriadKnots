@@ -112,17 +112,36 @@ function normalizeTable(value) {
   return { months: axis.length, prefix, axis, ...(era && era !== prefix ? { era } : {}) };
 }
 
-// 仅读取当前聊天中「轴」保存的月表，不用日历界面的默认网格替代缺失的记录。
-export function readAxisCalendar(metadata) {
+// 构画按聊天解析生效月表，含未另存的内建历法。只有旧版缺少接口时才走存档兼容路径。
+export function readAxisCalendar(metadata, { api, hostChatId } = {}) {
   if (!metadata || Object.hasOwn(metadata, 'sp-storage')) return null;
-  return axisFromDescriptor(metadata['sp-store']?.data?.['caldesc-user']);
+  if (typeof api?.getAxisCalendar === 'function') {
+    if (!hostChatId) return null;
+    const state = api.getAxisCalendar({ expectedChatId:hostChatId });
+    if (state?.chatId !== hostChatId) return null;
+    return axisFromDescriptor(state.calendar, state.anchor);
+  }
+  const data = metadata['sp-store']?.data;
+  const record = data?.['date-anchor-user'];
+  const anchor = hostChatId && record?.schemaVersion === 1 && record.state === 'set'
+    && record.chatId === hostChatId && (!record.anchor?.chatId || record.anchor.chatId === hostChatId)
+    ? record.anchor : null;
+  return axisFromDescriptor(data?.['caldesc-user'], anchor);
 }
 
-export function axisFromDescriptor(descriptor) {
+export function axisFromDescriptor(descriptor, anchor) {
   // 构画从公历开始编辑时会沿用原 kind 和 id。现表和旧楼快照都以实际保存的月份为准。
   if (!Array.isArray(descriptor?.months)) return null;
   const prefix = String(descriptor.title ?? '').trim() || String(descriptor.era ?? '').trim();
-  return normalizeStoryCalendar({ months: descriptor.months.length, prefix, era: descriptor.era, axis: descriptor.months });
+  const calendar = normalizeStoryCalendar({ months: descriptor.months.length, prefix, era: descriptor.era, axis: descriptor.months });
+  // 未命名的月表也能有剧情纪年。只用同一份日期锚的名称，不用锚点日期替代楼内时间戳。
+  if (calendar && !calendar.prefix && typeof anchor?.eraLabel === 'string') {
+    const label = anchor.eraLabel.normalize('NFKC').trim();
+    if (label.length <= 24 && !/[<>|｜\u0000-\u001f\u007f]/u.test(label)
+      && Number.isInteger(anchor.month) && Number.isInteger(anchor.day) && anchor.day >= 1
+      && anchor.day <= calendar.axis[anchor.month-1]?.days) calendar.prefix = label;
+  }
+  return calendar;
 }
 
 // 构画保存当前月表。千千结只为已确认的年份留存独立的月表，不按间隔重复。

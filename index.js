@@ -191,8 +191,9 @@ const session = createChatSession({ contextProvider, isEnabled: settings.isEnabl
 function currentAxis(chatId, hostChatId) {
   try {
     const host = hostContext();
-    if (!chatId || host?.chatMetadata?.qianqianjie?.chatId !== chatId || (hostChatId && String(host.chatId ?? host.getCurrentChatId?.() ?? '').trim() !== hostChatId)) return null;
-    return readAxisCalendar(host.chatMetadata);
+    const currentId = String(host.chatId ?? host.getCurrentChatId?.() ?? '').trim();
+    if (!chatId || host.chatMetadata?.qianqianjie?.chatId !== chatId || (hostChatId && currentId !== hostChatId)) return null;
+    return readAxisCalendar(host.chatMetadata, { api:globalThis.STSevenDaysCal, hostChatId:currentId });
   } catch { return null; }
 }
 // 设置页在禁用、未选聊天及身份准备期间仍须可打开；此时不读写聊天历法，保存仍走严格身份校验。
@@ -203,7 +204,8 @@ const calendarContextProvider = ({ includeAxis = false } = {}) => {
   const calendar = settings.get().storyCalendars[owner.chatId] ?? null;
   if (!includeAxis && !calendar?.axis) return { chatId: owner.chatId, calendar };
   const axisCalendar = currentAxis(owner.chatId, owner.hostChatId);
-  return { chatId: owner.chatId, calendar: liveAxisCalendar(calendar,axisCalendar), axisCalendar };
+  return { chatId: owner.chatId, calendar: liveAxisCalendar(calendar,axisCalendar), axisCalendar,
+    axisApiAvailable: includeAxis && typeof globalThis.STSevenDaysCal?.getAxisCalendar === 'function' };
 };
 // 历法设置按 QQJ 聊天身份保存；读取计算规则不依赖时间推演开关。
 function storyCalendarProvider(chatId) {

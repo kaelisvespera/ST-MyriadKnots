@@ -371,6 +371,54 @@ test('构画历法只读、逐聊天保存、拒绝不完整或未迁回的旧�
   }
 });
 
+test('跟随轴直接取生效历法，未单独保存月表时读取同一聊天的纪年锚点', () => {
+  const hostChatId = 'host-a';
+  const metadata = { 'sp-store':{ data:{ 'almanac-user':{items:[]} } } };
+  const months = [31,29,31,30,31,30,31,31,30,31,30,31].map((days,i)=>({name:(i+1)+'月',days}));
+  const calendar = { kind:'gregorian', id:'default-gregorian', title:'', era:'', months };
+  const anchor = { eraLabel:'海晏', year:2, month:10, day:18 };
+  const state = { chatId:hostChatId, calendar, anchor, source:'default' };
+  let calls = 0;
+  const api = { getAxisCalendar({expectedChatId}) { calls++; assert.equal(expectedChatId,hostChatId); return state; } };
+  const live = readAxisCalendar(metadata,{api,hostChatId});
+  assert.equal(calls,1);
+  assert.equal(live.prefix,'海晏');
+  assert.equal(shiftTime(read('海晏2年2月28日',live),1).date,'海晏2年2月29日');
+  assert.equal(read('海晏2年10月16日 7:00',live).monthDay,16);
+  assert.equal(calendar.era,'');
+  assert.notEqual(live.axis[0],months[0]);
+  const chat = [1,2].map(year=>({ is_user:false, mes:'<!-- SDC-end | date=海晏'+year+'年10月16日 | weekday=周一 | time=07:00 -->',
+    extra:{gouhua_snapshot:{v:2,calendar,anchor:{...anchor,year}}} }));
+  const saved = captureCalendarYears(live,live,chat,{history:true});
+  assert.equal(saved.activeYear,2);
+  assert.equal(saved.yearTables[0].prefix,'海晏');
+  assert.equal(read('海晏1年2月29日',saved).monthDay,29);
+  assert.equal(Object.hasOwn(metadata['sp-store'].data,'caldesc-user'),false);
+});
+
+test('轴接口不可用或聊天不符时不绕过接口，旧版本只读匹配的记录', () => {
+  const hostChatId='host-a';
+  const meta=axis(months(),'显式历');
+  const data=meta['sp-store'].data;
+  const anchor={month:1,day:10,eraLabel:'日期纪年'};
+  data['date-anchor-user']={schemaVersion:1,state:'set',chatId:hostChatId,anchor};
+  const calendar = data['caldesc-user'];
+  const options = getAxisCalendar => ({ hostChatId, api:{getAxisCalendar} });
+  assert.equal(readAxisCalendar(meta,{hostChatId}).prefix,'显式历');
+  assert.equal(readAxisCalendar(meta,options(()=>({calendar,anchor,chatId:hostChatId}))).prefix,'显式历');
+  for (const value of [null,undefined,{chatId:'host-b',calendar,anchor},{chatId:hostChatId,calendar:{months:[]}}]) {
+    assert.equal(readAxisCalendar(meta,options(()=>value)),null);
+  }
+  let calls=0;
+  assert.equal(readAxisCalendar(meta,{api:{getAxisCalendar(){calls++;}}}),null);
+  assert.equal(calls,0);
+  Object.assign(calendar,{title:'',era:''});
+  assert.equal(readAxisCalendar(meta,{hostChatId}).prefix,'日期纪年');
+  assert.equal(readAxisCalendar(meta,{hostChatId:'host-b'}).prefix,'');
+  data['date-anchor-user'].state='auto';
+  assert.equal(readAxisCalendar(meta,{hostChatId}).prefix,'');
+});
+
 test('轴从默认公历编辑并保存后，以实际月表为准，不按公历标记推算', () => {
   const fromAxis = descriptor => readAxisCalendar({ 'sp-store': { data: { 'caldesc-user': descriptor } } });
   const numeric = [31,29,31,30,31,30,31,31,30,31,30,31].map((days,i) => ({ name:(i+1)+'月', days }));

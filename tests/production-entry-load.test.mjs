@@ -1728,6 +1728,8 @@ test('生产入口行为接线：V3 memory 区分分析与摘要 API，session/l
   assert.equal(axisRule.months, 7);
   assert.equal(v3MemoryOptions.storyCalendarProvider().months, 4, '未选择跟随，原设置不受影响');
   await bootstrapOptions.onCalendarChange({ chatId:'test',calendar:axisRule });
+  // 从构画默认历法编辑而来的表保留公历标记，手动改过的月份仍应继续跟随。
+  Object.assign(productionHostContext.chatMetadata['sp-store'].data['caldesc-user'], { kind:'gregorian', id:'default-gregorian' });
   axisMonths[5].days = 51;
   assert.equal(timeOptions.storyCalendarProvider().axis[5].days, 51, '时间推演实时使用轴月长');
   assert.equal(v3MemoryOptions.storyCalendarProvider('test').axis[5].days, 51, '千事与召回跟随新月长');

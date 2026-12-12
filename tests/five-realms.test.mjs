@@ -252,6 +252,19 @@ test('初次跟随用旧楼快照补齐历年，跨年冻结上一年，读取�
   const settings={};createSettingsStore({extensionSettings:settings,save(){}}).update({storyCalendars:{[id]:next}});
   assert.deepEqual(createSettingsStore({extensionSettings:settings,save(){}}).get().storyCalendars[id],next);
 });
+test('公历标记的旧楼按当时月表留存，已有手填年份优先，新年份跟随现表', () => {
+  const saved = normalizeStoryCalendar({ ...seven, yearTables:[{...frozenYear(8,4,39),manual:true}] });
+  const chat = [message(7,table(42)), message(8,table(43)), message(9,seven)];
+  for (const msg of chat) Object.assign(msg.extra.gouhua_snapshot.calendar, {kind:'gregorian',id:'default-gregorian'});
+  const before = structuredClone(chat);
+  const result = captureCalendarYears(saved,seven,chat,{history:true});
+  assert.deepEqual(result.yearTables.map(t=>[t.year,t.manual === true]),[[7,false],[8,true]]);
+  assert.equal(read('7年朔月43日',result).date,null);
+  assert.equal(read('8年焰月40日',result).date,null);
+  assert.equal(read('9年焰月40日',result).monthDay,40);
+  assert.deepEqual(chat,before);
+});
+
 test('无历史快照也能留住上一年，年份只取可信消息，手动表优先',()=>{
   const start=captureCalendarYears(seven,seven,[message(6)]);
   const live=table(51);
@@ -356,5 +369,24 @@ test('构画历法只读、逐聊天保存、拒绝不完整或未迁回的旧�
     axis([{name:'甲',days:3},{name:'甲',days:5}]),axis([{name:'<b>',days:50}]),axis(Array(61).fill({name:'a',days:1}))]) {
     assert.equal(readAxisCalendar(invalid), null);
   }
-  assert.equal(readAxisCalendar({ 'sp-store': { data: { 'caldesc-user': { kind:'gregorian', months:months() } } } }), null);
+});
+
+test('轴从默认公历编辑并保存后，以实际月表为准，不按公历标记推算', () => {
+  const fromAxis = descriptor => readAxisCalendar({ 'sp-store': { data: { 'caldesc-user': descriptor } } });
+  const numeric = [31,29,31,30,31,30,31,31,30,31,30,31].map((days,i) => ({ name:(i+1)+'月', days }));
+  const saved = { kind:'gregorian', id:'default-gregorian', title:'', era:'河历', months:numeric };
+  const calendar = fromAxis(saved);
+  assert.ok(calendar);
+  assert.equal(calendar.prefix,'河历');
+  assert.equal(shiftTime(read('河历2年2月28日',calendar),1).date,'河历2年2月29日');
+  assert.equal(shiftTime(read('河历2年2月29日',calendar),1).date,'河历2年3月1日');
+  const other = { ...saved, title:'新纪', era:'初元', months:[{name:'雨',days:17},{name:'清月',days:39}] };
+  const expected = { months:2, prefix:'新纪', era:'初元', axis:other.months };
+  assert.deepEqual(fromAxis(other),expected);
+  assert.equal(shiftTime(read('初元8年雨17日',fromAxis(other)),1).date,'新纪8年清月1日');
+  assert.deepEqual(fromAxis({ ...other, kind:'custom' }),expected);
+  assert.deepEqual(fromAxis({ kind:'gregorian', months:months() }).axis,months());
+  assert.equal(fromAxis({ ...saved, months:[{name:'雨',days:0}] }),null);
+  assert.equal(fromAxis({ ...saved, months:[] }),null);
+  assert.equal(fromAxis({ kind:'gregorian', id:'default-gregorian' }),null);
 });

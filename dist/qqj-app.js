@@ -12962,18 +12962,29 @@ function Ad(e) {
 		...a && a !== t ? { era: a } : {}
 	};
 }
-function jd(e) {
-	return !e || Object.hasOwn(e, "sp-storage") ? null : Md(e["sp-store"]?.data?.["caldesc-user"]);
+function jd(e, { api: t, hostChatId: n } = {}) {
+	if (!e || Object.hasOwn(e, "sp-storage")) return null;
+	if (typeof t?.getAxisCalendar == "function") {
+		if (!n) return null;
+		let e = t.getAxisCalendar({ expectedChatId: n });
+		return e?.chatId === n ? Md(e.calendar, e.anchor) : null;
+	}
+	let r = e["sp-store"]?.data, i = r?.["date-anchor-user"], a = n && i?.schemaVersion === 1 && i.state === "set" && i.chatId === n && (!i.anchor?.chatId || i.anchor.chatId === n) ? i.anchor : null;
+	return Md(r?.["caldesc-user"], a);
 }
-function Md(e) {
+function Md(e, t) {
 	if (!Array.isArray(e?.months)) return null;
-	let t = String(e.title ?? "").trim() || String(e.era ?? "").trim();
-	return Fd({
+	let n = String(e.title ?? "").trim() || String(e.era ?? "").trim(), r = Fd({
 		months: e.months.length,
-		prefix: t,
+		prefix: n,
 		era: e.era,
 		axis: e.months
 	});
+	if (r && !r.prefix && typeof t?.eraLabel == "string") {
+		let e = t.eraLabel.normalize("NFKC").trim();
+		e.length <= 24 && !/[<>|｜\u0000-\u001f\u007f]/u.test(e) && Number.isInteger(t.month) && Number.isInteger(t.day) && t.day >= 1 && t.day <= r.axis[t.month - 1]?.days && (r.prefix = e);
+	}
+	return r;
 }
 var Nd = (e) => e.reduce((e, t) => e + t, 0), Pd = (e, t) => Number.isSafeInteger(e) && e >= +!t.axis;
 function Fd(e) {
@@ -15580,7 +15591,7 @@ async function dp({ store: e, targetIdentity: t, cachedReachable: n = null, getR
 }
 //#endregion
 //#region manifest.json
-var fp = "1.3.10-tt-studio.5", pp = "VERSION-NOTES.md", mp = /* @__PURE__ */ new Set([
+var fp = "1.3.10-tt-studio.6", pp = "VERSION-NOTES.md", mp = /* @__PURE__ */ new Set([
 	"bodyVersion",
 	"replySelection",
 	"timeEvidence",
@@ -20006,7 +20017,9 @@ function _g({ element: e, documentRef: t, open: n, onToggle: r, read: i, save: a
 			prefix: n?.axis ? "" : h.value
 		});
 		if (!r) {
-			E(), b(e === "axis" ? "未读到当前聊天可用的月表。请在构画「轴」→「历法管理」中核对并保存当前历法。已保留原设置。" : "纪年名称请勿包含数字或尖括号。", !0);
+			E();
+			let n = t.axisApiAvailable ? "构画暂未返回当前聊天的历法。请检查此角色是否已启用构画。已保留原设置。" : "未检测到构画的历法接口。请更新构画并刷新酒馆，或在旧版「轴 → 历法管理」中保存当前历法。已保留原设置。";
+			b(e === "axis" ? n : "纪年名称请勿包含数字或尖括号。", !0);
 			return;
 		}
 		if (zd(n) === zd(r)) {
@@ -39545,7 +39558,7 @@ var KO = "千千结使用说明", qO = [
 			"手机主面板按浏览器可视窗口显示，左右各留 10px，通常上留 20px、下留 60px，顶部位置以屏幕安全区为界。点击面板外侧空白可关闭。桌面默认 360×600，可在整个浏览器可视范围内拖动或调整尺寸，重开沿用已存尺寸和位置；可视空间不足时自动缩小至完整显示。",
 			"从同一角色聊天创建原生分支时，千千结按实际复制到新聊天的记忆楼标记继承已有摘要和人物状态。首楼或中间尚未记忆的消息不会阻断继承；这些消息由新聊天正常登记，原聊天后续未复制的记忆不会带入。地点采用整套最新档案，分支后各自独立修改。",
 			"想先补世界书地点，可打开“千窗”点“初始化”；它通读允许的世界书，补尚未登记地点，不回滚已有剧情变化、人工修订或删除，可重复使用。点“整理”只处理已有地点及其已保存来源。模型会结合完整目录和来源识别同一地点的不同称呼，按明确返回的合并结果承接资料和子地点。双方人工字段冲突时保留目标已有值，含空值，源地点只补未设字段。已有重复描述与同义方位也会合并成当前简介；后续摘要有真实新信息时沿同一次请求更新，保留未改变的设施，旧楼事实和引文继续保留。初始化有可用世界书条目、整理有已存地点时，调用一次摘要 API；整理参考库内地点已保存的原文与来源引文；还没有逐楼摘要时也能使用。有世界设定的空聊天可以先初始化地点，再开始对话。",
-			"故事有特殊纪年或使用自定义月份时，先到“设置 → 记忆设置”确认历法。使用构画时，在“轴 → 历法管理”中保存当前历法后，选择“跟随构画”。使用固定月制时，可在“纪年名称”填写年份前的文字。时间推演是另一个默认关闭的功能，用于推算身体状态、周期和约定期限；需要时再开启，具体区别见下面“设置”。",
+			"故事有特殊纪年或使用自定义月份时，先到“设置 → 记忆设置”确认历法。使用构画时，选择“跟随构画「轴」”即可读取当前历法，无需另存模板。使用固定月制时，可在“纪年名称”填写年份前的文字。时间推演是另一个默认关闭的功能，用于推算身体状态、周期和约定期限；需要时再开启，具体区别见下面“设置”。",
 			"到“千人”选择重要人物。新选择且基础资料为空的人物，会在当前聊天空闲后自动做一次首次完整整理并调用摘要 API，也会参考人物相关且未被宿主关闭的世界书条目；已有基础资料的人物不会自动首次重整，关闭或整本排除的条目不会发给模型。之后每约十个新增稳定 AI 楼会轻量粗扫已选为重要人物且有基础资料的人物，空档案不更新。人工修订后，可自行点人物菜单里的“重新整理资料”；普通刷新、切页和后续聊天不会自动重整旧人物。"
 		]
 	},
@@ -39617,7 +39630,7 @@ var KO = "千千结使用说明", qO = [
 			"“世界书排除”用于搜索并勾选不让千千结读取的世界书，只改变千千结的资料来源，不会删除世界书。召回会在内部总预算内选材；“最近召回”可查看本次实际投入。",
 			"“自动隐藏”默认开启，可在“设置 → 记忆设置”调整开关和后续保留的最近 AI 楼数；系统会另留当前回复，供重生成移除后仍有这 N 楼历史。它不会删除正文或记忆。",
 			"“时间推演”在“设置 → 记忆设置”中开启，默认关闭，只处理身体状态、周期与约定期限，心理和关系仍交给 CSE。开启后使用召回 API 独立后台处理，每批最多一次请求，不并入正文生成前的召回选材；召回若选择“跟随摘要 API”，会沿用摘要配置，要隔离摘要额度需为召回单独选择预设；关闭后不调用、不注入，已有时间记录保留。与【构画】的【刻度】用途重叠，建议只保留一方注入；检测到构画注入开启时会先确认。事项与“补查历史”位于“千结 → 近期事项”。实时处理、正文补查、当前事项复核与年度设定均走召回 API；完全重构会另行授权历史正文分批独立补查。",
-			"“历法选择”只影响当前聊天。4 个月制默认春、夏、秋、冬各 30 天，兼容“春1日”“春月1日”。12 个月制默认使用普通大小月，二月固定 28 天。选择“跟随构画「轴」”时使用当前聊天已保存的月表，包括从默认公历编辑的月表。暂时无法读取时沿用上次的副本。",
+			"“历法选择”只影响当前聊天。4 个月制默认春、夏、秋、冬各 30 天，兼容“春1日”“春月1日”。12 个月制默认使用普通大小月，二月固定 28 天。选择“跟随构画「轴」”时，直接读取当前聊天生效的月表。月表未命名时，从同一聊天的日期锚点读取纪年。旧版构画只支持读取已保存的月表。暂时无法读取时沿用上次的副本。",
 			"三种模式都会在确认剧情进入更晚年份时保留上一年月表。展开“分年历法”，可选择已存年份，也可以输入年份并手填各月天数。点“保存该年”后只影响所填年份，点“撤销指定”恢复原表。没有自动加闰日的规则。跟随构画时，能从旧楼快照确认年份和月表的会自动找回，其他未记录的年份暂按基础月表计算。",
 			"“纪年名称”只填紧挨年份数字前的完整名称，不填数字、年份后的“年”或整段日期。例如故事写“启航387年1月2日”，这里填“启航”；“开元5年”填“开元”，“启航历387年”填“启航历”，不要只填最后一个字。选择 4 或 12 时可以手填，跟随构画时请在「轴」中修改。插件保留原日期文字，只按所选规则计算时间间隔。年份明确时可跨月、跨年；缺少年份时不猜跨年，其他未确认历法仍保留原文。",
 			"历法用于千事时间轴排序与时间间隔计算，不需要开启时间推演；开启时间推演后，也用于周期、期限与年度日期的计算。保存历法不会调用模型、重新提取旧楼或改写已有摘要和事件。时间推演开关控制是否追踪与推算事项，历法选择控制日期怎样计算，两者可分别设置。",
@@ -76427,7 +76440,7 @@ function OH(e, t) {
 }
 function kH(e, t, n, r) {
 	if (e?.is_user !== !1 || e.is_system || e.is_hidden || e.hidden || Gt(e)) return null;
-	let i = t.axis ? e.extra?.gouhua_snapshot : null, a = i?.v >= 2 ? Md(i.calendar) : null;
+	let i = t.axis ? e.extra?.gouhua_snapshot : null, a = i?.v >= 2 ? Md(i.calendar, i.anchor) : null;
 	if (r && !a) return null;
 	let o = tr(e);
 	if (!o?.rawContent) return null;
@@ -76674,8 +76687,11 @@ var YH = () => ({ ...BH.wrappers() }), XH = pc({ headers: () => LH()?.getRequest
 });
 function pU(e, t) {
 	try {
-		let n = LH();
-		return !e || n?.chatMetadata?.qianqianjie?.chatId !== e || t && String(n.chatId ?? n.getCurrentChatId?.() ?? "").trim() !== t ? null : jd(n.chatMetadata);
+		let n = LH(), r = String(n.chatId ?? n.getCurrentChatId?.() ?? "").trim();
+		return !e || n.chatMetadata?.qianqianjie?.chatId !== e || t && r !== t ? null : jd(n.chatMetadata, {
+			api: globalThis.STSevenDaysCal,
+			hostChatId: r
+		});
 	} catch {
 		return null;
 	}
@@ -76699,7 +76715,8 @@ var mU = ({ includeAxis: e = !1 } = {}) => {
 	return {
 		chatId: t.chatId,
 		calendar: DH(n, r),
-		axisCalendar: r
+		axisCalendar: r,
+		axisApiAvailable: e && typeof globalThis.STSevenDaysCal?.getAxisCalendar == "function"
 	};
 };
 function hU(e) {

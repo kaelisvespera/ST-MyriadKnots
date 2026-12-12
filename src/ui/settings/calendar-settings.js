@@ -185,7 +185,7 @@ export function createCalendarControls({ element, documentRef, open, onToggle, r
     const next = mode==='axis' ? (saved?.axis && previous.axisCalendar ? saved : previous.axisCalendar)
       : normalizeStoryCalendar({...(modeOf(saved)===mode ? saved : {}),months:Number(mode),prefix:saved?.axis?'':prefix.value});
     if (!next) {
-      render();show(mode==='axis' ? '请先在当前聊天的构画「轴」里保存自定义历法。已保留原设置。' : '纪年名称请勿包含数字或尖括号。',true);return;
+      render();show(mode==='axis' ? '未读到当前聊天可用的月表。请在构画「轴」→「历法管理」中核对并保存当前历法。已保留原设置。' : '纪年名称请勿包含数字或尖括号。',true);return;
     }
     if (calendarKey(saved)===calendarKey(next)) {render();return;}
     const text = next.axis ? [overview(next),monthsText(next),'识别到剧情年份后，跨年自动保留旧月表。不改写构画和旧楼。'].join('\n')

@@ -1184,9 +1184,9 @@ test('manifest 唯一登记主入口，生产分包依赖完整、内容哈希�
   const cacheDate = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
   assert.equal(cacheDate.toISOString().slice(0, 10), `${year}-${month}-${day}`, 'cache key 必须包含合法日期');
   assert.equal(manifest.generate_interceptor, 'qqj_v3_recall_interceptor');
-  assert.equal(manifest.version, '1.3.10-tt-studio.4');
+  assert.equal(manifest.version, '1.3.10-tt-studio.5');
   const notice = await readFile(resolve(dirname(manifestPath), manifest.update_notice), 'utf8');
-  assert.deepEqual([...notice.matchAll(/^## (\S+?)（\d{4}-\d{2}-\d{2}）$/gm)].map(m => m[1]), [manifest.version, '1.3.10-tt-studio.3']);
+  assert.deepEqual([...notice.matchAll(/^## (\S+?)（\d{4}-\d{2}-\d{2}）$/gm)].map(m => m[1]), [manifest.version, '1.3.10-tt-studio.4']);
   assert.equal(typeof manifest.author, 'string', 'TT 2.2.0 installer requires author');
   assert.ok(manifest.author.length > 0);
   const bundlePath = resolve(process.env.QQJ_TEST_BUNDLE ?? resolve(root, manifest.js.split('?')[0]));
@@ -1729,6 +1729,8 @@ test('生产入口行为接线：V3 memory 区分分析与摘要 API，session/l
   assert.equal(axisRule.months, 7);
   assert.equal(v3MemoryOptions.storyCalendarProvider().months, 4, '未选择跟随，原设置不受影响');
   await bootstrapOptions.onCalendarChange({ chatId:'test',calendar:axisRule });
+  // 从构画默认历法编辑而来的表保留公历标记，手动改过的月份仍应继续跟随。
+  Object.assign(productionHostContext.chatMetadata['sp-store'].data['caldesc-user'], { kind:'gregorian', id:'default-gregorian' });
   axisMonths[5].days = 51;
   assert.equal(timeOptions.storyCalendarProvider().axis[5].days, 51, '时间推演实时使用轴月长');
   assert.equal(v3MemoryOptions.storyCalendarProvider('test').axis[5].days, 51, '千事与召回跟随新月长');

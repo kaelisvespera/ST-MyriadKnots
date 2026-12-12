@@ -532,6 +532,10 @@ test('真实面板入口按千人/千结/千事/千窗/双丝网/设置映射视
   assert.ok(follow);
   await follow.fire('change');
   assert.equal(calendarChanges.length, 1, '未设轴历法不覆盖原选择');
+  const missingTable = flatten(calendarRow).find(node => node.className === 'settings-result error');
+  assert.match(missingTable.textContent, /历法管理/);
+  assert.doesNotMatch(missingTable.textContent, /自定义历法/);
+  assert.equal(fourInput.checked, true);
   axisCalendar = { months: 2, prefix: '古历', axis: [{name:'霜月',days:21},{name:'风月',days:40}] };
   const changed = follow.fire('change');
   assert.match(timeConfirms.at(-1).body, /霜月/);

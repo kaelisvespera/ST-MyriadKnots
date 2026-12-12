@@ -112,15 +112,15 @@ function normalizeTable(value) {
   return { months: axis.length, prefix, axis, ...(era && era !== prefix ? { era } : {}) };
 }
 
-// 构画 4.2.12 的轴始终存于当前聊天、user 视角。只读取历法本身，构画仍是唯一编辑入口。
+// 仅读取当前聊天中「轴」保存的月表，不用日历界面的默认网格替代缺失的记录。
 export function readAxisCalendar(metadata) {
   if (!metadata || Object.hasOwn(metadata, 'sp-storage')) return null;
   return axisFromDescriptor(metadata['sp-store']?.data?.['caldesc-user']);
 }
 
 export function axisFromDescriptor(descriptor) {
-  if (!descriptor || descriptor.kind === 'gregorian' || descriptor.id === 'default-gregorian'
-    || descriptor.kind && descriptor.kind !== 'custom' || !Array.isArray(descriptor.months)) return null;
+  // 构画从公历开始编辑时会沿用原 kind 和 id。现表和旧楼快照都以实际保存的月份为准。
+  if (!Array.isArray(descriptor?.months)) return null;
   const prefix = String(descriptor.title ?? '').trim() || String(descriptor.era ?? '').trim();
   return normalizeStoryCalendar({ months: descriptor.months.length, prefix, era: descriptor.era, axis: descriptor.months });
 }

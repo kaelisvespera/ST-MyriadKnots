@@ -1,5 +1,5 @@
-import { T as __xT, R as __xR } from "./textTable.js?v=2.0.2-tt-perf.10";
-import { a as e, i as t } from "./qianchuang-static~index~qianchuang-view-BjvgQjlB.js?v=2.0.2-tt-perf.10";
+import { T as __xT, R as __xR } from "./textTable.js?v=2.0.4-tt-perf.11";
+import { a as e, i as t } from "./qianchuang-static~index~qianchuang-view-BjvgQjlB.js?v=2.0.4-tt-perf.11";
 var n = new TextEncoder();
 function r(e) {
     return typeof e == __xT("MJ00jpZ0x3KtWjlG") && __xR("EA-dMEtSAzHF7ApO2CToDh_EpkuFDmfCUQfzT9lGGw17gGTVJJo7xM3930LuxQiyPl14FA_KmGkE9klOs38bLZn1fjyMGuV_nR6gRv7XTrDQoMGXr6VY2ZU5ZY0CZ9h0Ra6oPRVj_2AmIsDic6gZl2csd0e3SAOE4JVSeSPOGGMZpaePpq-0cFH0GGWRcrUaOQ0", "i").test(e);
@@ -296,6 +296,14 @@ function y(e, { fallback: t = "" } = {}) {
     if (e == null || e === "")
         return v(t);
     let n = v(typeof e == __xT("MJ00jpZ0x3KtWjlG") ? e : e?.message), r = v(typeof e == __xT("oJ03jTJ0c3KaWfdG") ? e?.code : "");
+    if (r === __xT("J8pOBSEYbmSHhpyFKES3tBZk4FuKOfthg_FftyyjIad"))
+        return `${{
+            identityBeforeSave: __xT("CSa69Db0swtZXxZo"),
+            chatList: __xT("CSa69Db0sw6NxsgD"),
+            identitySave: __xT("9CxsNDb0swrTnRPU"),
+            identityVerify: __xT("CSaAOlb0swrTnRPU"),
+            metadataSave: __xT("9CxsNDb0swtqcc70")
+        }[e.hostStep] || __xT("vrhMNob0swrTnRPU")}${__xT("y7M5CBXkMaMdN2eoj4RMm9X34kPaUQG_0EnNpB3sgD05VjRVsHG1rw52YYgOqnzfQCirf0e6p9l")}`;
     if (r === __xT("qnYSHFk-cKpeSHmTv8Bx_IvOmpG2EFuTHFc1K4SN2Bixv1MG5P75wxa5y7l7Y8"))
         return n || __xT("wlby3vePnzmeg3JY5weuYRGUxix8HEbCHJz-BnxV");
     if (r.startsWith(__xT("qnYSHFk-xppjSHmTvYBp_IAOmpGpEE3T0WcoK4fN2Bi4v1-GIf7lwxa5bClAY8")) && _[r] && g.test(n))

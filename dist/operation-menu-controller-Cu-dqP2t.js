@@ -1,5 +1,5 @@
-import { T as __xT, R as __xR } from "./textTable.js?v=2.0.4-tt-perf.11";
-import { a as e, i as t } from "./qianchuang-static~index~qianchuang-view-BjvgQjlB.js?v=2.0.4-tt-perf.11";
+import { T as __xT, R as __xR } from "./textTable.js?v=2.0.4-tt-perf.12";
+import { a as e, i as t } from "./qianchuang-static~index~qianchuang-view-BjvgQjlB.js?v=2.0.4-tt-perf.12";
 var n = new TextEncoder();
 function r(e) {
     return typeof e == __xT("MJ00jpZ0x3KtWjlG") && __xR("EA-dMEtSAzHF7ApO2CToDh_EpkuFDmfCUQfzT9lGGw17gGTVJJo7xM3930LuxQiyPl14FA_KmGkE9klOs38bLZn1fjyMGuV_nR6gRv7XTrDQoMGXr6VY2ZU5ZY0CZ9h0Ra6oPRVj_2AmIsDic6gZl2csd0e3SAOE4JVSeSPOGGMZpaePpq-0cFH0GGWRcrUaOQ0", "i").test(e);
@@ -15,8 +15,8 @@ async function a(e) {
 async function o(e) {
     let t = e instanceof Uint8Array ? e : new Uint8Array(e);
     if (globalThis.crypto?.subtle) {
-        let e = await globalThis.crypto.subtle.digest(__xT("4GBDGG-_D5FSwCs89ID"), t);
-        return [...new Uint8Array(e)].map((e) => e.toString(16).padStart(2, __xT("ckF"))).join("");
+        let e = await globalThis.crypto.subtle.digest(__xT("4GBDGG-_D5FSwCs89ID"), t), n = new Uint8Array(e);
+        return typeof n.toHex == __xT("RDlM-oasRUK6sEp1svQZNr") ? n.toHex() : [...n].map((e) => e.toString(16).padStart(2, __xT("ckF"))).join("");
     }
     return globalThis.SillyTavern.libs.sha256(t);
 }

@@ -1,6 +1,6 @@
-import { T as __xT, R as __xR, L as __xL } from "./textTable.js?v=2.0.8-tt-perf.30";
-import { _ as e, a as t, c as n, d as r, f as i, g as a, h as o, i as s, l as c, m as l, n as u, o as d, r as f, s as p, t as m, u as h } from "./operation-menu-controller-Cu-dqP2t.js?v=2.0.8-tt-perf.30";
-import { r as g } from "./qianchuang-static~index~qianchuang-view-BjvgQjlB.js?v=2.0.8-tt-perf.30";
+import { T as __xT, R as __xR, L as __xL } from "./textTable.js?v=2.0.8-tt-perf.31";
+import { _ as e, a as t, c as n, d as r, f as i, g as a, h as o, i as s, l as c, m as l, n as u, o as d, r as f, s as p, t as m, u as h } from "./operation-menu-controller-Cu-dqP2t.js?v=2.0.8-tt-perf.31";
+import { r as g } from "./qianchuang-static~index~qianchuang-view-BjvgQjlB.js?v=2.0.8-tt-perf.31";
 import { getUserAvatar as _, user_avatar as v } from "/scripts/personas.js";
 import { power_user as y } from "/scripts/power-user.js";
 import { extensionNames as b, extensionTypes as x, extension_settings as S } from "/scripts/extensions.js";
@@ -193,21 +193,29 @@ function ae({ showdown: e, DOMPurify: t } = {}) {
     };
 }
 var oe = () => !!globalThis.__TAURITAVERN__?.api?.extension?.store;
-function se(e) {
-    let t = () => globalThis.performance?.now?.() ?? Date.now(), n = 0, r = t(), i = !1, a = !1;
+function se(e, t = !1) {
+    let n = () => globalThis.performance?.now?.() ?? Date.now(), r = 0, i = n(), a = !1, o = !1, s = !1;
     return async () => {
-        let o = t(), s = globalThis.scheduler, c = globalThis.document?.hidden === !1, l = n >= (i && c ? 2 : 1) || n > 0 && o - r >= 18;
-        if (!a && typeof s?.yield == __xT("RDlM-oasRUK6sEp1svQZNr") && (globalThis.document?.hidden || !l)) {
+        let c = n(), l = globalThis.scheduler, u = globalThis.document?.hidden === !1, d = r >= (a && u ? 2 : 1) || r > 0 && c - i >= 18;
+        if (!o && typeof l?.yield == __xT("RDlM-oasRUK6sEp1svQZNr") && (globalThis.document?.hidden || !d)) {
             try {
-                await s.yield();
+                await l.yield();
             }
             catch {
-                a = !0;
+                o = !0;
             }
-            if (!a)
-                return n++, e?.(t() - o), __xT("qp-1PVmsBFQOYZjldgpoqJN2");
+            if (!o)
+                return r++, e?.(n() - c), __xT("qp-1PVmsBFQOYZjldgpoqJN2");
         }
-        return await new Promise((e) => setTimeout(e, 0)), r = t(), n = 0, i = c && r - o >= 16, e?.(r - o), __xT("DP-agLjIJw8C08");
+        let f = __xT("DP-agLjIJw8C08");
+        if (t && u && !s && typeof l?.postTask == __xT("RDlM-oasRUK6sEp1svQZNr"))
+            try {
+                await l.postTask(() => { }, { priority: __xT("_gay2lxKD0dE9SNxkL8Fc3K1GwSDCmh4") }), f = __xT("rol4-JNsr6KmsEK12vQ8Nr");
+            }
+            catch {
+                s = !0;
+            }
+        return f === __xT("DP-agLjIJw8C08") && await new Promise((e) => setTimeout(e, 0)), i = n(), r = 0, a = u && i - c >= 16, e?.(i - c), f;
     };
 }
 function ce() {
@@ -23071,7 +23079,7 @@ function* bS(e, t) {
     return i;
 }
 async function xS(e, t, n, r) {
-    let i = () => globalThis.performance?.now?.() ?? Date.now(), a = se(), o = i();
+    let i = () => globalThis.performance?.now?.() ?? Date.now(), a = se(void 0, oe()), o = i();
     for (;;) {
         if (t?.aborted)
             throw t.reason ?? new DOMException(__xT("PxBXGvi_LEEkwDs8jAD"), __xT("wtYIPuV3ptckU1SnYVdXmdFVT28"));
@@ -35718,6 +35726,7 @@ function tN(e, t, n) {
         [__xT("dt58R_chQNd")]: {
             foundationMs: __xT("E7v2b8"),
             scanYieldMs: __xT("sYqqt29GCID"),
+            openingMetadataMs: __xT("M2uwMwNQa3mHHNWtZUiJvuRYlMx"),
             checkpointReadMs: __xT("2oiOyWoh"),
             runReadMs: __xT("mu4GONxGiid"),
             migrationReadMs: __xT("ev22RIxGiid"),
@@ -38750,7 +38759,8 @@ var kF = Symbol.for(__xT("n4hudOvnhyvmB30cpGNxGaL6gc3Fu85INkIOMT-5nt5Sxnhl1v6Nlf
     __xT("qLYGPuG3TLcAU1EnJDdrm5DV6_8"),
     __xT("vNaY2hrKD05z9xgxxw89ciM1GtSjCmh4"),
     __xT("VDlp-JNsV1KgsEp1suQvNr"),
-    __xT("US-agm9IJw8K08")
+    __xT("US-agm9IJw8K08"),
+    __xT("e1Zc0-tl0oMfRH9-zkYJ4MkPG-CxqqvhAxbuPSYD")
 ]);
 function MF(e, t, n, r, i, a) {
     let o = e[kF] ??= new Map();
@@ -42966,7 +42976,7 @@ async function pL({ store: e, targetIdentity: t, cachedReachable: n = null, getR
         sourceReadAttempts: m
     });
 }
-var mL = __xT("PrTTBgCY2Uxzh7XFu5SytdQkrFu2Ouqh12EstYajwad"), hL = __xT("70aJucQAioEq_XdTYVYylHeaCrWm0sBPiO0"), gL = new WeakMap(), _L = 24, vL = 48, yL = 96, bL = __xT("s7WjdLMgA86rA6oAlXr-2Pzjm-MZ7ZLLl_1stw0Z1aW88wgAopw1iu9twxkL56aYen8BrUewoDJGHepvxZg3o5wqLZfU-Ux9fBvbPEf5tp3vEeRS1N83JSZhzzKKWquBfsE6nrlVk_XRbU51UMJPEeUv2asEOLbh42dBxzjSy9Zfygyn7nQuz75egbayeh-mOgRuQ9nQu4TD2UcgH3yVM4YTjnwqmabZ9ZO3JiFsBF4RVBAf3f6IQVmYxtnAN_uNjaJDmnXVB8Z5J59a1Pe2FnGyVBEDjlpMuu6lGXmshh0WdM4NaPq8-OAnvxIolxVdWpNnRClPhtH2mzbaP5DsYDleMWP7xowkcfGURW3iSdU8sad2iP1YIQm36fYr6V1jS1BE9ppo6A-O3HPGD3HMKE3a02UGILuJGzmC674qvu3ZrvdeGXp103MYk5-AhqyCdd9U-7ANNwkAlmGpYjbWjHX5unqtr2Ldt63eO8m160_E3-vY0bCxddPtyaexUvommb2gmeVUPU85untaIfbAj_Z-VPXrb0NN2eaKjCS27xsCnhMHNFwKDdCJzFLTzs41w6wTtCIkfPitWUh7I-rkVqEEZcZcKkqz2WYfTeCxHCMsZVkCw3DtMjklrtTx3X7OmHhb9-WS-Iw_uTlwqG0N9lgfEhNTrXybnSvs2lQpIqJ70lbJVxPqakhrxpV18bmvhGNNQHYGB2LXeDk9HC5ok3K0CVO56Of9LyBd_kF1ZvlgbX9e-C8eseD407b4E7bSoVuKs8pSnrTUhfXc0tQo6Se3yVtBz7UAi2cTuoYvAgCSHDjVuH4a-prmHE0oGIHkPd87gw5ZZn0NWEqynG15GPqZarPCYX1Grg-qrIsjwek6XWlomZ-2mV0KqRZUzG_7VobmoGJVkESrJA7PdTPZU54iRHWXA-DhVVzQsoAGpMVkiLcFU27_o30GbS5-c16q25Q1O-iNFgPZhYo8doLIdU1K6CEmg9bzn-DwQVNufYbVCSiVXr-ua0KXo1Lw-fVOrwe5mTNPQYHvpmHiblQOetmmO6ZY1huV4EZxK6AWI5Obd5h8PNsQif6qax1EQy9wXbgarXqfSo_0Bnb1unHjOTq9EIJfRufLE-6A1LsMAj3Vb0wHFrQIFG54Z3tFIt4SUZtVF0D6JPmUDf8s7wj").split(__xT("F_F"));
+var mL = __xT("PrTTBgCY2Uxzh7XFu5SytdQkrFu2Ouqh12EstYajwXd"), hL = __xT("70aJucQAioEq_XdTYVYylHeaCrWm0sBPiO0"), gL = new WeakMap(), _L = 24, vL = 48, yL = 96, bL = __xT("s7WjdLMgA86rA6oAlXr-2Pzjm-MZ7ZLLl_1stw0Z1aW88wgAopw1iu9twxkL56aYen8BrUewoDJGHepvxZg3o5wqLZfU-Ux9fBvbPEf5tp3vEeRS1N83JSZhzzKKWquBfsE6nrlVk_XRbU51UMJPEeUv2asEOLbh42dBxzjSy9Zfygyn7nQuz75egbayeh-mOgRuQ9nQu4TD2UcgH3yVM4YTjnwqmabZ9ZO3JiFsBF4RVBAf3f6IQVmYxtnAN_uNjaJDmnXVB8Z5J59a1Pe2FnGyVBEDjlpMuu6lGXmshh0WdM4NaPq8-OAnvxIolxVdWpNnRClPhtH2mzbaP5DsYDleMWP7xowkcfGURW3iSdU8sad2iP1YIQm36fYr6V1jS1BE9ppo6A-O3HPGD3HMKE3a02UGILuJGzmC674qvu3ZrvdeGXp103MYk5-AhqyCdd9U-7ANNwkAlmGpYjbWjHX5unqtr2Ldt63eO8m160_E3-vY0bCxddPtyaexUvommb2gmeVUPU85untaIfbAj_Z-VPXrb0NN2eaKjCS27xsCnhMHNFwKDdCJzFLTzs41w6wTtCIkfPitWUh7I-rkVqEEZcZcKkqz2WYfTeCxHCMsZVkCw3DtMjklrtTx3X7OmHhb9-WS-Iw_uTlwqG0N9lgfEhNTrXybnSvs2lQpIqJ70lbJVxPqakhrxpV18bmvhGNNQHYGB2LXeDk9HC5ok3K0CVO56Of9LyBd_kF1ZvlgbX9e-C8eseD407b4E7bSoVuKs8pSnrTUhfXc0tQo6Se3yVtBz7UAi2cTuoYvAgCSHDjVuH4a-prmHE0oGIHkPd87gw5ZZn0NWEqynG15GPqZarPCYX1Grg-qrIsjwek6XWlomZ-2mV0KqRZUzG_7VobmoGJVkESrJA7PdTPZU54iRHWXA-DhVVzQsoAGpMVkiLcFU27_o30GbS5-c16q25Q1O-iNFgPZhYo8doLIdU1K6CEmg9bzn-DwQVNufYbVCSiVXr-ua0KXo1Lw-fVOrwe5mTNPQYHvpmHiblQOetmmO6ZY1huV4EZxK6AWI5Obd5h8PNsQif6qax1EQy9wXbgarXqfSo_0Bnb1unHjOTq9EIJfRufLE-6A1LsMAj3Vb0wHFrQIFG54Z3tFIt4SUZtVF0D6JPmUDf8s7wj").split(__xT("F_F"));
 function xL(e) {
     if (!e || typeof e != __xT("oJ03jTJ0c3KaWfdG"))
         return;
@@ -44025,6 +44035,7 @@ var TR = [
 ], DR = (e, t) => Object.fromEntries(t.filter((t) => Number.isFinite(e?.[t]) && e[t] >= 0).map((t) => [t, e[t]])), OR = [
     __xT("qp-1PVmsBFQOYZjldgpoqJN2"),
     __xT("DP-agLjIJw8C08"),
+    __xT("rol4-JNsr6KmsEK12vQ8Nr"),
     __xT("c8JddAj3NR-BE9oqcK8XxWQoI1LAz4IN7JIger"),
     __xT("qLYGPuG36McAUMEnyDd7md8VT28")
 ], kR = [
@@ -65182,91 +65193,104 @@ function $q({ client: e, contextProvider: t, isEnabled: n = !0, coreRecordCache:
             throw e;
         }
     }
-    async function L({ mode: e = Iq.full, ttOpen: t, ttCommit: n, traceRoot: a, openingScan: o, deferProjectionCache: s = null, allowRecallCseFallback: c = !1, identity: l = null, bypassCache: u = !1, signal: d = null } = {}, f = null) {
-        return Object.values(Iq).includes(e) || Vq(__xT("pHbqBb4cCfKUMimjY8hsU_1BFkY_Xu-0EPVEMECyj8TiNhswMLqvwANohsZ2ey3hjdGAkr")), x(async (l, p) => {
-            p.ttOpen = t, p.openingRoot = !!o, p.ttCommit = n;
-            let m = !1, h = (e, t, n = null) => {
+    async function L({ mode: t = Iq.full, ttOpen: n, ttCommit: a, traceRoot: o, openingScan: s, deferProjectionCache: c = null, allowRecallCseFallback: l = !1, identity: f = null, bypassCache: p = !1, signal: m = null } = {}, h = null) {
+        return Object.values(Iq).includes(t) || Vq(__xT("pHbqBb4cCfKUMimjY8hsU_1BFkY_Xu-0EPVEMECyj8TiNhswMLqvwANohsZ2ey3hjdGAkr")), x(async (f, _) => {
+            _.ttOpen = n, _.openingRoot = !!s, _.ttCommit = a;
+            let v = !1, y = (e, t, n = null) => {
                 let r = String(t).startsWith(__xT("eUoB-CRJ")) ? String(t) : `${Lq[e] ?? ""}${t}`, i = zq.has(e) ? e : null;
-                return D(l, r, Gq(e), __xT("TxBJGqp_L4ETwD08jND"), i && (!u || m) ? {
-                    operation: p,
-                    witness: p.cacheWitness,
-                    manifest: p.cacheManifest,
+                return D(f, r, Gq(e), __xT("TxBJGqp_L4ETwD08jND"), i && (!p || v) ? {
+                    operation: _,
+                    witness: _.cacheWitness,
+                    manifest: _.cacheManifest,
                     recordType: i
-                } : null, n, p);
-            }, _ = t && ON(), v;
+                } : null, n, _);
+            }, x = n && ON(), S;
             try {
-                v = await D(l, Fq, Lr, __xT("W8avuxzAQoF__SrTElYLlL6aq0430s-PiO0"), null, null, p, a ?? t?.rootRead);
+                S = await D(f, Fq, Lr, __xT("W8avuxzAQoF__SrTElYLlL6aq0430s-PiO0"), null, null, _, o ?? n?.rootRead);
             }
             finally {
-                t?.stage?.(__xT("qwYKPuV3TLcQUYSnoDdWmIYVTk8"), _);
+                n?.stage?.(__xT("qwYKPuV3TLcQUYSnoDdWmIYVTk8"), x);
             }
-            if (o) {
-                let n = ON(), i = await o;
-                if (i === null || b(p) !== __xT("RGB4Gqt_LEEAwD08dAD"))
+            if (s) {
+                let e = ON(), i = await s;
+                if (i === null || b(_) !== __xT("RGB4Gqt_LEEAwD08dAD"))
                     return { status: __xT("ZQ-MgLxIbL8e08") };
-                let a = Math.min(n, i) - _;
-                if (a > 0 && t?.addStage?.(__xT("PJQb_0Ts5G-uwvjcPO8LfTFl3svBXrOn_YiiT0-Ka3NHvY"), a), p.cacheVersion && !qq(p.cacheVersion, r.captureIdentityVersion(l)))
+                let a = Math.min(e, i) - x;
+                if (a > 0 && n?.addStage?.(__xT("PJQb_0Ts5G-uwvjcPO8LfTFl3svBXrOn_YiiT0-Ka3NHvY"), a), _.cacheVersion && !qq(_.cacheVersion, r.captureIdentityVersion(f)))
                     return L({
-                        mode: e,
-                        ttOpen: t,
-                        signal: d,
-                        deferProjectionCache: s,
+                        mode: t,
+                        ttOpen: n,
+                        signal: m,
+                        deferProjectionCache: c,
                         bypassCache: !0
                     });
             }
-            if (v.status !== __xT("Zf-6gLxIJL8N08"))
-                return v;
-            let y = v.data, x = null;
-            if (y.migrationDescriptorId) {
-                let n = t && ON(), r = await g(l, `${Lq.migrationDescriptor}${y.migrationDescriptorId}`, sm, p);
-                t?.stage?.(__xT("eUZT0-2lKoMhR0Y-1_Yi4MiPZBCFqqIh2sbbPxFD"), n), (r.status !== __xT("Zf-6gLxIJL8N08") || r.data.id !== y.migrationDescriptorId) && Vq(__xT("P-98C0vSWySTq8ay0kw__9agSLzgUWXvTP_p7q21EieD7jOR9aHe9GWlm78vadMBpe-B-VGs4pYwCTU3nNhVgU7deASdva4fUED")), x = r.data, oe() && e === Iq.projection && x.frozenFloorIds.length && (p.frozenIds = new Set(x.frozenFloorIds));
+            if (S.status !== __xT("Zf-6gLxIJL8N08"))
+                return S;
+            let T = S.data, E = null, k = null;
+            if (T.migrationDescriptorId) {
+                let r = Lq.migrationDescriptor + T.migrationDescriptorId, a = null;
+                if (s && oe() && T.headCheckpointId && typeof e.getMany == __xT("RDlM-oasRUK6sEp1svQZNr") && !i.has(d(f, r))) {
+                    let t = ON(), i = [r, Lq.checkpoint + T.headCheckpointId], o = await e.getMany(u(f), i, {
+                        signal: _.signal,
+                        ttBatchSource: __xT("PyZrkiAiO6o"),
+                        ttBatchType: __xT("e1Zc0-tl0oMfRH9-zkYJ4MkPG-CxqqvhAxbuPSYD")
+                    });
+                    n?.stage?.(__xT("AJQV_0ys5G-Jwvdc-O8gfV8l3jvnX7Hn9rimTH2Ka3NHvY"), t), (!Array.isArray(o) || o.length !== i.length || i.some((e, t) => o[t]?.recordId !== e || ![
+                        200,
+                        404,
+                        500
+                    ].includes(o[t].status))) && Vq(__xT("u2U0zXVMYb4P0-rgVPCA6cNSSIKimzSAamOR9EjaMAJyJBavCVPCHz_gP0hHV6np_HOfEpSZ2jmRE7bC0zr")), [a, k] = o;
+                }
+                let o = n && ON(), c = a ? await D(f, r, sm, __xT("TxBJGqp_L4ETwD08jND"), null, a, _) : await g(f, r, sm, _);
+                n?.stage?.(__xT("eUZT0-2lKoMhR0Y-1_Yi4MiPZBCFqqIh2sbbPxFD"), o), (c.status !== __xT("Zf-6gLxIJL8N08") || c.data.id !== T.migrationDescriptorId) && Vq(__xT("P-98C0vSWySTq8ay0kw__9agSLzgUWXvTP_p7q21EieD7jOR9aHe9GWlm78vadMBpe-B-VGs4pYwCTU3nNhVgU7deASdva4fUED")), E = c.data, oe() && t === Iq.projection && E.frozenFloorIds.length && (_.frozenIds = new Set(E.frozenFloorIds));
             }
-            if (!y.headCheckpointId)
+            if (!T.headCheckpointId)
                 return {
-                    ...v,
+                    ...S,
                     checkpoint: null,
                     floors: [],
                     indexes: [],
-                    ...x ? { migrationDescriptor: x } : {}
+                    ...E ? { migrationDescriptor: E } : {}
                 };
-            let S = t && ON(), T = await h(__xT("_LY0Puj3tMcVUz4nbodRmdxVpn8"), y.headCheckpointId);
-            t?.stage?.(__xT("EYprBchYFmS6hVIFdES2tjCk7FuGOBLhM_FTtb3jLvd"), S), T.status !== __xT("Zf-6gLxIJL8N08") && Vq(__xT("fvi96LchWDDFx1cYiT4o1y7Z3Ri-MU967vKFIqEvOHpDBAscegefUmtxm7uSQXPwdD6XnOBZ"));
-            let E = T.data;
-            (E.narrativeGeneration !== y.narrativeGeneration || !E.capabilities.foundationReady) && Vq(__xT("mOljdNInNTvoBDFc4sNiGP_61q3qu3RIinITM7i5lL5Hx54lgu6rljxusT9M5gdUvDqs_1KIJkl"));
-            let k = t && ON(), A = await h(__xT("KUJ5-Z4J"), E.runId);
-            if (t?.stage?.(__xT("qb-VPVNsmdQ9YDGlIgpGqJv2"), k), A.status !== __xT("Zf-6gLxIJL8N08") && Vq(__xT("mbIs75j0DFbNAYcKIcvRtSe7WNh5arnZ8RRWT7zhsZwjQph86u2OG8")), p.cacheScope && v.generationId && (p.cacheWitness = Jq(y, v), m = !!(f && f.scope === p.cacheScope && qq(f.witness, p.cacheWitness) && qq(f.version, p.cacheVersion) && f.proof === v.rawEnvelope?.coreProof), !u)) {
-                let e = t && ON();
+            let A = n && ON(), j = await y(__xT("_LY0Puj3tMcVUz4nbodRmdxVpn8"), T.headCheckpointId, k);
+            n?.stage?.(__xT("EYprBchYFmS6hVIFdES2tjCk7FuGOBLhM_FTtb3jLvd"), A), j.status !== __xT("Zf-6gLxIJL8N08") && Vq(__xT("fvi96LchWDDFx1cYiT4o1y7Z3Ri-MU967vKFIqEvOHpDBAscegefUmtxm7uSQXPwdD6XnOBZ"));
+            let M = j.data;
+            (M.narrativeGeneration !== T.narrativeGeneration || !M.capabilities.foundationReady) && Vq(__xT("mOljdNInNTvoBDFc4sNiGP_61q3qu3RIinITM7i5lL5Hx54lgu6rljxusT9M5gdUvDqs_1KIJkl"));
+            let N = n && ON(), P = await y(__xT("KUJ5-Z4J"), M.runId);
+            if (n?.stage?.(__xT("qb-VPVNsmdQ9YDGlIgpGqJv2"), N), P.status !== __xT("Zf-6gLxIJL8N08") && Vq(__xT("mbIs75j0DFbNAYcKIcvRtSe7WNh5arnZ8RRWT7zhsZwjQph86u2OG8")), _.cacheScope && S.generationId && (_.cacheWitness = Jq(T, S), v = !!(h && h.scope === _.cacheScope && qq(h.witness, _.cacheWitness) && qq(h.version, _.cacheVersion) && h.proof === S.rawEnvelope?.coreProof), !p)) {
+                let e = n && ON();
                 try {
-                    p.cacheManifest = await r?.readManifest?.(p.cacheScope, p.cacheWitness) ?? null;
+                    _.cacheManifest = await r?.readManifest?.(_.cacheScope, _.cacheWitness) ?? null;
                 }
                 catch {
-                    p.cacheManifest = null;
+                    _.cacheManifest = null;
                 }
-                t?.stage?.(__xT("h1Za0-klHDMHRLD-Y_Y34MnP9BCFqvmh-sbbPxFD"), e);
+                n?.stage?.(__xT("h1Za0-klHDMHRLD-Y_Y34MnP9BCFqvmh-sbbPxFD"), e);
             }
-            let j = y.sourceSnapshotFingerprint === null || E.sourceSnapshotFingerprint === null || A.data.inputSnapshotFingerprint === null, M = j ? Iq.full : e, N = M === Iq.full ? E.producedRefs.indexes : M === Iq.runtime ? E.producedRefs.indexes.filter((e) => String(e).startsWith(__xT("IbIs7ul0N9brA1wKKBv9tgu7RNhYa6BZGRRiT74hVhwkQRJ8PuAMG8")) || String(e).startsWith(__xT("skxJtSTOPpaWrcxqIFevVJYMfy6pu3_WEBttBw_kTcRyKE4cAjntx5vU"))) : E.producedRefs.indexes.filter((e) => String(e).startsWith(__xT("IbIs7ul0N9brA1wKKBv9tgu7RNhYa6BZGRRiT74hVhwkQRJ8PuAMG8"))), P = v.rawEnvelope?.coreProof, F = !u && oe() && !j && p.cacheScope && p.cacheWitness && typeof P == __xT("MJ00jpZ0x3KtWjlG") && __xR("TRQ6_hTsGG-Kw_YcSECufV0l0GvjX6Rnv030TlcK63_3vY", "").test(P), I = t?.data && oe() ? t.data.reuse ??= { status: u ? __xT("bR0fjpQ0X3KXWfDG") : p.cacheManifest ? __xT("8S-cgLxIoM8i08") : F ? __xT("ayZckiui_mo") : __xT("TjBMGQ2_LEErwDl8jID") } : null;
-            if (F && !p.cacheManifest) {
-                let e = t && ON();
+            let F = T.sourceSnapshotFingerprint === null || M.sourceSnapshotFingerprint === null || P.data.inputSnapshotFingerprint === null, I = F ? Iq.full : t, R = I === Iq.full ? M.producedRefs.indexes : I === Iq.runtime ? M.producedRefs.indexes.filter((e) => String(e).startsWith(__xT("IbIs7ul0N9brA1wKKBv9tgu7RNhYa6BZGRRiT74hVhwkQRJ8PuAMG8")) || String(e).startsWith(__xT("skxJtSTOPpaWrcxqIFevVJYMfy6pu3_WEBttBw_kTcRyKE4cAjntx5vU"))) : M.producedRefs.indexes.filter((e) => String(e).startsWith(__xT("IbIs7ul0N9brA1wKKBv9tgu7RNhYa6BZGRRiT74hVhwkQRJ8PuAMG8"))), z = S.rawEnvelope?.coreProof, B = !p && oe() && !F && _.cacheScope && _.cacheWitness && typeof z == __xT("MJ00jpZ0x3KtWjlG") && __xR("TRQ6_hTsGG-Kw_YcSECufV0l0GvjX6Rnv030TlcK63_3vY", "").test(z), V = n?.data && oe() ? n.data.reuse ??= { status: p ? __xT("bR0fjpQ0X3KXWfDG") : _.cacheManifest ? __xT("8S-cgLxIoM8i08") : B ? __xT("ayZckiui_mo") : __xT("TjBMGQ2_LEErwDl8jID") } : null;
+            if (B && !_.cacheManifest) {
+                let e = n && ON();
                 try {
-                    p.cacheManifest = await r?.priorCandidates?.(p.cacheScope, p.cacheWitness);
+                    _.cacheManifest = await r?.priorCandidates?.(_.cacheScope, _.cacheWitness);
                 }
                 catch {
-                    p.cacheManifest = null;
+                    _.cacheManifest = null;
                 }
-                t?.stage?.(__xT("vNaV2lVKUr5z9cmxSM86c3q19wSJCLQ4"), e), p.cacheManifest && (p.provisional = new Map(), I && (I.status = __xT("Vlla-omsRUKSsEp1suQGNr")));
+                n?.stage?.(__xT("vNaV2lVKUr5z9cmxSM86c3q19wSJCLQ4"), e), _.cacheManifest && (_.provisional = new Map(), V && (V.status = __xT("Vlla-omsRUKSsEp1suQGNr")));
             }
-            p.pause = t && E.producedRefs.floors.length >= 64 ? Nq(t) : null, t?.graphPhase?.(!1);
-            let R = t && ON(), z = !c && !j ? await w(p, l, E.producedRefs, h) : null, B = z?.floor ?? await C(p, E.producedRefs.floors, __xT("8f-2gLlIbM8C08"), l, (e, t) => h(__xT("8f-2gLlIbM8C08"), e, t));
-            B.some((e) => e.status !== __xT("Zf-6gLxIJL8N08")) && Vq(__xT("_FQlKRXOptEfp7F9VVgH-GwNteB9M-gGP96kgeLNX5HYEBBD2OBil8WSzmG"));
-            let V = await C(p, N, __xT("wS-4gLWIJw8_08"), l, (e, t) => h(__xT("wS-4gLWIJw8_08"), e, t)), H = V.some((e) => e.status === __xT("TxBJGqp_L4ETwD08jND"));
-            V.some((e) => ![__xT("Zf-6gLxIJL8N08"), __xT("TxBJGqp_L4ETwD08jND")].includes(e.status)) && Vq(__xT("pHbqBb4cCfKUMimjY8hsU_1BXnY8Xuk0ESVXMFOyIYTQNhxwzwq3wAeoLjZ2eyahf9G2kr")), H && !j && Vq(__xT("_FQlKRXOptEfp7F9VVgH-GwNryBNM-3G-F6zgeLNX5HYEBBD2OBil8WSzmG"));
-            let U = z?.floorMemory ?? await C(p, E.producedRefs.floorMemories, __xT("yY_oBGjqAvZeW3-LlNXJE_jGvq70X0"), l, (e, t) => h(__xT("yY_oBGjqAvZeW3-LlNXJE_jGvq70X0"), e, t));
-            U.some((e) => e.status !== __xT("Zf-6gLxIJL8N08")) && Vq(__xT("lOJ6aBzvFiBrgK5YJKs7pzQLzMRl3ypWjylFperZTbtshVV_o3fO8SpjvBzOd6Am_lV6x1A4jf4RHY"));
-            let W = z?.entity ?? await C(p, E.producedRefs.entities, __xT("yZ0Njpf0x3KEWfxG"), l, (e, t) => h(__xT("yZ0Njpf0x3KEWfxG"), e, t));
-            W.some((e) => e.status !== __xT("Zf-6gLxIJL8N08")) && Vq(__xT("qnYSHFk-kKpQSHITOrBY_I1OlKGsEETTmWctK4EN2BiRv1MGuf7qwxy5YCl1Y8"));
-            let ee, te, G, K = !1, q = !1, J = !1;
-            if (c) {
-                let e = y.baselineId ? await C(p, [y.baselineId], __xT("VDlp-JNsV1KgsEp1suQvNr"), l, (e, t) => h(__xT("VDlp-JNsV1KgsEp1suQvNr"), e, t), { settled: !0 }) : [], t = await C(p, E.producedRefs.stateDeltas, __xT("qLYGPuG3TLcAU1EnJDdrm5DV6_8"), l, (e, t) => h(__xT("qLYGPuG3TLcAU1EnJDdrm5DV6_8"), e, t), { settled: !0 }), n = await C(p, E.producedRefs.currentStates, __xT("vNaY2hrKD05z9xgxxw89ciM1GtSjCmh4"), l, (e, t) => h(__xT("vNaY2hrKD05z9xgxxw89ciM1GtSjCmh4"), e, t), { settled: !0 }), r = [
+            _.pause = n && M.producedRefs.floors.length >= 64 ? Nq(n) : null, n?.graphPhase?.(!1);
+            let H = n && ON(), U = !l && !F ? await w(_, f, M.producedRefs, y) : null, W = U?.floor ?? await C(_, M.producedRefs.floors, __xT("8f-2gLlIbM8C08"), f, (e, t) => y(__xT("8f-2gLlIbM8C08"), e, t));
+            W.some((e) => e.status !== __xT("Zf-6gLxIJL8N08")) && Vq(__xT("_FQlKRXOptEfp7F9VVgH-GwNteB9M-gGP96kgeLNX5HYEBBD2OBil8WSzmG"));
+            let ee = await C(_, R, __xT("wS-4gLWIJw8_08"), f, (e, t) => y(__xT("wS-4gLWIJw8_08"), e, t)), te = ee.some((e) => e.status === __xT("TxBJGqp_L4ETwD08jND"));
+            ee.some((e) => ![__xT("Zf-6gLxIJL8N08"), __xT("TxBJGqp_L4ETwD08jND")].includes(e.status)) && Vq(__xT("pHbqBb4cCfKUMimjY8hsU_1BXnY8Xuk0ESVXMFOyIYTQNhxwzwq3wAeoLjZ2eyahf9G2kr")), te && !F && Vq(__xT("_FQlKRXOptEfp7F9VVgH-GwNryBNM-3G-F6zgeLNX5HYEBBD2OBil8WSzmG"));
+            let G = U?.floorMemory ?? await C(_, M.producedRefs.floorMemories, __xT("yY_oBGjqAvZeW3-LlNXJE_jGvq70X0"), f, (e, t) => y(__xT("yY_oBGjqAvZeW3-LlNXJE_jGvq70X0"), e, t));
+            G.some((e) => e.status !== __xT("Zf-6gLxIJL8N08")) && Vq(__xT("lOJ6aBzvFiBrgK5YJKs7pzQLzMRl3ypWjylFperZTbtshVV_o3fO8SpjvBzOd6Am_lV6x1A4jf4RHY"));
+            let K = U?.entity ?? await C(_, M.producedRefs.entities, __xT("yZ0Njpf0x3KEWfxG"), f, (e, t) => y(__xT("yZ0Njpf0x3KEWfxG"), e, t));
+            K.some((e) => e.status !== __xT("Zf-6gLxIJL8N08")) && Vq(__xT("qnYSHFk-kKpQSHITOrBY_I1OlKGsEETTmWctK4EN2BiRv1MGuf7qwxy5YCl1Y8"));
+            let q, J, Y, X = !1, ne = !1, re = !1;
+            if (l) {
+                let e = T.baselineId ? await C(_, [T.baselineId], __xT("VDlp-JNsV1KgsEp1suQvNr"), f, (e, t) => y(__xT("VDlp-JNsV1KgsEp1suQvNr"), e, t), { settled: !0 }) : [], t = await C(_, M.producedRefs.stateDeltas, __xT("qLYGPuG3TLcAU1EnJDdrm5DV6_8"), f, (e, t) => y(__xT("qLYGPuG3TLcAU1EnJDdrm5DV6_8"), e, t), { settled: !0 }), n = await C(_, M.producedRefs.currentStates, __xT("vNaY2hrKD05z9xgxxw89ciM1GtSjCmh4"), f, (e, t) => y(__xT("vNaY2hrKD05z9xgxxw89ciM1GtSjCmh4"), e, t), { settled: !0 }), r = [
                     ...e,
                     ...t,
                     ...n
@@ -65281,173 +65305,173 @@ function $q({ client: e, contextProvider: t, isEnabled: n = !0, coreRecordCache:
                 if (i)
                     throw i.reason;
                 let a = (e) => e.filter((e) => e.status === __xT("Nb-VPVUsBdQDYDWldgpoqom2") && e.value?.status === __xT("Zf-6gLxIJL8N08")).map((e) => e.value), o = (e) => e.some((e) => e.status === __xT("rDlt-oXsV1KJsFw1aXQqNr") || e.value?.status !== __xT("Zf-6gLxIJL8N08"));
-                K = o(e), q = o(t), J = o(n), [ee] = a(e), te = a(t), G = a(n);
+                X = o(e), ne = o(t), re = o(n), [q] = a(e), J = a(t), Y = a(n);
             }
             else {
-                let e = t && ON();
-                ee = y.baselineId ? await h(__xT("VDlp-JNsV1KgsEp1suQvNr"), y.baselineId) : null, ee && ee.status !== __xT("Zf-6gLxIJL8N08") && Vq(__xT("D5vuR7vBwJmcr9nuMPp9B7yzjg93S7X39isApgB_hEP_5zAe3JYJSM4YL3NdSLwPARl")), t?.stage?.(__xT("k0JQd2l3Nh-eE_Gqxi8Mx2HoI6LXz4AN2JIker"), e), te = z?.stateDelta ?? await C(p, E.producedRefs.stateDeltas, __xT("qLYGPuG3TLcAU1EnJDdrm5DV6_8"), l, (e, t) => h(__xT("qLYGPuG3TLcAU1EnJDdrm5DV6_8"), e, t)), te.some((e) => e.status !== __xT("Zf-6gLxIJL8N08")) && Vq(__xT("mOljdNInNTvoBDFc4sNiGP_6yq3Lu3JIUkIWM725eM5fx57lgu6XlfouPT945kYUNoqz_1MIynl"));
-                let n = t && ON();
-                G = await C(p, E.producedRefs.currentStates, __xT("vNaY2hrKD05z9xgxxw89ciM1GtSjCmh4"), l, (e, t) => h(__xT("vNaY2hrKD05z9xgxxw89ciM1GtSjCmh4"), e, t)), t?.stage?.(__xT("ebzwnfbYFVxsqSS0fs6AYtHxD1FzaiZ5PDcHmeIiLa2WTT6O"), n), G.some((e) => e.status !== __xT("Zf-6gLxIJL8N08")) && Vq(__xT("cDH6gI3VD3AjR8Ieomwko_hV4VIZHPmaM5inkvrx9aPq7ZlJ_eauOZLmoPwnprwNy1h3Z4G3iBPq5ff7"));
+                let e = n && ON();
+                q = T.baselineId ? await y(__xT("VDlp-JNsV1KgsEp1suQvNr"), T.baselineId) : null, q && q.status !== __xT("Zf-6gLxIJL8N08") && Vq(__xT("D5vuR7vBwJmcr9nuMPp9B7yzjg93S7X39isApgB_hEP_5zAe3JYJSM4YL3NdSLwPARl")), n?.stage?.(__xT("k0JQd2l3Nh-eE_Gqxi8Mx2HoI6LXz4AN2JIker"), e), J = U?.stateDelta ?? await C(_, M.producedRefs.stateDeltas, __xT("qLYGPuG3TLcAU1EnJDdrm5DV6_8"), f, (e, t) => y(__xT("qLYGPuG3TLcAU1EnJDdrm5DV6_8"), e, t)), J.some((e) => e.status !== __xT("Zf-6gLxIJL8N08")) && Vq(__xT("mOljdNInNTvoBDFc4sNiGP_6yq3Lu3JIUkIWM725eM5fx57lgu6XlfouPT945kYUNoqz_1MIynl"));
+                let t = n && ON();
+                Y = await C(_, M.producedRefs.currentStates, __xT("vNaY2hrKD05z9xgxxw89ciM1GtSjCmh4"), f, (e, t) => y(__xT("vNaY2hrKD05z9xgxxw89ciM1GtSjCmh4"), e, t)), n?.stage?.(__xT("ebzwnfbYFVxsqSS0fs6AYtHxD1FzaiZ5PDcHmeIiLa2WTT6O"), t), Y.some((e) => e.status !== __xT("Zf-6gLxIJL8N08")) && Vq(__xT("cDH6gI3VD3AjR8Ieomwko_hV4VIZHPmaM5inkvrx9aPq7ZlJ_eauOZLmoPwnprwNy1h3Z4G3iBPq5ff7"));
             }
-            let Y = (r = null) => (I && p.provisional && (I.status = __xT("RDlp-oTsT6KosEK1-vQ8Nr"), I.discarded = p.cacheHits), L({
-                mode: e,
-                allowRecallCseFallback: c,
-                identity: l,
+            let ie = (e = null) => (V && _.provisional && (V.status = __xT("RDlp-oTsT6KosEK1-vQ8Nr"), V.discarded = _.cacheHits), L({
+                mode: t,
+                allowRecallCseFallback: l,
+                identity: f,
                 bypassCache: !0,
-                signal: d,
-                deferProjectionCache: s,
-                ttOpen: t,
-                ttCommit: n,
-                traceRoot: a
-            }, r));
-            if ((p.provisional && p.cacheHits || m) && await Pq(y, v.revision, {
-                floorResults: B,
-                memoryResults: U,
-                entityResults: W,
-                deltaResults: te
-            }, d) !== P) {
-                if (!m)
-                    return Y({
-                        scope: p.cacheScope,
-                        witness: p.cacheWitness,
-                        version: p.cacheVersion,
-                        proof: P
+                signal: m,
+                deferProjectionCache: c,
+                ttOpen: n,
+                ttCommit: a,
+                traceRoot: o
+            }, e));
+            if ((_.provisional && _.cacheHits || v) && await Pq(T, S.revision, {
+                floorResults: W,
+                memoryResults: G,
+                entityResults: K,
+                deltaResults: J
+            }, m) !== z) {
+                if (!v)
+                    return ie({
+                        scope: _.cacheScope,
+                        witness: _.cacheWitness,
+                        version: _.cacheVersion,
+                        proof: z
                     });
-                m = !1;
+                v = !1;
             }
-            t?.stage?.(__xT("NIar2lVKw85T9xUx1w8Vc3p1QMSJCLQ4"), R), t?.graphPhase?.(!0);
-            let X = t && ON(), ne = V.filter((e) => e.status === __xT("Zf-6gLxIJL8N08")).map((e) => e.data), re = V.filter((e) => e.status === __xT("Zf-6gLxIJL8N08")).map((e) => e.recordId), ie = N.length === E.producedRefs.indexes.length, ae = ie && j && !Xq(y, ne, re), se = Zq(B.map((e) => e.data), ne), ce = U.map((e) => e.data), Z = K || q ? [] : te.map((e) => e.data), le;
+            n?.stage?.(__xT("NIar2lVKw85T9xUx1w8Vc3p1QMSJCLQ4"), H), n?.graphPhase?.(!0);
+            let ae = n && ON(), se = ee.filter((e) => e.status === __xT("Zf-6gLxIJL8N08")).map((e) => e.data), ce = ee.filter((e) => e.status === __xT("Zf-6gLxIJL8N08")).map((e) => e.recordId), Z = R.length === M.producedRefs.indexes.length, le = Z && F && !Xq(T, se, ce), ue = Zq(W.map((e) => e.data), se), de = G.map((e) => e.data), fe = X || ne ? [] : J.map((e) => e.data), pe;
             try {
-                le = $i(W.map((e) => e.data), se, ce, Z);
+                pe = $i(K.map((e) => e.data), ue, de, fe);
             }
             catch (e) {
-                if (p.cacheHits > 0 && !u)
-                    return Y();
+                if (_.cacheHits > 0 && !p)
+                    return ie();
                 throw e;
             }
-            t?.stage?.(__xT("g8JudAj3qZ-mE9Fqki8Mx45on6LPz4aN2JIker"), X);
-            let ue = t && ON();
-            p.pause && await p.pause();
-            let de = {
-                root: y,
-                pauseValidation: p.pause,
-                checkpoint: E,
-                run: A.data,
-                floors: se,
-                floorMemories: U.some((e) => e.openingCopy) ? U.map((e) => e.openingCopy ?? e.data) : ce,
-                entities: le,
-                indexes: ne,
-                indexKeys: re,
-                allowMissingIndexes: !ie || H && j,
+            n?.stage?.(__xT("g8JudAj3qZ-mE9Fqki8Mx45on6LPz4aN2JIker"), ae);
+            let me = n && ON();
+            _.pause && await _.pause();
+            let he = {
+                root: T,
+                pauseValidation: _.pause,
+                checkpoint: M,
+                run: P.data,
+                floors: ue,
+                floorMemories: G.some((e) => e.openingCopy) ? G.map((e) => e.openingCopy ?? e.data) : de,
+                entities: pe,
+                indexes: se,
+                indexKeys: ce,
+                allowMissingIndexes: !Z || te && F,
                 allowLegacySnapshot: !0
-            }, fe = !1;
-            if (c)
+            }, ge = !1;
+            if (l)
                 try {
-                    if (K || q)
+                    if (X || ne)
                         throw TypeError(__xT("KCRsVkQj4U8G-g1WLMiPO9jbPlTbOEiARrscw3qB00PP4Xhx0aiq3MzU3Hdw9YHH0eCudZ5_n6Pruq3TQ8kkq0"));
                     try {
-                        if (J)
+                        if (re)
                             throw TypeError(__xT("0rT8a7TY_t6xVFFMAP85IugBLpYpoF9ZwHX9nHt5o9MXfBMG4W1jeKRsq7dr0v9j5ZVkE1DPC3Xr-LHZG7HZ6aIw48ds28"));
                         await sl({
-                            ...de,
-                            baseline: ee?.data ?? null,
-                            stateDeltas: Z,
-                            currentStates: G.map((e) => e.data)
+                            ...he,
+                            baseline: q?.data ?? null,
+                            stateDeltas: fe,
+                            currentStates: Y.map((e) => e.data)
                         });
                     }
                     catch {
                         let e = {
-                            ...E,
+                            ...M,
                             producedRefs: {
-                                ...E.producedRefs,
+                                ...M.producedRefs,
                                 currentStates: []
                             }
                         };
                         await sl({
-                            ...de,
+                            ...he,
                             checkpoint: e,
-                            baseline: ee?.data ?? null,
-                            stateDeltas: Z,
+                            baseline: q?.data ?? null,
+                            stateDeltas: fe,
                             currentStates: []
-                        }), G = [];
+                        }), Y = [];
                     }
                 }
                 catch {
-                    if (p.cacheHits > 0 && !u)
-                        return Y();
-                    await ea(de), ee = null, te = [], G = [], fe = !0;
+                    if (_.cacheHits > 0 && !p)
+                        return ie();
+                    await ea(he), q = null, J = [], Y = [], ge = !0;
                 }
             else
                 try {
                     await sl({
-                        ...de,
-                        baseline: ee?.data ?? null,
-                        stateDeltas: Z,
-                        currentStates: G.map((e) => e.data)
+                        ...he,
+                        baseline: q?.data ?? null,
+                        stateDeltas: fe,
+                        currentStates: Y.map((e) => e.data)
                     });
                 }
                 catch (e) {
-                    if (p.cacheHits > 0 && !u)
-                        return Y();
+                    if (_.cacheHits > 0 && !p)
+                        return ie();
                     throw e;
                 }
-            p.pause && await p.pause(), t?.stage?.(__xT("qNab2lsKDr5x9Xuxkw8ac3-1vLSJCLQ4"), ue);
-            let pe = t && ON(), me;
+            _.pause && await _.pause(), n?.stage?.(__xT("qNab2lsKDr5x9Xuxkw8ac3-1vLSJCLQ4"), me);
+            let _e = n && ON(), ve;
             try {
-                me = Qq({
-                    openingGraph: t && !c && !fe && I?.status === __xT("8S-cgLxIoM8i08") ? de : null,
-                    root: y,
-                    rootRevision: v.revision,
-                    checkpoint: E,
-                    runResult: A,
-                    floorResults: B,
-                    memoryResults: U,
-                    entityResults: W,
-                    baselineResult: ee,
-                    deltaResults: te,
-                    currentStateResults: G,
-                    indexResults: V,
-                    indexesMissing: H,
-                    manifestNeedsReseal: ae,
-                    indexesComplete: ie,
-                    readMode: M,
-                    cseUnavailable: fe,
-                    migrationDescriptor: x
+                ve = Qq({
+                    openingGraph: n && !l && !ge && V?.status === __xT("8S-cgLxIoM8i08") ? he : null,
+                    root: T,
+                    rootRevision: S.revision,
+                    checkpoint: M,
+                    runResult: P,
+                    floorResults: W,
+                    memoryResults: G,
+                    entityResults: K,
+                    baselineResult: q,
+                    deltaResults: J,
+                    currentStateResults: Y,
+                    indexResults: ee,
+                    indexesMissing: te,
+                    manifestNeedsReseal: le,
+                    indexesComplete: Z,
+                    readMode: I,
+                    cseUnavailable: ge,
+                    migrationDescriptor: E
                 });
             }
             catch (e) {
-                if (p.cacheHits > 0 && !u)
-                    return Y();
+                if (_.cacheHits > 0 && !p)
+                    return ie();
                 throw e;
             }
-            if (p.provisional) {
-                let e = await D(l, Fq, Lr, __xT("W8avuxzAQoF__SrTElYLlL6aq0430s-PiO0"), null, null, p, t?.rootRead), n = r.captureIdentityVersion?.(l);
-                if (e.status !== __xT("Zf-6gLxIJL8N08") || !qq(Jq(e.data, e), p.cacheWitness) || e.rawEnvelope?.coreProof !== P || !qq(n, p.cacheVersion))
-                    return Y();
+            if (_.provisional) {
+                let e = await D(f, Fq, Lr, __xT("W8avuxzAQoF__SrTElYLlL6aq0430s-PiO0"), null, null, _, n?.rootRead), t = r.captureIdentityVersion?.(f);
+                if (e.status !== __xT("Zf-6gLxIJL8N08") || !qq(Jq(e.data, e), _.cacheWitness) || e.rawEnvelope?.coreProof !== z || !qq(t, _.cacheVersion))
+                    return ie();
             }
-            p.pause && !p.provisional && I?.status === __xT("8S-cgLxIoM8i08") && await p.pause();
-            let he = b(p);
-            if (he !== __xT("RGB4Gqt_LEEAwD08dAD"))
-                return { status: he };
-            if (p.provisional) {
-                for (let [e, t] of p.provisional)
+            _.pause && !_.provisional && V?.status === __xT("8S-cgLxIoM8i08") && await _.pause();
+            let ye = b(_);
+            if (ye !== __xT("RGB4Gqt_LEEAwD08dAD"))
+                return { status: ye };
+            if (_.provisional) {
+                for (let [e, t] of _.provisional)
                     i.set(e, t);
-                I && (I.status = p.cacheHits ? __xT("7Dlt-Jvsp1KYsEp1aXQqNr") : __xT("ayZckiui_mo"), I.records = p.cacheHits);
+                V && (V.status = _.cacheHits ? __xT("7Dlt-Jvsp1KYsEp1aXQqNr") : __xT("ayZckiui_mo"), V.records = _.cacheHits);
             }
-            if (t?.stage?.(__xT("qNab2lsKDr5x9XIxxL86c3w1QMSJCLQ4"), pe), t?.stage(__xT("VGBaGv-_LOEpw3j85ND"), X), (!u || m) && p.cacheScope && p.cacheWitness && me.status === __xT("Zf-6gLxIJL8N08") && !ae && !fe) {
-                let n = () => {
-                    if (b(p) !== __xT("RGB4Gqt_LEEAwD08dAD"))
+            if (n?.stage?.(__xT("qNab2lsKDr5x9XIxxL86c3w1QMSJCLQ4"), _e), n?.stage(__xT("VGBaGv-_LOEpw3j85ND"), ae), (!p || v) && _.cacheScope && _.cacheWitness && ve.status === __xT("Zf-6gLxIJL8N08") && !le && !ge) {
+                let e = () => {
+                    if (b(_) !== __xT("RGB4Gqt_LEEAwD08dAD"))
                         return;
-                    let e = r?.maintain?.(p.cacheScope);
-                    if (t ? t.cacheJob(__xT("o0_EBGDqAuZ0WDBLeAXEE_dGNB7GX0"), e) : Promise.resolve(e).catch(() => { }), !p.cacheManifest || p.provisional || p.cacheObserved?.size) {
-                        let e = r?.publish?.(p.cacheScope, p.cacheWitness, [...p.cacheObserved?.values() ?? []], Yq(E, re), p.cacheVersion, () => O(l, d));
-                        t ? t.cacheJob(__xT("M8_PBGFqAaZQWDiLhNXsE_DGOB7iX0"), e) : Promise.resolve(e).catch(() => { });
+                    let e = r?.maintain?.(_.cacheScope);
+                    if (n ? n.cacheJob(__xT("o0_EBGDqAuZ0WDBLeAXEE_dGNB7GX0"), e) : Promise.resolve(e).catch(() => { }), !_.cacheManifest || _.provisional || _.cacheObserved?.size) {
+                        let e = r?.publish?.(_.cacheScope, _.cacheWitness, [..._.cacheObserved?.values() ?? []], Yq(M, ce), _.cacheVersion, () => O(f, m));
+                        n ? n.cacheJob(__xT("M8_PBGFqAaZQWDiLhNXsE_DGOB7iX0"), e) : Promise.resolve(e).catch(() => { });
                     }
                 };
-                e === Iq.projection && typeof s == __xT("RDlM-oasRUK6sEp1svQZNr") ? s(n, me) : n();
+                t === Iq.projection && typeof c == __xT("RDlM-oasRUK6sEp1svQZNr") ? c(e, ve) : e();
             }
-            return Db(me);
-        }, l, d);
+            return Db(ve);
+        }, f, m);
     }
     return Object.freeze({
         readRoot: k,
@@ -67995,7 +68019,7 @@ function ZY(e) {
         async activate() {
             let a = ++i;
             if (!t) {
-                n ??= import("./qianchuang-view-DEFbbTcu.js?v=2.0.8-tt-perf.30").then((t) => t.createQianchuangView(e)).catch((e) => {
+                n ??= import("./qianchuang-view-DEFbbTcu.js?v=2.0.8-tt-perf.31").then((t) => t.createQianchuangView(e)).catch((e) => {
                     throw n = null, e;
                 });
                 let o = await n;
@@ -75297,7 +75321,23 @@ function xQ({ projection: e, stored: t, items: n, covered: r, edits: i, annual: 
         digest: a(w)
     } : null;
 }
-function SQ(e, t = "") {
+function SQ(e, t, n, r, i) {
+    let a = e.slice(0, -1), o = a.at(-1);
+    if (!n || !o?.floorId || Object.hasOwn(o, __xT("Z9GvKpNOALE5p6j94Dgp-qkN2TBSMPXGp96xglMNo5HnEupDV5BalwlSS1G")))
+        return a;
+    let s = t.floors.findLast((e) => e.id === o.floorId)?.assistantSeq;
+    if (!Number.isSafeInteger(s) || s <= n.stableThroughAssistantSeq && !n.missingAssistantSeq.includes(s))
+        return a;
+    let c = ll(r, {
+        chatId: t.root.chatId,
+        hostLocator: o.hostLocator
+    }, i());
+    return a[a.length - 1] = {
+        ...o,
+        livePrecedingUserInput: c
+    }, a;
+}
+function CQ(e, t = "") {
     let n = String(e ?? ""), r = [...n.matchAll(__xR("YYa5RodDeKaV0sUqNY5bKNp4R9PzOHzSavS_xD65hxhcGs92sHnRiZ0c3zZ4x7yP9lzzMLX82OLleSOoxrbMQPbh7S2gSCHvMr5q86EAqqIQs16N0hxyFl1E3RCrsRD3zzNydfG3Ifkx7Y", "giu"))].map((e) => e[0]), i = new Set([
         ...ho(t),
         __xT("_b-MPRasH9QuYZdlnAptqJm2"),
@@ -75319,7 +75359,7 @@ function SQ(e, t = "") {
     }
     return [r, o];
 }
-function CQ(e, t, n, r = null) {
+function wQ(e, t, n, r = null) {
     let i = wo(e, n, r);
     if (i && (i.text || i.status !== __xT("OtYePuD3rMc6Uz4nbld4m5DVt_8")))
         return i;
@@ -75348,7 +75388,7 @@ function CQ(e, t, n, r = null) {
         signature: JSON.stringify([o.kind, o.text])
     }) : i?.status === __xT("OtYePuD3rMc6Uz4nbld4m5DVt_8") ? null : i;
 }
-async function wQ(e, { reachable: t = null, sanitizerOptions: n = {}, storyClockReferenceTags: r = "", limit: i = 32, calendar: a = null } = {}) {
+async function TQ(e, { reachable: t = null, sanitizerOptions: n = {}, storyClockReferenceTags: r = "", limit: i = 32, calendar: a = null } = {}) {
     let o = Array.isArray(e?.chat) ? e.chat : [];
     if (!(i > 0))
         return [];
@@ -75387,7 +75427,7 @@ async function wQ(e, { reachable: t = null, sanitizerOptions: n = {}, storyClock
             });
             continue;
         }
-        let s = CQ(e.rawContent, e.canonicalContent, r, a), c = !s && o ? Wv(f.get(o)) : "";
+        let s = wQ(e.rawContent, e.canonicalContent, r, a), c = !s && o ? Wv(f.get(o)) : "";
         if (!s && !c) {
             g = null;
             continue;
@@ -75414,7 +75454,7 @@ async function wQ(e, { reachable: t = null, sanitizerOptions: n = {}, storyClock
         timeSourceKind: __xT("rxB1GvK_lEErwZV8uID")
     }), h;
 }
-async function TQ(e, t, { sanitizerOptions: n = {}, storyClockReferenceTags: r = "", calendar: i = null, timeCheck: a } = {}) {
+async function EQ(e, t, { sanitizerOptions: n = {}, storyClockReferenceTags: r = "", calendar: i = null, timeCheck: a } = {}) {
     t = {
         ...t,
         chat: (t.chat ?? []).map((e) => {
@@ -75501,7 +75541,7 @@ async function TQ(e, t, { sanitizerOptions: n = {}, storyClockReferenceTags: r =
         let c = p.candidateMatches.get(o), u = t.chat?.[s.hostLocator?.messageIndex];
         if (s.memoryExcluded === !0 || wt(u))
             continue;
-        let d = u && u.is_system !== !0 && u.is_hidden !== !0 && u.hidden !== !0, f = d ? O : D, x = d ? A : k, j = CQ(s.rawContent, s.canonicalContent, r, i), M = i ? CQ(s.rawContent, s.canonicalContent, r) : j, N = M?.text ?? "", P = S(c?.floor.id);
+        let d = u && u.is_system !== !0 && u.is_hidden !== !0 && u.hidden !== !0, f = d ? O : D, x = d ? A : k, j = wQ(s.rawContent, s.canonicalContent, r, i), M = i ? wQ(s.rawContent, s.canonicalContent, r) : j, N = M?.text ?? "", P = S(c?.floor.id);
         if (P && !m && (m = l ? await b((e, t) => Cv(e, t, { calendar: i })) : Vv(e.floorMemories ?? [], e.floors ?? [], (e, t) => Cv(e, t, { calendar: i })), a?.cancelled() || (h = l ? await b(av) : Vv(e.floorMemories ?? [], e.floors ?? [], av), a?.cancelled())))
             return null;
         let F = !P && j?.status === __xT("_K-xPVAsjFQNYZjldIpVqJv2") && !j.text, I = !P && !F && !j?.text ? Wv(C.get(c?.floor.id)) : "", L = j?.text ?? I, R = N || (!P && M?.status !== __xT("_K-xPVAsjFQNYZjldIpVqJv2") ? Wv(C.get(c?.floor.id)) : ""), z = P ? m.get(c?.floor.id) ?? Cv("") : F ? Cv("") : L ? Cv(L.split(__xR("y0pkBkEYA1xyhr6Fb2EXtdQkM9u1OeB67_FvtoajZud", "u")).at(-1), j?.meta && !j.meta.date ? null : f, { calendar: i }) : Cv(""), B = P ? h.get(c?.floor.id) ?? av("") : M?.status === __xT("_K-xPVAsjFQNYZjldIpVqJv2") && !M.text ? av("") : R ? av(R.split(__xR("y0pkBkEYA1xyhr6Fb2EXtdQkM9u1OeB67_FvtoajZud", "u")).at(-1), M?.meta && !M.meta.date ? null : x) : av("");
@@ -75535,7 +75575,7 @@ async function TQ(e, t, { sanitizerOptions: n = {}, storyClockReferenceTags: r =
                 messageIndex: t.messageIndex
             })), e(s.canonicalContent, { sourceType: __xT("EYp4Bc4YkmSphRaFnESttjOksdu7OB-hynFptJNjmad") });
         }
-        let K = SQ(s.rawContent, r), q = a && !K[0].length && !K[1].length ? g ??= await ev(K) : await ev(K), J = {
+        let K = CQ(s.rawContent, r), q = a && !K[0].length && !K[1].length ? g ??= await ev(K) : await ev(K), J = {
             stable: !!s.stabilityProof,
             proofIndex: s.stabilityProof?.messageIndex,
             timeSourceKind: P ? __xT("oZ0ZjTR0k3KsWjWG") : I ? __xT("7GB4Gvq_l5EawZY8ngD") : L || F ? __xT("aTZckiaiGUo") : __xT("rxB1GvK_lEErwZV8uID"),
@@ -75583,7 +75623,7 @@ async function TQ(e, t, { sanitizerOptions: n = {}, storyClockReferenceTags: r =
         ]))
     };
 }
-function EQ(e) {
+function DQ(e) {
     let t = e.bodyFloors.at(-1);
     return t ? {
         floorId: t.floorId,
@@ -75592,7 +75632,7 @@ function EQ(e) {
         canonicalFingerprint: t.canonicalFingerprint
     } : { awaitingFirst: !0 };
 }
-function DQ(e, t) {
+function OQ(e, t) {
     if (e?.awaitingFirst)
         return t.bodyFloors[0] ?? null;
     if (e?.floorId)
@@ -75605,7 +75645,7 @@ function DQ(e, t) {
     let r = t.bodyFloors.filter((t) => t.rawFingerprint === e.rawFingerprint && t.canonicalFingerprint === e.canonicalFingerprint);
     return r.length === 1 ? r[0] : null;
 }
-async function OQ(e, t, n, { sanitizerOptions: r = {} } = {}) {
+async function kQ(e, t, n, { sanitizerOptions: r = {} } = {}) {
     if (!e || e.floorId || e.awaitingFirst || !e.rawFingerprint || !e.canonicalFingerprint)
         return null;
     let i = e.hostLocator?.messageIndex, a = e.hostLocator?.selectedSwipeIndex;
@@ -75632,8 +75672,8 @@ async function OQ(e, t, n, { sanitizerOptions: r = {} } = {}) {
             }], p)]), g = m[0], _ = h[0];
     return g && _ && g.rawFingerprint === c.rawFingerprint && g.canonicalFingerprint === c.canonicalFingerprint && _.rawFingerprint === e.rawFingerprint && _.canonicalFingerprint === e.canonicalFingerprint ? c : null;
 }
-function kQ(e, t, { start: n = null, history: r = !1, inputTokens: i = G_, onlyFloors: a = null } = {}) {
-    let o = qv(t, e), s = DQ(n, e), c = e.bodyFloors.filter((e) => e.floorId && (!a || a.has(e.floorId)) && (r || s && e.assistantSeq >= s.assistantSeq)), l = [], u = [], d = (t) => new Set(t.map((e) => e.floorId)).size <= 20 && hy(ly(e, t, t.at(-1)), ky) <= i - 1e3, f = (e, t, n) => {
+function AQ(e, t, { start: n = null, history: r = !1, inputTokens: i = G_, onlyFloors: a = null } = {}) {
+    let o = qv(t, e), s = OQ(n, e), c = e.bodyFloors.filter((e) => e.floorId && (!a || a.has(e.floorId)) && (r || s && e.assistantSeq >= s.assistantSeq)), l = [], u = [], d = (t) => new Set(t.map((e) => e.floorId)).size <= 20 && hy(ly(e, t, t.at(-1)), ky) <= i - 1e3, f = (e, t, n) => {
         let r = e.sourceParts?.filter((e) => e.to > t && e.from < n).map((r) => {
             let i = Math.max(t, r.from), a = Math.min(n, r.to);
             return {
@@ -75725,7 +75765,7 @@ function kQ(e, t, { start: n = null, history: r = !1, inputTokens: i = G_, onlyF
         pendingFloors: e.bodyFloors.filter((e) => !e.floorId).length
     };
 }
-var AQ = (e) => [
+var jQ = (e) => [
     __xT("UgaD2e0Kq8589XTxJt8IcD21iMSSC0H4"),
     __xT("itYEPjY3sMcjU1ZncVdImIrV2k8"),
     __xT("IizbnuiYMoxOqXf0Hx6AYrhxO6FNaZR5ADc1mlIi5a2sTRXO"),
@@ -75738,7 +75778,7 @@ var AQ = (e) => [
     404,
     429
 ].includes(Number(e?.httpStatus ?? e?.status));
-function jQ({ client: e }) {
+function MQ({ client: e }) {
     let t = null, n = 0, r = 0, i = null, a = new Map(), o = new Map(), s = new WeakMap(), c = (e) => o.has(e) ? null : n, l = (e) => `${__xT("CQ--gLxIzLCu08")}${e}`, u = async (t, n, r) => {
         try {
             return await e.get(l(t), n, r ? { timeRead: r } : void 0);
@@ -76120,7 +76160,7 @@ function jQ({ client: e }) {
         invalidate: S
     });
 }
-async function MQ(e, t = [], n = {}) {
+async function NQ(e, t = [], n = {}) {
     let r = null;
     try {
         r = jb(e, { identityProjection: e.identityProjection });
@@ -76164,7 +76204,7 @@ async function MQ(e, t = [], n = {}) {
         i.request.currentStates.pop();
     return i;
 }
-function NQ({ store: e, foundationStore: t, hostAdapter: n, session: r, generateTimeTask: i, waitForRecall: a, waitForCurrentSummary: c = async () => !1, processingPrompt: l = () => "", annualSettingsProvider: u = () => ({ ready: !1 }), storyCalendarProvider: d = () => null, sanitizerOptions: f = () => ({}), storyClockReferenceTags: p = () => "", newUuid: m = o, getReachable: h = () => null, getNonQianshiSourceKey: g = () => null, getMemoryState: _ = () => null, getMemoryActivityState: v = _, isEnabled: y = () => !1, onInvalidate: b = () => { }, logger: x = console }) {
+function PQ({ store: e, foundationStore: t, hostAdapter: n, session: r, generateTimeTask: i, waitForRecall: a, waitForCurrentSummary: c = async () => !1, processingPrompt: l = () => "", annualSettingsProvider: u = () => ({ ready: !1 }), storyCalendarProvider: d = () => null, sanitizerOptions: f = () => ({}), storyClockReferenceTags: p = () => "", newUuid: m = o, getReachable: h = () => null, getNonQianshiSourceKey: g = () => null, getMemoryState: _ = () => null, getMemoryActivityState: v = _, isEnabled: y = () => !1, onInvalidate: b = () => { }, logger: x = console }) {
     let S = 0, C = null, w = null, T = 0, E = null, D = null, O = null, k = null, A = null, j = null, M = null, N = null, P = null, F = null, I = !1, L = null, R = null, z = null, V = 0, H = null, U = null, W = null, ee = null, te = null, G = null, K = null, q = null, J = ua(() => ({
         busy: !!(C || z || k || V),
         phase: C?.phase ?? (z || k || V ? __xT("TsBMGv-_eOETwD08jND") : null)
@@ -76299,7 +76339,7 @@ function NQ({ store: e, foundationStore: t, hostAdapter: n, session: r, generate
                 ...a.calendar ? { calendar: a.calendar } : {},
                 ...G.body
             };
-        let u = await TQ(e ?? {
+        let u = await EQ(e ?? {
             root: { chatId: r.chatId },
             floors: [],
             floorMemories: [],
@@ -76643,7 +76683,7 @@ function NQ({ store: e, foundationStore: t, hostAdapter: n, session: r, generate
                 let c = await he(n), l = await ge();
                 if (o !== S || me(h()) !== r || l.ready !== i.ready || l.fingerprint !== i.fingerprint)
                     return Oe();
-                lt(c, t.head), F = kQ(c, t.batches, { start: t.head?.bodyStart }), Fe(__xT("7jBEGvM_LEEAwZo8BAD"));
+                lt(c, t.head), F = AQ(c, t.batches, { start: t.head?.bodyStart }), Fe(__xT("7jBEGvM_LEEAwZo8BAD"));
                 let u = t.head?.lastRun, d = Ee(t.batches, c, ve(t.head, i));
                 if (w = u ? {
                     ...u,
@@ -76712,7 +76752,7 @@ function NQ({ store: e, foundationStore: t, hostAdapter: n, session: r, generate
             narrativeGeneration: r.root.narrativeGeneration
         };
         if (t) {
-            let e = se(i.head?.lastRun), n = new Set(e?.fragments.map((e) => e.floorId)), o = kQ(r, i.batches, {
+            let e = se(i.head?.lastRun), n = new Set(e?.fragments.map((e) => e.floorId)), o = AQ(r, i.batches, {
                 history: !0,
                 onlyFloors: n
             }), s = e && o.groups.find((t) => ce(e, t));
@@ -76733,10 +76773,10 @@ function NQ({ store: e, foundationStore: t, hostAdapter: n, session: r, generate
                 apiCalls: 0
             };
         }
-        let o = kQ(r, i.batches, {
+        let o = AQ(r, i.batches, {
             history: !0,
             start: i.head?.bodyStart
-        }), s = r.bodyFloors.filter((e) => e.floorId).at(-1), c = await MQ(r, i.batches, {
+        }), s = r.bodyFloors.filter((e) => e.floorId).at(-1), c = await NQ(r, i.batches, {
             cutoffBody: s,
             allowInitialProjection: !0,
             currentReview: !0
@@ -77087,7 +77127,7 @@ function NQ({ store: e, foundationStore: t, hostAdapter: n, session: r, generate
         return Oe();
     }
     async function tt(t, r, i, { persist: a = !0, producer: o } = {}) {
-        let s = r.head?.bodyStart ?? EQ(t), c = DQ(s, t) ?? await OQ(s, t, n.snapshot(), { sanitizerOptions: f() });
+        let s = r.head?.bodyStart ?? DQ(t), c = OQ(s, t) ?? await kQ(s, t, n.snapshot(), { sanitizerOptions: f() });
         if (c && !s.floorId && !s.awaitingFirst ? s = {
             ...s,
             hostLocator: c.hostLocator,
@@ -77325,7 +77365,7 @@ function NQ({ store: e, foundationStore: t, hostAdapter: n, session: r, generate
     let ut = (e, t) => {
         if (!t || t.awaitingFirst)
             return !1;
-        let n = DQ(t, e);
+        let n = OQ(t, e);
         return !!(n?.floorId && n.stable);
     }, dt = (e) => e.swipes?.[e.swipe_id ?? 0];
     function ft(e) {
@@ -77398,11 +77438,11 @@ function NQ({ store: e, foundationStore: t, hostAdapter: n, session: r, generate
                     (!e || e.floorId !== a.rewriteWindow.floorId || e.index !== a.rewriteWindow.index || e.proof !== a.rewriteWindow.proof) && (a.rewriteWindow = null);
                 }
                 let o = await e.read(a.chatId);
-                if (!re(a) || i.root.narrativeGeneration !== t.narrativeGeneration || (a.rewriteWindow && (!o.head?.bodyStart?.floorId || !DQ(o.head.bodyStart, i)) && (a.rewriteWindow = null), t.failedOnly && (t.retryRevision !== o.revision || t.groups.length !== 1 || !ce(se(o.head?.lastRun), t.groups[0]))) || (nt(t.calendarKey, i.calendar), t.failedOnly || (o = await tt(i, o, a.controller.signal, { producer: a }), o = await ct(a, i, o, t)), !re(a)))
+                if (!re(a) || i.root.narrativeGeneration !== t.narrativeGeneration || (a.rewriteWindow && (!o.head?.bodyStart?.floorId || !OQ(o.head.bodyStart, i)) && (a.rewriteWindow = null), t.failedOnly && (t.retryRevision !== o.revision || t.groups.length !== 1 || !ce(se(o.head?.lastRun), t.groups[0]))) || (nt(t.calendarKey, i.calendar), t.failedOnly || (o = await tt(i, o, a.controller.signal, { producer: a }), o = await ct(a, i, o, t)), !re(a)))
                     return;
                 if (t.annualSetting?.ready) {
                     let e = await ge();
-                    Ee(o.batches, i, ve(o.head, e)), F = kQ(i, o.batches, { start: o.head.bodyStart });
+                    Ee(o.batches, i, ve(o.head, e)), F = AQ(i, o.batches, { start: o.head.bodyStart });
                 }
                 let c = [...t.groups], l = [];
                 t.currentReview && c.at(-1)?.length && c.push([]);
@@ -77433,7 +77473,7 @@ function NQ({ store: e, foundationStore: t, hostAdapter: n, session: r, generate
                         throw Object.assign(Error(__xT("k3NkCgQzpwZ9a0Oj6UQNLGFwfVIJW32l16qIIr")), { code: __xT("vkzqHE--FKpQSHUTv8BY_I1OHpGPEE6Tl9coKW5N2Bi2v1bGIP7mwxu517lzY8") });
                     let p;
                     try {
-                        a.failurePhase = __xT("qi-tPVysIWQGYZ8l5Apcqou2"), p = await MQ(i, o.batches, {
+                        a.failurePhase = __xT("qi-tPVysIWQGYZ8l5Apcqou2"), p = await NQ(i, o.batches, {
                             fragments: d,
                             cutoffBody: d.length ? null : t.currentWitness,
                             allowInitialProjection: r || c,
@@ -77552,7 +77592,7 @@ function NQ({ store: e, foundationStore: t, hostAdapter: n, session: r, generate
                         a.phase = __xT("MJ0Zjph0x3KtWjlG"), ke(), a.failurePhase = __xT("RGBMGvq_LOETwDd8jgD"), k = await jy(D, p, o.batches);
                     }
                     catch (e) {
-                        if (!re(a) || AQ(e))
+                        if (!re(a) || jQ(e))
                             throw e;
                         let t = e?.code === __xT("J8pOBSEYbmSQhpaF0OSKtBZkaWu0OjBhk_Futbejuad") && e.itemErrors?.length ? `${e.itemErrors.map((e) => `${__xT("FxD")}${e.index}${__xT("4ux8A8")}${e.reason}`).join(__xT("Jll"))}${__xT("S0-GifYdj1T-dBCSr_uf8zcj-Z756VaIug0")}` : s({
                             code: e?.code,
@@ -77640,7 +77680,7 @@ function NQ({ store: e, foundationStore: t, hostAdapter: n, session: r, generate
                     let P = await ge();
                     if (!re(a))
                         return;
-                    Ee(o.batches, i, ve(o.head, P)), F = kQ(i, o.batches, { start: o.head.bodyStart }), w = {
+                    Ee(o.batches, i, ve(o.head, P)), F = AQ(i, o.batches, { start: o.head.bodyStart }), w = {
                         ...a.annualMessage ? {
                             ...j,
                             ...a.annualFailure ? { annualFailure: a.annualFailure } : {},
@@ -77694,7 +77734,7 @@ function NQ({ store: e, foundationStore: t, hostAdapter: n, session: r, generate
                         persisted: !0
                     }, O = null, ke();
                 }
-                L?.chatId === a.chatId && !kQ({
+                L?.chatId === a.chatId && !AQ({
                     ...i,
                     bodyFloors: i.bodyFloors.filter((e) => e.assistantSeq <= L.through)
                 }, o.batches, { history: !0 }).groups.length && !i.bodyFloors.some((e) => e.assistantSeq <= L.through && !e.floorId) && (L = null);
@@ -77817,7 +77857,7 @@ function NQ({ store: e, foundationStore: t, hostAdapter: n, session: r, generate
             };
             if (f = await tt(u, f, i.signal, { producer: p }), r !== S || i.signal.aborted || z !== i)
                 return Oe();
-            if (lt(u, f.head), U = d && f.head?.bodyStart?.floorId && DQ(f.head.bodyStart, u) ? d : null, Z())
+            if (lt(u, f.head), U = d && f.head?.bodyStart?.floorId && OQ(f.head.bodyStart, u) ? d : null, Z())
                 return Be();
             let m = L?.chatId === ne().chatId, g = f.head?.lastRun, _ = u.bodyFloors.filter((e) => e.floorId), y = _.at(-1), b = g?.cutoffFloorId ? _.find((e) => e.floorId === g.cutoffFloorId) : _.find((e) => e.assistantSeq === g?.cutoffAssistantSeq), x = g?.sourceScope;
             if (!m && g?.status === __xT("7sBSGqt_mOETwDx8uAD") && y) {
@@ -77837,12 +77877,12 @@ function NQ({ store: e, foundationStore: t, hostAdapter: n, session: r, generate
                 if ((x?.floorId ?? b?.floorId) === y.floorId)
                     return Be();
             }
-            let T = !!(g?.cutoffFloorId && !b), E = f.head.bodyStart, D = !!(E?.floorId && !DQ(E, u)), O = null;
+            let T = !!(g?.cutoffFloorId && !b), E = f.head.bodyStart, D = !!(E?.floorId && !OQ(E, u)), O = null;
             if (!m && (T || D) && K?.chatId === u.root.chatId) {
                 let { hostChatId: e, assistantIndex: t, selected: r, user: i } = K, a = n.snapshot();
                 a.chatId === e && JSON.stringify(zn(a.chat?.[t])) === JSON.stringify(r) && JSON.stringify(cl(a.chat, t + 1)) === JSON.stringify(i) && (O = _.find((e) => e.hostLocator.messageIndex === t && e.stable));
             }
-            let k = D && (O || b) ? EQ({ bodyFloors: [O ?? b] }) : E, A = kQ(u, f.batches, {
+            let k = D && (O || b) ? DQ({ bodyFloors: [O ?? b] }) : E, A = AQ(u, f.batches, {
                 start: k,
                 history: m
             });
@@ -77870,14 +77910,14 @@ function NQ({ store: e, foundationStore: t, hostAdapter: n, session: r, generate
                     for (let n of A.groups) {
                         if (t.some((e) => ce(e, n)))
                             continue;
-                        let r = await MQ(u, f.batches, { fragments: n });
+                        let r = await NQ(u, f.batches, { fragments: n });
                         t.some((e) => ce(e, n, r)) || e.push(n);
                     }
                     A.groups = e;
                 }
             }
             if (A.groups.length) {
-                let e = await MQ(u, f.batches, { fragments: A.groups[0] });
+                let e = await NQ(u, f.batches, { fragments: A.groups[0] });
                 if (!m && f.head.lastAttemptSignature === e.signature && [__xT("7jB4Gvw_lEETwD08jND"), __xT("yR0ZjTE0SeKWWjdG")].includes(f.head.lastRun?.status))
                     return Be();
             }
@@ -78024,110 +78064,110 @@ function NQ({ store: e, foundationStore: t, hostAdapter: n, session: r, generate
             generation: c?.root?.narrativeGeneration,
             head: c?.root?.headCheckpointId,
             revision: c?.rootRevision
-        }, u = S, f = {}, m = me(c, f);
-        if (!m || i?.cancelled())
-            return s(m ? __xT("_p-YPVNsu9Q9YDWldgpoqom2") : __xT("a8aOuSOANVF__xdTgVYzlLaa904v0sbPi50"));
+        }, u = S, m = {}, g = me(c, m);
+        if (!g || i?.cancelled())
+            return s(g ? __xT("_p-YPVNsu9Q9YDWldgpoqom2") : __xT("a8aOuSOANVF__xdTgVYzlLaa904v0sbPi50"));
         i?.step(__xT("bZ0NjTR0k3KsWjWG"));
-        let g = await _e();
+        let _ = await _e();
         if (i?.cancelled())
             return null;
-        let _ = pe();
-        if (!_)
+        let v = pe();
+        if (!v)
             return s(__xT("4YaquSHANoFC_xVTMVYIlL3avY4n0s-PiO0"));
-        let v = JSON.stringify([
+        let y = JSON.stringify([
             t.chatId,
             t.headCheckpointId,
             t.rootRevision,
             Od(t.identityProjection),
-            g.ready,
-            g.fingerprint,
-            _
+            _.ready,
+            _.fingerprint,
+            v
         ]);
         if (i?.cancelled())
             return null;
-        let y = () => e.readVersion ? e.readVersion(t.chatId) : 0, b = y(), C = o && !r && oe() && i?.phase === __xT("7jBEGvp_e5ETwZF8dAD") ? JSON.stringify([
+        let b = () => e.readVersion ? e.readVersion(t.chatId) : 0, C = b(), T = o && !r && oe() && i?.phase === __xT("7jBEGvp_e5ETwZF8dAD") ? JSON.stringify([
             o.index,
             o.head,
             o.expected,
             o.advanced
-        ]) : null, T = C && Ne?.swipeKey === C ? Ne : E, D = T?.bodyKey === m, O = T?.key === v && (!T.scopedMaterial || yQ(t) === T.scopedMaterial), k = b != null && T?.version === b, A = {
+        ]) : null, D = T && Ne?.swipeKey === T ? Ne : E, O = D?.bodyKey === g, k = D?.key === y && (!D.scopedMaterial || yQ(t) === D.scopedMaterial), A = C != null && D?.version === C, j = {
             rootRevision: t.rootRevision,
-            sourceTag: D ? T.tags.sourceTag : ++Me,
-            contextTag: O ? T.tags.contextTag : ++Me
-        }, j = () => {
-            let e = y();
+            sourceTag: O ? D.tags.sourceTag : ++Me,
+            contextTag: k ? D.tags.contextTag : ++Me
+        }, M = () => {
+            let e = b();
             return {
-                ...A,
+                ...j,
                 liveRootRevision: h()?.rootRevision,
                 entry: !!E,
                 readEpoch: e,
                 readable: e !== null
             };
-        }, M = T && t.rootRevision === T.tags.rootRevision && t.headCheckpointId === T.head && yt(T.root, c), N = !!(!i?.freshSelection && k && O && D && M && T.directory === je && yt(l, h()));
+        }, N = D && t.rootRevision === D.tags.rootRevision && t.headCheckpointId === D.head && yt(D.root, c), P = !!(!i?.freshSelection && A && k && O && N && D.directory === je && yt(l, h()));
         if (i?.point?.(__xT("oh0_jT70xyKFWf9G"), {
-            ...j(),
-            matched: N,
-            entryEpoch: T?.version,
-            entryRows: T?.tags.rows,
-            headRevision: T?.tags.headRevision,
-            timeTag: T?.tags.timeTag,
-            ...T && {
-                sameBody: D,
-                sameContext: O,
-                sameVersion: k,
-                sameHost: f.host === T.host,
-                sameRoot: M
+            ...M(),
+            matched: P,
+            entryEpoch: D?.version,
+            entryRows: D?.tags.rows,
+            headRevision: D?.tags.headRevision,
+            timeTag: D?.tags.timeTag,
+            ...D && {
+                sameBody: O,
+                sameContext: k,
+                sameVersion: A,
+                sameHost: m.host === D.host,
+                sameRoot: N
             },
-            ...!T && Ae && {
+            ...!D && Ae && {
                 ...Ae,
                 clearAgeMs: Math.round(ON() - Ae.at)
             }
-        }), N && (!o || T.value.fingerprint === o.expected))
-            return T === Ne && (i?.swipeCheck?.(__xT("bJ0ZjTC0xeKWWjdG")), i?.swipe?.(!0)), i?.hit(), i?.exit?.(__xT("H1JZ-DHJ")), a?.(__xT("H1JZ-DHJ")), i?.point?.(__xT("7Dlt-Jvsp1KYsEp1aXQqNr"), {
-                ...j(),
-                ...T.tags,
+        }), P && (!o || D.value.fingerprint === o.expected))
+            return D === Ne && (i?.swipeCheck?.(__xT("bJ0ZjTC0xeKWWjdG")), i?.swipe?.(!0)), i?.hit(), i?.exit?.(__xT("H1JZ-DHJ")), a?.(__xT("H1JZ-DHJ")), i?.point?.(__xT("7Dlt-Jvsp1KYsEp1aXQqNr"), {
+                ...M(),
+                ...D.tags,
                 matched: !0,
                 replayed: !1,
                 reason: __xT("H1JZ-DHJ")
-            }), T.value;
-        i?.miss?.(b === null ? __xT("vtYePB836wcaUYEnoDdamdoVt_8") : T ? k ? D ? __xT("RGBMGvw_mOEAwZ98dAD") : __xT("aTZckiaiGUo") : __xT("rjBEGqt_L4ETwDl8uID") : __xT("ayZckiui_mo"));
-        let P = (e) => (i?.point?.(__xT("7Dlt-Jvsp1KYsEp1aXQqNr"), {
-            ...j(),
+            }), D.value;
+        i?.miss?.(C === null ? __xT("vtYePB836wcaUYEnoDdamdoVt_8") : D ? A ? O ? __xT("RGBMGvw_mOEAwZ98dAD") : __xT("aTZckiaiGUo") : __xT("rjBEGqt_L4ETwDl8uID") : __xT("ayZckiui_mo"));
+        let F = (e) => (i?.point?.(__xT("7Dlt-Jvsp1KYsEp1aXQqNr"), {
+            ...M(),
             matched: !1,
             reason: e
-        }), s(e)), F = () => {
-            let e = y();
-            return i?.cancelled() ? __xT("_p-YPVNsu9Q9YDWldgpoqom2") : u === S ? e === null || b === null ? __xT("vtYePB836wcaUYEnoDdamdoVt_8") : b === e ? X() ? ne().chatId === t.chatId ? null : __xT("KUZ20-tl0oM8RHl-JnYH4ztP_-Cxqqyh2GbqPSVD") : __xT("Rol--JNsR1KosEM1aXQqNr") : __xT("X0JOd203qR-LE_lqxi8ZxW4on6Lzz4TN7JIser") : __xT("J0_yBQWq4XZ9WDcLlIXEENrG_-7QX0");
-        }, I = !0;
+        }), s(e)), I = () => {
+            let e = b();
+            return i?.cancelled() ? __xT("_p-YPVNsu9Q9YDWldgpoqom2") : u === S ? e === null || C === null ? __xT("vtYePB836wcaUYEnoDdamdoVt_8") : C === e ? X() ? ne().chatId === t.chatId ? null : __xT("KUZ20-tl0oM8RHl-JnYH4ztP_-Cxqqyh2GbqPSVD") : __xT("Rol--JNsR1KosEM1aXQqNr") : __xT("X0JOd203qR-LE_lqxi8ZxW4on6Lzz4TN7JIser") : __xT("J0_yBQWq4XZ9WDcLlIXEENrG_-7QX0");
+        }, L = !0;
         try {
             i?.step(__xT("ATZJkigi_mo"));
             let s = await e.read(t.chatId, {
                 timeCheck: i?.phase === __xT("7jBEGvp_e5ETwZF8dAD") ? void 0 : i,
                 onVersion: (e) => {
-                    b = e;
+                    C = e;
                 }
             });
-            I = !1;
-            let c = F();
+            L = !1;
+            let c = I();
             if (c || !s)
-                return P(c ?? __xT("NK-xPR6snWQlYi8lIApYqom2"));
-            A.headRevision = s.revision;
-            let y = je?.chatId === t.chatId && je.version === b ? je : null, x = s.head?.batchIds, S = !!(y && y.revision === s.revision && Array.isArray(x) && x.length === y.ids.length && x.every((e, t) => e === y.ids[t]));
-            if (y && (A.sameDirectory = S), y && (!s.head || s.revision < y.revision || s.revision === y.revision && !S))
-                return r || (Fe(__xT("7VlW-JNsr6KbsEn1saQvNr")), je = { ...y }), P(s.head ? s.revision < y.revision ? __xT("9p-SPV1sBFQBY3FlIApYqom2") : __xT("h1Zr0-BlmoMdRHl-YkYj4MnPNBCgqQah2xb_PSVD") : __xT("NK-xPR6snWQlYi8lIApYqom2"));
-            !r && Array.isArray(x) && Number.isSafeInteger(s.revision) && !S && (y && Fe(__xT("7VlW-JNsr6KbsEn1saQvNr")), je = {
+                return F(c ?? __xT("NK-xPR6snWQlYi8lIApYqom2"));
+            j.headRevision = s.revision;
+            let b = je?.chatId === t.chatId && je.version === C ? je : null, x = s.head?.batchIds, S = !!(b && b.revision === s.revision && Array.isArray(x) && x.length === b.ids.length && x.every((e, t) => e === b.ids[t]));
+            if (b && (j.sameDirectory = S), b && (!s.head || s.revision < b.revision || s.revision === b.revision && !S))
+                return r || (Fe(__xT("7VlW-JNsr6KbsEn1saQvNr")), je = { ...b }), F(s.head ? s.revision < b.revision ? __xT("9p-SPV1sBFQBY3FlIApYqom2") : __xT("h1Zr0-BlmoMdRHl-YkYj4MnPNBCgqQah2xb_PSVD") : __xT("NK-xPR6snWQlYi8lIApYqom2"));
+            !r && Array.isArray(x) && Number.isSafeInteger(s.revision) && !S && (b && Fe(__xT("7VlW-JNsr6KbsEn1saQvNr")), je = {
                 chatId: t.chatId,
-                version: b,
+                version: C,
                 revision: s.revision,
                 ids: x.slice()
             });
             let w = je;
             i?.step(__xT("aTZckiaiGUo"));
-            let T = h();
-            if (T?.root?.chatId !== t.chatId)
-                return P(__xT("a8aOuSOANVF__xdTgVYzlLaa904v0sbPi50"));
-            let D = new Map((T.floorMemories ?? []).map((e) => [e.id, e])), O = t.floorMemories.map((e) => {
-                let t = D.get(e.floorMemoryId);
+            let D = h();
+            if (D?.root?.chatId !== t.chatId)
+                return F(__xT("a8aOuSOANVF__xdTgVYzlLaa904v0sbPi50"));
+            let O = new Map((D.floorMemories ?? []).map((e) => [e.id, e])), k = t.floorMemories.map((e) => {
+                let t = O.get(e.floorMemoryId);
                 return {
                     ...e,
                     id: e.floorMemoryId,
@@ -78135,48 +78175,48 @@ function NQ({ store: e, foundationStore: t, hostAdapter: n, session: r, generate
                     sourceUserInputSnapshot: t?.sourceUserInputSnapshot,
                     sourceFloorSnapshots: t?.sourceFloorSnapshots
                 };
-            }), k = await he({
-                root: T.root,
-                floorMemories: O,
-                floors: T.floors,
-                run: T.run,
+            }), A = await he({
+                root: D.root,
+                floorMemories: k,
+                floors: D.floors,
+                run: D.run,
                 entities: []
             }, i);
             if (i?.cancelled())
                 return null;
             i?.step(__xT("MR0CjpQ0SeKsWfxG"));
-            let M = s.batches.length <= 24 ? new Map() : null, { items: N, deadlineObservations: L, validBatches: R } = Gv(s.batches, k, M);
-            A.replayed = !0, A.rows = k.bodyFloors.length;
-            let z = n.snapshot(), B = k.bodyFloors.filter((e) => {
-                let t = z.chat?.[e.hostLocator.messageIndex];
+            let N = s.batches.length <= 24 ? new Map() : null, { items: P, deadlineObservations: R, validBatches: z } = Gv(s.batches, A, N);
+            j.replayed = !0, j.rows = A.bodyFloors.length;
+            let B = n.snapshot(), V = A.bodyFloors.filter((e) => {
+                let t = B.chat?.[e.hostLocator.messageIndex];
                 return t && t.is_system !== !0 && t.is_hidden !== !0 && t.hidden !== !0;
-            }), V = B.at(-1), H = Ce(k);
+            }), H = V.at(-1), U = Ce(A);
             if (i?.cancelled())
                 return null;
             i?.step(__xT("7xBJGv-_lEExwD98BgD"));
-            let U = null;
-            if (N.some((e) => e.qianshiRef))
+            let W = null;
+            if (P.some((e) => e.qianshiRef))
                 try {
                     let e = {
                         identityProjection: t.identityProjection,
                         calendar: d()
                     }, n = i?.sharedGraph, r = n && Pe.get(n);
-                    n && Pe.delete(n), r && i.freshSelection && r.cached === T && r.key === v && r.bodyKey === m && r.directory === w && r.version === b && yt(r.root, T) ? (U = r.graph, i.graphHit()) : U = i && oe() && globalThis.document?.hidden === !1 ? await Mb(T, e, i) : jb(T, e);
+                    n && Pe.delete(n), r && i.freshSelection && r.cached === D && r.key === y && r.bodyKey === g && r.directory === w && r.version === C && yt(r.root, D) ? (W = r.graph, i.graphHit()) : W = i && oe() && globalThis.document?.hidden === !1 ? await Mb(D, e, i) : jb(D, e);
                 }
                 catch { }
             if (i?.cancelled())
                 return null;
             i?.step(__xT("RGBMGvq_LOEgwZW8jgD"));
-            let W = ny(s.batches), ee = (e, n, r = {
-                items: N,
-                deadlineObservations: L
+            let ee = ny(s.batches), te = (e, n, r = {
+                items: P,
+                deadlineObservations: R
             }) => {
                 let i = vQ(r.items, {
                     ...t,
-                    floors: k.floors,
+                    floors: A.floors,
                     deadlineObservations: r.deadlineObservations
-                }, n, ve(s.head, g), U, W);
-                Object.assign(i, Se(e, T.floors));
+                }, n, ve(s.head, _), W, ee);
+                Object.assign(i, Se(e, D.floors));
                 let a = e.at(-1);
                 if (a) {
                     let { hostLocator: e, rawContent: t, canonicalContent: n, clockWitness: r, clockSignature: o, livePrecedingUserInput: s } = a;
@@ -78187,145 +78227,145 @@ function NQ({ store: e, foundationStore: t, hostAdapter: n, session: r, generate
                         clockWitness: r,
                         clockSignature: o,
                         referenceTags: p(),
-                        calendar: k.calendar ?? null,
+                        calendar: A.calendar ?? null,
                         ...s === void 0 ? {} : { livePrecedingUserInput: s }
                     };
                 }
                 return i;
-            }, te = Object.fromEntries([...W].map(([e, t]) => [e, {
+            }, G = Object.fromEntries([...ee].map(([e, t]) => [e, {
                     revision: t.revision,
                     revisionsByObservation: t.revisionsByObservation
-                }])), G = Array.isArray(x) && x.length === s.batches.length, K = new Set(), J = 0, Y = 0, X = 0;
+                }])), K = Array.isArray(x) && x.length === s.batches.length, J = new Set(), Y = 0, X = 0, ne = 0;
             for (let [e, t] of s.batches.entries()) {
-                t.changes?.length && (J++, X += t.changes.length), t.bodyReads?.length && Y++, t.id !== x?.[e] && (G = !1);
+                t.changes?.length && (Y++, ne += t.changes.length), t.bodyReads?.length && X++, t.id !== x?.[e] && (K = !1);
                 for (let e of t.changes ?? [])
-                    K.add(e.id);
+                    J.add(e.id);
             }
-            let ne, re = !1, ie = (e) => ev([
+            let re, ie = !1, ae = (e) => ev([
                 s.head?.batchIds ?? [],
-                g.fingerprint,
+                _.fingerprint,
                 e
             ]);
             if (o && !r) {
-                let e = G ? l.revision !== t.rootRevision || l.head !== t.headCheckpointId || l.generation !== t.narrativeGeneration ? __xT("ATZckimiqmo") : V?.hostLocator.messageIndex !== o.index || o.index !== z.chat.length - 1 || B.length < 2 || !(B.at(-2).hostLocator.messageIndex < o.index - 1) ? __xT("1h0ZjpZ0cyKWWfdG") : V.floorId === null ? V.stable ? __xT("MJ00jTO0XTK7WjjG") : null : __xT("Cf-WgmsIbt8K08") : __xT("Ni-FPRAsBFQvYZdldIptqJy2");
+                let e = K ? l.revision !== t.rootRevision || l.head !== t.headCheckpointId || l.generation !== t.narrativeGeneration ? __xT("ATZckimiqmo") : H?.hostLocator.messageIndex !== o.index || o.index !== B.chat.length - 1 || V.length < 2 || !(V.at(-2).hostLocator.messageIndex < o.index - 1) ? __xT("1h0ZjpZ0cyKWWfdG") : H.floorId === null ? H.stable ? __xT("MJ00jTO0XTK7WjjG") : null : __xT("Cf-WgmsIbt8K08") : __xT("Ni-FPRAsBFQvYZdldIptqJy2");
                 if (e)
                     i?.swipeCheck?.(e);
                 else {
-                    let e = bt(s, o, R, k, i);
+                    let e = bt(s, o, z, A, i);
                     if (e) {
-                        let t = B.slice(0, -1), n = e.length < x.length && s.batches.at(-1).changes.length ? Gv(s.batches.slice(0, -1), k) : void 0, r = ee(t, t.at(-1).observationTime, n);
-                        if (re = await ev([
+                        let t = SQ(V, D, o.coverage, B, f), n = e.length < x.length && s.batches.at(-1).changes.length ? Gv(s.batches.slice(0, -1), A) : void 0, r = te(t, t.at(-1).observationTime, n);
+                        if (ie = await ev([
                             e,
-                            g.fingerprint,
+                            _.fingerprint,
                             r
-                        ]) === o.expected, i?.swipe?.(re), i?.cancelled())
+                        ]) === o.expected, i?.swipe?.(ie), i?.cancelled())
                             return null;
-                        re && (ne = r);
+                        ie && (re = r);
                     }
                 }
             }
-            ne ??= ee(B, H);
-            let ae = {
-                projection: ne,
+            re ??= te(V, U);
+            let se = {
+                projection: re,
                 stored: s,
-                items: N,
-                covered: G,
-                edits: W,
-                annual: g,
-                reachable: k,
+                items: P,
+                covered: K,
+                edits: ee,
+                annual: _,
+                reachable: A,
                 source: t,
-                key: v,
-                bodyKey: m,
+                key: y,
+                bodyKey: g,
                 root: l,
-                validBatches: R
-            }, se = re ? null : s.batches.length === 2 ? xQ(ae) : bQ(ae), ce = re ? o.expected : ie(ne), [Z, le] = se ? await Promise.all([ce, se.digest]) : [await ce, null], ue = {
-                ...ne,
-                manualTimeItems: te,
-                presentItemIds: [...K],
-                fingerprint: Z
+                validBatches: z
+            }, ce = ie ? null : s.batches.length === 2 ? xQ(se) : bQ(se), Z = ie ? o.expected : ae(re), [le, ue] = ce ? await Promise.all([Z, ce.digest]) : [await Z, null], de = {
+                ...re,
+                manualTimeItems: G,
+                presentItemIds: [...J],
+                fingerprint: le
             };
             if (i?.cancelled())
                 return null;
-            A.timeTag = ue.fingerprint.slice(7, 19), A.corrections = Object.keys(ue.corrections).length, A.reminders = ue.reminders.length, i?.point?.(__xT("Vll4-o6s76KtsFw1aXQqNr"), j()), i?.step(__xT("1R0CjpZ0x3K2WfxG"));
-            let de = await _e();
-            i?.point?.(__xT("qi-tPVysu9QUYDsldApFqJm2"), j());
-            let fe = F();
-            if (fe)
-                return P(fe);
-            if (!yt(l, h()))
-                return P(__xT("MY_bBGjqsaZbWDkLhNXyE_sG_-7QX0"));
-            if (me(h()) !== m || se && yQ(t) !== se.material)
-                return P(__xT("4YaquSHANoFC_xVTMVYIlL3avY4n0s-PiO0"));
-            if (_ !== pe())
-                return P(__xT("h1Za0-KlmlMIRHY-Y_YI4ztP_-Cxqqyh2GbqPSVD"));
-            if (de.ready !== g.ready || de.fingerprint !== g.fingerprint)
-                return P(__xT("P8avuxPA_lFw_x0TMVYIlL3avY4n0s-PiO0"));
-            if (w !== je)
-                return P(__xT("h1Zr0-BlmoMdRHl-YkYj4MnPNBCgqQah2xb_PSVD"));
-            let ge = F();
+            j.timeTag = de.fingerprint.slice(7, 19), j.corrections = Object.keys(de.corrections).length, j.reminders = de.reminders.length, i?.point?.(__xT("Vll4-o6s76KtsFw1aXQqNr"), M()), i?.step(__xT("1R0CjpZ0x3K2WfxG"));
+            let fe = await _e();
+            i?.point?.(__xT("qi-tPVysu9QUYDsldApFqJm2"), M());
+            let ge = I();
             if (ge)
-                return P(ge);
-            let ye = s.head ? Number.isSafeInteger(s.revision) && s.revision > 0 && G ? s.revision : 0 : null;
-            return EL(ue, vt(t.chatId, u, b, w, A, l, _), ye, () => {
-                (E?.value === ue || Ne?.value === ue) && (Fe(__xT("7VlW-JNsr6KbsEn1saQvNr")), je === w && (je = null));
-            }, se?.hidden == null ? le : null, {
+                return F(ge);
+            if (!yt(l, h()))
+                return F(__xT("MY_bBGjqsaZbWDkLhNXyE_sG_-7QX0"));
+            if (me(h()) !== g || ce && yQ(t) !== ce.material)
+                return F(__xT("4YaquSHANoFC_xVTMVYIlL3avY4n0s-PiO0"));
+            if (v !== pe())
+                return F(__xT("h1Za0-KlmlMIRHY-Y_YI4ztP_-Cxqqyh2GbqPSVD"));
+            if (fe.ready !== _.ready || fe.fingerprint !== _.fingerprint)
+                return F(__xT("P8avuxPA_lFw_x0TMVYIlL3avY4n0s-PiO0"));
+            if (w !== je)
+                return F(__xT("h1Zr0-BlmoMdRHl-YkYj4MnPNBCgqQah2xb_PSVD"));
+            let ye = I();
+            if (ye)
+                return F(ye);
+            let be = s.head ? Number.isSafeInteger(s.revision) && s.revision > 0 && K ? s.revision : 0 : null;
+            return EL(de, vt(t.chatId, u, C, w, j, l, v), be, () => {
+                (E?.value === de || Ne?.value === de) && (Fe(__xT("7VlW-JNsr6KbsEn1saQvNr")), je === w && (je = null));
+            }, ce?.hidden == null ? ue : null, {
                 stored: s,
-                settings: _,
-                covered: G,
-                validBatches: R,
+                settings: v,
+                covered: K,
+                validBatches: z,
                 totals: {
-                    changedBatches: J,
-                    readBatches: Y,
-                    changeRows: X,
-                    invalidBatches: s.batches.length - R.length
+                    changedBatches: Y,
+                    readBatches: X,
+                    changeRows: ne,
+                    invalidBatches: s.batches.length - z.length
                 },
-                parts: G && R.length === x.length ? xR(s, g.fingerprint, A.corrections, q, M, V?.floorId) : null,
-                pair: se?.hidden == null ? null : {
-                    index: se.hidden,
-                    scope: le
+                parts: K && z.length === x.length ? xR(s, _.fingerprint, j.corrections, q, N, H?.floorId) : null,
+                pair: ce?.hidden == null ? null : {
+                    index: ce.hidden,
+                    scope: ue
                 }
-            }), i?.phase === __xT("7jBEGvp_e5ETwZF8dAD") && i.sharedGraph && U && ye && w && b != null && Pe.set(i.sharedGraph, {
-                graph: U,
-                cached: T,
-                key: v,
-                bodyKey: m,
+            }), i?.phase === __xT("7jBEGvp_e5ETwZF8dAD") && i.sharedGraph && W && be && w && C != null && Pe.set(i.sharedGraph, {
+                graph: W,
+                cached: D,
+                key: y,
+                bodyKey: g,
                 directory: w,
-                version: b,
+                version: C,
                 root: l
-            }), re && C && (Ne = {
-                swipeKey: C,
-                key: v,
-                bodyKey: m,
-                value: ue,
-                version: b,
-                tags: A,
+            }), ie && T && (Ne = {
+                swipeKey: T,
+                key: y,
+                bodyKey: g,
+                value: de,
+                version: C,
+                tags: j,
                 root: l,
                 directory: w,
                 head: t.headCheckpointId,
-                host: f.host
-            }), !r && !re && (E = {
-                key: v,
-                bodyKey: m,
-                value: ue,
-                version: b,
-                tags: A,
+                host: m.host
+            }), !r && !ie && (E = {
+                key: y,
+                bodyKey: g,
+                value: de,
+                version: C,
+                tags: j,
                 root: l,
                 directory: w,
                 chatId: t.chatId,
-                scopedMaterial: se?.material,
+                scopedMaterial: ce?.material,
                 head: t.headCheckpointId,
-                host: f.host
+                host: m.host
             }), i?.point?.(__xT("7Dlt-Jvsp1KYsEp1aXQqNr"), {
-                ...j(),
+                ...M(),
                 matched: !0,
                 reason: __xT("Zf-6gLxIJL8N08")
-            }), i?.exit?.(__xT("Zf-6gLxIJL8N08")), a?.(__xT("Zf-6gLxIJL8N08")), ue;
+            }), i?.exit?.(__xT("Zf-6gLxIJL8N08")), a?.(__xT("Zf-6gLxIJL8N08")), de;
         }
         catch (e) {
-            return i?.cancelled() ? P(__xT("_p-YPVNsu9Q9YDWldgpoqom2")) : (!r && u === S && (w = {
+            return i?.cancelled() ? F(__xT("_p-YPVNsu9Q9YDWldgpoqom2")) : (!r && u === S && (w = {
                 status: __xT("yR0ZjTE0SeKWWjdG"),
                 message: __xT("bfpgVThVg69nVA-LJeOr00rUr1CEeuKHn8H89mWVtnA0L-AByJBIletNDDQbx8")
-            }, ke()), x?.warn?.(__xT("y5qG1O4CjIyVHovCZy54FYMikA3LCJ7NFgWeAhyXeQuVee3o6YRnMHgJy_8UwbNr-8jAsrzLE9kDvFRHG9INVZsjPtbBZPNMWSq_hUUKRnXTGY"), { code: e?.code ?? e?.name ?? __xT("LKnu7d90iFbNAYpKfBvRtSe7WNhOarbZ3ZRgT7fhWJw3QpC8rX2NG8") }), P(e?.code === __xT("dmZe0PLlIlMkRLl-k2Yk4zwPUcCfqQXhtxbaPcrD") ? __xT("EYJUdAl39R-KENFqxb8Mx4OoI6Lfz4aNrJIser") : I ? e?.code === __xT("f6Zu0Pkl5VM7RL9-EnYp4YcPwcC8qQNh7Gb-PXVD") || e?.name === __xT("wAas2lGKCY5k9S3xxw8uci219wSiCLO4") ? __xT("MY_SBGoqWaZrWDcLeNXSE_jGq-7fX0") : __xT("qwYfPuG36Lc5UYPnyDdrmd8Vtn8") : __xT("S0pgBcPYgUSshReFu5S2tjZkp9udOBwhz_FatJyjead")));
+            }, ke()), x?.warn?.(__xT("y5qG1O4CjIyVHovCZy54FYMikA3LCJ7NFgWeAhyXeQuVee3o6YRnMHgJy_8UwbNr-8jAsrzLE9kDvFRHG9INVZsjPtbBZPNMWSq_hUUKRnXTGY"), { code: e?.code ?? e?.name ?? __xT("LKnu7d90iFbNAYpKfBvRtSe7WNhOarbZ3ZRgT7fhWJw3QpC8rX2NG8") }), F(e?.code === __xT("dmZe0PLlIlMkRLl-k2Yk4zwPUcCfqQXhtxbaPcrD") ? __xT("EYJUdAl39R-KENFqxb8Mx4OoI6Lfz4aNrJIser") : L ? e?.code === __xT("f6Zu0Pkl5VM7RL9-EnYp4YcPwcC8qQNh7Gb-PXVD") || e?.name === __xT("wAas2lGKCY5k9S3xxw8uci219wSiCLO4") ? __xT("MY_SBGoqWaZrWDcLeNXSE_jGq-7fX0") : __xT("qwYfPuG36Lc5UYPnyDdrmd8Vtn8") : __xT("S0pgBcPYgUSshReFu5S2tjZkp9udOBwhz_FatJyjead")));
         }
     }
     async function St(e) {
@@ -78337,7 +78377,7 @@ function NQ({ store: e, foundationStore: t, hostAdapter: n, session: r, generate
         let r = ne(), i = n.snapshot();
         if (!r.chatId || r.hostChatId && r.hostChatId !== i.chatId || i.context?.chatMetadata?.qianqianjie?.chatId && i.context.chatMetadata.qianqianjie.chatId !== r.chatId)
             return null;
-        let a = await wQ(i, {
+        let a = await TQ(i, {
             reachable: t,
             sanitizerOptions: f(),
             storyClockReferenceTags: p(),
@@ -78485,10 +78525,10 @@ function NQ({ store: e, foundationStore: t, hostAdapter: n, session: r, generate
         }
     });
 }
-function PQ(e, t) {
+function FQ(e, t) {
     return Object.assign(Error(t), { code: e });
 }
-var FQ = (e) => JSON.stringify({
+var IQ = (e) => JSON.stringify({
     id: e.id,
     matterId: e.matterId,
     updatesMatter: e.updatesMatter,
@@ -78505,7 +78545,7 @@ var FQ = (e) => JSON.stringify({
     continuesFromEventIds: e.continuesFromEventIds,
     narrativeEventId: e.narrativeEventId ?? null,
     ...e.scheduleChange ? { scheduleChange: e.scheduleChange } : {}
-}), IQ = (e) => ({
+}), LQ = (e) => ({
     task: __xT("wkzyHgi-MipWSLgT80BV_5AOfKGjEkgTIFcvKWSNT-i_vzKGHf7Xwcy5yChlY8"),
     qianshiCandidates: e.map((e, t) => ({
         key: `${__xT("4JQJ_0Nsnx-JwvrcaE8LfV8l0GvdXrhnOYiCTHkKre_qvY")}${t + 1}`,
@@ -78517,7 +78557,7 @@ var FQ = (e) => JSON.stringify({
         qianshiCandidateKeys: []
     }))
 });
-function LQ(e, t, n, r, i) {
+function RQ(e, t, n, r, i) {
     let a = ra(e), o = [], s = [], c = [], l = e.identityProjection ?? {}, u = z_(t.map((e) => a.get(e.id)).filter(Boolean), l.placeWorkspace, {
         eligibleFloorIds: new Set(t.map((e) => e.id)),
         entities: e.entities,
@@ -78559,7 +78599,7 @@ function LQ(e, t, n, r, i) {
             input: p
         });
     }
-    let d = [], f = [], p = (e) => i(IQ(e.map((e) => e.input)));
+    let d = [], f = [], p = (e) => i(LQ(e.map((e) => e.input)));
     for (let e of o) {
         let t = p([e]);
         if (t > r) {
@@ -78584,18 +78624,18 @@ function LQ(e, t, n, r, i) {
         budgetSkippedFloors: f
     };
 }
-function RQ(e, t) {
+function zQ(e, t) {
     let n = new Set(e.followingReviewEventIds ?? []);
     return t.qianshiDelta.events.filter((e) => !(t.qianshiDelta.deletedEventIds ?? []).includes(e.id)).map((e, t) => ({
         event: e,
         key: `${__xT("7jBEGvp_l4ESwDW8vgD")}${t + 1}`
     })).filter(({ event: e }) => !n.has(e.id));
 }
-function zQ({ qianshiGraphProjector: e, liveFloorsFor: t }) {
+function BQ({ qianshiGraphProjector: e, liveFloorsFor: t }) {
     function n(t, n, r, i = [], a = null) {
         let o = new Map(i.map((e) => [e.floorId, e])), s = ra(t), c = new Map();
         for (let e of n)
-            RQ(t, s.get(e.floorId)).forEach(({ event: t, key: n }) => c.set(t.id, `${e.input.floorKey}${__xT("S_F")}${n}`));
+            zQ(t, s.get(e.floorId)).forEach(({ event: t, key: n }) => c.set(t.id, `${e.input.floorKey}${__xT("S_F")}${n}`));
         let l = [], u = new Map(), d = [];
         for (let i of n) {
             let n = t.floors.findIndex((e) => e.id === i.floorId), f = a?.get(i.floorId);
@@ -78648,7 +78688,7 @@ function zQ({ qianshiGraphProjector: e, liveFloorsFor: t }) {
                 h.push(s.key), g.push({
                     ...n,
                     key: s.key,
-                    semanticSignatures: Object.fromEntries(d.map((e) => [e, p.has(e) ? FQ(p.get(e)) : null]))
+                    semanticSignatures: Object.fromEntries(d.map((e) => [e, p.has(e) ? IQ(p.get(e)) : null]))
                 });
             }
             d.push({
@@ -78705,7 +78745,7 @@ function zQ({ qianshiGraphProjector: e, liveFloorsFor: t }) {
                 });
         }
         if (l.some((e) => e.inputTokens > i || e.outputTokens > a))
-            throw PQ(__xT("L4hyd_1nQyvMBDVc-GNfGP-6Mc3QuiRI3kIAMrL50L5Hx54lku6Alf9u4e965kWUqlqc_1qI1kl"), __xT("6pcR21_xFFvBAT2qky6Rl4qAFQ-KpUSfOZ9UAPxmzJdGX8is-Jmy5Gnw8oVm_rt-xPHsbr"));
+            throw FQ(__xT("L4hyd_1nQyvMBDVc-GNfGP-6Mc3QuiRI3kIAMrL50L5Hx54lku6Alf9u4e965kWUqlqc_1qI1kl"), __xT("6pcR21_xFFvBAT2qky6Rl4qAFQ-KpUSfOZ9UAPxmzJdGX8is-Jmy5Gnw8oVm_rt-xPHsbr"));
         return {
             batches: l,
             singleBatchRequest: l.length === 1 ? d : null
@@ -78786,9 +78826,9 @@ function zQ({ qianshiGraphProjector: e, liveFloorsFor: t }) {
                 __xT("8S-AgmFIzL8N08"),
                 __xT("7sBEGvw_eOETwD08jND")
             ].includes(y.qianshiDelta?.status))
-                throw PQ(__xT("H8pAarvYGt6AVFDMWP8NIuUBKpYWoExZDCXQn0t5MFMJfBqGPd1IeKSs_zdz0v9j5ZVkE1DPC3Xr-LHZG7HZ6aIw48ds28"), __xT("icNBCBwsG8IGZIHwcNlSdiCPIAGdPBqhuXH0AxecKeeL-2GsSdLMkJyLduRPqPQgl6mFjITwp9l"));
+                throw FQ(__xT("H8pAarvYGt6AVFDMWP8NIuUBKpYWoExZDCXQn0t5MFMJfBqGPd1IeKSs_zdz0v9j5ZVkE1DPC3Xr-LHZG7HZ6aIw48ds28"), __xT("icNBCBwsG8IGZIHwcNlSdiCPIAGdPBqhuXH0AxecKeeL-2GsSdLMkJyLduRPqPQgl6mFjITwp9l"));
             if (y.qianshiDelta.events.length + b.length > 160 || y.qianshiDelta.relations.length + b.length > 320)
-                throw Object.assign(PQ(__xT("ZEqoRrTBDRmFr9iuJQpmBrUzBA9_Srm3Nbszpkc_mOPH5YNeZJYsS17YK3NdSmkPPhl"), __xT("F5ewdUwDQHRznscFuu_KdTb7QAoXHKswnO7k1-N4zm0MheGyYeLNj4Rib3Imf8Z0xwV1yzcwf-eN1w_B3jVKtptl9QWrlmxNLAD")), {
+                throw Object.assign(FQ(__xT("ZEqoRrTBDRmFr9iuJQpmBrUzBA9_Srm3Nbszpkc_mOPH5YNeZJYsS17YK3NdSmkPPhl"), __xT("F5ewdUwDQHRznscFuu_KdTb7QAoXHKswnO7k1-N4zm0MheGyYeLNj4Rib3Imf8Z0xwV1yzcwf-eN1w_B3jVKtptl9QWrlmxNLAD")), {
                     totalMatters: b.length,
                     protectedMatters: f
                 });
@@ -78808,7 +78848,7 @@ function zQ({ qianshiGraphProjector: e, liveFloorsFor: t }) {
                     else if (D([t], [], E([t])) || D([t], _))
                         e.push([t]);
                     else
-                        throw PQ(__xT("h4o9au5vcKBpgKZYMbskpYELMtRl3y2WjylSpedZ7ptyhVo_oef_8SijGcznd6emNVVJx1U4uS4yHY"), __xT("f2NUlu1v76Lwt3gXoXqACHjKPL068IUP1k6n8CGhEd6CYwA1RmkqlZyDNiwPXE0TUU5kvP_R"));
+                        throw FQ(__xT("h4o9au5vcKBpgKZYMbskpYELMtRl3y2WjylSpedZ7ptyhVo_oef_8SijGcznd6emNVVJx1U4uS4yHY"), __xT("f2NUlu1v76Lwt3gXoXqACHjKPL068IUP1k6n8CGhEd6CYwA1RmkqlZyDNiwPXE0TUU5kvP_R"));
                 }
                 for (let t of e) {
                     if (D(t, _)) {
@@ -78845,7 +78885,7 @@ function zQ({ qianshiGraphProjector: e, liveFloorsFor: t }) {
                                 }], e) ? (l = n, a = n + 1) : o = n - 1;
                         }
                         if (!l)
-                            throw PQ(__xT("h4o9au5vcKBpgKZYMbskpYELMtRl3y2WjylSpedZ7ptyhVo_oef_8SijGcznd6emNVVJx1U4uS4yHY"), __xT("U0zrm3_F42ijI7ZNu-e63aUjUO9JQgclLR1uxjIGucqYUY"));
+                            throw FQ(__xT("h4o9au5vcKBpgKZYMbskpYELMtRl3y2WjylSpedZ7ptyhVo_oef_8SijGcznd6emNVVJx1U4uS4yHY"), __xT("U0zrm3_F42ijI7ZNu-e63aUjUO9JQgclLR1uxjIGucqYUY"));
                         n.push([{
                                 ...c,
                                 summary: c.summary.slice(0, l)
@@ -78859,7 +78899,7 @@ function zQ({ qianshiGraphProjector: e, liveFloorsFor: t }) {
                     }
                     n.forEach((r, i) => {
                         if (!D(t, r, e))
-                            throw PQ(__xT("h4o9au5vcKBpgKZYMbskpYELMtRl3y2WjylSpedZ7ptyhVo_oef_8SijGcznd6emNVVJx1U4uS4yHY"), __xT("AgtDtOmQZU8Mk4Px5wecIfvyG4eux-_DGEOJ52xV"));
+                            throw FQ(__xT("h4o9au5vcKBpgKZYMbskpYELMtRl3y2WjylSpedZ7ptyhVo_oef_8SijGcznd6emNVVJx1U4uS4yHY"), __xT("AgtDtOmQZU8Mk4Px5wecIfvyG4eux-_DGEOJ52xV"));
                         O.push({
                             group: t,
                             timeline: r,
@@ -78889,7 +78929,7 @@ function zQ({ qianshiGraphProjector: e, liveFloorsFor: t }) {
         prepareQianshiFollowup: i
     };
 }
-async function BQ(e, t, n, r, i, a) {
+async function VQ(e, t, n, r, i, a) {
     let o = [], s = [], c = [];
     for (let e of n) {
         let { matter: n, event: r } = t.bindings.get(e.key);
@@ -78944,7 +78984,7 @@ async function BQ(e, t, n, r, i, a) {
         now: l
     });
     if (u.status !== __xT("Zf-6gLxIJL8N08") || u.events.length !== o.length)
-        throw PQ(__xT("B_wgzcGMbp4A0-xg6QCY6XXSXNKNmYQAPmOg9EVaMIJsJBAvDoPfHYbgAYh8V6np_HOfEpSZ2jmRE7bC0zr"), __xT("hO0bs0lPa2UsAsdjKJ4Qndx0oSSVPAupg21S8dYAG-9jEG3GpTg-5t-IbId0qBwIdQzsbr"));
+        throw FQ(__xT("B_wgzcGMbp4A0-xg6QCY6XXSXNKNmYQAPmOg9EVaMIJsJBAvDoPfHYbgAYh8V6np_HOfEpSZ2jmRE7bC0zr"), __xT("hO0bs0lPa2UsAsdjKJ4Qndx0oSSVPAupg21S8dYAG-9jEG3GpTg-5t-IbId0qBwIdQzsbr"));
     let d = t.memory.qianshiDelta, f = mi({
         ...d,
         status: d.status === __xT("8S-AgmFIzL8N08") ? __xT("Zf-6gLxIJL8N08") : d.status,
@@ -78964,7 +79004,7 @@ async function BQ(e, t, n, r, i, a) {
         supersedes: t.memory.id
     }, { expectedChatId: e.root.chatId });
 }
-function VQ(e, t, n, r, i, a) {
+function HQ(e, t, n, r, i, a) {
     let { chat: o, chatId: s, context: c } = e, { characterId: l, groupId: u, userAvatar: d } = c ?? {}, f = c?.characters?.[l]?.avatar, { root: p, rootRevision: m, floors: h, floorMemories: g, migrationDescriptor: _ } = t, { headCheckpointId: v, narrativeGeneration: y, chatId: b, migrationDescriptorId: x } = p, S = JSON.stringify([
         n,
         r,
@@ -78992,7 +79032,7 @@ function VQ(e, t, n, r, i, a) {
         a()
     ]) && (C.length === e.chat.length || e.chat.length === C.length + 1 && Un(e.chat, C.length)) && C.every(w);
 }
-async function HQ(e, t, n, r, i) {
+async function UQ(e, t, n, r, i) {
     for (let a = 0; a < e.length; a += 128) {
         let o = i && (globalThis.performance?.now?.() ?? Date.now());
         if (globalThis.scheduler?.yield && a / 128 % 4 != 3 ? await globalThis.scheduler.yield() : await new Promise((e) => setTimeout(e, 0)), i?.stage?.(__xT("grJZd2l3qZ-eE_xqEp8BxWPoI6LMz4AN2JIker"), o), !n())
@@ -79004,7 +79044,7 @@ async function HQ(e, t, n, r, i) {
     }
     return !0;
 }
-function UQ(e, t = []) {
+function WQ(e, t = []) {
     try {
         let n = Ys(e), r = Xs(e), i = Ls(typeof n == __xT("MJ00jpZ0x3KtWjlG") ? n : JSON.stringify(n), {
             finishReason: r,
@@ -79018,15 +79058,15 @@ function UQ(e, t = []) {
         throw t.retryableRecognitionFormat = !0, t.taskMetadata ??= e?.taskMetadata, t;
     }
 }
-var WQ = [
+var GQ = [
     __xT("PTZzkiIi_Uo"),
     __xT("y8_SBQxq4vZeWDcLHIXsE_DGOB7iX0"),
     __xT("qb-oPVUsuFQ5YDxldIpcqJv2"),
     __xT("crJQd203Nh-lENWqyp8Fx4Oo56L2zWvNAJIser"),
     __xT("pVlp-J3sa6KMsF_1aXQiNr"),
     __xT("TxBSGq2_nEErwDd8jgD")
-], GQ = (e, t) => Object.hasOwn(e ?? {}, t), KQ = (e) => Object.assign(Error(e), { code: __xT("vkzqHE--FKpOSHeTQ8By_nNOmpG-EF6Tl9cYKW5N2Bi7v1-GBQ7fwx65z7lzY8") });
-function qQ(e) {
+], KQ = (e, t) => Object.hasOwn(e ?? {}, t), qQ = (e) => Object.assign(Error(e), { code: __xT("vkzqHE--FKpOSHeTQ8By_nNOmpG-EF6Tl9cYKW5N2Bi7v1-GBQ7fwx65z7lzY8") });
+function JQ(e) {
     let t = new Map();
     for (let n of e) {
         let e = t.get(n.parentEntityId) ?? [];
@@ -79034,8 +79074,8 @@ function qQ(e) {
     }
     return t;
 }
-function JQ(e, t, n, r = []) {
-    let i = qQ(e), a = (e) => {
+function YQ(e, t, n, r = []) {
+    let i = JQ(e), a = (e) => {
         let t = new Map();
         for (let n of i.get(e) ?? []) {
             let e = n.displayName.normalize(__xT("RTZ3kZUiU1o")).trim().toLocaleLowerCase(__xT("if--gKjIxM8P08")), r = t.get(e) ?? [];
@@ -79061,7 +79101,7 @@ function JQ(e, t, n, r = []) {
     for (let e of o)
         !l.has(e.sourceId) || !u.has(e.parentSourceId) || (u.add(e.sourceId), d.push([e.sourceId, e.targetId]));
     if (u.size !== l.size + 1)
-        throw KQ(__xT("dqI4vveFHrTqR7blNRSKjU-I81CaeLWPtGhuCZjlQFu6fGI6NFqKhWoOOpfbx8"));
+        throw qQ(__xT("dqI4vveFHrTqR7blNRSKjU-I81CaeLWPtGhuCZjlQFu6fGI6NFqKhWoOOpfbx8"));
     let f = d.map(([e, t]) => ({
         sourceId: e,
         targetId: t,
@@ -79074,7 +79114,7 @@ function JQ(e, t, n, r = []) {
         transfers: f
     };
 }
-function YQ(e, t, n) {
+function XQ(e, t, n) {
     let r = new Map(e.map((e) => [e.entityId, e])), i = e.map((e) => ({
         entityKey: e.entityId,
         entityId: e.entityId
@@ -79083,13 +79123,13 @@ function YQ(e, t, n) {
         targetKey: t
     })), i), o = n.flat();
     if (!n.length || a.isolated.length || new Set(o).size !== o.length)
-        throw KQ(__xT("UWyC2DZS1gsFSNIJqG68ruznsWrk10"));
+        throw qQ(__xT("UWyC2DZS1gsFSNIJqG68ruznsWrk10"));
     let s = (e) => a.redirects[e] ?? e, c = new Map(e.map((e) => [e.entityId, e.parentEntityId])), l = new Map([...c].filter(([e]) => s(e) === e).map(([e, t]) => [e, s(t) ?? null])), u = new Set();
     for (let e of l.keys()) {
         let t = new Set(), n = e;
         for (; n && !u.has(n);) {
             if (t.has(n))
-                throw KQ(__xT("MvPYovk3Q-LyJm5-KfgFMzfs884VOAv_tYQzPVJ204P1w6DzS4Darn66"));
+                throw qQ(__xT("MvPYovk3Q-LyJm5-KfgFMzfs884VOAv_tYQzPVJ204P1w6DzS4Darn66"));
             t.add(n), n = l.get(n);
         }
         for (let e of t)
@@ -79098,10 +79138,10 @@ function YQ(e, t, n) {
     let d = [];
     for (let [e, i] of n) {
         let n = t.placesByEntityId[e], a = t.placesByEntityId[i];
-        for (let t of WQ) {
-            if (!GQ(n, t))
+        for (let t of GQ) {
+            if (!KQ(n, t))
                 continue;
-            let o = t === __xT("crJQd203Nh-lENWqyp8Fx4Oo56L2zWvNAJIser") ? s(c.get(e)) : n[t], u = t === __xT("crJQd203Nh-lENWqyp8Fx4Oo56L2zWvNAJIser") ? l.get(i) : GQ(a, t) ? a[t] : t === __xT("PTZzkiIi_Uo") ? r.get(i).displayName : void 0;
+            let o = t === __xT("crJQd203Nh-lENWqyp8Fx4Oo56L2zWvNAJIser") ? s(c.get(e)) : n[t], u = t === __xT("crJQd203Nh-lENWqyp8Fx4Oo56L2zWvNAJIser") ? l.get(i) : KQ(a, t) ? a[t] : t === __xT("PTZzkiIi_Uo") ? r.get(i).displayName : void 0;
             u !== void 0 && o !== u && d.push({
                 source: e,
                 target: i,
@@ -79119,7 +79159,7 @@ function YQ(e, t, n) {
         conflicts: d
     };
 }
-function XQ(e, t, { entities: n, resolve: r, resolutions: i, scope: a, project: o }) {
+function ZQ(e, t, { entities: n, resolve: r, resolutions: i, scope: a, project: o }) {
     let s = Ku(e, t.compiled, {
         entities: n,
         parents: t.parents,
@@ -79128,37 +79168,37 @@ function XQ(e, t, { entities: n, resolve: r, resolutions: i, scope: a, project: 
     for (let { source: e, target: n, field: r, before: a, after: o, allowed: s } of t.conflicts) {
         let t = i?.[e]?.[r];
         if (!s.includes(t))
-            throw KQ(__xT("dFLEAoYdJ6DnSzEbLL_TORLblbgZOge1ug0"));
+            throw qQ(__xT("dFLEAoYdJ6DnSzEbLL_TORLblbgZOge1ug0"));
         r !== __xT("crJQd203Nh-lENWqyp8Fx4Oo56L2zWvNAJIser") && (c[n][r] = t === __xT("MJ0_jp50gTKaWjjG") ? a : o);
     }
     for (let { target: n } of t.compiled.order)
-        !GQ(e.placesByEntityId[n], __xT("crJQd203Nh-lENWqyp8Fx4Oo56L2zWvNAJIser")) && GQ(c[n], __xT("crJQd203Nh-lENWqyp8Fx4Oo56L2zWvNAJIser")) && (delete c[n].parentEntityId, delete c[n].scopes.parentEntityId);
+        !KQ(e.placesByEntityId[n], __xT("crJQd203Nh-lENWqyp8Fx4Oo56L2zWvNAJIser")) && KQ(c[n], __xT("crJQd203Nh-lENWqyp8Fx4Oo56L2zWvNAJIser")) && (delete c[n].parentEntityId, delete c[n].scopes.parentEntityId);
     let l = o(s), u = new Set(t.compiled.order.map(({ target: e }) => e)), d = !1;
     for (let e of l.places) {
         let n = t.survivingParents.get(e.entityId);
         if (n === void 0 || e.parentEntityId === n)
             continue;
         if (!u.has(e.entityId) && t.parents.get(e.entityId) === n)
-            throw KQ(__xT("ZU_4y7UBesIbM46DLg9yY_kyUPe9MHgI8YD4ONnunxD-lMK0nF6G88"));
+            throw qQ(__xT("ZU_4y7UBesIbM46DLg9yY_kyUPe9MHgI8YD4ONnunxD-lMK0nF6G88"));
         let r = c[e.entityId] ?? { scopes: {} };
         r.parentEntityId = n, r.scopes.parentEntityId ??= structuredClone(a), c[e.entityId] = r, d = !0;
     }
     let f = d ? o(s) : l;
     if (f.places.length !== t.survivingParents.size || f.places.some((e) => t.survivingParents.get(e.entityId) !== e.parentEntityId))
-        throw KQ(__xT("QzZ6HjZt7HZed4ydddn8yLqCuq5Agov_a6G4ONnunxD-lMK0nF6G88"));
+        throw qQ(__xT("QzZ6HjZt7HZed4ydddn8yLqCuq5Agov_a6G4ONnunxD-lMK0nF6G88"));
     return s;
 }
-var ZQ = (e) => Object.freeze(e.map((e) => Object.freeze(e))), QQ = () => Object.freeze({
+var QQ = (e) => Object.freeze(e.map((e) => Object.freeze(e))), $Q = () => Object.freeze({
     status: __xT("rxB1GvK_lEErwZV8uID"),
     placeEntityId: null,
     mapRootEntityId: null,
     isCurrent: !1,
     sourceAssistantSeq: null
 });
-function $Q(e) {
+function e$(e) {
     return new Map(e.containments.map((e) => [e.placeEntityId, new Set([e.parentEntityId])]));
 }
-function e$(e, { identityProjection: t = null, throughAssistantSeq: n = Infinity } = {}) {
+function t$(e, { identityProjection: t = null, throughAssistantSeq: n = Infinity } = {}) {
     let r = {
         status: __xT("10_yBGoqsuZZWDcLeIXEE_FGOc7GX0"),
         chatId: null,
@@ -79170,7 +79210,7 @@ function e$(e, { identityProjection: t = null, throughAssistantSeq: n = Infinity
         containments: Object.freeze([]),
         mapRootIds: Object.freeze([]),
         unassignedPlaceIds: Object.freeze([]),
-        userPosition: QQ()
+        userPosition: $Q()
     };
     if (!e?.root || e.status && e.status !== __xT("Zf-6gLxIJL8N08"))
         return Object.freeze(r);
@@ -79300,7 +79340,7 @@ function e$(e, { identityProjection: t = null, throughAssistantSeq: n = Infinity
     }
     for (let { entityId: e, ...t } of w.values())
         C.get(e).relations.push(t);
-    let T = QQ(), E = _.userEntityId;
+    let T = $Q(), E = _.userEntityId;
     if (x.some((e) => e.entityId === E && e.entityType === __xT("Mh0CjpZ0gyK6WjrG"))) {
         let e = 0, t = new Map();
         for (let n of p)
@@ -79337,11 +79377,11 @@ function e$(e, { identityProjection: t = null, throughAssistantSeq: n = Infinity
         rootRevision: e.rootRevision ?? null,
         stableThroughAssistantSeq: Math.max(0, ...i.map((e) => e.assistantSeq)),
         summarizedThroughAssistantSeq: h,
-        places: ZQ(S.map((e) => ({
+        places: QQ(S.map((e) => ({
             ...e,
             childEntityIds: Object.freeze(e.childEntityIds),
-            features: ZQ(e.features),
-            relations: ZQ(e.relations)
+            features: QQ(e.features),
+            relations: QQ(e.relations)
         }))),
         containments: Object.freeze([]),
         mapRootIds: Object.freeze([]),
@@ -79362,7 +79402,7 @@ function e$(e, { identityProjection: t = null, throughAssistantSeq: n = Infinity
         resolve: (e) => jd(e, _)
     });
 }
-function t$(e, t, n, r = 88) {
+function n$(e, t, n, r = 88) {
     let i = [], a = 0;
     for (let t of e.matchAll(__xR("DMYePfo3MLcwUzEnkD5TmnoV728", "gu")))
         t.index > a && i.push({
@@ -79402,7 +79442,7 @@ function t$(e, t, n, r = 88) {
         offset: t
     }));
 }
-function n$(e, t, n) {
+function r$(e, t, n) {
     let r = [], i = new Set(), a = (e) => [e.displayName, ...e.aliases ?? []].filter((e) => typeof e == __xT("MJ00jpZ0x3KtWjlG") && e.length >= 2 && !Gl(e)), o = 12e3;
     for (let s of t) {
         let t = a(s), c = [];
@@ -79410,7 +79450,7 @@ function n$(e, t, n) {
             continue;
         for (let r of e)
             if (t.some((e) => r.content.toLocaleLowerCase().includes(e.toLocaleLowerCase())))
-                for (let e of t$(r.content, t, [])) {
+                for (let e of n$(r.content, t, [])) {
                     if (e.content.length > 700 || !t.some((t) => e.content.toLocaleLowerCase().includes(t.toLocaleLowerCase())))
                         continue;
                     let a = JSON.stringify([
@@ -79438,13 +79478,13 @@ function n$(e, t, n) {
         sourceKey: `${__xT("vLYKPB83rLc2UY7nbodtmdWVz_8")}${t + 1}`
     }));
 }
-function r$(e) {
+function i$(e) {
     let t = [], n = __xR("E6T0rGea_1HyOGaaph6k0gj2zzLaKIx-WwVM9IkUkOITDCWu88jrt6tu5K1X0yc-xtoOfbDcNbPbqkQyC0ws_G1a09g4dDVT2XemM7g7QTzpO3IVVj5JnDgLHOKcPljTm2A3VLFqX-giCVHn-TYDxiO6LmPbbFo5Yl_QcIGbwpkH88RSTwo", "giu"), r = 0;
     for (let i of e.matchAll(n))
         i.index > r && t.push(e.slice(r, i.index)), r = i.index + i[0].length;
     return r < e.length && t.push(e.slice(r)), t;
 }
-function i$({ candidates: e = [], sources: t = [], macros: n = {}, texts: r = [], locationReferences: i = [], places: a = [], priorityPlaceIds: o = [] }) {
+function a$({ candidates: e = [], sources: t = [], macros: n = {}, texts: r = [], locationReferences: i = [], places: a = [], priorityPlaceIds: o = [] }) {
     let s = Pl(i), c = s.map(Nl), l = i.map((e) => String(e).split(__xR("AlKz-SgGMmejwfc1oC7TNr", "u")).map((e) => e.trim()).filter(Boolean)), u = new Set(l.flatMap((e) => e.slice(1, -1)).map(Nl)), d = new Set(s.map(Nl).filter((e) => !u.has(e))), f = r.join(__xT("z_F")), p = Nl(f), m = (e) => [e.displayName, ...e.aliases ?? []].filter((e) => typeof e == __xT("MJ00jpZ0x3KtWjlG") && e.length >= 2), h = new Map(a.map((e) => [e.entityId, e])), g = new Set(o), _ = new Set(s);
     for (let e of a)
         m(e).some((e) => c.includes(Nl(e)) || !Gl(e) && p.includes(Nl(e))) && g.add(e.entityId);
@@ -79468,7 +79508,7 @@ function i$({ candidates: e = [], sources: t = [], macros: n = {}, texts: r = []
             t.entryLabel,
             t.comment,
             t.title
-        ].filter(Boolean).join(__xT("kkF")), o = r$(r);
+        ].filter(Boolean).join(__xT("kkF")), o = i$(r);
         if (!o.some((e) => e.trim()))
             continue;
         let c = T.test(a), l = [];
@@ -79511,7 +79551,7 @@ function i$({ candidates: e = [], sources: t = [], macros: n = {}, texts: r = []
             ..._,
             ...N,
             ...h.map((e) => yl(e, n))
-        ].map(Nl), F = P.some((e) => d.has(e)) || [...d].some((e) => e && Nl(a).includes(e)), I = P.length > 0 && P.every((e) => u.has(e)), L = (F ? 7 : I ? 0 : _.some((e) => s.includes(e)) ? 4 : 0) + (v.length ? 3 : 0) + (A ? 2 : 0) + +!!c, R = r.length <= 700 && !f && o.length === 1 && o[0] === r && (c || v.length > 0 || h.length > 0 && !m.length && (O || k || E.test(r)) || j) ? [{ content: r }] : o.flatMap((e) => [...M].flatMap((t) => t$(e, [t], [], 160))), z = [];
+        ].map(Nl), F = P.some((e) => d.has(e)) || [...d].some((e) => e && Nl(a).includes(e)), I = P.length > 0 && P.every((e) => u.has(e)), L = (F ? 7 : I ? 0 : _.some((e) => s.includes(e)) ? 4 : 0) + (v.length ? 3 : 0) + (A ? 2 : 0) + +!!c, R = r.length <= 700 && !f && o.length === 1 && o[0] === r && (c || v.length > 0 || h.length > 0 && !m.length && (O || k || E.test(r)) || j) ? [{ content: r }] : o.flatMap((e) => [...M].flatMap((t) => n$(e, [t], [], 160))), z = [];
         for (let e of R) {
             let t = e.content;
             if (!(!t.trim() || t.length > 700 || __xR("UmDA0aKlDDMFRhG-pkYn4MtPQBCoqvuh-sbTPSxD", "iu").test(t) || f && !E.test(t)) && !(!c && !v.length && !E.test(t) && !O && !k) && !z.some((e) => e.includes(t))) {
@@ -79542,7 +79582,7 @@ function i$({ candidates: e = [], sources: t = [], macros: n = {}, texts: r = []
         sourceKey: `${__xT("vLYKPB83rLc2UY7nbodtmdWVz_8")}${t + 1}`
     }));
 }
-async function a$({ entities: e, entityKeys: t, places: n, bodySources: r, contextSources: i = r, savedSources: a = [], floors: o, memoriesByFloor: s, parentFacts: c = [], sourceFacts: l = c, contextPlaceKeys: u = null, priorityPlaceKeys: d = u, resolveEntityId: f = (e) => e, effectiveMemory: p = null }) {
+async function o$({ entities: e, entityKeys: t, places: n, bodySources: r, contextSources: i = r, savedSources: a = [], floors: o, memoriesByFloor: s, parentFacts: c = [], sourceFacts: l = c, contextPlaceKeys: u = null, priorityPlaceKeys: d = u, resolveEntityId: f = (e) => e, effectiveMemory: p = null }) {
     let m = new Map(), h = new Set(o.map((e) => e.id)), g = (e, n) => {
         if (!h.has(e))
             return;
@@ -79665,7 +79705,7 @@ async function a$({ entities: e, entityKeys: t, places: n, bodySources: r, conte
                     });
                     continue;
                 }
-                let l = t$(o, i, (E.get(t) ?? []).filter((e) => e.placeKeys?.some((e) => r.includes(e))).map((e) => e.canonicalContent));
+                let l = n$(o, i, (E.get(t) ?? []).filter((e) => e.placeKeys?.some((e) => r.includes(e))).map((e) => e.canonicalContent));
                 !l.length && r.length && e.sourceType === __xT("_K-6PRasjFQuYZdlnApcqJm2") && o.length <= 240 && l.push({
                     content: o,
                     offset: 0
@@ -79746,7 +79786,7 @@ async function a$({ entities: e, entityKeys: t, places: n, bodySources: r, conte
     }
     return [...I.values()];
 }
-function o$({ places: e, entityKeys: t, originalParents: n, bodySources: r, floors: i }) {
+function s$({ places: e, entityKeys: t, originalParents: n, bodySources: r, floors: i }) {
     let a = new Map(i.map((e) => [e.id, e.assistantSeq])), o = new Map(e.map((e) => [e.entityId, e.parentEntityId ?? null])), s = new Map(), c = (e) => JSON.stringify([
         e.floorId,
         e.sourceType ?? __xT("_K-6PRasjFQuYZdlnApcqJm2"),
@@ -79801,7 +79841,7 @@ function o$({ places: e, entityKeys: t, originalParents: n, bodySources: r, floo
         ])
     };
 }
-function s$({ unassignedIds: e, places: t, entityKeys: n, bodySources: r, floors: i, workspace: a }) {
+function c$({ unassignedIds: e, places: t, entityKeys: n, bodySources: r, floors: i, workspace: a }) {
     let o = new Map(t.map((e) => [e.entityId, e.displayName])), s = new Map(i.map((e) => [e.id, e.assistantSeq])), c = new Map(e.map((e) => [n.get(e), new Map()]));
     for (let e of r) {
         let t = s.get(e.floorId);
@@ -79850,7 +79890,7 @@ function s$({ unassignedIds: e, places: t, entityKeys: n, bodySources: r, floors
         })
     };
 }
-function c$(e, t, { resolvePlace: n, prunedIds: r, unassignedIds: i, remainingUnassignedIds: a }) {
+function l$(e, t, { resolvePlace: n, prunedIds: r, unassignedIds: i, remainingUnassignedIds: a }) {
     let o = new Map(e.places.map((e) => [e.entityId, e])), s = new Map(t.places.map((e) => [e.entityId, e])), c = (e) => [...new Set(e)].sort(), l = (e) => JSON.stringify([
         e.displayName,
         e.mapRole,
@@ -79882,8 +79922,8 @@ function c$(e, t, { resolvePlace: n, prunedIds: r, unassignedIds: i, remainingUn
         mapChanged: e.mapStyle !== t.mapStyle
     };
 }
-var l$ = __xT("a4lR2zFsL8rAPL78DqrkcTg7PqzO0a0dPVmC889D2WXXVh4w9-4J9NE3gf8DgXtpkhdC_nmNUUCkSSl8Mrmbe6LPy4N_a2iU8qX0WYYGNUw-22jVk0CGkEirbQuYwo6oy2SUS8x0U0zDWZ5f_TK3PGQHbje1Lf9JNYB70tGtEmeOd3Dt7Mpo_r3K4oTMw4_E_tkRpKHiT3lbR7Mzg-BnQmcR57-ILo0SXtQGnU7tNFLhOTG_7cwND96hNsLXcXoyZYE7jRB1Bs-tgNbo-2QssqJI_Rhv8D0gHUWfDWrTfEabH4UhA22KDAI6JayNIh5Jp3Gx8xBnNzPmzNU3hbeq3RSp6WjnDD-XNyilI2CpWffNp3u8XIEhKZWuG55cGDyWDnJOZ3RsBJR6Vh8CsY-40GWJ19s6_QOb4BF7_xV3GzGrFbj4n5qyCSeVmv6i98GGshuCuDcgdbntWG2JRdj2cnUmn_zJSxmW7PzYeTxULHsYVI7qvs7f-jq322t-4ziw_KZN3JHoZif7KIsh2tE72-l42QYaC7XHsK5wgOYxuJ6iscxwyHTsbQ6tYilGOz0uwul76bL_yWWTVfraIkLjZn9K7I9EzAjeKqeICKq92tI8QwsO9QqviOuuqCQ8ME1TbIpZG1xF93d1i31tu5tw9fY6VqeLnfW6UFofm6H4Yui0oMGv1D3iO0A4g1iJDZO5I6D5WmsngG0ovvGvGEppB-purjoRwdsuhRsKsX2kffauCACP9R5z-0m8VNAjaglaGXeyXSYaNpBpG_selLxrgVvGzQazx4r2D8bqyyJ9_kGaJgAeJmniDcZYVAYmmQWQVq4GRQIO2nCT5kL2E8SPNDbnZkkqM4rSZ66EvJvT2XUpSZXsfdi-SoihGJ0G5AttOk_1nahbCDDB8Giub6jSd3e-MHHlTKvXYZx1JpSQIBqsyxshoARYuJRhKcYpURu8fPma9fumg4qFBbKNwE_yJISukDiPkL3WYuMU9LkTIh9L2CSLnnnTfi-_THclClTKr4KAZy8Vl0-uLu4SRmsOWTtz83Txk0JBc7_XDtNXWk9Swwt4Fo560eDP4Otgdyw6PBA2Tyt1EB4bRDwzhWDPO3AxcJHk0KYWaAF8Sg2o0a2959S_mAkBVHjudrIhsLbY6N-PRW37f9QdLJ5hf_hj_BN5PUWRm1K04VKGsZc4t3k7p8C2bucoJIKVRgTmPUzBQcqrqfDLqpk3TMKG9iXFSTfsD5nabCXovMBbf1nynZRJnPVMRZkMtTEskI7njv7yLToFZg1Ysvvf4rko18VVTziwOo28y5P2gLi4PZ1n5Ny2aenLRKHseS0sm37QNO4QJQed9F_Hn9evhOHorUeYZg3R5w3gKmloyKnMkYhAHrG7pAwBGSIqbanYqfghEK5kmeAXe_lSm2ARYAekUrVG9bWcyWUYewYprBA1hfmomsETogbqiAxddzDl6aT49AWU-Z9ZhpbgUk8QG2RcuGbrV8z4Ey1Ca74Z8BRxkq0WGfZOuil2qheODOTCzreij-MEAlJvg1fnqtdRUm22b4phsvpboVKt6FyeSG4EO1oJPaLS7yoJSN9Qc5dDNEUgaEjuJKhO3wQjnWv7MuiN9oTLzY6rRjFFc1w0W4hEcdFtJO9");
-function u$(e, t) {
+var u$ = __xT("a4lR2zFsL8rAPL78DqrkcTg7PqzO0a0dPVmC889D2WXXVh4w9-4J9NE3gf8DgXtpkhdC_nmNUUCkSSl8Mrmbe6LPy4N_a2iU8qX0WYYGNUw-22jVk0CGkEirbQuYwo6oy2SUS8x0U0zDWZ5f_TK3PGQHbje1Lf9JNYB70tGtEmeOd3Dt7Mpo_r3K4oTMw4_E_tkRpKHiT3lbR7Mzg-BnQmcR57-ILo0SXtQGnU7tNFLhOTG_7cwND96hNsLXcXoyZYE7jRB1Bs-tgNbo-2QssqJI_Rhv8D0gHUWfDWrTfEabH4UhA22KDAI6JayNIh5Jp3Gx8xBnNzPmzNU3hbeq3RSp6WjnDD-XNyilI2CpWffNp3u8XIEhKZWuG55cGDyWDnJOZ3RsBJR6Vh8CsY-40GWJ19s6_QOb4BF7_xV3GzGrFbj4n5qyCSeVmv6i98GGshuCuDcgdbntWG2JRdj2cnUmn_zJSxmW7PzYeTxULHsYVI7qvs7f-jq322t-4ziw_KZN3JHoZif7KIsh2tE72-l42QYaC7XHsK5wgOYxuJ6iscxwyHTsbQ6tYilGOz0uwul76bL_yWWTVfraIkLjZn9K7I9EzAjeKqeICKq92tI8QwsO9QqviOuuqCQ8ME1TbIpZG1xF93d1i31tu5tw9fY6VqeLnfW6UFofm6H4Yui0oMGv1D3iO0A4g1iJDZO5I6D5WmsngG0ovvGvGEppB-purjoRwdsuhRsKsX2kffauCACP9R5z-0m8VNAjaglaGXeyXSYaNpBpG_selLxrgVvGzQazx4r2D8bqyyJ9_kGaJgAeJmniDcZYVAYmmQWQVq4GRQIO2nCT5kL2E8SPNDbnZkkqM4rSZ66EvJvT2XUpSZXsfdi-SoihGJ0G5AttOk_1nahbCDDB8Giub6jSd3e-MHHlTKvXYZx1JpSQIBqsyxshoARYuJRhKcYpURu8fPma9fumg4qFBbKNwE_yJISukDiPkL3WYuMU9LkTIh9L2CSLnnnTfi-_THclClTKr4KAZy8Vl0-uLu4SRmsOWTtz83Txk0JBc7_XDtNXWk9Swwt4Fo560eDP4Otgdyw6PBA2Tyt1EB4bRDwzhWDPO3AxcJHk0KYWaAF8Sg2o0a2959S_mAkBVHjudrIhsLbY6N-PRW37f9QdLJ5hf_hj_BN5PUWRm1K04VKGsZc4t3k7p8C2bucoJIKVRgTmPUzBQcqrqfDLqpk3TMKG9iXFSTfsD5nabCXovMBbf1nynZRJnPVMRZkMtTEskI7njv7yLToFZg1Ysvvf4rko18VVTziwOo28y5P2gLi4PZ1n5Ny2aenLRKHseS0sm37QNO4QJQed9F_Hn9evhOHorUeYZg3R5w3gKmloyKnMkYhAHrG7pAwBGSIqbanYqfghEK5kmeAXe_lSm2ARYAekUrVG9bWcyWUYewYprBA1hfmomsETogbqiAxddzDl6aT49AWU-Z9ZhpbgUk8QG2RcuGbrV8z4Ey1Ca74Z8BRxkq0WGfZOuil2qheODOTCzreij-MEAlJvg1fnqtdRUm22b4phsvpboVKt6FyeSG4EO1oJPaLS7yoJSN9Qc5dDNEUgaEjuJKhO3wQjnWv7MuiN9oTLzY6rRjFFc1w0W4hEcdFtJO9");
+function d$(e, t) {
     let n = new Map(t.map((e) => [e.entityId, e.parentEntityId]));
     for (let t of e) {
         let r = n.get(t);
@@ -79891,7 +79931,7 @@ function u$(e, t) {
     }
     return e;
 }
-function d$({ places: e, bindings: t, floors: n, memoriesByFloor: r, resolve: i = (e) => e, protectedEntityIds: a = new Set(), maxCharacters: o = 32e3, summary: s = L_ }) {
+function f$({ places: e, bindings: t, floors: n, memoriesByFloor: r, resolve: i = (e) => e, protectedEntityIds: a = new Set(), maxCharacters: o = 32e3, summary: s = L_ }) {
     let c = [], l = new Map(), u = [], d = n.filter((e) => r.has(e.id)).map((e) => {
         let t = r.get(e.id), n = s(t) ?? "", i = (t.qianshiDelta?.events ?? []).map((e) => ({
             event: e,
@@ -79978,7 +80018,7 @@ function d$({ places: e, bindings: t, floors: n, memoriesByFloor: r, resolve: i 
                 }
         }
     }
-    let p = new Map(t.map((e) => [e.entityId, e.entityKey])), m = new Set(u), h = u$(new Set(e.filter((e) => !m.has(p.get(e.entityId))).map((e) => e.entityId)), e);
+    let p = new Map(t.map((e) => [e.entityId, e.entityKey])), m = new Set(u), h = d$(new Set(e.filter((e) => !m.has(p.get(e.entityId))).map((e) => e.entityId)), e);
     for (let e of h)
         m.delete(p.get(e));
     return {
@@ -79992,7 +80032,7 @@ function d$({ places: e, bindings: t, floors: n, memoriesByFloor: r, resolve: i 
         completePlaceKeys: [...m]
     };
 }
-function f$({ workspace: e, currentPlaceIds: t = new Set(), facts: n = [], places: r = [], pendingTexts: i = [] }) {
+function p$({ workspace: e, currentPlaceIds: t = new Set(), facts: n = [], places: r = [], pendingTexts: i = [] }) {
     let a = new Set(t);
     for (let e of r)
         ([
@@ -80017,10 +80057,10 @@ function f$({ workspace: e, currentPlaceIds: t = new Set(), facts: n = [], place
                 ...e.referencePlaceEntityIds ?? []
             ])
                 t && a.add(t);
-    return u$(a, r);
+    return d$(a, r);
 }
-function p$(e, { bindings: t, places: n, workspace: r, currentPlaceIds: i, facts: a, bodySources: o, paths: s = [], merges: c = [], complete: l = !0, completePlaceKeys: u = null, patchFacts: d = [] }) {
-    let f = [], p = new Set(), m = new Map(t.map((e) => [e.entityKey, e.entityId])), h = f$({
+function m$(e, { bindings: t, places: n, workspace: r, currentPlaceIds: i, facts: a, bodySources: o, paths: s = [], merges: c = [], complete: l = !0, completePlaceKeys: u = null, patchFacts: d = [] }) {
+    let f = [], p = new Set(), m = new Map(t.map((e) => [e.entityKey, e.entityId])), h = p$({
         workspace: r,
         currentPlaceIds: i,
         facts: a
@@ -80057,7 +80097,7 @@ function p$(e, { bindings: t, places: n, workspace: r, currentPlaceIds: i, facts
         isolated: f
     };
 }
-var m$ = (e, t) => JSON.stringify(e) === JSON.stringify(t), h$ = {
+var h$ = (e, t) => JSON.stringify(e) === JSON.stringify(t), g$ = {
     summary: 4e3,
     title: 500,
     description: 4e3,
@@ -80065,10 +80105,10 @@ var m$ = (e, t) => JSON.stringify(e) === JSON.stringify(t), h$ = {
     claimText: 2e3,
     content: 2e3
 };
-function g$(e, t) {
-    return typeof e == __xT("MJ00jpZ0x3KtWjlG") && e.length <= h$[t] && (t === __xT("oJ03jTJ0c3KaWfdG") || !!e.trim()) && !__xR("wKdB97ck5FBFShRcSu7etVkA05oLm08QfEVu_osEBbeDA158z92bwFLLsnQSnvCqpTOft3x4qGhBsEj_jrxFrgb-6_n_aWzxC37O9FR4kiHMuKZCBqIUEQBKO08", "u").test(e);
-}
 function _$(e, t) {
+    return typeof e == __xT("MJ00jpZ0x3KtWjlG") && e.length <= g$[t] && (t === __xT("oJ03jTJ0c3KaWfdG") || !!e.trim()) && !__xR("wKdB97ck5FBFShRcSu7etVkA05oLm08QfEVu_osEBbeDA158z92bwFLLsnQSnvCqpTOft3x4qGhBsEj_jrxFrgb-6_n_aWzxC37O9FR4kiHMuKZCBqIUEQBKO08", "u").test(e);
+}
+function v$(e, t) {
     let { source: n, scope: r, isEditableFloor: i, visibleEvents: a, lookupEvent: o, effectiveSummary: s, peopleDirectory: c } = e;
     if (!Array.isArray(t) || !t.length || ![__xT("pVlt-o6sTUKVsEp1aXQdNr"), __xT("7xBJGv-_lEExwD98BgD")].includes(r))
         throw Error(__xT("D6JByj2cThV1uKUljIrmLY"));
@@ -80079,7 +80119,7 @@ function _$(e, t) {
             throw Error(__xT("qxzZY4AjQJbTBpt-VyQQpY3xceYauSiT"));
         let h = u.get(t.id);
         if (h || (h = structuredClone(t), u.set(t.id, h)), e.kind === __xT("7GB4Gvq_l5EawZY8ngD")) {
-            if (r !== __xT("pVlt-o6sTUKVsEp1aXQdNr") || s(h) !== e.before || !g$(e.after, __xT("7GB4Gvq_l5EawZY8ngD")))
+            if (r !== __xT("pVlt-o6sTUKVsEp1aXQdNr") || s(h) !== e.before || !_$(e.after, __xT("7GB4Gvq_l5EawZY8ngD")))
                 throw Error(__xT("ZCx8BSnkEqV2WEO7GcRzeTMu"));
             if (![__xT("rolo-oms7UKMsFn1AuQvNr"), __xT("rDlt-oesV1KVsEp1AuQvNr")].includes(e.locationEffect))
                 throw Error(__xT("pLuZE9_tGAgGyryyn7SEDHhwR_Q7PuW8neu8MI1D7wVcnY"));
@@ -80095,7 +80135,7 @@ function _$(e, t) {
             if (r !== __xT("pVlt-o6sTUKVsEp1aXQdNr") || ![__xT("_p-SPVTsjFQ8YidlIAp4qJm2"), __xT("RGBMGvw_mOEAwD08dAD")].includes(e.field) || !Yi(t).includes(e.floorId))
                 throw Error(__xT("pDRhP24S8kwbcs6jwG2_O67IgEJzp8"));
             let n = (e.field === __xT("_p-SPVTsjFQ8YidlIAp4qJm2") ? h.informationTransfers : h.privateCognition).find((t) => t.itemId === e.itemId);
-            if (!n || n[e.field] !== e.before || !g$(e.after, e.field))
+            if (!n || n[e.field] !== e.before || !_$(e.after, e.field))
                 throw Error(__xT("2Vn7AQCo6044aRRg1mXs4ZoI3Dd-WxnI0tv0qY"));
             n[e.field] = e.after;
             let i = m.get(t.floorId)?.manualEvidenceTextIds ?? [];
@@ -80112,17 +80152,17 @@ function _$(e, t) {
             throw Error(__xT("v0xc5k2cCA2LkByx72YwB8"));
         let y = !!g.followingReviewOfEventId;
         if (e.kind === __xT("NtYvPuj3rtckUMZnzld4m5VVpn8")) {
-            if (!Object.hasOwn(h$, e.field) || ![
+            if (!Object.hasOwn(g$, e.field) || ![
                 __xT("DP-agmWIbL8e08"),
                 __xT("y8_SBQxq4vZeWDcLHIXsE_DGOB7iX0"),
                 __xT("oJ03jTJ0c3KaWfdG")
-            ].includes(e.field) || v[e.field] !== e.before || !g$(e.after, e.field))
+            ].includes(e.field) || v[e.field] !== e.before || !_$(e.after, e.field))
                 throw Error(__xT("fVt74UPgV_kuS4TS9sJWruHjgEJzp8"));
             kO(h.qianshiDelta, v, { [e.field]: e.after }, { review: y });
         }
         else if (e.kind === __xT("_wYKPBj3rtc2UMZnbVdPmdYVt_8") || e.kind === __xT("_ga22lrKw8579xgxFw8Dc3_1GtSZCmh4")) {
             let t = e.bindings ?? [], n = NO(c);
-            if (!m$(v.people, e.before) || t.some((e) => !n(e.entityId, e.name)))
+            if (!h$(v.people, e.before) || t.some((e) => !n(e.entityId, e.name)))
                 throw Error(__xT("1SZqSEH5UbLVePMWVJ9OWRNaF3nrhJdg"));
             kO(h.qianshiDelta, v, { people: e.after }, { review: y }), f.push(...t);
         }
@@ -80146,7 +80186,7 @@ function _$(e, t) {
         occurrences: t.length
     };
 }
-var v$ = () => ({
+var y$ = () => ({
     floor: [],
     entity: [],
     event: [],
@@ -80157,20 +80197,20 @@ var v$ = () => ({
     state: [],
     anchor: [],
     reverseRef: []
-}), y$ = 6, b$ = (e) => {
+}), b$ = 6, x$ = (e) => {
     let t = e()?.toISOString?.() ?? String(e());
     if (!Number.isFinite(Date.parse(t)))
         throw TypeError(__xT("ERPiotSoHX-XJj2kvhYZjnGl5lsQPk9sOYTGxnpNJoqoS1Mgr8V"));
     return t;
-}, x$ = async (e) => `${__xT("7GBoGv-_wEFgwCr8_ID")}${await a(JSON.stringify(e))}`, S$ = (e, t) => {
+}, S$ = async (e) => `${__xT("7GBoGv-_wEFgwCr8_ID")}${await a(JSON.stringify(e))}`, C$ = (e, t) => {
     let n = Error(t ?? e);
     return n.code = e, n;
-}, C$ = (e) => JSON.stringify((e ?? []).map((e) => [
+}, w$ = (e) => JSON.stringify((e ?? []).map((e) => [
     e.text,
     e.visibility,
     e.towardEntityId ?? null
-])), w$ = (e, t) => e?.floorMemories?.find((e) => e.floorId === t && e.recordStatus === __xT("bZ0ijpf0x3KkWjjG"))?.sourceStoryClockSignature ?? um(e)[t]?.storyClockSignature ?? "";
-function T$({ floors: e = [], floorMemories: t = [], targetIndex: n, userEntityId: r, identityProjection: i = {} }) {
+])), T$ = (e, t) => e?.floorMemories?.find((e) => e.floorId === t && e.recordStatus === __xT("bZ0ijpf0x3KkWjjG"))?.sourceStoryClockSignature ?? um(e)[t]?.storyClockSignature ?? "";
+function E$({ floors: e = [], floorMemories: t = [], targetIndex: n, userEntityId: r, identityProjection: i = {} }) {
     let a = jd(r, i), o = dl(t), s = [];
     for (let t = 0; t < Math.min(e.length, Number(n) || 0); t += 1) {
         let n = e[t], r = o.get(n.id);
@@ -80204,31 +80244,31 @@ function T$({ floors: e = [], floorMemories: t = [], targetIndex: n, userEntityI
     }
     return p && d(p), c.sort((e, t) => e.index - t.index).map(({ index: e, ordinal: t, ...n }) => n);
 }
-var E$ = [
+var D$ = [
     __xT("RxBcGqk_h5ErwD085ND"),
     __xT("fKnz7IW0_FbxA1bKeBvDtXv7pIh1a7tZ_JRlTtPhVZwEQRJ8Pu2PG8"),
     __xT("br_bBGlqAXZQWZnLeNXSE_dGqc7IX0")
-], D$ = (e, t) => [e, t].sort().join(__xT("S_F")), O$ = (e, t) => e === __xT("RxBcGqk_h5ErwD085ND") ? [t.action, t.result] : e === __xT("fKnz7IW0_FbxA1bKeBvDtXv7pIh1a7tZ_JRlTtPhVZwEQRJ8Pu2PG8") ? [t.claimText] : e === __xT("br_bBGlqAXZQWZnLeNXSE_dGqc7IX0") ? [t.content] : [t.description];
-function k$(e, t, n) {
+], O$ = (e, t) => [e, t].sort().join(__xT("S_F")), k$ = (e, t) => e === __xT("RxBcGqk_h5ErwD085ND") ? [t.action, t.result] : e === __xT("fKnz7IW0_FbxA1bKeBvDtXv7pIh1a7tZ_JRlTtPhVZwEQRJ8Pu2PG8") ? [t.claimText] : e === __xT("br_bBGlqAXZQWZnLeNXSE_dGqc7IX0") ? [t.content] : [t.description];
+function A$(e, t, n) {
     if (![__xT("RVlX-J3sT6KcsEB1PXQBNr"), __xT("vp-FPR1sfdQ9YZDlBIpoqom2")].includes(e.evidenceMode) || typeof e.quotedText != __xT("MJ00jpZ0x3KtWjlG") || e.quotedText.length > 2e3)
         return null;
     let r = t.sourceFloorSnapshots?.find((t) => t.floorId === e.floorId), i = e.sourceType === __xT("40amuxHAvVFi_xrTElYjlLua804q0s-PUE0") ? ul(t, e.floorId)?.messages?.[e.sourceSnapshotIndex]?.content : r?.canonicalContent ?? (Yi(t).length === 1 ? t.sourceCanonicalContent ?? n.content?.canonicalContent : null);
     return typeof i == __xT("MJ00jpZ0x3KtWjlG") ? up([i], e.quotedText) : null;
 }
-function A$(e, t, n, r, i, a) {
+function j$(e, t, n, r, i, a) {
     let o = new Map(), s = new Map();
-    for (let e of [...E$, __xT("_LY_Puj3-McTUYJnbVdPmdoVTk8")])
+    for (let e of [...D$, __xT("_LY_Puj3-McTUYJnbVdPmdoVTk8")])
         for (let n of r?.[e] ?? [])
             for (let r of i(e, n)) {
-                let i = D$(...r);
+                let i = O$(...r);
                 if (!t.has(i))
                     continue;
                 let a = e === __xT("br_bBGlqAXZQWZnLeNXSE_dGqc7IX0") ? s : o;
-                a.set(i, [...a.get(i) ?? [], ...O$(e, n).filter(Boolean)]);
+                a.set(i, [...a.get(i) ?? [], ...k$(e, n).filter(Boolean)]);
             }
     let c = new Map((n?.subjects ?? []).map((e) => [e.subjectEntityId, e.situational ?? []])), l = new Map();
     for (let n of t) {
-        let t = e.filter((e) => e.directedPairs?.some((e) => D$(...e) === n)), r = new Map(t.flatMap((e) => e.directedPairs.filter((e) => D$(...e) === n).map((e) => [e.join(__xT("S_F")), e])));
+        let t = e.filter((e) => e.directedPairs?.some((e) => O$(...e) === n)), r = new Map(t.flatMap((e) => e.directedPairs.filter((e) => O$(...e) === n).map((e) => [e.join(__xT("S_F")), e])));
         for (let [e, i] of r.values()) {
             let r = [a(e), a(i)].filter((e) => typeof e == __xT("MJ00jpZ0x3KtWjlG") && e.length > 1).sort((e, t) => t.length - e.length), u = (e) => r.reduce((e, t) => e.replaceAll(t, __xT("kkF")), e), d = [
                 {
@@ -80264,7 +80304,7 @@ function A$(e, t, n, r, i, a) {
     }
     return e.filter((e) => l.has(e.source)).sort((e, t) => l.get(t.source) - l.get(e.source) || t.assistantSeq - e.assistantSeq);
 }
-function j$({ floors: e = [], floorMemories: t = [], targetIndex: n, floorMemory: r, entities: i = [], trackedSubjectEntityIds: a = [], userEntityId: o = null, previousState: s = null, manualFacts: c = () => [] }) {
+function M$({ floors: e = [], floorMemories: t = [], targetIndex: n, floorMemory: r, entities: i = [], trackedSubjectEntityIds: a = [], userEntityId: o = null, previousState: s = null, manualFacts: c = () => [] }) {
     let l = new Map(i.filter((e) => e.entityType === __xT("Mh0CjpZ0gyK6WjrG") && (e.specialRole !== __xT("23ZtkiAiv6o") || e.id === o) && e.status !== __xT("J0_yBQWq4XZ9WDcLlIXEENrG_-7QX0") && e.status !== __xT("oZ0CjpZ0cyKWWjdG") && (!e.recordStatus || e.recordStatus === __xT("bZ0ijpf0x3KkWjjG"))).map((e) => [e.id, e])), u = new Set(a), d = new Map(e.slice(0, n + 1).map((e) => [e.id, e])), f = (e, t, n = r) => {
         let i = e === __xT("RxBcGqk_h5ErwD085ND") ? t.actorEntityId : e === __xT("fKnz7IW0_FbxA1bKeBvDtXv7pIh1a7tZ_JRlTtPhVZwEQRJ8Pu2PG8") ? t.fromEntityId : e === __xT("br_bBGlqAXZQWZnLeNXSE_dGqc7IX0") ? t.speakerEntityId : t.subjectEntityId, a = e === __xT("RxBcGqk_h5ErwD085ND") || e === __xT("br_bBGlqAXZQWZnLeNXSE_dGqc7IX0") ? t.targetEntityIds : e === __xT("fKnz7IW0_FbxA1bKeBvDtXv7pIh1a7tZ_JRlTtPhVZwEQRJ8Pu2PG8") ? ca(n, t, {
             floorById: d,
@@ -80272,24 +80312,24 @@ function j$({ floors: e = [], floorMemories: t = [], targetIndex: n, floorMemory
         }) : [t.objectEntityId];
         return (e === __xT("br_bBGlqAXZQWZnLeNXSE_dGqc7IX0") ? Ci(t) : [i]).filter((e) => l.has(e)).flatMap((e) => (a ?? []).filter((t) => t !== e && l.has(t)).map((t) => [e, t]));
     }, p = new Set(), m = new Set();
-    for (let e of [...E$, __xT("_LY_Puj3-McTUYJnbVdPmdoVTk8")])
+    for (let e of [...D$, __xT("_LY_Puj3-McTUYJnbVdPmdoVTk8")])
         for (let t of r?.[e] ?? [])
             for (let n of f(e, t))
-                n.some((e) => u.has(e)) && (n.includes(o) ? m : p).add(D$(...n));
+                n.some((e) => u.has(e)) && (n.includes(o) ? m : p).add(O$(...n));
     if (!p.size && !m.size)
         return [];
     let h = new Set(e.slice(0, Math.max(0, n)).map((e) => e.id)), g = (e) => l.get(e)?.displayName ?? null, _ = [];
     for (let e of t)
         if (!(e.recordStatus !== __xT("bZ0ijpf0x3KkWjjG") || !h.has(e.floorId)))
-            for (let t of E$)
+            for (let t of D$)
                 for (let [n, r] of (e[t] ?? []).entries()) {
-                    let i = f(t, r, e), a = i.filter((e) => p.has(D$(...e))), s = i.filter((e) => u.has(e[0]) && m.has(D$(...e)));
+                    let i = f(t, r, e), a = i.filter((e) => p.has(O$(...e))), s = i.filter((e) => u.has(e[0]) && m.has(O$(...e)));
                     if (!a.length && !s.length)
                         continue;
                     let l = r.evidenceRefs ?? [];
                     if (l.some((e) => !h.has(e.floorId) || e.evidenceMode === __xT("S0pgBcJYSUSWhVNFIOSHtjZkRdurOBMhynF2tJvjlud")))
                         continue;
-                    let v = [...new Set(l.length ? l.map((e) => e.floorId) : [e.floorId])], y = v.reduce((e, t) => d.get(t).assistantSeq > d.get(e).assistantSeq ? t : e), b = d.get(y), x = s.length ? l.map((t) => k$(t, e, d.get(t.floorId))) : [], S = s.length && (l.length ? x.every(Boolean) : Yi(e).length === 1 && O$(t, r).some((e) => typeof e == __xT("MJ00jpZ0x3KtWjlG") && e.trim()));
+                    let v = [...new Set(l.length ? l.map((e) => e.floorId) : [e.floorId])], y = v.reduce((e, t) => d.get(t).assistantSeq > d.get(e).assistantSeq ? t : e), b = d.get(y), x = s.length ? l.map((t) => A$(t, e, d.get(t.floorId))) : [], S = s.length && (l.length ? x.every(Boolean) : Yi(e).length === 1 && k$(t, r).some((e) => typeof e == __xT("MJ00jpZ0x3KtWjlG") && e.trim()));
                     if (!a.length && !S)
                         continue;
                     let C = (n) => t === __xT("RxBcGqk_h5ErwD085ND") ? {
@@ -80338,11 +80378,11 @@ function j$({ floors: e = [], floorMemories: t = [], targetIndex: n, floorMemory
                             pairEntityIds: [],
                             directedPairs: s,
                             scene: n,
-                            interactionText: O$(t, r).filter(Boolean).join(__xT("kkF"))
+                            interactionText: k$(t, r).filter(Boolean).join(__xT("kkF"))
                         });
                     }
                 }
-    let v = _.filter((e) => e.pairEntityIds.length).sort((e, t) => t.assistantSeq - e.assistantSeq), y = A$(_, m, s, r, f, g), b = [], x = new Set(), S = new Set(), C = 0, w = (e, t = !1) => {
+    let v = _.filter((e) => e.pairEntityIds.length).sort((e, t) => t.assistantSeq - e.assistantSeq), y = j$(_, m, s, r, f, g), b = [], x = new Set(), S = new Set(), C = 0, w = (e, t = !1) => {
         if (!e || S.has(e.source) || e.source.length > 160 || (new Set([...x, ...e.sourceFloorIds])).size > 3)
             return !1;
         let { scene: n, interactionText: r, ...i } = e, a = JSON.stringify(i).length;
@@ -80356,7 +80396,7 @@ function j$({ floors: e = [], floorMemories: t = [], targetIndex: n, floorMemory
             break;
     return b.sort((e, t) => t.assistantSeq - e.assistantSeq).reverse();
 }
-function M$(e) {
+function N$(e) {
     let t = Array.isArray(e?.sourceFloorSnapshots) ? e.sourceFloorSnapshots.flatMap((e) => e?.sourceUserInputSnapshot?.messages ?? []) : e?.sourceUserInputSnapshot?.messages;
     return !Array.isArray(t) || !t.length ? null : Object.freeze({ messages: Object.freeze(t.map((e, t) => Object.freeze({
             sourceSnapshotIndex: t,
@@ -80364,7 +80404,7 @@ function M$(e) {
             content: e.content
         }))) });
 }
-async function N$(e, t, n, r, i = [], a = {}, o = []) {
+async function P$(e, t, n, r, i = [], a = {}, o = []) {
     let s = e?.floors?.findIndex((e) => e.id === t) ?? -1;
     if (s < 0 || !e?.baseline)
         return null;
@@ -80414,13 +80454,13 @@ async function N$(e, t, n, r, i = [], a = {}, o = []) {
         coreUserEditedSubjectEntityIds: [...i].sort()
     };
 }
-function P$(e, t) {
+function F$(e, t) {
     if (!e || !t)
         return !1;
     let { identityDirectory: n, identityProjection: r, previousStateFingerprint: i, coreUserEditedSubjectEntityIds: a, ...o } = e, { identityDirectory: s, identityProjection: c, previousStateFingerprint: l, coreUserEditedSubjectEntityIds: u, ...d } = t;
     return JSON.stringify(o) === JSON.stringify(d);
 }
-async function F$(e, t, n, r) {
+async function I$(e, t, n, r) {
     let i = t.dependencySnapshot, a = n.identityProjection, o = JSON.stringify([i.identityDirectory, i.identityProjection]) !== JSON.stringify([n.identityDirectory, a]), s = i.previousStateFingerprint !== n.previousStateFingerprint || JSON.stringify(i.coreUserEditedSubjectEntityIds) !== JSON.stringify(n.coreUserEditedSubjectEntityIds);
     if (!o && !s)
         return e;
@@ -80501,7 +80541,7 @@ async function F$(e, t, n, r) {
                         });
                     }
             }
-    let v = !h.some((e) => f.some((t) => JSON.stringify(e[t]) !== JSON.stringify(d.get(e.subjectEntityId)?.[t] ?? []))), y = await x$([
+    let v = !h.some((e) => f.some((t) => JSON.stringify(e[t]) !== JSON.stringify(d.get(e.subjectEntityId)?.[t] ?? []))), y = await S$([
         e.delta.floorId,
         e.delta.floorMemoryId,
         h,
@@ -80521,7 +80561,7 @@ async function F$(e, t, n, r) {
         identityBriefUpdates: (e.identityBriefUpdates ?? []).filter((e) => !c.has(e.entityId))
     };
 }
-function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = !0, promptGuidance: i = () => "", processingPrompt: s = () => "", filterWorldInfoSources: c = (e) => e, sanitizerOptions: l = () => ({}), onGraphCommitted: u = null, onFailureHint: d = null, commitGate: f = (e) => e(), captureBusinessIdentity: p = null, storeForIdentity: m = null, identityProjectionProvider: h = null, now: g = () => new Date(), newUuid: _ = o, logger: v = console } = {}) {
+function L$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = !0, promptGuidance: i = () => "", processingPrompt: s = () => "", filterWorldInfoSources: c = (e) => e, sanitizerOptions: l = () => ({}), onGraphCommitted: u = null, onFailureHint: d = null, commitGate: f = (e) => e(), captureBusinessIdentity: p = null, storeForIdentity: m = null, identityProjectionProvider: h = null, now: g = () => new Date(), newUuid: _ = o, logger: v = console } = {}) {
     if (!e || [
         __xT("4raZuxCAqDFr_xVTklYHlL1aQ04u0snPi50"),
         __xT("qi-VPR1smdQ9YDDldIptqom2"),
@@ -80779,7 +80819,7 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
                 }
                 for (let e of o) {
                     let n = t.subjectSnapshots.find((t) => t.subjectEntityId === e), r = s.subjectSnapshots.find((t) => t.subjectEntityId === e);
-                    r && C$(n?.core) !== C$(r.core) && i.add(e);
+                    r && w$(n?.core) !== w$(r.core) && i.add(e);
                 }
                 t = s;
             }
@@ -80832,7 +80872,7 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
             baselineId: e.baseline.id,
             floors: e.floors,
             stateDeltas: i,
-            now: b$(g)
+            now: x$(g)
         }), o = r?.fingerprint === a.fingerprint, s = e.currentStateRevisions?.[r?.id], c = o && Number.isSafeInteger(s) && s > 0 ? ee(e, i) : null;
         return n !== y || x !== e ? !1 : (S = o ? r : a, T = c ? {
             id: r.id,
@@ -80859,7 +80899,7 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
         if (![__xT("Zf-6gLxIJL8N08"), __xT("oY_SBGVqWaZKWiwLlNX2E_VGN-7ZX0")].includes(i.status)) {
             if (i.status === __xT("W8avuxzAQoF__SrTElYLlL6aq0430s-PiO0"))
                 return x = null, S = null, T = null, F();
-            throw S$(__xT("npYZnBLYooxNqcC0KG6JYrPxG1FHaDS5WDcRmlAi5a2rTRXO"), __xT("Yt5Bi7TmVUX1SeGwGEKGwo6LzNZ1gg0sDwyRN0bL4bPYlCT4"));
+            throw C$(__xT("npYZnBLYooxNqcC0KG6JYrPxG1FHaDS5WDcRmlAi5a2rTRXO"), __xT("Yt5Bi7TmVUX1SeGwGEKGwo6LzNZ1gg0sDwyRN0bL4bPYlCT4"));
         }
         return x?.root?.chatId === i.root.chatId && x.rootRevision > i.rootRevision || (x = i, A = Ad(A, kd({
             ...i,
@@ -81087,14 +81127,14 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
                         throw new DOMException(__xT("PxBXGvi_LEEkwDs8jAD"), __xT("wtYIPuV3ptckU1SnYVdXmdFVT28"));
                     let i = await r.putRecord(t[e], { signal: n });
                     if (![__xT("ZQ-TgmrIJw8K08"), __xT("MR0Cjp50gyKWWjdG")].includes(i.status))
-                        throw S$(__xT("VkxJtgaOpKaZrSFql9eyVM8M0y6QuDKWoBtUBC-k2qRhKk4c6snUxBgU"), __xT("_Tt4wAzaAQ08AkQPI8OiVRncepSPT1BZarpIIr"));
+                        throw C$(__xT("VkxJtgaOpKaZrSFql9eyVM8M0y6QuDKWoBtUBC-k2qRhKk4c6snUxBgU"), __xT("_Tt4wAzaAQ08AkQPI8OiVRncepSPT1BZarpIIr"));
                 }
                 catch (e) {
                     a ??= e;
                 }
             }
         }
-        if (await Promise.all(Array.from({ length: Math.min(y$, t.length) }, () => o())), a)
+        if (await Promise.all(Array.from({ length: Math.min(b$, t.length) }, () => o())), a)
             throw a;
     }
     let ie = (e, t) => e?.root?.chatId === t?.root?.chatId && e?.root?.narrativeGeneration === t?.root?.narrativeGeneration;
@@ -81111,7 +81151,7 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
         return f(async (e) => {
             let i = await B(r, n.targetIdentity, t, e);
             if (!n.pinnedTarget && n.epoch !== y || n.controller.signal.aborted || i.status !== __xT("Zf-6gLxIJL8N08") || !ie(i, t))
-                throw S$(__xT("wI-y2KDK985K9X3xyt89cZM1DtSoC0h4"), __xT("qch-cDn2b7amLr5g-fYXYeQriOGEstXgjEoYwo3_ENb5tVjNY50KRk66"));
+                throw C$(__xT("wI-y2KDK985K9X3xyt89cZM1DtSoC0h4"), __xT("qch-cDn2b7amLr5g-fYXYeQriOGEstXgjEoYwo3_ENb5tVjNY50KRk66"));
             if (t = i, t.baseline)
                 return t;
             let a = await mf({
@@ -81127,7 +81167,7 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
                 e.status === __xT("Zf-6gLxIJL8N08") && e.data.id === a.baseline.id && e.data.chatId === t.root.chatId && e.data.recordStatus === __xT("bZ0ijpf0x3KkWjjG") && await df(e.data) && (s = e.data);
             }
             if (!s || !await df(s))
-                throw S$(__xT("cDH6gI3V83AnR86ebUwxoNSVPVIhHsgaJEi0kvjxNvP87DGJNTaGODbmzfw0p7_NJmhlZWo33qPD5fH7"), __xT("qch-c8kupYumLr5gVxgX1eQCG0HmWMTz4p3IYAUvB4Dl8LrTY50KRk66"));
+                throw C$(__xT("cDH6gI3V83AnR86ebUwxoNSVPVIhHsgaJEi0kvjxNvP87DGJNTaGODbmzfw0p7_NJmhlZWo33qPD5fH7"), __xT("qch-c8kupYumLr5gVxgX1eQCG0HmWMTz4p3IYAUvB4Dl8LrTY50KRk66"));
             let c = Lr({
                 ...t.root,
                 baselineId: s.id,
@@ -81136,14 +81176,14 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
             if (l.status !== __xT("ZQ-TgmrIJw8K08")) {
                 let e = await r.readReachable({ mode: __xT("7jB4Gvw_mOETwDj8jgD") });
                 if (e.status === __xT("Zf-6gLxIJL8N08") && !ie(e, t))
-                    throw S$(__xT("wI-y2KDK985K9X3xyt89cZM1DtSoC0h4"), __xT("qch-cDn2b7amLr5g-fYXYeQriOGEstXgjEoYwo3_ENb5tVjNY50KRk66"));
+                    throw C$(__xT("wI-y2KDK985K9X3xyt89cZM1DtSoC0h4"), __xT("qch-cDn2b7amLr5g-fYXYeQriOGEstXgjEoYwo3_ENb5tVjNY50KRk66"));
                 if (e.status === __xT("Zf-6gLxIJL8N08") && e.baseline)
                     return e;
-                throw l.status === __xT("Vll4-oasVmKgsEp1-vQBNr") ? S$(__xT("mOljdNInvTvMBD8cAxN8Gst6yq3Uu3HIZ2ItMrL50L5nx5ZlkX6rljluPe9a5gVUQlqz_1KI1kl"), __xT("q7RSK6Y7oAEalK7ON-hk1QNBeEZNpbWqM48eciyZO0KYUY")) : S$(__xT("lOJ6aBzvxiBpgK7YyisTpYRLotRf3y2Wf3lVpKdZ6itAhVs_oyfe8xpjGcznd63mqVVFx1X4uS4THY"), __xT("1Pp_NkXiecdMatwDMRwJhnGDMHI8a7L4eSUkFwLCzIG9KPuaN2rmeyKa7eObx8"));
+                throw l.status === __xT("Vll4-oasVmKgsEp1-vQBNr") ? C$(__xT("mOljdNInvTvMBD8cAxN8Gst6yq3Uu3HIZ2ItMrL50L5nx5ZlkX6rljluPe9a5gVUQlqz_1KI1kl"), __xT("q7RSK6Y7oAEalK7ON-hk1QNBeEZNpbWqM48eciyZO0KYUY")) : C$(__xT("lOJ6aBzvxiBpgK7YyisTpYRLotRf3y2Wf3lVpKdZ6itAhVs_oyfe8xpjGcznd63mqVVFx1X4uS4THY"), __xT("1Pp_NkXiecdMatwDMRwJhnGDMHI8a7L4eSUkFwLCzIG9KPuaN2rmeyKa7eObx8"));
             }
             let u = l.reachable;
             if (u?.status !== __xT("Zf-6gLxIJL8N08") || !ie(u, t) || u.rootRevision !== l.revision || u.baseline?.id !== s.id)
-                throw S$(__xT("KCRsVkQjPm8I-gAWlwitO9FbalTzOF2ATrsawiLBerPP4XhxKuiq3MzUizd99YHHlTC8dZJ_d1PWuqaTq0kgq0"), __xT("GhuhwQxWZgpm8I_49ZMoH2-D-Dj9PJhnQdAJsDDCGoQqjy4ypx7bIMb94k-KOUcigvHsbr"));
+                throw C$(__xT("KCRsVkQjPm8I-gAWlwitO9FbalTzOF2ATrsawiLBerPP4XhxKuiq3MzUizd99YHHlTC8dZJ_d1PWuqaTq0kgq0"), __xT("GhuhwQxWZgpm8I_49ZMoH2-D-Dj9PJhnQdAJsDDCGoQqjy4ypx7bIMb94k-KOUcigvHsbr"));
             return u;
         });
     }
@@ -81159,10 +81199,10 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
             for (let t of f.frozenFloorIds) {
                 let n = e.get(t);
                 if (n && p.get(t)?.id !== n.id)
-                    throw S$(__xT("fvi96Lch-oDRx1qYiT4Y1yfZDhiWMUo6TvKtIqzv_7p_BAYchgefUm_xmzu-QcOwno6JnOLZ"), __xT("pBJVcNRpVujFyDep5gPaY3w1mmANg_gelN9BcQBjfmnfIZsFun1G88"));
+                    throw C$(__xT("fvi96Lch-oDRx1qYiT4Y1yfZDhiWMUo6TvKtIqzv_7p_BAYchgefUm_xmzu-QcOwno6JnOLZ"), __xT("pBJVcNRpVujFyDep5gPaY3w1mmANg_gelN9BcQBjfmnfIZsFun1G88"));
             }
         }
-        let m = b$(g), h = t.runId, _ = await Mn([
+        let m = x$(g), h = t.runId, _ = await Mn([
             __xT("sRGp_l3sIj--wvVcSE8DfVVlUGv5X7SnGYiOTHnKTTNevY"),
             n.root.headCheckpointId,
             a.id
@@ -81193,7 +81233,7 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
             memoryReady: T.length > 0,
             cseReady: D,
             recallReady: !1
-        }, k = await x$([
+        }, k = await S$([
             n.root.narrativeGeneration,
             n.floors.map((e) => e.id),
             n.floors.map((e) => e.content.canonicalFingerprint)
@@ -81280,7 +81320,7 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
             capabilities: O,
             headCheckpointId: _,
             indexManifest: {
-                ...v$(),
+                ...y$(),
                 floor: b.filter((e) => e.includes(__xT("fgat2l9Kw85k9SIx1t8Ec3M1QtSICeR4")) || e.includes(__xT("X8a3uxzAQoFZ_xVTcoYUlmNaq04m0P2Ph50"))),
                 entity: b.filter((e) => e.includes(__xT("bVlt-oasr6KcsFw14XG3Nr"))),
                 reverseRef: b.filter((e) => e.includes(__xT("fgab2lxKZ05z9SIxSt8acZ21QtSvCeR4")))
@@ -81308,25 +81348,25 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
             w,
             ...B
         ], t.controller.signal, d), l?.mark?.(__xT("_LY0Puj3tMcVUz4nbodRmdxVpn8")), await QZ(d, N, P, t.controller.signal))
-            throw S$(__xT("VkxJtgaOpKaZrSFql9eyVM8M0y6QuDKWoBtUBC-k2qRhKk4c6snUxBgU"), __xT("_Tt4wAzaAQ08AkQPI8OiVRncepSPT1BZarpIIr"));
+            throw C$(__xT("VkxJtgaOpKaZrSFql9eyVM8M0y6QuDKWoBtUBC-k2qRhKk4c6snUxBgU"), __xT("_Tt4wAzaAQ08AkQPI8OiVRncepSPT1BZarpIIr"));
         if (!t.pinnedTarget && t.epoch !== y || t.controller.signal.aborted)
-            throw S$(__xT("wI-y2KDK985K9X3xyt89cZM1DtSoC0h4"), __xT("PidHztHVkZX5eqWs87x83dfBgW8"));
+            throw C$(__xT("wI-y2KDK985K9X3xyt89cZM1DtSoC0h4"), __xT("PidHztHVkZX5eqWs87x83dfBgW8"));
         if (t.userCoreExtraction && (t.hostAdapter.snapshot()?.userIdentity?.personaIdentifier ?? "") !== t.userCoreExtraction.personaLocator)
-            throw S$(__xT("wI-y2KDK985K9X3xyt89cZM1DtSoC0h4"), __xT("4fXvGgtWtaCVU1RIYgCEcKUs7nsK3-WOwSZoAo6KibMxGQ6kHAN39tCxXrNM3ifJl6HccVAcp9l"));
+            throw C$(__xT("wI-y2KDK985K9X3xyt89cZM1DtSoC0h4"), __xT("4fXvGgtWtaCVU1RIYgCEcKUs7nsK3-WOwSZoAo6KibMxGQ6kHAN39tCxXrNM3ifJl6HccVAcp9l"));
         l?.mark?.(__xT("rDlt-oUsV6KosEK1-vQ8Nr"));
         let V = await d.commitRoot(I, n.rootRevision, {
             signal: t.controller.signal,
             ...l && { ttCommit: l }
         });
         if (V.status === __xT("Vll4-oasVmKgsEp1-vQBNr"))
-            throw S$(__xT("ERPiotSoHX-XJj2kvhYmjnxluVsKPgWs98TGxIpNyVqzS1_gV8V"), __xT("q7RSK6Y7oAEalK7ON-hk1QNBeEZNpbWqM48eciyZO0KYUY"));
+            throw C$(__xT("ERPiotSoHX-XJj2kvhYmjnxluVsKPgWs98TGxIpNyVqzS1_gV8V"), __xT("q7RSK6Y7oAEalK7ON-hk1QNBeEZNpbWqM48eciyZO0KYUY"));
         if (V.status !== __xT("ZQ-TgmrIJw8K08"))
-            throw S$(__xT("mbIs75j08FbQAYiK5-vttxe7-AhCariZUZRgT7fhWJw3QpC8rX2NG8"), __xT("1Pp_NkXiecdMatwDrpeoLmLp1Cm8a7L4eSUkFwLCzIG9KPuaN2rmeyKa7eObx8"));
+            throw C$(__xT("mbIs75j08FbQAYiK5-vttxe7-AhCariZUZRgT7fhWJw3QpC8rX2NG8"), __xT("1Pp_NkXiecdMatwDrpeoLmLp1Cm8a7L4eSUkFwLCzIG9KPuaN2rmeyKa7eObx8"));
         if (!t.pinnedTarget && t.epoch !== y || t.controller.signal.aborted)
-            throw S$(__xT("wI-y2KDK985K9X3xyt89cZM1DtSoC0h4"), __xT("PidHztHVkZX5eqWs87x83dfBgW8"));
+            throw C$(__xT("wI-y2KDK985K9X3xyt89cZM1DtSoC0h4"), __xT("PidHztHVkZX5eqWs87x83dfBgW8"));
         let H = V.reachable;
         if (H?.status !== __xT("Zf-6gLxIJL8N08"))
-            throw S$(__xT("cDH6gI3V83AnR86ebUwSoNhVAlIfHsaa14iCkqDxvuPH7ZdJNyaKOD-mYSwnprLNbmhwZWD33qP95fH7"), __xT("EQS3Do-Eu0GM8EJ9H4smlUys7rACQPqH1vlXsfTaDp1lAg07sHGqQZQ6RCkl2nzfQCDuK3uAp9l"));
+            throw C$(__xT("cDH6gI3V83AnR86ebUwSoNhVAlIfHsaa14iCkqDxvuPH7ZdJNyaKOD-mYSwnprLNbmhwZWD33qP95fH7"), __xT("EQS3Do-Eu0GM8EJ9H4smlUys7rACQPqH1vlXsfTaDp1lAg07sHGqQZQ6RCkl2nzfQCDuK3uAp9l"));
         return t.committedReachable = H, U(H, r.id, null), await ae(t, H, t.identityProjection) && x === H && (u?.(H, A), C = null), F();
     }
     async function ce(e, t, n) {
@@ -81335,10 +81375,10 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
     async function Z(t, n, r, i) {
         let a = t.store ?? e, o = await B(a, t.targetIdentity, t.sourceReachable, i);
         if (o.status !== __xT("Zf-6gLxIJL8N08") || !ie(o, t.sourceReachable) || !t.pinnedTarget && t.epoch !== y || t.controller.signal.aborted)
-            throw S$(__xT("wI-y2KDK985K9X3xyt89cZM1DtSoC0h4"), __xT("BGRJbVkiPrRYxO4cmrzcSWfa6w-9Nr8iQKuz_cUvENb5tVjNY50KRk66"));
+            throw C$(__xT("wI-y2KDK985K9X3xyt89cZM1DtSoC0h4"), __xT("BGRJbVkiPrRYxO4cmrzcSWfa6w-9Nr8iQKuz_cUvENb5tVjNY50KRk66"));
         let s = o.floors.find((e) => e.id === t.floorId), c = o.floorMemories.find((e) => e.id === t.floorMemoryId && e.floorId === t.floorId && e.recordStatus === __xT("bZ0ijpf0x3KkWjjG")), l = c?.sourceStoryClockSignature ?? o.run?.diagnostics?.floorProvenance?.[s?.id]?.storyClockSignature ?? "";
         if (!s || !c || !o.baseline || s.content.canonicalFingerprint !== t.floorFingerprint || s.content.rawFingerprint !== t.floorRawFingerprint || l !== t.storyClockSignature)
-            throw S$(__xT("wI-y2KDK985K9X3xyt89cZM1DtSoC0h4"), __xT("NcWPoG0JfCNJyjsZGaghomGtRJP8BgQ7MuWcYxZdL6acC8tVV1byYyv11Wnwso-bl1E8Teikk2orfY"));
+            throw C$(__xT("wI-y2KDK985K9X3xyt89cZM1DtSoC0h4"), __xT("NcWPoG0JfCNJyjsZGaghomGtRJP8BgQ7MuWcYxZdL6acC8tVV1byYyv11Wnwso-bl1E8Teikk2orfY"));
         let u = new Map(o.entities.map((e) => [e.id, e]));
         for (let e of r)
             u.has(e.id) || u.set(e.id, e);
@@ -81353,15 +81393,15 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
             floors: f,
             floorMemories: m,
             stateDeltas: h,
-            now: b$(g)
+            now: x$(g)
         }) : null, v = kd({
             entities: [...u.values()],
             baseline: o.baseline,
             identityProjection: await V(t.targetIdentity, t.identityProjection)
-        }), b = [...new Set((await W(h, a, t.coreUserEditedSubjectReadCache)).map((e) => jd(e, v)))], x = await N$(o, t.floorId, [...u.values()], _, b, v, t.identityBriefTargetIds), S = o.stateDeltas.find((e) => e.floorId === s.id && e.recordStatus === __xT("bZ0ijpf0x3KkWjjG"));
-        if (t.preserveManual && S?.supersedes && S.source?.manualSubjectEntityIds?.length && (x.targetDeltaId = t.dependencySnapshot.targetDeltaId), !P$(t.dependencySnapshot, x))
-            throw S$(__xT("wI-y2KDK985K9X3xyt89cZM1DtSoC0h4"), __xT("9-MYzLwTirMAsO3AKZmniBtcef8wvSiMJ6NXMB1dZ3w42KnD4tR1Wgw7krBK4aAIkyl"));
-        if (n = await F$(n, t, x, _), t.identityProjection = v, t.preserveManual) {
+        }), b = [...new Set((await W(h, a, t.coreUserEditedSubjectReadCache)).map((e) => jd(e, v)))], x = await P$(o, t.floorId, [...u.values()], _, b, v, t.identityBriefTargetIds), S = o.stateDeltas.find((e) => e.floorId === s.id && e.recordStatus === __xT("bZ0ijpf0x3KkWjjG"));
+        if (t.preserveManual && S?.supersedes && S.source?.manualSubjectEntityIds?.length && (x.targetDeltaId = t.dependencySnapshot.targetDeltaId), !F$(t.dependencySnapshot, x))
+            throw C$(__xT("wI-y2KDK985K9X3xyt89cZM1DtSoC0h4"), __xT("9-MYzLwTirMAsO3AKZmniBtcef8wvSiMJ6NXMB1dZ3w42KnD4tR1Wgw7krBK4aAIkyl"));
+        if (n = await I$(n, t, x, _), t.identityProjection = v, t.preserveManual) {
             let e = o.stateDeltas.find((e) => e.floorId === s.id && e.recordStatus === __xT("bZ0ijpf0x3KkWjjG"));
             n = {
                 ...n,
@@ -81390,7 +81430,7 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
                 s.id,
                 n.delta.id,
                 e.identityBriefSource
-            ]), c = b$(g), l = Xi({
+            ]), c = x$(g), l = Xi({
                 schemaVersion: 3,
                 recordType: __xT("yZ0Njpf0x3KEWfxG"),
                 id: o,
@@ -81463,22 +81503,22 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
             return q();
         let m = x?.root?.chatId === d?.chatId ? x.floors.find((t) => t.id === e) : null, h = t.snapshot(), S = Date.now(), w = H(d, m, h), T = await B(p, d);
         if (![__xT("Zf-6gLxIJL8N08"), __xT("oY_SBGVqWaZKWiwLlNX2E_VGN-7ZX0")].includes(T.status))
-            throw S$(__xT("npYZnBLYooxNqcC0KG6JYrPxG1FHaDS5WDcRmlAi5a2rTRXO"), __xT("Yt5Bi7TmVUX1SeGwGEKGwo6LzNZ1gg0sDwyRN0bL4bPYlCT4"));
+            throw C$(__xT("npYZnBLYooxNqcC0KG6JYrPxG1FHaDS5WDcRmlAi5a2rTRXO"), __xT("Yt5Bi7TmVUX1SeGwGEKGwo6LzNZ1gg0sDwyRN0bL4bPYlCT4"));
         if (lm(T).isFrozenFloor(e))
-            throw S$(__xT("mOljdNInQev4BD9c4sNwGPb6Yc39u35I8nI2Mrp5lL5KxdOlFX6PljGuaT9V5k0UQoqy_1kIz2l"), __xT("Wf63F_FOS65mS3RmtYFQgrJNaMsJsr8it2Ok-9RA3EYmw3j9Gnm3Vn66"));
+            throw C$(__xT("mOljdNInQev4BD9c4sNwGPb6Yc39u35I8nI2Mrp5lL5KxdOlFX6PljGuaT9V5k0UQoqy_1kIz2l"), __xT("Wf63F_FOS65mS3RmtYFQgrJNaMsJsr8it2Ok-9RA3EYmw3j9Gnm3Vn66"));
         let E = (t) => Mp(t).find((t) => t.floorId === e), O = !u && !r, A = E(T);
         if (O && A)
             return F();
         let j = T?.floors?.find((t) => t.id === e), M = T?.floorMemories?.find((t) => t.floorId === e && t.recordStatus === __xT("bZ0ijpf0x3KkWjjG"));
         if (!j || !M)
-            throw S$(__xT("0h1DV8g5ZaKUgAJdB6Y1A6SU-GyFxcUddY0kIsSH6QHh9O_7PVUaIIJjIDse4MWp"), __xT("GCitki1nZQI91C6tXKkPY3K1yS88CN1Y1LDt1jD63H2yHdF6zFAG88"));
+            throw C$(__xT("0h1DV8g5ZaKUgAJdB6Y1A6SU-GyFxcUddY0kIsSH6QHh9O_7PVUaIIJjIDse4MWp"), __xT("GCitki1nZQI91C6tXKkPY3K1yS88CN1Y1LDt1jD63H2yHdF6zFAG88"));
         let N = M.sourceCanonicalContent ? {
             ...j,
             content: {
                 ...j.content,
                 canonicalContent: M.sourceCanonicalContent
             }
-        } : j, I = w$(T, e), L = {
+        } : j, I = T$(T, e), L = {
             floorId: e,
             floorMemoryId: M.id,
             floorFingerprint: j.content.canonicalFingerprint,
@@ -81501,7 +81541,7 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
                 M.id,
                 _()
             ]),
-            startedAt: b$(g),
+            startedAt: x$(g),
             phase: __xT("VDlp-JNsV1KgsEp1suQvNr")
         };
         D = null, L.transportBudget = {
@@ -81523,7 +81563,7 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
                 if (A = E(T), O && A)
                     return b === L && (b = null), F();
                 if (!T.floorMemories.some((t) => t.id === M.id && t.floorId === e && t.recordStatus === __xT("bZ0ijpf0x3KkWjjG")))
-                    throw S$(__xT("wI-y2KDK985K9X3xyt89cZM1DtSoC0h4"), __xT("pLY9aMr8z35q6ZvWj8SfMYTBi7pWoRSvnypG4m5n56IX4q3QzMV"));
+                    throw C$(__xT("wI-y2KDK985K9X3xyt89cZM1DtSoC0h4"), __xT("pLY9aMr8z35q6ZvWj8SfMYTBi7pWoRSvnypG4m5n56IX4q3QzMV"));
             }
             L.sourceReachable = T, L.phase = __xT("_K-cPVTsfWQlYZYl5Apcqou2"), F();
             let t = await hf(T.baseline), o = new Map(T.entities.map((e) => [e.id, e]));
@@ -81550,7 +81590,7 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
                 floors: v,
                 floorMemories: I,
                 stateDeltas: R,
-                now: b$(g)
+                now: x$(g)
             }) : null, H = T.currentStates?.at(-1) ?? null, U = B && H?.fingerprint === B.fingerprint ? H : B;
             L.previousState = U;
             let te = Ld(U, m), G = T.floorMemories.filter((e) => e.recordStatus === __xT("bZ0ijpf0x3KkWjjG") && w.has(e.floorId)).map((e) => Id(e, m, { includeSpatial: !1 })), K = Id(M, m, { includeSpatial: !1 }), q = {
@@ -81601,7 +81641,7 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
                 maxTokens: le ? 2500 : 1e3,
                 requireMatch: !0,
                 fallbackToTail: !1
-            }).injectionText, pe = M$(M), me = await kl({
+            }).injectionText, pe = N$(M), me = await kl({
                 hostAdapter: L.hostAdapter,
                 baseline: T.baseline,
                 floor: j,
@@ -81633,20 +81673,20 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
                 let e = P.find((e) => e.id === ve);
                 e && ne.push(e);
             }
-            if (L.dependencySnapshot = await N$(T, j.id, u, U, ge, L.identityProjection, L.identityBriefTargetIds), !L.dependencySnapshot)
-                throw S$(__xT("wI-y2KDK985K9X3xyt89cZM1DtSoC0h4"), __xT("jtqAY1brZkohphdemhkmyed1PVHaRA-eVJfeiFyXBJsVjyvlUw_tUud94PAqnKoi"));
+            if (L.dependencySnapshot = await P$(T, j.id, u, U, ge, L.identityProjection, L.identityBriefTargetIds), !L.dependencySnapshot)
+                throw C$(__xT("wI-y2KDK985K9X3xyt89cZM1DtSoC0h4"), __xT("jtqAY1brZkohphdemhkmyed1PVHaRA-eVJfeiFyXBJsVjyvlUw_tUud94PAqnKoi"));
             let ke = Object.fromEntries(ne.map((e) => [e.id, (U?.subjects ?? []).filter((t) => jd(t.subjectEntityId, m) === e.id).filter((e) => [
                     __xT("ayZck3yi_Uo"),
                     __xT("VVl6-oUs76K6sEp1AuQvNr"),
                     __xT("Mr_zBQrqsXZZWZnLKNXbE_dGN-7ZX0")
-                ].some((t) => e[t]?.length)).map((e) => e.subjectEntityId)])), Ae = ne.filter((e) => e.id === ve || ke?.[e.id]?.includes(ve)), je = Ae.length === 1 ? te?.subjects?.find((e) => e.subjectEntityId === Ae[0].id) : null, Me = re && Ae.length === 1 && !je?.adaptive?.length ? T$({
+                ].some((t) => e[t]?.length)).map((e) => e.subjectEntityId)])), Ae = ne.filter((e) => e.id === ve || ke?.[e.id]?.includes(ve)), je = Ae.length === 1 ? te?.subjects?.find((e) => e.subjectEntityId === Ae[0].id) : null, Me = re && Ae.length === 1 && !je?.adaptive?.length ? E$({
                 floors: T.floors,
                 floorMemories: T.floorMemories,
                 targetIndex: _,
                 userEntityId: ve,
                 identityProjection: L.identityProjection
             }) : [], Ne = vh(T), Pe = Ef({
-                relationHistory: j$({
+                relationHistory: M$({
                     manualFacts: Ne,
                     floors: T.floors,
                     floorMemories: G,
@@ -81706,7 +81746,7 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
                         generateAnalysisTask: n,
                         envelope: Pe,
                         previousCurrentState: te,
-                        now: b$(g),
+                        now: x$(g),
                         deltaId: Fe,
                         promptGuidance: Ie,
                         processingPrompt: Le,
@@ -81723,7 +81763,7 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
                     });
                 }
             }, Be), !L.pinnedTarget && L.epoch !== y || L.controller.signal.aborted)
-                throw S$(__xT("wI-y2KDK985K9X3xyt89cZM1DtSoC0h4"), __xT("PidHztHVkZX5eqWs87x83dfBgW8"));
+                throw C$(__xT("wI-y2KDK985K9X3xyt89cZM1DtSoC0h4"), __xT("PidHztHVkZX5eqWs87x83dfBgW8"));
             L.phase = __xT("_LYKPus3rwcTUzEnzldRmdxVtk8"), F(), Object.assign(L.transportBudget.diagnostic, {
                 phase: __xT("MJ0Zjph0x3KtWjlG"),
                 phaseStartedAt: Date.now()
@@ -81772,9 +81812,9 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
     }
     async function fe(e, { expectedChatId: t, expectedRootRevision: n = null, anchorFloorId: r = S?.headFloorId, single: i = !1, atomic: a = !1 } = {}) {
         if (!P())
-            throw S$(__xT("d6Dx0snlnVMbRLo-ckYx4znPZqCGqQeh7sbcPcVD"), __xT("Wu3sb4zJdyInjZoxJTse2Y3xceY8jDOO"));
+            throw C$(__xT("d6Dx0snlnVMbRLo-ckYx4znPZqCGqQeh7sbcPcVD"), __xT("Wu3sb4zJdyInjZoxJTse2Y3xceY8jDOO"));
         if (b)
-            throw S$(__xT("gYN2Bqjq7vZpW3BLIgXNE9VG3B7rX0"), __xT("VB5pQ3vQ-7pApbizjhAMeBSTvCHLtmB4vaAQvCWZAggV755iP4QZusoIsePbx8"));
+            throw C$(__xT("gYN2Bqjq7vZpW3BLIgXNE9VG3B7rX0"), __xT("VB5pQ3vQ-7pApbizjhAMeBSTvCHLtmB4vaAQvCWZAggV755iP4QZusoIsePbx8"));
         let o = R(), s = L(o), c = x, l = A, u = {
             epoch: y,
             controller: new AbortController(),
@@ -81783,7 +81823,7 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
             pinnedTarget: !!o,
             sourceReachable: c,
             identityProjection: l,
-            startedAt: b$(g),
+            startedAt: x$(g),
             phase: __xT("_LYKPB83ptcAUYRnzldRmdxVtk8")
         };
         b = u, F();
@@ -81792,22 +81832,22 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
                 for (let f = 0; f < 2; f += 1) {
                     let p = await B(s, o, null, d);
                     if (p.status !== __xT("Zf-6gLxIJL8N08") || !p.baseline || t && p.root.chatId !== t || c?.root && (p.root.chatId !== c.root.chatId || p.root.narrativeGeneration !== c.root.narrativeGeneration))
-                        throw S$(__xT("mOljdNInvTvMBD8cAxNqGst6zB3mu3JIDkI1M7K5Kt5Nx5flXv62lfousT9a5kVUvDqo_1-Iykl"), __xT("L6bUJpOuNqxFyDepRFKpEFB-KBdoMo0AjwFlx_sIyMeJlvDqp2eG88"));
+                        throw C$(__xT("mOljdNInvTvMBD8cAxNqGst6zB3mu3JIDkI1M7K5Kt5Nx5flXv62lfousT9a5kVUvDqo_1-Iykl"), __xT("L6bUJpOuNqxFyDepRFKpEFB-KBdoMo0AjwFlx_sIyMeJlvDqp2eG88"));
                     if (n !== null && p.rootRevision !== n)
-                        throw S$(__xT("ERPiotSoHX-XJj2kvhYjjnxl5osfPgrs9rTfxnMNYVqES1pgr0V"), __xT("q7RSKPkvUAPalhCsMjQk1QNBFZONpcLw1F1FMH3cDubYUY"));
+                        throw C$(__xT("ERPiotSoHX-XJj2kvhYjjnxl5osfPgrs9rTfxnMNYVqES1pgr0V"), __xT("q7RSKPkvUAPalhCsMjQk1QNBFZONpcLw1F1FMH3cDubYUY"));
                     let m = lm(p), h = Mp({
                         floors: p.floors,
                         stateDeltas: p.stateDeltas
                     }), v = h.find((e) => e.floorId === r) ?? (r ? null : h.at(-1)), y = p.floors.findIndex((e) => e.id === v?.floorId), b = p.floors[y], S = p.floorMemories.find((e) => e.floorId === b?.id && e.recordStatus === __xT("bZ0ijpf0x3KkWjjG"));
                     if (!b || !S || m.isFrozenFloor(b.id))
-                        throw S$(__xT("mOljdNInvTvMBD8cAxNqGst6zB3mu3JIDkI1M7K5Kt5Nx5flXv62lfousT9a5kVUvDqo_1-Iykl"), __xT("NPF9vlHrm8adRfp8AJL5HCb-D7X8asLW2f1qNxaRbEI5ldawD2oTIhpeJo4bx8"));
+                        throw C$(__xT("mOljdNInvTvMBD8cAxNqGst6zB3mu3JIDkI1M7K5Kt5Nx5flXv62lfousT9a5kVUvDqo_1-Iykl"), __xT("NPF9vlHrm8adRfp8AJL5HCb-D7X8asLW2f1qNxaRbEI5ldawD2oTIhpeJo4bx8"));
                     let w = p.floors.slice(0, y + 1), T = await qp({
                         chatId: p.root.chatId,
                         narrativeGeneration: p.root.narrativeGeneration,
                         baselineId: p.baseline.id,
                         floors: w,
                         stateDeltas: h,
-                        now: b$(g)
+                        now: x$(g)
                     }), E = Ld(T, l), D = Rd({
                         entities: p.entities,
                         identityProjection: l
@@ -81825,7 +81865,7 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
                                 situational: []
                             };
                             if (!D.includes(e))
-                                throw S$(__xT("mOljdNInvTvMBD8cAxNqGst6zB3mu3JIDkI1M7K5Kt5Nx5flXv62lfousT9a5kVUvDqo_1-Iykl"), __xT("uHFYDMEcIrlrLDjQwF93V3Y5BPh4btl6m8mQ_UpYPgiSYCT4"));
+                                throw C$(__xT("mOljdNInvTvMBD8cAxNqGst6zB3mu3JIDkI1M7K5Kt5Nx5flXv62lfousT9a5kVUvDqo_1-Iykl"), __xT("uHFYDMEcIrlrLDjQwF93V3Y5BPh4btl6m8mQ_UpYPgiSYCT4"));
                             let s = Op({
                                 currentSubject: a,
                                 original: r,
@@ -81845,7 +81885,7 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
                                 edits: s,
                                 allowedTowardEntityIds: D,
                                 deltaId: O,
-                                now: b$(g)
+                                now: x$(g)
                             });
                             u.status !== __xT("vK-cPVasjWQGYDrlIIpoqom2") && (k = u.delta), A.push({ id: t });
                         }
@@ -81949,7 +81989,7 @@ function I$({ store: e, hostAdapter: t, generateAnalysisTask: n, isEnabled: r = 
         }
     });
 }
-var L$ = Object.freeze([
+var R$ = Object.freeze([
     __xT("3Naf2esKQr5n9XuxMw8IcD_1ZLSSC0H4"),
     __xT("3Naf2esKQr5n9cIxYL8hcDp1itSSC0H4"),
     __xT("Zga02KVKG85Z9XvxYL8DcZ-1ZtSyCHH4"),
@@ -81958,19 +81998,19 @@ var L$ = Object.freeze([
     __xT("uUZI0sklBVMRRLx-E_Yp4zcP8cCCqQNhpsbcPcVD"),
     __xT("YYJEd4l3iR-2EOVqyp85x2hoemL3zAgN4JIjer"),
     __xT("6nSLtgvOtKaKrSYqmFeEV1dMHT6KuZtWz-tOB8Lk2-RdKkOcVsnUxBgU")
-]), R$ = new Set([
+]), z$ = new Set([
     __xT("YYJEd4l3iR-2EOVqyp85xAQom1L3zAAN4JIjer"),
     __xT("uUZI0sklBVMRRLx-E_Yp4zcP8cCCqQNhpsbcPcVD"),
     __xT("YYJEd4l3iR-2EOVqyp85x2hoemL3zAgN4JIjer"),
     __xT("6nSLtgvOtKaKrSYqmFeEV1dMHT6KuZtWz-tOB8Lk2-RdKkOcVsnUxBgU")
-]), z$ = __xT("Ckz-Hkc-1ppWSLeTq0BG_dmOdiGfEkXTIWcDKAONpcigvYLGmQ7EwXy5FzlCY8"), B$ = __xT("g8p4Bc4YS6SWhRgFLESztjSkW9u2OBqhy_F2tJUjead"), V$ = `${__xT("PWDJFYpyz_AUZjooXMGLYDOq2BPHFYYTTaQaJ3CN8HaexRnmq5aCmI8bgaC2dYg7F1ueL01yQntjbkPhu_vtAOPUh6AgK6ywBJ3vknQZBV9bDMPn6vDwOkBeuN5u3j80n4Eazjmal0_cAPTmvUHpZoaXJYmLjIUI7Hcp6WhMIN8yZI2yTMVlV8uYLE94kd1mzdvOZKZI_wSWAXrGW9F2vMP8BmhXEwf9p9jUA3q9PvkFzb3ZzlapzhYG_CnTCDYO9PwEljhgdMmLV-mU2tiSvsCnvtv-sRnq6vqRuje8yu1vjfgVDKQ7lU4CL1e8gYsjUEkQZtIIiX9F2_f9CfRGpu-sdAVFOyFdjv6CN3GLOHnk-WfHojHO6N8qrltSKlKk53P3I6mGLiCaLvfeHlYO5_5UIRS3RONJBlPdufqKXJkNp0OqICHtUXADUvq7Mhd-jDB9Aob39iLJdpb8B1E_qVwEIE1xZSL4aoZXiKwGVIHKRfsTWe8OZm6IuSeVK1b2k5CUFpFL8ZYPfpW8IuoRqnVCB50WYiLqzrMwKsJ93iAmWcFf9RC6DBABtAUmPc17lHVU0y2xTbE6YnR8gCQtiVxaDaVhA87zAH45vNW5fexw4_wn2-wrVTIuAuOP4bHC1PlD69mqWeVDv3N9CvgzJ4tA3TxYeX3q1yFTMM-gmjEMLDfJV4zCOFLYDnimmewi77YRIuV5XrP7CSbAcikQNFeIhKdOBsmL9lKRpxtXnG6yI0kExQN3zSlvvUoQ2oCmauH4Ku9Os5UlrLD1ttC2KPbzk8jLgwG_7BhkuPBCCENCCwddwRwDGrHtmdohDXvMwOPFWvNe0TrKxcCFh7G3O4sC9kByztMaYL5QsCg_f9tfmLnNFyNIah0sb9if96032xgwqR0gfSJYYqqduQhHI1gwVPZv23S6pey6ebZ7PSbXzWAA0ZuozwvmzzBW2Rhs8niEIXc8kJM_kmhTjLRr1bNBZRAg6urhwCHho1ni5KNF-qjhvmQOvxl2LJnDSWGQJG8IuJMNhdc5l4OxCI4PW7XKDAkBalkAp9ySHBQdvciEUbI4ZpqSQTaHHOvzqrpeftLHuAxHF5ppTKH1dQvDlHoIVuBPXIgyVJALc3ipsA5_HzXKA76ChICU4Iurd5J9OImGrsNfiyfBPi6EK60qmYG2Tn2aSPKDMry1ZAK_KvwX0ZC1XiMDGvRFyzixX_sed6a4lXkNdZVrbMofg3vm7cGKtyDCGkjU32z9fArniHvfcyqHMKpEMfGSyJgHGrmIKQPv1pkg9tmPTh-Ruzhm-lJcENAPUGMTcqtT5DldL7_81YJgRSMrJS_CTJ29o_ysSnR9xe9dYoVnUcRwC2dr8nRIfbdBcxrat58X0idREt9_TRGz4u11nC2OKirr__dli_w4u-dm0dDogLWPG3kI5NzaEmOy3C_wB6ynBQtD44-r2yiR6F4iLer7IZbQGwOUkcOYm-dEIApREwSEHJul7NcNecJO6sj_k1tYZ5b_o7qQTWPsskWVwbyt1yvILIkhI0dZ2Uj9jG9UNruR7fQgOuD81WuOaLW1cOKnm7SyYVB71W4vHMIHVwB-lwuhmzUKorVQjB8XBFq6vgZ6USthbRCTY4Y458waX99CubMCDC1MC37hAJ57-TmFHxg86GjJo8oTcjeOYlNgQQeD7N1dwj9veOlGz7GjozAA6E5asZf6uDKiQvu9S-o_bUrOSiQFWbswRIFCOhUo_U8GbCurxHIOvh0c8MEjyfnXO9M4Uyf6k0")}${sV}${__xT("49T5KplDUnag9kJI-GQMN9UOGZ4qra8uZKkn58066PXH3mkUUHluaFvekisI678e3xmgFMMR7F8Ek9k6VDU-2TtEdd6d4zFRxcHB5-ignoeNwsz8qbYPWL3MnLx83dfjBstyHQ77bsQZSqQOgz_NolQYq3-Zh9ze6W3PUu4JeODZpioy7J0XaevQmPRdUIo2YudxAtiNc7ymW90M9OOKYctZQDqQOqf7Gv2V0eD9BLBMCjQIOx1KBP1YYY2pke6-zS2dH5AbTczqdZnr8e8F-s3-l4rG5rKPzhVRGiFzsVaOI2g3POtjwp4TYNDlzVGRVYXSPykl3OtwTo4TXKCGkaPWn3Hij6WaSYmdxQjbavdpPUgkKplK8h3uwi2135yYCJCHnDGds5pcWMF37AEyfa_DunY7y-JPaBBImKWMtpuldYCUggg2UTThzOncs6aG4SRaoupHEheqHtFWYQR4QsokOG2IUfgXDhzE4s5n2F569uFGXD3-rL9le1HjEDH_ESugaeHjcsirYInunerjhpQrLpHtZVLVXJ3x1QtFLXw0QIdunO__vxuKewUJftB8MGKCb9nAfhoWxa3B1wX_xXqWhI6gA5ap0px5VqsrJiUsPPjtvul_L5KaneEy-mH53ICi6FFuty4pCqtCpJjXfJ5gpmkl5Niv4a_PT43JpoYFO9OfPFbRm2FumweAp-zkET9QmcR79LpA7ilSHwwK3mn_cNQe0tMnhd0jHcveHXNlbB4pcf4EcBCaMzP7YU8JZnVAVxgGxOIxfVjb-qsaggdq4D9CwyXaXFzK1y3UnmIQ0pN6omq40yda1eKdM7ohpQe8SDl2tkm6L1X3rjJvj0TEF_VUsPZFD_xaAv7KckppLqdv39yjiXd26FMquxFyWc-6nsuIEYRX4NE5UKdumw_N3_sW1OJU-sM-EQ1cpqGN6YJP0rtCHFAddoidoBJq1ruuLlfH_Se70AHAUGX1OX3CD27fGpTdHQBpVf57lll0KnICIzqepWNN71QB11XDLOpbr8PRa3DtDjgfqy0MgTYe0FyYHTPjwuB-Sv4HHghELuetLchKvDPzHf77YATwE7u5v4qe7c9C4Itd2EusToSbFo4T_se7GZVPqKplGw2EbyAB3_mPj8DiPWg5R3-MtBQ5Soa4wSeiS8EONvq7PL-mJGUNsvfFRQsLDTIkicLU6bPYcFO27Yd5Culdn1_IB-WideF45fOQxF8p7APCtlrv0Y2BmFIUMMdI9dCygVFC-0TqtqR68aN4yZ1cCm_xkOGoW6kKmtjmVuMKE_o9bi_TynardCb8Rxd3T3o8-ATKqnqfrWePSIeBsvd-oKtmNJctdlAhDyFhWMJedtDJdP-g4z7fgfxsIz_qEgBXMJRWInvwPrdnytClW2sbj7S1d0DpUt72c7p5WfxNeXdE8JaXblR4RA3TCTkALuOwv86esMpXjG4YONM-u6N_YbiYJZnhSQwLf9Q_ck2A7S_wMlnsapUpXtXjk_5lTSKWcu8Jzfk4eqbtloQ2U6-Iaa598vayklTn6U8BnFl0af_dB0")}`, H$ = `${__xT("8fGshhhah-lWbHnIs89kDe-LfDLFCMiu67wJVme11sZuBLsMIhKXZTXdEWi-jtMBlGV9Pihz1aN9gaL36FubYq2ll0LPBYl6ab9JZa7jh95b3yqy9tRZiRNzr3BL24WKSSf9uzu41kdBY2CEshnZN9LNLmz0a8sek6AqE8Oy9XHWY7fgMeBv1Wnm-bHbP59F7iQ6yPaoVUYqg5mr4pR3Eu_vdCTzCVugk1Cpkfenp6gBCZ1_-dLNi3j_AHPCVANX_6JVe0Hgsv-kI7BXcIAL0yFPd69GyHYO8IfkBhbukMGFIwGhlL7t9BBeBjG22SP1yP_Avuwfl9CXR72MaldLkli66fRJ9VeEw-gXSdsJzrZQdaS43KxAGYbk0DvO9Wr3Q9o0tkgUS0D9DCMYB2oTlPtMYeGmhpUIqp3YMRcx2b8vIzS2Vq1eOgFErnnPF1d6jvSTAcd84imr10_41ZCe7tHhaQaXW5o7cxSUY7TsAzeGf0f2_AD3_aOkO5hwcTfhgJpIIjG059Y-QJcw31dJwe-LJgmLq7nVZkfhD_C9_jyY9VMK9jI0LAOFyHUp_ZMQfkdCYGFzfOeEFQOFk_Avq31yjDLwswyx98KOdheIIXyqk5zF_YPKNoRJ-jySdt7EsrC-BfofQrU29D-SXwKhhXvZvAAVCYEV8IHix3I1WyXKUSxkcST8mAC9oLyjK_2EGsMVEImPsK5QT8EYg5OeDtXub-uI0obr_aDRKKbDEBBonVKdneK9giDwigGbj4EmO9x2v8ORwTqS-x8SlgnLPT8kxKOqLuiKbwx93NcLlNgxKxqBmfB2t4llqJ4SjSgxyn2PmmE5OJev9j6Jf3gGDX6kih5alpG9RjH8YkGgclj0vvM-Td9Be76uU8BQeRbb5JdhEOi1wn3Ty4uZCZ431EE0Xytw0tpOzyCH2ErTDxAzN4x73_y8SeH-E0QRjlDnOKxdDcpyIHdGB6rIuzrnYPqf_FoOrofd5tFFh5svAQx0XM26RhMHhUk2voE6u17DaIxdIIz1POvAVL3XRKV4vC4VW-ecsCGktROrBHl2Hk2fav9e1lu7ZG1tH0R0k3-z0aTohP4YZnxtaMb7dnaIRS4fJNIICUdUH_kgr3Woyaiv6UoDYF8kR_tZ7i91KRpOPkuM49e5LpT7l_ZOnWnezr144kYUJkmjTaeUptH9RaQ2Q4jtSoP4oJGqt5bIFxaLu7Y8V-opDvwTyOyS8wtzTWzktNnb0SNEAkq6MMPfwuUoKGdY3lXHpmbGFyEOxQsjsRAIFRVFSxIgdpiKChSv-70W84NiKMmrueq5vgE10tQUj91hbP_R0DF7yCJ6XrMu_LmyIcTPSWJs9e-D72q1A8To8rVPMoNgaoTrwB9uarZYbKUmKrjhBUsDXdw1QKDY1Grg86umYy_AE006iu0w4-m9cd4apJR_eFz5j1NsyN4FZNGfwKX_P5NwZ00MuR1eAoEorTcmutBAsN8MCYdk2HTiMXd1MXRWyFYMRkG16xpev0cXgyIY7gvbzRPWeiXXbVnjKh8O_GWQvJaB28yw0Ki5C9LYbmKz6UAhZ9NuMsZfIk1vwA6mj8Aj7FPcLN0tHkawlJWOnw7icfYvrnxdklAvD5JRaK1hvlOvJ60XwOyslzhFtsG1YrdptRig5i4QZpOuG3t-MsPtp0eH_ZF8fs7oaka2gbWuG0zHAxq3id1BspQAuAsrLab6Mp8eDeveIrTnIjFLHhaDRIfobnGTDGmZUf22pnvABsxtbEz9mPQI__rhfMaDc41XURlMAq-vkG3uxD_i6VpOCegADyHWIhm6wN_QcACOAoQv5bigIBa2iNwVGEW7ZPUwhH5Xa7ILBVMw-lnQYMvWOqOY1E8CCSVs5dsv4r7FnSQoIiudAmmFViKlfH5I1_o5nmVUzivszTajt0uAKgdYRzKM36tUv6_kDsCkD3UB-DVIdvx-K27IGnXAZgvqi2BlPsjT4S0uid0CtzmHs0l7sK2IOgAGrSV3NrqPuMs991TgtYKY0NGICYdSNkplrClmEtdcqam9G_AcENrcCZtravI3bVRpDtFl8wsCEhVV7cDE4E1sST0sc1qn-RawZHSjWM6azJZDUKl9_43sMyJy4KC6sD0gh5c8vxU4gGpHymSM5_bzjAb3gPkfr4s_VStOZ8fnBjX0XTyNxS7zEN0CBdEMYdRo6D4hsdkup25eyF9MbMw5m6WatnGCiMyaT4atuGE5wQwqmBnrlXPShDYQpUWUYZYJmXOI3hMKBzPHPWP5eSxFl4X2qCvQ92uiOBP1o-T1TDucDmqZdBDLq5jR_kHCokn5YOSowzxQu75ua9Y87-ynnfvLXTaXp6-QwYWJolcosO_zkqqJiA5qOSsqRAI3h-uf6k0qqJIvLM8HhIP5HOwWEg0ylYUdNttn2uHQSatQIoboDflr9F8NbWGFmNW04IMuLGNRDYCO__CWQNJmcQniAhrfDy0pc0N4pzAGpK4NV5WM2FLTBvlEMtfux9OD3YK3Wmlk5YRIbGhl4He4X7CsryAjJvVVyNDjuguNW00VUpTLt9FwKr_oRYIuZqnVhbPTkrjtV28L-ontqo6e9owpHgq4aWRqdhrocZkR8KnTmCsMSgudb24-eW9jjrk8BIAFX2kWAWwpjnDFiOca0oGGmx8-m6k7rC9UqNxn3W3Sso4kByCHobh6Ojs6T0ky7bLmtPLgaH0zoLuPr3HNaNidrgYLAk_aeAQzZs2BATJqBHUkCV94oJFLkmEjdsLdVwpJGiw0NqTsuOIbwb5fhgeGIa2aYPuAasx1KjyJ2m0J1bpEwzbbAcTsVANycA7ESTJww9Y1NiXbyQgIPcm5K5JlVJmm4V9HYLcNRJb9-TlgZtE8O4PWtIMdfWHA1BAo3DEDfICEahfj_TWQjN4Ub2OpD04t_3l5Vk_S0ttm24B6YIzmnxaOrxQVKV2Z2zyfN0Z0y0o4X0OKkaJlywzJGZnump-SI91QwVaq_YLFS78--BY21Hll1FBGAONeYsceV9t-7Cb6k0XkCmkEt4EHPUhmsxz4d-6y6wr8FcEYrPwlED1HukoCPB9x3kWvypvbWIvAXUOz2_TaZG1mbePeiDW9YzfGQvYRvqOCWVhHpEPQJlZ7JiEfRVoM3xZhWHe_6bTnv1h001qOshZ1sWR-4MoEPwlNYyUJ-96J1-5IZ9JGlhXPCtGvvmuAd_E93VBBR4rV6YTSbBCczEoN_6MHB7NyoXH5gAdOOQvGFlG1K8BDmQPdlrEusk7wgZG0bGstCtpjLkQ4n6e9pwP9KBgrfJrvEJXDki7_tYKbFeZpRdiaQGKXg06-7yjYck61uI1Gt9Gg5QXr98RtAtTDABNuI2Mavu39rNgQksr8mAHaXOQVzzoBld-OyX0UsGXP1no3arH6sAiecvEFuIE_9EGRFGOP9PU23RucKykBqd9d4maIjo3q8C4lgTWu90r-F0h3JcrnJoSpecQ-4gU5NmlSwNdx2ZneEt_9x3Xq-iV5JigK_2krNYRTE5WTdPnzIfPF2jOyB7HKuqDYp7_9MfDUhW5ltDJAUQl0oi-EGN1bmIH3UEtkBcCii8")}${sV}${__xT("5HfTIwfGmJavrdnTHBRGBBZlwHEwjynm7egrF0wRk-wae_ZcUyKlPmB5BE3ortUL5OGSnzvnCmTNNQ0wzHVPcECs6q_pkaIHbGD_YLMi49Z6ChFNs9BNlCV1xDX9tSDyCFZMuEL6XQZ4Yh7jwR-CTjRduINPUl4bSenIBXzLy9j75CRf_w55nME9yp82JjSJtD8JWghyoWKx0AChCPbGLE6yMiBm7ZlcOOkfvWBAKnTxOf8XRAZDSCPS2Rbcbxm0Bl3sbIGPI5hMNpujddIcUyTixb2KG7GfJ4YE85f1lrAMHSy1Z9oxYWxmMyd31MM2Tys22tP-6Ycmmw2Ipv0lpzKyGB2XZhACxPeo9HjSAyg_xS5bThUWzhMZ0QQDukx8Rt8j9b759DTsTRcL2dD1s7735t-IR25DDIOjztLdfhKd6gohxo3VWeu70RFu2UvIXrdA5L6j9cJ88oQSCK-Sg2U6yqLKZDsdhCtKE09bU1XHT2rKazHSYvQUosjesoC2wcBmhbCC8nYBbK6c9rWjQ3LhSurb1L3btol576lNfJE8ITIiwKIVlvWO0cY4jhmGVtxY8InFAscI6qPWoe68fOtlT0xYeRikv8v1HUDwhrGoDFDaQ89Y9D2TP23AZe2Fr8DEphZOZABmUzGOcVUuxuCqSZkpFhp8JyEFV3IO2aVzRbtDtx7zdavgew4pW2nJxT6rDlzTgbJ8H7DNk1KtSH3Ovvl6nPUR42Cz4mZA6dw_2vAxH8OitCcg8WG3Xqirxl2-kTnYUkNg8Fg_Uo1PxSGbKOSC39wSEVXiRvrqYr02hzfGP3XMJPMjw_YCtuscLLCpacGjjXWc_2nk7mSD3EF7JnFEdGcP_yo7SnRKCrx_UokqyRmac6mNxz16TLY21_Tp_9BeF4yJh0ihZwm6QdVTSci5EmJk5b1X_DEyyc90D0Qa6Nxzq8N3hdL4AyxrxIgzYS9x5_DNkX8Ko5JIYnfLk3_iCvPGN_65uJR0bYDHJ4FWVme3IVcXDWYQkLFvl4T6wF9ScM4-hY92ALRTT5L9Jv_NUhF2eHitvfvAU6GW4MyiNKoYnTRSZjdJzc9_F0RpTKHLNL8XXrFIaR6ZAv6DxZ2qUn5Kbknnxg8dlVk3dVGY8K3N61g4Bw6rDf6jXrJosdvBUT-ATuskWyQJBXJwFtWY8IA9CB_YtGy71xe-rxyHxQYMwiJ8An2cXJ7XGT_wmW_f-MOzCxmRTGFdL13nTunRY5zpVYeCM5HE9zISNN_FBscV_OsJ0GB12pt2HBX_gfYtHE8uRPJU45QmS4KBFLq3UUgTooYNtxz_YWuW1Zb144lIOC8VBENKVGuhVZR5dRgDZHQKx49l8eK1uKhlP5ZG4o8QF1Jqj1FWlyHO1R5uW_EulWKE1yNSmPZ72MIYny2vOJT7pePydpSQ37_Jr1RdxtSSic4UQ6YEnFsWLXRnPvC21qkfJ__jho6gTbWgDUrPRmEj3WXVnDbOz4YmDt_EgbBdRy7kh-KZyH-IMkJkfsTUWBdcjj2afcfVgUdUIvRVmlwRfxtffkKzwNHo3Ns3jwY133C-lUyCXr9-5Tad856W8e_xlEixn3DkeZ1JIVzQ-XtNifqTZKMm863Hd5s7FOEplw_rNKQgFh4ivLedpJya5o2Gkju20dKUzvP-9VMHQhG8sUcaGDv-YPWTJnH9CxF7K6ryWL2wdYWRX9D_Ldjp4TsnVLZbkxu8FTyOpPv936GKkvUZAi0")}`, U$ = `${__xT("cQk8Ale4DS8wZFOphIhcZP18y1mOy9vYFkFrDyk6fS5UVeecZaptA0mPZHCgYBz-cUsf56hX4u4AjJiHFJ9wG_Q44lW4Mc8xltHD_OZ_FO57FM_W6-ee9C2sCBovjT6KtrSdPE_GRqwV9lpas5AVZ8E3zgWBXThAxk_Y-b3HAeaGeestCF8s8KUd8ezoIDsEydQ15UUwcjhO8qJ68rPE-3S9HcoXFyoMgcbCAN2XsKnAGsfRYApu0m7nvfwtdLp-5E9jUD6-VFLJHZ9N451CNV42oh_K_SvfxK-_kpMliSDSkNgmk3wqT6ernY8owTzdKrobznGpoOPDp8")}${NV}${cV}`, W$ = `${__xT("24Gts5TlZ1lvaXNec7qt4lqobxejjLxltkBqw7DUBcg-0w09WJxtqrW-V3BiKCA9zFC5kRrvYjOHAlfMSY4f9aFbk7yJssH6E9b37_CD28cgifktT6ugMGqoOjgTaC2weQvNx65ZWYKlwpNBmn_1tqX1_aM603V4yP-XzOYVHRrs0MBbqA9Al9hD6GQ-D6q-izv3P5HEuOBqgQfahxteAfStfINSEoPSndMgOxmK08hR5OPRgaBs86L7dq3lfOB1_uyM5S3xqU329PS8GY6pHr5aqkL_c99Of6LMrauz88aCMP3EHVjLfmqmmT2ApsYNZQxksKTJTdYCW70a9X7IuC-dXl7PWdkS-q-lZlUerhA7Fo97cAVWStWuLuGRHqYqd5aCRyPqyoFSU6bXKpokaOzJ6Lux8xUv9IOp2tyXyZnRKBn4pGLEE0bAymic3yjNow3czL7eB447om9i7xvmDc6QhKqjf1nqSoTO_6a1SBGVf4yEEtIu2onQXdxmNWwRYnFpVExIrtP_28YEK0SKCmMAQnSKp7zqFodAgVqF8icyI1Dm9KGWlSNwxgy81rZpFo58_w-w6ICt_oGXvrTLMsIr_Ayvdr8wxdn-vczmvAFG-m74PBw6g2dg6ZTRhm0u5KH2BOhBOyGzyPm7jfEvzAW5Rvbho1Cq7Twq3uBiI4cgC6AShb45X3SRK20Pnmc31BStOAC51F08q0hoLqjbCDkDd0sUyPLn1lf26ylxZ-vnij9zbuWPEWjnVklC4-U_6b6k9tStXmFI53PyeZPc2XxgD3IniVNQ2IvJK-5YrQQw2eLH_Pup3vkXT1dtcEJaaywy96039YcvY2139kZVReD0qhKVa3e7EV4oaiXWceWnrIZoDe8jmI29E0HrJEfcrXa8UXyVxjOVmat29L1nVd7polCqJA4yMOlrO-kRium6IlxwJK3QI4VdS1CXrVV6yTvpFxqAyaOekSkTY7D4nuLTFKzjMGb9dhxw3p3XiuU8PJg7PI0nfpQUcb3cwt72Vg2she0vWgKiSZ_0XXyClWLvMK9r4Y23hpl8wQFD-QSPeHFDOuNvylBmLOzp0YNSvPX_pAd4aI1LLu2-wkEbGSlAmOVgGDCCZOcpPUvRIO25bMfzjTGUDe7Y4A9cHIL16lUOGsstXCH_3JLrWQcdjYGbhjDt_H-dry8")}${oV}${__xT("g0-Y85i_Q2Ay_cgd1LWpT69js7_DYJbsc-Hc8w93bZoZf1dI0Klj5ePfNmxQT2HOt-p7jkcyjKJs9HyFoITmYe4lBSoSxNd-fNRm5O6urnRoWgJlb2-2Wz1Hnn5lx_3Mg-VmH5HKiEZfcpxlAFdOrl0mrU1hFcOHvgYYYTvXUBtPqbgv8POmncTF7wiLWysNVBGsvyHSLj6OYvuNPk6BwzaGu3acrImlxYLyTRJetbtRwjrxjA-prbjgtiMBgkevTWQa2XqJOhyUn6hGcPw7uUq1dxNd-52br1e0Prvrvc6D-PD8H2b1muha3i-CsuNJnzMMGXj80kW7VWzYGrzCiIkui2M_D0n4f9mFeJiOBvvP_7OgoiotHfATaq1BusDu4nu6EtSs7kIAECCN3kUmWm3f5_S5Co5OaameU920WhDq7SDUPl2XnVTt_zR44Ld4xsIVxvkaZSmTmRuB3fRRTlpIP06ndoQef8Y67a17rUpXyJ4Jc_5CXipssIxn447jGk_Nru1WhZOkHtlQQQElVvax4V2NUMbq_pmcTvf9LorkSP0V5PFx5VxKV1UcRjv-WfrQyVM2sK_RsI8Zy5bpB1rv9EFSlLd7oKY0OvupC5g3BtGXtacTJmhdTxpCTYyfdXX9offSV76yQWu09Z9CQvcJtv_kVFj2fMAW3fuBer1hPlIE574MaJX4T5wTnIYut6S7nFeY_bnQbczMxMirGNiAM1kKLRVT7_A9WenrYSB44egluY9rFl3yJ_F1l5kksvcJCbPrk0RwmpT2swbIxZ6GaTRjCPs4rp4vzd1qchS9-hgVJ5_CztNFdpuFne0hvfroCxFL8CSECCt3xJdk9b73eg2v64jFgqxV_iQydhZWd8NaJz5aKwaxCzckRToL5CuZVU2eB0UMsVyW8_ASMFin2wjZI0QG-juGgGx27y3G-LCybQxMuVhkqszRWwWblpJ7uIv0E1YZB-pWOAa7zkMJjbAZ_tO2ZDB1UpInFjSA9L3duJ-Co0uMzQxvjMwoCvyhhI7zxQzJ9aa1vF81YEuGMw62xSUUVHWF1KFCKlKdwsex8yivLt5F13nvKpEmAOaPIYHIZO-TIubJDRWWMV6PELyAKvZqLWXvBMYjTEGW2t0cHyXuIM3Ug2UxhWVkuacA9ZE2zKlFcrmfe0999KrC3A3X_MYyooxkX45aJMNNzUPODxN5B450zPXM-CwZLdR1hmFtMF5F71NzOLfXXAx2x63IdF0Ams9DP6KEbXSGVz1ZRipqtotEM9tNwq0_7mvXlEhr_ap8K6iI7dFdAEeqwfmBOvd59mTTHudqAQtOpftH")}`, G$ = [
+]), B$ = __xT("Ckz-Hkc-1ppWSLeTq0BG_dmOdiGfEkXTIWcDKAONpcigvYLGmQ7EwXy5FzlCY8"), V$ = __xT("g8p4Bc4YS6SWhRgFLESztjSkW9u2OBqhy_F2tJUjead"), H$ = `${__xT("PWDJFYpyz_AUZjooXMGLYDOq2BPHFYYTTaQaJ3CN8HaexRnmq5aCmI8bgaC2dYg7F1ueL01yQntjbkPhu_vtAOPUh6AgK6ywBJ3vknQZBV9bDMPn6vDwOkBeuN5u3j80n4Eazjmal0_cAPTmvUHpZoaXJYmLjIUI7Hcp6WhMIN8yZI2yTMVlV8uYLE94kd1mzdvOZKZI_wSWAXrGW9F2vMP8BmhXEwf9p9jUA3q9PvkFzb3ZzlapzhYG_CnTCDYO9PwEljhgdMmLV-mU2tiSvsCnvtv-sRnq6vqRuje8yu1vjfgVDKQ7lU4CL1e8gYsjUEkQZtIIiX9F2_f9CfRGpu-sdAVFOyFdjv6CN3GLOHnk-WfHojHO6N8qrltSKlKk53P3I6mGLiCaLvfeHlYO5_5UIRS3RONJBlPdufqKXJkNp0OqICHtUXADUvq7Mhd-jDB9Aob39iLJdpb8B1E_qVwEIE1xZSL4aoZXiKwGVIHKRfsTWe8OZm6IuSeVK1b2k5CUFpFL8ZYPfpW8IuoRqnVCB50WYiLqzrMwKsJ93iAmWcFf9RC6DBABtAUmPc17lHVU0y2xTbE6YnR8gCQtiVxaDaVhA87zAH45vNW5fexw4_wn2-wrVTIuAuOP4bHC1PlD69mqWeVDv3N9CvgzJ4tA3TxYeX3q1yFTMM-gmjEMLDfJV4zCOFLYDnimmewi77YRIuV5XrP7CSbAcikQNFeIhKdOBsmL9lKRpxtXnG6yI0kExQN3zSlvvUoQ2oCmauH4Ku9Os5UlrLD1ttC2KPbzk8jLgwG_7BhkuPBCCENCCwddwRwDGrHtmdohDXvMwOPFWvNe0TrKxcCFh7G3O4sC9kByztMaYL5QsCg_f9tfmLnNFyNIah0sb9if96032xgwqR0gfSJYYqqduQhHI1gwVPZv23S6pey6ebZ7PSbXzWAA0ZuozwvmzzBW2Rhs8niEIXc8kJM_kmhTjLRr1bNBZRAg6urhwCHho1ni5KNF-qjhvmQOvxl2LJnDSWGQJG8IuJMNhdc5l4OxCI4PW7XKDAkBalkAp9ySHBQdvciEUbI4ZpqSQTaHHOvzqrpeftLHuAxHF5ppTKH1dQvDlHoIVuBPXIgyVJALc3ipsA5_HzXKA76ChICU4Iurd5J9OImGrsNfiyfBPi6EK60qmYG2Tn2aSPKDMry1ZAK_KvwX0ZC1XiMDGvRFyzixX_sed6a4lXkNdZVrbMofg3vm7cGKtyDCGkjU32z9fArniHvfcyqHMKpEMfGSyJgHGrmIKQPv1pkg9tmPTh-Ruzhm-lJcENAPUGMTcqtT5DldL7_81YJgRSMrJS_CTJ29o_ysSnR9xe9dYoVnUcRwC2dr8nRIfbdBcxrat58X0idREt9_TRGz4u11nC2OKirr__dli_w4u-dm0dDogLWPG3kI5NzaEmOy3C_wB6ynBQtD44-r2yiR6F4iLer7IZbQGwOUkcOYm-dEIApREwSEHJul7NcNecJO6sj_k1tYZ5b_o7qQTWPsskWVwbyt1yvILIkhI0dZ2Uj9jG9UNruR7fQgOuD81WuOaLW1cOKnm7SyYVB71W4vHMIHVwB-lwuhmzUKorVQjB8XBFq6vgZ6USthbRCTY4Y458waX99CubMCDC1MC37hAJ57-TmFHxg86GjJo8oTcjeOYlNgQQeD7N1dwj9veOlGz7GjozAA6E5asZf6uDKiQvu9S-o_bUrOSiQFWbswRIFCOhUo_U8GbCurxHIOvh0c8MEjyfnXO9M4Uyf6k0")}${sV}${__xT("49T5KplDUnag9kJI-GQMN9UOGZ4qra8uZKkn58066PXH3mkUUHluaFvekisI678e3xmgFMMR7F8Ek9k6VDU-2TtEdd6d4zFRxcHB5-ignoeNwsz8qbYPWL3MnLx83dfjBstyHQ77bsQZSqQOgz_NolQYq3-Zh9ze6W3PUu4JeODZpioy7J0XaevQmPRdUIo2YudxAtiNc7ymW90M9OOKYctZQDqQOqf7Gv2V0eD9BLBMCjQIOx1KBP1YYY2pke6-zS2dH5AbTczqdZnr8e8F-s3-l4rG5rKPzhVRGiFzsVaOI2g3POtjwp4TYNDlzVGRVYXSPykl3OtwTo4TXKCGkaPWn3Hij6WaSYmdxQjbavdpPUgkKplK8h3uwi2135yYCJCHnDGds5pcWMF37AEyfa_DunY7y-JPaBBImKWMtpuldYCUggg2UTThzOncs6aG4SRaoupHEheqHtFWYQR4QsokOG2IUfgXDhzE4s5n2F569uFGXD3-rL9le1HjEDH_ESugaeHjcsirYInunerjhpQrLpHtZVLVXJ3x1QtFLXw0QIdunO__vxuKewUJftB8MGKCb9nAfhoWxa3B1wX_xXqWhI6gA5ap0px5VqsrJiUsPPjtvul_L5KaneEy-mH53ICi6FFuty4pCqtCpJjXfJ5gpmkl5Niv4a_PT43JpoYFO9OfPFbRm2FumweAp-zkET9QmcR79LpA7ilSHwwK3mn_cNQe0tMnhd0jHcveHXNlbB4pcf4EcBCaMzP7YU8JZnVAVxgGxOIxfVjb-qsaggdq4D9CwyXaXFzK1y3UnmIQ0pN6omq40yda1eKdM7ohpQe8SDl2tkm6L1X3rjJvj0TEF_VUsPZFD_xaAv7KckppLqdv39yjiXd26FMquxFyWc-6nsuIEYRX4NE5UKdumw_N3_sW1OJU-sM-EQ1cpqGN6YJP0rtCHFAddoidoBJq1ruuLlfH_Se70AHAUGX1OX3CD27fGpTdHQBpVf57lll0KnICIzqepWNN71QB11XDLOpbr8PRa3DtDjgfqy0MgTYe0FyYHTPjwuB-Sv4HHghELuetLchKvDPzHf77YATwE7u5v4qe7c9C4Itd2EusToSbFo4T_se7GZVPqKplGw2EbyAB3_mPj8DiPWg5R3-MtBQ5Soa4wSeiS8EONvq7PL-mJGUNsvfFRQsLDTIkicLU6bPYcFO27Yd5Culdn1_IB-WideF45fOQxF8p7APCtlrv0Y2BmFIUMMdI9dCygVFC-0TqtqR68aN4yZ1cCm_xkOGoW6kKmtjmVuMKE_o9bi_TynardCb8Rxd3T3o8-ATKqnqfrWePSIeBsvd-oKtmNJctdlAhDyFhWMJedtDJdP-g4z7fgfxsIz_qEgBXMJRWInvwPrdnytClW2sbj7S1d0DpUt72c7p5WfxNeXdE8JaXblR4RA3TCTkALuOwv86esMpXjG4YONM-u6N_YbiYJZnhSQwLf9Q_ck2A7S_wMlnsapUpXtXjk_5lTSKWcu8Jzfk4eqbtloQ2U6-Iaa598vayklTn6U8BnFl0af_dB0")}`, U$ = `${__xT("8fGshhhah-lWbHnIs89kDe-LfDLFCMiu67wJVme11sZuBLsMIhKXZTXdEWi-jtMBlGV9Pihz1aN9gaL36FubYq2ll0LPBYl6ab9JZa7jh95b3yqy9tRZiRNzr3BL24WKSSf9uzu41kdBY2CEshnZN9LNLmz0a8sek6AqE8Oy9XHWY7fgMeBv1Wnm-bHbP59F7iQ6yPaoVUYqg5mr4pR3Eu_vdCTzCVugk1Cpkfenp6gBCZ1_-dLNi3j_AHPCVANX_6JVe0Hgsv-kI7BXcIAL0yFPd69GyHYO8IfkBhbukMGFIwGhlL7t9BBeBjG22SP1yP_Avuwfl9CXR72MaldLkli66fRJ9VeEw-gXSdsJzrZQdaS43KxAGYbk0DvO9Wr3Q9o0tkgUS0D9DCMYB2oTlPtMYeGmhpUIqp3YMRcx2b8vIzS2Vq1eOgFErnnPF1d6jvSTAcd84imr10_41ZCe7tHhaQaXW5o7cxSUY7TsAzeGf0f2_AD3_aOkO5hwcTfhgJpIIjG059Y-QJcw31dJwe-LJgmLq7nVZkfhD_C9_jyY9VMK9jI0LAOFyHUp_ZMQfkdCYGFzfOeEFQOFk_Avq31yjDLwswyx98KOdheIIXyqk5zF_YPKNoRJ-jySdt7EsrC-BfofQrU29D-SXwKhhXvZvAAVCYEV8IHix3I1WyXKUSxkcST8mAC9oLyjK_2EGsMVEImPsK5QT8EYg5OeDtXub-uI0obr_aDRKKbDEBBonVKdneK9giDwigGbj4EmO9x2v8ORwTqS-x8SlgnLPT8kxKOqLuiKbwx93NcLlNgxKxqBmfB2t4llqJ4SjSgxyn2PmmE5OJev9j6Jf3gGDX6kih5alpG9RjH8YkGgclj0vvM-Td9Be76uU8BQeRbb5JdhEOi1wn3Ty4uZCZ431EE0Xytw0tpOzyCH2ErTDxAzN4x73_y8SeH-E0QRjlDnOKxdDcpyIHdGB6rIuzrnYPqf_FoOrofd5tFFh5svAQx0XM26RhMHhUk2voE6u17DaIxdIIz1POvAVL3XRKV4vC4VW-ecsCGktROrBHl2Hk2fav9e1lu7ZG1tH0R0k3-z0aTohP4YZnxtaMb7dnaIRS4fJNIICUdUH_kgr3Woyaiv6UoDYF8kR_tZ7i91KRpOPkuM49e5LpT7l_ZOnWnezr144kYUJkmjTaeUptH9RaQ2Q4jtSoP4oJGqt5bIFxaLu7Y8V-opDvwTyOyS8wtzTWzktNnb0SNEAkq6MMPfwuUoKGdY3lXHpmbGFyEOxQsjsRAIFRVFSxIgdpiKChSv-70W84NiKMmrueq5vgE10tQUj91hbP_R0DF7yCJ6XrMu_LmyIcTPSWJs9e-D72q1A8To8rVPMoNgaoTrwB9uarZYbKUmKrjhBUsDXdw1QKDY1Grg86umYy_AE006iu0w4-m9cd4apJR_eFz5j1NsyN4FZNGfwKX_P5NwZ00MuR1eAoEorTcmutBAsN8MCYdk2HTiMXd1MXRWyFYMRkG16xpev0cXgyIY7gvbzRPWeiXXbVnjKh8O_GWQvJaB28yw0Ki5C9LYbmKz6UAhZ9NuMsZfIk1vwA6mj8Aj7FPcLN0tHkawlJWOnw7icfYvrnxdklAvD5JRaK1hvlOvJ60XwOyslzhFtsG1YrdptRig5i4QZpOuG3t-MsPtp0eH_ZF8fs7oaka2gbWuG0zHAxq3id1BspQAuAsrLab6Mp8eDeveIrTnIjFLHhaDRIfobnGTDGmZUf22pnvABsxtbEz9mPQI__rhfMaDc41XURlMAq-vkG3uxD_i6VpOCegADyHWIhm6wN_QcACOAoQv5bigIBa2iNwVGEW7ZPUwhH5Xa7ILBVMw-lnQYMvWOqOY1E8CCSVs5dsv4r7FnSQoIiudAmmFViKlfH5I1_o5nmVUzivszTajt0uAKgdYRzKM36tUv6_kDsCkD3UB-DVIdvx-K27IGnXAZgvqi2BlPsjT4S0uid0CtzmHs0l7sK2IOgAGrSV3NrqPuMs991TgtYKY0NGICYdSNkplrClmEtdcqam9G_AcENrcCZtravI3bVRpDtFl8wsCEhVV7cDE4E1sST0sc1qn-RawZHSjWM6azJZDUKl9_43sMyJy4KC6sD0gh5c8vxU4gGpHymSM5_bzjAb3gPkfr4s_VStOZ8fnBjX0XTyNxS7zEN0CBdEMYdRo6D4hsdkup25eyF9MbMw5m6WatnGCiMyaT4atuGE5wQwqmBnrlXPShDYQpUWUYZYJmXOI3hMKBzPHPWP5eSxFl4X2qCvQ92uiOBP1o-T1TDucDmqZdBDLq5jR_kHCokn5YOSowzxQu75ua9Y87-ynnfvLXTaXp6-QwYWJolcosO_zkqqJiA5qOSsqRAI3h-uf6k0qqJIvLM8HhIP5HOwWEg0ylYUdNttn2uHQSatQIoboDflr9F8NbWGFmNW04IMuLGNRDYCO__CWQNJmcQniAhrfDy0pc0N4pzAGpK4NV5WM2FLTBvlEMtfux9OD3YK3Wmlk5YRIbGhl4He4X7CsryAjJvVVyNDjuguNW00VUpTLt9FwKr_oRYIuZqnVhbPTkrjtV28L-ontqo6e9owpHgq4aWRqdhrocZkR8KnTmCsMSgudb24-eW9jjrk8BIAFX2kWAWwpjnDFiOca0oGGmx8-m6k7rC9UqNxn3W3Sso4kByCHobh6Ojs6T0ky7bLmtPLgaH0zoLuPr3HNaNidrgYLAk_aeAQzZs2BATJqBHUkCV94oJFLkmEjdsLdVwpJGiw0NqTsuOIbwb5fhgeGIa2aYPuAasx1KjyJ2m0J1bpEwzbbAcTsVANycA7ESTJww9Y1NiXbyQgIPcm5K5JlVJmm4V9HYLcNRJb9-TlgZtE8O4PWtIMdfWHA1BAo3DEDfICEahfj_TWQjN4Ub2OpD04t_3l5Vk_S0ttm24B6YIzmnxaOrxQVKV2Z2zyfN0Z0y0o4X0OKkaJlywzJGZnump-SI91QwVaq_YLFS78--BY21Hll1FBGAONeYsceV9t-7Cb6k0XkCmkEt4EHPUhmsxz4d-6y6wr8FcEYrPwlED1HukoCPB9x3kWvypvbWIvAXUOz2_TaZG1mbePeiDW9YzfGQvYRvqOCWVhHpEPQJlZ7JiEfRVoM3xZhWHe_6bTnv1h001qOshZ1sWR-4MoEPwlNYyUJ-96J1-5IZ9JGlhXPCtGvvmuAd_E93VBBR4rV6YTSbBCczEoN_6MHB7NyoXH5gAdOOQvGFlG1K8BDmQPdlrEusk7wgZG0bGstCtpjLkQ4n6e9pwP9KBgrfJrvEJXDki7_tYKbFeZpRdiaQGKXg06-7yjYck61uI1Gt9Gg5QXr98RtAtTDABNuI2Mavu39rNgQksr8mAHaXOQVzzoBld-OyX0UsGXP1no3arH6sAiecvEFuIE_9EGRFGOP9PU23RucKykBqd9d4maIjo3q8C4lgTWu90r-F0h3JcrnJoSpecQ-4gU5NmlSwNdx2ZneEt_9x3Xq-iV5JigK_2krNYRTE5WTdPnzIfPF2jOyB7HKuqDYp7_9MfDUhW5ltDJAUQl0oi-EGN1bmIH3UEtkBcCii8")}${sV}${__xT("5HfTIwfGmJavrdnTHBRGBBZlwHEwjynm7egrF0wRk-wae_ZcUyKlPmB5BE3ortUL5OGSnzvnCmTNNQ0wzHVPcECs6q_pkaIHbGD_YLMi49Z6ChFNs9BNlCV1xDX9tSDyCFZMuEL6XQZ4Yh7jwR-CTjRduINPUl4bSenIBXzLy9j75CRf_w55nME9yp82JjSJtD8JWghyoWKx0AChCPbGLE6yMiBm7ZlcOOkfvWBAKnTxOf8XRAZDSCPS2Rbcbxm0Bl3sbIGPI5hMNpujddIcUyTixb2KG7GfJ4YE85f1lrAMHSy1Z9oxYWxmMyd31MM2Tys22tP-6Ycmmw2Ipv0lpzKyGB2XZhACxPeo9HjSAyg_xS5bThUWzhMZ0QQDukx8Rt8j9b759DTsTRcL2dD1s7735t-IR25DDIOjztLdfhKd6gohxo3VWeu70RFu2UvIXrdA5L6j9cJ88oQSCK-Sg2U6yqLKZDsdhCtKE09bU1XHT2rKazHSYvQUosjesoC2wcBmhbCC8nYBbK6c9rWjQ3LhSurb1L3btol576lNfJE8ITIiwKIVlvWO0cY4jhmGVtxY8InFAscI6qPWoe68fOtlT0xYeRikv8v1HUDwhrGoDFDaQ89Y9D2TP23AZe2Fr8DEphZOZABmUzGOcVUuxuCqSZkpFhp8JyEFV3IO2aVzRbtDtx7zdavgew4pW2nJxT6rDlzTgbJ8H7DNk1KtSH3Ovvl6nPUR42Cz4mZA6dw_2vAxH8OitCcg8WG3Xqirxl2-kTnYUkNg8Fg_Uo1PxSGbKOSC39wSEVXiRvrqYr02hzfGP3XMJPMjw_YCtuscLLCpacGjjXWc_2nk7mSD3EF7JnFEdGcP_yo7SnRKCrx_UokqyRmac6mNxz16TLY21_Tp_9BeF4yJh0ihZwm6QdVTSci5EmJk5b1X_DEyyc90D0Qa6Nxzq8N3hdL4AyxrxIgzYS9x5_DNkX8Ko5JIYnfLk3_iCvPGN_65uJR0bYDHJ4FWVme3IVcXDWYQkLFvl4T6wF9ScM4-hY92ALRTT5L9Jv_NUhF2eHitvfvAU6GW4MyiNKoYnTRSZjdJzc9_F0RpTKHLNL8XXrFIaR6ZAv6DxZ2qUn5Kbknnxg8dlVk3dVGY8K3N61g4Bw6rDf6jXrJosdvBUT-ATuskWyQJBXJwFtWY8IA9CB_YtGy71xe-rxyHxQYMwiJ8An2cXJ7XGT_wmW_f-MOzCxmRTGFdL13nTunRY5zpVYeCM5HE9zISNN_FBscV_OsJ0GB12pt2HBX_gfYtHE8uRPJU45QmS4KBFLq3UUgTooYNtxz_YWuW1Zb144lIOC8VBENKVGuhVZR5dRgDZHQKx49l8eK1uKhlP5ZG4o8QF1Jqj1FWlyHO1R5uW_EulWKE1yNSmPZ72MIYny2vOJT7pePydpSQ37_Jr1RdxtSSic4UQ6YEnFsWLXRnPvC21qkfJ__jho6gTbWgDUrPRmEj3WXVnDbOz4YmDt_EgbBdRy7kh-KZyH-IMkJkfsTUWBdcjj2afcfVgUdUIvRVmlwRfxtffkKzwNHo3Ns3jwY133C-lUyCXr9-5Tad856W8e_xlEixn3DkeZ1JIVzQ-XtNifqTZKMm863Hd5s7FOEplw_rNKQgFh4ivLedpJya5o2Gkju20dKUzvP-9VMHQhG8sUcaGDv-YPWTJnH9CxF7K6ryWL2wdYWRX9D_Ldjp4TsnVLZbkxu8FTyOpPv936GKkvUZAi0")}`, W$ = `${__xT("cQk8Ale4DS8wZFOphIhcZP18y1mOy9vYFkFrDyk6fS5UVeecZaptA0mPZHCgYBz-cUsf56hX4u4AjJiHFJ9wG_Q44lW4Mc8xltHD_OZ_FO57FM_W6-ee9C2sCBovjT6KtrSdPE_GRqwV9lpas5AVZ8E3zgWBXThAxk_Y-b3HAeaGeestCF8s8KUd8ezoIDsEydQ15UUwcjhO8qJ68rPE-3S9HcoXFyoMgcbCAN2XsKnAGsfRYApu0m7nvfwtdLp-5E9jUD6-VFLJHZ9N451CNV42oh_K_SvfxK-_kpMliSDSkNgmk3wqT6ernY8owTzdKrobznGpoOPDp8")}${NV}${cV}`, G$ = `${__xT("24Gts5TlZ1lvaXNec7qt4lqobxejjLxltkBqw7DUBcg-0w09WJxtqrW-V3BiKCA9zFC5kRrvYjOHAlfMSY4f9aFbk7yJssH6E9b37_CD28cgifktT6ugMGqoOjgTaC2weQvNx65ZWYKlwpNBmn_1tqX1_aM603V4yP-XzOYVHRrs0MBbqA9Al9hD6GQ-D6q-izv3P5HEuOBqgQfahxteAfStfINSEoPSndMgOxmK08hR5OPRgaBs86L7dq3lfOB1_uyM5S3xqU329PS8GY6pHr5aqkL_c99Of6LMrauz88aCMP3EHVjLfmqmmT2ApsYNZQxksKTJTdYCW70a9X7IuC-dXl7PWdkS-q-lZlUerhA7Fo97cAVWStWuLuGRHqYqd5aCRyPqyoFSU6bXKpokaOzJ6Lux8xUv9IOp2tyXyZnRKBn4pGLEE0bAymic3yjNow3czL7eB447om9i7xvmDc6QhKqjf1nqSoTO_6a1SBGVf4yEEtIu2onQXdxmNWwRYnFpVExIrtP_28YEK0SKCmMAQnSKp7zqFodAgVqF8icyI1Dm9KGWlSNwxgy81rZpFo58_w-w6ICt_oGXvrTLMsIr_Ayvdr8wxdn-vczmvAFG-m74PBw6g2dg6ZTRhm0u5KH2BOhBOyGzyPm7jfEvzAW5Rvbho1Cq7Twq3uBiI4cgC6AShb45X3SRK20Pnmc31BStOAC51F08q0hoLqjbCDkDd0sUyPLn1lf26ylxZ-vnij9zbuWPEWjnVklC4-U_6b6k9tStXmFI53PyeZPc2XxgD3IniVNQ2IvJK-5YrQQw2eLH_Pup3vkXT1dtcEJaaywy96039YcvY2139kZVReD0qhKVa3e7EV4oaiXWceWnrIZoDe8jmI29E0HrJEfcrXa8UXyVxjOVmat29L1nVd7polCqJA4yMOlrO-kRium6IlxwJK3QI4VdS1CXrVV6yTvpFxqAyaOekSkTY7D4nuLTFKzjMGb9dhxw3p3XiuU8PJg7PI0nfpQUcb3cwt72Vg2she0vWgKiSZ_0XXyClWLvMK9r4Y23hpl8wQFD-QSPeHFDOuNvylBmLOzp0YNSvPX_pAd4aI1LLu2-wkEbGSlAmOVgGDCCZOcpPUvRIO25bMfzjTGUDe7Y4A9cHIL16lUOGsstXCH_3JLrWQcdjYGbhjDt_H-dry8")}${oV}${__xT("g0-Y85i_Q2Ay_cgd1LWpT69js7_DYJbsc-Hc8w93bZoZf1dI0Klj5ePfNmxQT2HOt-p7jkcyjKJs9HyFoITmYe4lBSoSxNd-fNRm5O6urnRoWgJlb2-2Wz1Hnn5lx_3Mg-VmH5HKiEZfcpxlAFdOrl0mrU1hFcOHvgYYYTvXUBtPqbgv8POmncTF7wiLWysNVBGsvyHSLj6OYvuNPk6BwzaGu3acrImlxYLyTRJetbtRwjrxjA-prbjgtiMBgkevTWQa2XqJOhyUn6hGcPw7uUq1dxNd-52br1e0Prvrvc6D-PD8H2b1muha3i-CsuNJnzMMGXj80kW7VWzYGrzCiIkui2M_D0n4f9mFeJiOBvvP_7OgoiotHfATaq1BusDu4nu6EtSs7kIAECCN3kUmWm3f5_S5Co5OaameU920WhDq7SDUPl2XnVTt_zR44Ld4xsIVxvkaZSmTmRuB3fRRTlpIP06ndoQef8Y67a17rUpXyJ4Jc_5CXipssIxn447jGk_Nru1WhZOkHtlQQQElVvax4V2NUMbq_pmcTvf9LorkSP0V5PFx5VxKV1UcRjv-WfrQyVM2sK_RsI8Zy5bpB1rv9EFSlLd7oKY0OvupC5g3BtGXtacTJmhdTxpCTYyfdXX9offSV76yQWu09Z9CQvcJtv_kVFj2fMAW3fuBer1hPlIE574MaJX4T5wTnIYut6S7nFeY_bnQbczMxMirGNiAM1kKLRVT7_A9WenrYSB44egluY9rFl3yJ_F1l5kksvcJCbPrk0RwmpT2swbIxZ6GaTRjCPs4rp4vzd1qchS9-hgVJ5_CztNFdpuFne0hvfroCxFL8CSECCt3xJdk9b73eg2v64jFgqxV_iQydhZWd8NaJz5aKwaxCzckRToL5CuZVU2eB0UMsVyW8_ASMFin2wjZI0QG-juGgGx27y3G-LCybQxMuVhkqszRWwWblpJ7uIv0E1YZB-pWOAa7zkMJjbAZ_tO2ZDB1UpInFjSA9L3duJ-Co0uMzQxvjMwoCvyhhI7zxQzJ9aa1vF81YEuGMw62xSUUVHWF1KFCKlKdwsex8yivLt5F13nvKpEmAOaPIYHIZO-TIubJDRWWMV6PELyAKvZqLWXvBMYjTEGW2t0cHyXuIM3Ug2UxhWVkuacA9ZE2zKlFcrmfe0999KrC3A3X_MYyooxkX45aJMNNzUPODxN5B450zPXM-CwZLdR1hmFtMF5F71NzOLfXXAx2x63IdF0Ams9DP6KEbXSGVz1ZRipqtotEM9tNwq0_7mvXlEhr_ap8K6iI7dFdAEeqwfmBOvd59mTTHudqAQtOpftH")}`, K$ = [
     [__xT("RDlA-oAsTUKVsk-1aXQmNr"), __xT("Nb-SPVvsf9QBYiVl5IpoqJy2")],
     [__xT("yZ0mjT50STKEWfDG")],
     [__xT("UQ-JgLWIJw8C08")],
     [__xT("H6ZA0-kl0VM3RHY-EnYQ4MtP_cCaqqAh4GbDPxFD"), __xT("SrpPBcQYkmSkhRNFlESTtjSkVdupOu_hz_FPtJNjLvd")],
     [__xT("9b-oPRXsKFQnYDjldNpRqJv2"), __xT("9wYfPBl3sMcAUzznJDd6m5DVTk8")]
-], K$ = (e) => Qs(e, G$, [__xT("7xBJGv-_lEExwD98BgD")]), q$ = (e) => Km(`${V$}${__xT("JbG0Zr")}${U$}${JSON.stringify(e)}`);
-function J$(e) {
+], q$ = (e) => Qs(e, K$, [__xT("7xBJGv-_lEExwD98BgD")]), J$ = (e) => Km(`${H$}${__xT("JbG0Zr")}${W$}${JSON.stringify(e)}`);
+function Y$(e) {
     if (!e || typeof e != __xT("oJ03jTJ0c3KaWfdG") || Array.isArray(e))
         return null;
     let t = [
@@ -81992,7 +82032,7 @@ function J$(e) {
         events: r
     };
 }
-var Y$ = (e, t, n) => {
+var X$ = (e, t, n) => {
     let r = new Set();
     if (!e || !t || !n || JSON.stringify([e.identityProjection, e.scopedEntities]) === JSON.stringify([t.identityProjection, t.scopedEntities]))
         return r;
@@ -82020,7 +82060,7 @@ var Y$ = (e, t, n) => {
             }
     }
     return r;
-}, X$ = (e, t, n) => {
+}, Z$ = (e, t, n) => {
     let r = [
         __xT("YJsCorJoIv-jJBbkiRYljdrl0lsxPFYs80Tzxd2NzlqQSYBgPrV"),
         __xT("_LY0PB83rMc7UYZnbldtmd9VV_8"),
@@ -82078,11 +82118,11 @@ var Y$ = (e, t, n) => {
         };
     }
     return o;
-}, Z$ = 4, Q$ = 2, $$ = new Set([
+}, Q$ = 4, $$ = 2, e1 = new Set([
     __xT("d6Dx0snldlM7RLD-kkYA4YnP3qCuqGvh6xbyPcrD"),
     __xT("ERPiotSomv-WJjnkNhYwjIGlfVs_Pgrs90TCxI2NyVqoS1Lgr8V"),
     __xT("0h1DV8g53uKlgAZdn6YTAt4U2GypxcUdu80WIs7HVfHj9Ow7PoUtII5jnlsB4Msp")
-]), e1 = () => ({
+]), t1 = () => ({
     floor: [],
     entity: [],
     event: [],
@@ -82093,12 +82133,12 @@ var Y$ = (e, t, n) => {
     state: [],
     anchor: [],
     reverseRef: []
-}), t1 = (e) => {
+}), n1 = (e) => {
     let t = e()?.toISOString?.() ?? String(e());
     if (!Number.isFinite(Date.parse(t)))
         throw TypeError(__xT("_FQlKRXOrLEGp7Y9tog3-GnNR3B0M-6GPF6sgeLNc5HbEB_D-EBUl8oSz1G"));
     return t;
-}, n1 = () => Number(globalThis.performance?.now?.() ?? Date.now()), r1 = (e) => Math.max(0, Math.round((n1() - e) * 1e3) / 1e3), i1 = async (e) => `${__xT("7GBoGv-_wEFgwCr8_ID")}${await a(JSON.stringify(e))}`, a1 = (e) => structuredClone(e), o1 = (e) => ({
+}, r1 = () => Number(globalThis.performance?.now?.() ?? Date.now()), i1 = (e) => Math.max(0, Math.round((r1() - e) * 1e3) / 1e3), a1 = async (e) => `${__xT("7GBoGv-_wEFgwCr8_ID")}${await a(JSON.stringify(e))}`, o1 = (e) => structuredClone(e), s1 = (e) => ({
     chronology: e?.chronology?.length ?? 0,
     locations: e?.locations?.length ?? 0,
     participants: e?.participants?.length ?? 0,
@@ -82113,7 +82153,7 @@ var Y$ = (e, t, n) => {
     ambiguities: e?.ambiguities?.length ?? 0,
     cseSignals: e?.cseSignals?.length ?? 0
 });
-function s1(e, t, n, r, i, a, o, s) {
+function c1(e, t, n, r, i, a, o, s) {
     let c = o === Infinity;
     if (!n.size && !c)
         return Object.freeze({
@@ -82152,10 +82192,10 @@ function s1(e, t, n, r, i, a, o, s) {
         entities: d,
         resolve: (e) => jd(e, h),
         deletedIds: g
-    }), b = v.map((e) => Id(y.projectRecord(e), h)), x = s ?? e$(e, {
+    }), b = v.map((e) => Id(y.projectRecord(e), h)), x = s ?? t$(e, {
         identityProjection: a,
         throughAssistantSeq: o
-    }), S = $Q(x), C = new Map(x.places.map((e) => [e.entityId, e])), w = (e) => {
+    }), S = e$(x), C = new Map(x.places.map((e) => [e.entityId, e])), w = (e) => {
         let t = S.get(e);
         return t?.size === 1 ? t.values().next().value : null;
     }, T = new Map(d.filter((e) => p.has(e.id)).map((e) => [e.id, e])), E = new Map(), D = (e, t) => {
@@ -82245,7 +82285,7 @@ function s1(e, t, n, r, i, a, o, s) {
         placeTreeById: C
     });
 }
-function c1(e, t, n, r = null, i = t, a = null, o = () => !1) {
+function l1(e, t, n, r = null, i = t, a = null, o = () => !1) {
     let s = um(e), c = e.floors[i - 1], l = c ? n.get(c.id) : null, u = l?.sourceFloorSnapshots?.find((e) => e.floorId === c?.id), d = u ? u.locationReference : l?.sourceLocationReference, f = null;
     for (let i = t - 1; i >= 0; --i) {
         if (Tt(e.floors[i], a, e.checkpoint, { frozen: o(e.floors[i].id, e) }) || (f = n.get(e.floors[i].id), f?.recordStatus !== __xT("bZ0ijpf0x3KkWjjG")))
@@ -82285,14 +82325,14 @@ function c1(e, t, n, r = null, i = t, a = null, o = () => !1) {
         placeTreeById: r.placeTreeById
     }) : null;
 }
-function l1(e, t, n, r, i, a, o) {
+function u1(e, t, n, r, i, a, o) {
     let s = new Set(), c = e.floors.slice(0, t), l = new Map(c.map((e) => [e.id, e]));
     return [...c.slice(-8), ...o.map((e) => l.get(e)).filter(Boolean)].sort((e, t) => e.assistantSeq - t.assistantSeq).flatMap((t) => {
         let o = n.get(t.id);
         return o?.recordStatus !== __xT("bZ0ijpf0x3KkWjjG") || s.has(o.id) || Tt(t, r, e.checkpoint, { frozen: i(t.id) }) || (s.add(o.id), Yi(o).some((t) => !l.has(t) || Tt(l.get(t), r, e.checkpoint, { frozen: i(t) }))) ? [] : [a?.(o) ?? na(o)];
     });
 }
-function u1(e = [], t = null) {
+function d1(e = [], t = null) {
     let n = Rd({
         entities: e,
         identityProjection: t,
@@ -82319,13 +82359,13 @@ function u1(e = [], t = null) {
         groups: a
     });
 }
-function d1(e = [], t = null) {
-    return u1(e, t).people;
+function f1(e = [], t = null) {
+    return d1(e, t).people;
 }
-var f1 = (e) => Ec(e), p1 = (e) => {
+var p1 = (e) => Ec(e), m1 = (e) => {
     let t = Cc(e ?? __xT("bC7KECpJqYWzBsRirt7lSmN_")).slice(0, 500);
     return s(t, { fallback: __xT("aZXvUOJeFyrFiPhdvQi3sCefbpjk10") });
-}, m1 = (e) => Object.freeze({
+}, h1 = (e) => Object.freeze({
     status: __xT("rxB1GvK_lEErwZV8uID"),
     completed: 0,
     total: e,
@@ -82339,7 +82379,7 @@ var f1 = (e) => Ec(e), p1 = (e) => {
     summaryPendingFloorIds: Object.freeze([]),
     summaryRealtimeProtected: !1,
     summaryHasPartialWork: !1
-}), h1 = () => Object.freeze({
+}), g1 = () => Object.freeze({
     status: __xT("Vllp-JmsVUKXsFw16XQnNr"),
     completed: 0,
     total: 0,
@@ -82353,30 +82393,30 @@ var f1 = (e) => Ec(e), p1 = (e) => {
     summaryPendingFloorIds: Object.freeze([]),
     summaryRealtimeProtected: !0,
     summaryHasPartialWork: !1
-}), g1 = (e) => String(e ?? "").trim().normalize(__xT("RTZ3kZUiU1o")).toLocaleLowerCase(__xT("QwY0PIs34LcaUYCnYo57mIdV428"));
-function _1(e) {
+}), _1 = (e) => String(e ?? "").trim().normalize(__xT("RTZ3kZUiU1o")).toLocaleLowerCase(__xT("QwY0PIs34LcaUYCnYo57mIdV428"));
+function v1(e) {
     return Object.entries(e).reduce((e, t) => !e || String(t[1].lastFailedAt).localeCompare(String(e[1].lastFailedAt)) >= 0 ? t : e, null);
 }
-function v1(e, t, n = __xT("VkxJtgaOVpaLrS9q09eoV1rMLT6QuZKWMqthBC-k2qRhKk4c6snUxBgU")) {
+function y1(e, t, n = __xT("VkxJtgaOVpaLrS9q09eoV1rMLT6QuZKWMqthBC-k2qRhKk4c6snUxBgU")) {
     let r = lI(e, t);
     return {
         ...r,
         code: e?.code ?? r.code ?? n
     };
 }
-function y1(e) {
+function b1(e) {
     return e?.lastError ? Object.freeze({
         code: __xT("qnYSHFk-XipeS06TvrBz_nIO0iG2EFITL9cWKWRN-BixvM2GuQ75wx351zlsY8"),
         ...e.lastErrorDiagnostic,
-        message: p1(e.lastError)
+        message: m1(e.lastError)
     }) : null;
 }
 function $(e, t = e) {
     let n = Error(t);
     return n.code = e, n;
 }
-var b1 = (e) => Number.isSafeInteger(e?.hostLocator?.messageIndex) ? `${__xT("x8YAZr")}${e.hostLocator.messageIndex}${__xT("ciQyBY")}` : Number.isSafeInteger(e?.messageIndex) ? `${__xT("x8YAZr")}${e.messageIndex}${__xT("ciQyBY")}` : Number.isSafeInteger(e?.assistantSeq) ? `${__xT("cZ0Sj6Q0Iu29cF9G")}${e.assistantSeq}` : __xT("rZskJDrG");
-function x1(e) {
+var x1 = (e) => Number.isSafeInteger(e?.hostLocator?.messageIndex) ? `${__xT("x8YAZr")}${e.hostLocator.messageIndex}${__xT("ciQyBY")}` : Number.isSafeInteger(e?.messageIndex) ? `${__xT("x8YAZr")}${e.messageIndex}${__xT("ciQyBY")}` : Number.isSafeInteger(e?.assistantSeq) ? `${__xT("cZ0Sj6Q0Iu29cF9G")}${e.assistantSeq}` : __xT("rZskJDrG");
+function S1(e) {
     let t = new Map();
     for (let n of e?.floorMemories ?? [])
         if (n?.recordStatus === __xT("bZ0ijpf0x3KkWjjG"))
@@ -82384,28 +82424,28 @@ function x1(e) {
                 t.set(e, n);
     return t;
 }
-function S1(e) {
+function C1(e) {
     return um(e);
 }
-function C1(e) {
+function w1(e) {
     if (e && typeof e == __xT("oJ03jTJ0c3KaWfdG")) {
         for (let t of Object.values(e))
-            C1(t);
+            w1(t);
         Object.freeze(e);
     }
     return e;
 }
-function w1(e, t) {
+function T1(e, t) {
     return e?.messageIndex === t?.messageIndex && e?.swipeId === t?.swipeId && e?.selectedSwipeIndex === t?.selectedSwipeIndex;
 }
-function T1(e, t) {
-    return typeof e?.snapshot == __xT("RDlM-oasRUK6sEp1svQZNr") ? E1(e.snapshot(), t) : null;
+function E1(e, t) {
+    return typeof e?.snapshot == __xT("RDlM-oasRUK6sEp1svQZNr") ? D1(e.snapshot(), t) : null;
 }
-function E1(e, t, n = null) {
+function D1(e, t, n = null) {
     let r = t?.hostLocator?.messageIndex;
     n && (n.index = r);
     let i = e.chat?.[r], a = zn(i);
-    if (a && w1(t?.hostLocator, {
+    if (a && T1(t?.hostLocator, {
         messageIndex: r,
         swipeId: a.swipeId,
         selectedSwipeIndex: a.selectedSwipeIndex
@@ -82422,7 +82462,7 @@ function E1(e, t, n = null) {
     let s = zn(o[0].candidate);
     return !s || t.hostLocator.swipeId !== s.swipeId || t.hostLocator.selectedSwipeIndex !== s.selectedSwipeIndex ? null : s;
 }
-function D1(e, t) {
+function O1(e, t) {
     let n = new Map(), r = new Map();
     for (let [i, a] of (e.chat ?? []).entries()) {
         let e = zn(a);
@@ -82441,14 +82481,14 @@ function D1(e, t) {
         byMessageIndex: r
     };
 }
-function O1(e, t) {
+function k1(e, t) {
     let n = e.byFloorId.has(t.id) ? e.byFloorId.get(t.id) : e.byMessageIndex.get(t.hostLocator?.messageIndex);
     return !n || n.anchorStatus !== __xT("PTZckiei_Uo") && (n.anchorStatus !== __xT("Df-TgLdIyw8K08") || n.floorId !== t.id) || n.swipeId !== t.hostLocator?.swipeId || n.selectedSwipeIndex !== t.hostLocator?.selectedSwipeIndex ? null : n;
 }
-function k1(e, t, n) {
+function A1(e, t, n) {
     return ll(e.snapshot(), t, n);
 }
-function A1(e, t, n = null) {
+function j1(e, t, n = null) {
     let r = e?.rawContent?.includes(__xT("xkF")) ? wo(e.rawContent, t, n) : null;
     if (!r || r.status !== __xT("_K-pPVTsjFQCYDGlnNpSqoe2") && !r.text) {
         let t = VH(e?.rawContent, { calendar: n });
@@ -82541,8 +82581,8 @@ function A1(e, t, n = null) {
         displayText: o.length > 1 ? o.map((e) => `${c(e.start)}${__xT("w1yapHCJ")}${c(e.end)}`).join(__xT("Jll")) : [...new Set([c(s.start), c(s.end)].filter(Boolean))].join(__xT("w1yapHCJ"))
     });
 }
-var j1 = 8, M1 = 96e3, N1 = __xT("UdGeKTAOVtE-pTd9pog6-qqN43BkMsuG496BghkNb5HZEfiDt5BklwGSaUG"), P1 = () => 1, F1 = (e) => `${N1}${e}`;
-function I1(e = Sx) {
+var M1 = 8, N1 = 96e3, P1 = __xT("UdGeKTAOVtE-pTd9pog6-qqN43BkMsuG496BghkNb5HZEfiDt5BklwGSaUG"), F1 = () => 1, I1 = (e) => `${P1}${e}`;
+function L1(e = Sx) {
     let t = null, n = 0;
     return (r, i, a, o = null) => {
         let s = io(o), c = Od(i);
@@ -82559,7 +82599,7 @@ function I1(e = Sx) {
         };
     };
 }
-function L1(e = I1()) {
+function R1(e = L1()) {
     let t = null;
     return (n, r) => {
         let i = e(r).events;
@@ -82585,7 +82625,7 @@ function L1(e = I1()) {
         return t.matches.get(n) ?? null;
     };
 }
-function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity: n = null, ttTiming: r = null, store: c, hostAdapter: l, generateAnalysisTask: u, generateUtilityTask: f, isEnabled: p = !0, automationSettings: m = () => ({
+function z1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity: n = null, ttTiming: r = null, store: c, hostAdapter: l, generateAnalysisTask: u, generateUtilityTask: f, isEnabled: p = !0, automationSettings: m = () => ({
     enabled: !1,
     batchSize: 1
 }), notifyUser: g = null, isMainGenerationActive: _ = () => !1, readMainGenerationState: v = null, onQianshiEventDeleted: y = () => { }, historyTimeRuntime: b = null, onHistoryReplaced: x = () => { }, extractorPromptGuidance: S = () => "", csePromptGuidance: C = () => "", processingPrompt: w = () => "", storyClockReferenceTags: T = () => "", storyCalendarProvider: E = () => null, filterWorldInfoSources: D = (e) => e, sanitizerOptions: O = () => ({}), persistAnchors: k = null, stopOnAnchorFailure: A = !1, identityProjectionProvider: j = null, placeWorkspaceStore: M = null, placeWorldInfoProvider: N = null, onPlaceChanged: P = () => { }, qianshiExternalReferenceProvider: F = () => [], captureBusinessIdentity: I = null, recoverObservedChatIdentity: L = () => !1, storeForIdentity: R = null, qianshiCandidatePreparer: z = lx, qianshiCandidateIndexFactory: B = px, qianshiGraphProjector: V = jb, failureStorage: H = void 0, now: U = () => new Date(), newUuid: W = o, logger: ee = console } = {}) {
@@ -82742,7 +82782,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         __xT("OMYKPBD3TLcjUY5noDdFmIrVtn8"),
         __xT("EYprBcZYxUSWhReFu5Sptf7k-Fu7OB_hM_FytJvjLud"),
         __xT("crJOd203qR-hE_0qcp8NxWJonmLXzWANtZIger")
-    ].map((t) => String(e?.[t] ?? ""))), Qe = m1(0), $e = new WeakMap(), et = null, tt = null, nt = null, rt = null, it = null, at = Ed(), ot = null, st = new WeakMap(), ct = new Map(), lt = null, ut = null, dt = new Map(), ft = new Map(), pt = null, mt = null, _t = null, vt = Object.freeze({
+    ].map((t) => String(e?.[t] ?? ""))), Qe = h1(0), $e = new WeakMap(), et = null, tt = null, nt = null, rt = null, it = null, at = Ed(), ot = null, st = new WeakMap(), ct = new Map(), lt = null, ut = null, dt = new Map(), ft = new Map(), pt = null, mt = null, _t = null, vt = Object.freeze({
         status: __xT("s3Zokiui_Uo"),
         jobId: null,
         processedFloors: 0,
@@ -82751,7 +82791,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         outcomes: [],
         message: "",
         request: null
-    }), yt = I1(), bt = L1((e) => yt(e, at, null, E(e?.root?.chatId))), Ct = z === lx ? B() : null, Et = new Set(), Dt = () => ho(typeof T == __xT("RDlM-oasRUK6sEp1svQZNr") ? T() : T), Ot = Promise.resolve(), kt = 0, At = (e, t = __xT("LmJB-ZhJ")) => {
+    }), yt = L1(), bt = R1((e) => yt(e, at, null, E(e?.root?.chatId))), Ct = z === lx ? B() : null, Et = new Set(), Dt = () => ho(typeof T == __xT("RDlM-oasRUK6sEp1svQZNr") ? T() : T), Ot = Promise.resolve(), kt = 0, At = (e, t = __xT("LmJB-ZhJ")) => {
         let n = r?.commit(t, kt);
         kt += 1;
         let i = Ot.then(() => (n?.start(), e(n))).finally(() => {
@@ -82762,7 +82802,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
     function Mt(e) {
         return e ? (jt.has(e) || jt.set(e, {}), jt.get(e)) : null;
     }
-    let Nt = I$({
+    let Nt = L$({
         store: c,
         hostAdapter: l,
         generateAnalysisTask: u,
@@ -82887,7 +82927,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
     }, qt = null, Jt = null, Yt = null, Xt = 0, Zt = 0;
     function Qt() {
         let t = e.getState(), n = Fn(), r = Ut() && n && q?.root?.chatId === n ? q : null, i = Mt(r);
-        (i !== qt || at !== Jt || !Yt) && (qt = i, Yt = Kt(() => e$(r, { identityProjection: at }), () => ({
+        (i !== qt || at !== Jt || !Yt) && (qt = i, Yt = Kt(() => t$(r, { identityProjection: at }), () => ({
             places: [],
             containments: [],
             mapRootIds: [],
@@ -82944,12 +82984,12 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         return mn(e, { parentEntityId: t }, n, { requireCurrent: !0 });
     }
     function sn(e, t, n, r = []) {
-        let i = rn(n), a = at.placeWorkspace ?? Vu(n.chatId), { pairs: o, suggestions: s, transfers: c, selectedIds: l } = JQ(i.places, e, t, r);
+        let i = rn(n), a = at.placeWorkspace ?? Vu(n.chatId), { pairs: o, suggestions: s, transfers: c, selectedIds: l } = YQ(i.places, e, t, r);
         return {
             sourceId: e,
             targetId: t,
             context: n,
-            conflicts: YQ(i.places, a, o).conflicts,
+            conflicts: XQ(i.places, a, o).conflicts,
             suggestions: s,
             transfers: c,
             selectedIds: l
@@ -82957,7 +82997,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
     }
     function cn(e) {
         let t = Ou(e, { filterWorldInfoSources: D });
-        return e$(q, { identityProjection: {
+        return t$(q, { identityProjection: {
                 ...at,
                 placeWorkspace: t
             } });
@@ -82975,7 +83015,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         }
     }
     function un(e, t, n, r, i, a, o, s, c = null) {
-        let { pairs: l, transfers: u, selectedIds: d } = JQ(t.places, n, r, i), f = YQ(t.places, e, l);
+        let { pairs: l, transfers: u, selectedIds: d } = YQ(t.places, n, r, i), f = XQ(t.places, e, l);
         if (c && JSON.stringify({
             conflicts: f.conflicts,
             transfers: u,
@@ -82992,7 +83032,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 }
             }
         });
-        return XQ(e, f, {
+        return ZQ(e, f, {
             entities: s.entities,
             resolve: (e) => jd(e, p),
             resolutions: a,
@@ -83000,7 +83040,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 ...o.scope,
                 coveredItemIds: []
             },
-            project: (e) => e$(s, { identityProjection: {
+            project: (e) => t$(s, { identityProjection: {
                     ...at,
                     placeWorkspace: e
                 } })
@@ -83050,7 +83090,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     let n = typeof e?.code == __xT("MJ00jpZ0x3KtWjlG") ? e.code : null, r = n && String(e.message).startsWith(n + __xT("S_F")) ? String(e.message).slice(n.length + 1) : null;
                     m.push({
                         id: t.id,
-                        message: p1(e?.message),
+                        message: m1(e?.message),
                         code: n,
                         ...r && __xR("Bv3Y60KhboD3x1KYd3421YQZfh3vMwY6guK-IqZvQzp0BsrclAe4Uhwx_zBqQFEw3l6fnqLZ", "u").test(r) ? { detail: r } : {}
                     });
@@ -83116,7 +83156,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         return d ? bn(s, d, l.revision) : l;
     }
     function _n(e, t, n, r, { remove: i = !1, createdEntity: a = null, childIds: o = [] } = {}, s = q) {
-        let c = a1(e), l = new Set(hd(c, s ?? {
+        let c = o1(e), l = new Set(hd(c, s ?? {
             floors: [],
             floorMemories: []
         }));
@@ -83152,7 +83192,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         let a = e.placesByEntityId[t] ?? { scopes: {} };
         i && (a.createdEntity = i);
         let o = (t) => e.foundation?.entities.find((e) => e.id === t) ?? (q?.root?.chatId === r.chatId ? q.entities.find((e) => e.id === t && e.entityType === __xT("ZP-2gLxIoM8e08")) : null), s = (e) => ({
-            ...a1(e),
+            ...o1(e),
             firstSeenFloorId: null,
             lastSeenFloorId: null
         }), c = o(t);
@@ -83160,7 +83200,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             let t = o(n.parentEntityId);
             if (t) {
                 let n = e.placesByEntityId[t.id] ?? { scopes: {} };
-                n.createdEntity = s(t), Object.hasOwn(n, __xT("PTZzkiIi_Uo")) || (n.name = t.displayName, n.scopes.name = a1(r.scope)), e.placesByEntityId[t.id] = n;
+                n.createdEntity = s(t), Object.hasOwn(n, __xT("PTZzkiIi_Uo")) || (n.name = t.displayName, n.scopes.name = o1(r.scope)), e.placesByEntityId[t.id] = n;
             }
         }
         for (let [e, t] of Object.entries(n)) {
@@ -83173,7 +83213,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 __xT("TxBSGq2_nEErwDd8jgD")
             ].includes(e))
                 throw $(__xT("vkzqHE--FKpOSHeTQ8By_nNOmpGVEFUTHWckKWfN2Bi7v1-GBQ7fwx65z7lzY8"), __xT("BUYWzTY7YX5AT4f-2xMOe6N_"));
-            a[e] = t, a.scopes[e] = a1(r.scope);
+            a[e] = t, a.scopes[e] = o1(r.scope);
         }
         if (Object.hasOwn(n, __xT("y8_SBQxq4vZeWDcLHIXsE_DGOB7iX0")) && e.foundation)
             for (let n of e.foundation.facts)
@@ -83295,7 +83335,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         let a = await N({ chatId: e });
         if (Fn() !== e)
             throw $(__xT("d6Dx0snldlM7RLD-kkYA4YnP3qCuqGvh6xbyPcrD"), __xT("SPHQNcDQ8LI_xg8s"));
-        return i$({
+        return a$({
             ...a,
             sources: Tu({
                 ...a,
@@ -83476,7 +83516,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     sourceSnapshotIndex: t.sourceSnapshotIndex,
                     canonicalContent: t.quote,
                     placeKeys: [e.placeEntityId, e.parentEntityId].map((e) => E.get(M(e))).filter(Boolean)
-                }))), ie = a ? [] : await a$({
+                }))), ie = a ? [] : await o$({
                     entities: p.entities.map((e) => ({
                         ...e,
                         id: M(e.id)
@@ -83487,7 +83527,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     contextSources: ne,
                     savedSources: re,
                     floors: A,
-                    memoriesByFloor: x1(p),
+                    memoriesByFloor: S1(p),
                     parentFacts: V,
                     sourceFacts: [
                         ...X,
@@ -83503,14 +83543,14 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     ...e,
                     evidenceKey: `${__xT("NK-pPVesBWQ9YDrlnIpoqYT2")}${t + 1}`
                 })));
-                let ae = a ? null : s$({
+                let ae = a ? null : c$({
                     unassignedIds: _,
                     places: F,
                     entityKeys: E,
                     bodySources: L,
                     floors: A,
                     workspace: te
-                }), oe = new Set(ae?.rows.flatMap((e) => e[3].flatMap(([, e]) => e)) ?? []), se = [...L].sort((e, t) => Number(oe.has(t.evidenceKey)) - Number(oe.has(e.evidenceKey))), { witnesses: ce = [], ...Z } = a ? {} : o$({
+                }), oe = new Set(ae?.rows.flatMap((e) => e[3].flatMap(([, e]) => e)) ?? []), se = [...L].sort((e, t) => Number(oe.has(t.evidenceKey)) - Number(oe.has(e.evidenceKey))), { witnesses: ce = [], ...Z } = a ? {} : s$({
                     places: m,
                     entityKeys: E,
                     originalParents: B,
@@ -83554,7 +83594,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                         catch (e) {
                             l(u.chatId), ee.warn?.(__xT("9WGTKReO7MElppl9xHRSMvXcMHvXADYG08jcaJ4Uxjl-Aa17TfbuQPJ9rCG"), e?.code ?? "");
                         }
-                        l(u.chatId), de = n$(e, r, de);
+                        l(u.chatId), de = r$(e, r, de);
                     }
                 }
                 let fe = a ? [] : ue.filter((e) => e.kind === __xT("PYa9uxCANoFw_xxTXDYKlmNaZr4f0PMPiO0")).map((e, t) => ({
@@ -83563,7 +83603,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     locator: e.locator,
                     fingerprint: e.fingerprint,
                     content: e.quote
-                })), pe = x1(p), me = A, he = a ? {} : Yo(), ge = (he.matters ?? []).filter((e) => ![
+                })), pe = S1(p), me = A, he = a ? {} : Yo(), ge = (he.matters ?? []).filter((e) => ![
                     __xT("_p-XPV3sIWQCYDjlugpoqom2"),
                     __xT("_p-YPVNsu9Q9YDWldgpoqom2"),
                     __xT("pllR-oNsr1KVsFn1aXQqNr")
@@ -83573,7 +83613,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     e.object
                 ].filter(Boolean).join(__xT("z_F")));
                 ve.push(...me.filter((e) => !pe.has(e.id)).map((e) => e.content?.canonicalContent ?? ""));
-                let ye = f$({
+                let ye = p$({
                     workspace: at.placeWorkspace,
                     places: m,
                     pendingTexts: ve,
@@ -83584,7 +83624,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 let be = a ? {
                     rows: [],
                     completePlaceKeys: []
-                } : d$({
+                } : f$({
                     places: m,
                     maxCharacters: 1e4,
                     bindings: m.map((e) => ({
@@ -83650,7 +83690,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     __xT("_bIaQg6KSXCkBvn-9w9ImKYLfHIl2n2Hiv3bGIh84VcXKX4HJrjrTMiski71xVSSU_-NxOXwiQrGqQBiPn-0LwS-5WXErKQ4lwWlQ3EcN0pdqeCpXWRB2tjJQtvuoRtvkzQ50dfKSeRrr-dxyWp1HDQ_jI-F4gxUWnvwHkAvtTbU_PAOTGzoCtqAFxzwjFVWFIZCTnbYBg5avhZMaaw32JijO_acLGxeI0Ltpn7MmgwhEVMa28FqExIuta1UxVECts1bpXbpXAEqRBp0XV9WbSglFCxxmt1QMnh0EdMoZVDedstFBdPeUjXUQ3WMEVSNMT4x8nAV_TtcPRzpQPEiQhfN4OFRU1rZPKvkhTS2s-vx_wQtLDRif7nOKILJZl0LCBYhLoBmbG2wbpf9iO1JEU-zCc22pW9FiV6Pz0akW5mYwuKw9AvJRh4FBqXJfz4nA8SJEMPgURTpDtdntVsOS6iaKLWiu_Bu48Ee1KHuesgXrtRgQdwJ30vcRTh9IPZE5mhl2sG1P12bIMPyz-nqViZOHFTMEmh-dlvU8Nf5_b7C1ZPIKnNk7FNPZLTo_HUYauUdZrQGLEtx64JI5IMTGvgSGH27hOs_OBlkY2kYfQ2arNKqJPKuwf7RE2LcwviDDzRuevwOzp_HQHqXJhSj1mMtgc6OfxTafPDiDW2EqJPZdKZEMwNNO5kfkoC3e0"),
                     __xT("hcomXIPPMr1xeoe2Ww3b8x4aCo-feQZe9IxSHZvf0zewDczGKhwEPLDrgooi05WjV0P0dAmuVWs23vu0Ta3VznoHA4IrzIuiTyJ4BjZGHGG3ooTOPQnm0mB1IxkGyFVcOiR00GJaD1YRdNl5_mgtQHLHE79c2KUvel9rgrJTO6jwqWMmbnUonpdeVgCLjfjV4-Gdj0YHWmpV-7hS7yi0B_cz_BgT56O4keD8YeLUbI7h9NIQq0UC1tDZr3qAXHsIdWVAl3kzsiME8w7oWq78Ai4yGz1lvBRtKF62tpLg4zNLVx-0ioC6ldqCbstAhd5YH5edU4YT89iiP6IGPoQ3p1mBz8hfrE-a82jQ2KltdBiFYLfEXb_YytrARXW7tjyvOTKpsQVRG8SXc4jVdIKTLEqL9rynCgBdNwv5ojd0Vlv3CxJN0oHN2UKT6XqKTAmLpytiIaohGsavw75hLncEGdS0oz1XAesfX9BtbJD5IrKGU59EftbjgXZb8IKglJyD7rqzavZuEXz0TNgPdV55-u-X0xrdrvdpkzta6bV8sPgeAd97zBUYICGClzvEih3zWqAxTSQwauwN__NEuxfOvgjLUVaWTnpO9cr0GDJXyloU6GvpYOlDTdHjbUr3dApxsaO37GXB1AYmE-QU6hSMqfPLg3rk5i8lpTZodypFOYyQ9amftOdxNWD5mSpOrLiO931GeYfdTCKHFaL_Xb-XnezdB-9mruoRn3kcfiehf03KXDy0c0FnhILyhcFq9H0L2ua0VyfTzhaVkSmqsoRiA_dXBblH_dr20tuKACkr19SMUP3h6wmI8P9xl9BIYMyh0c133DJMkVyYCv9onlq8yAIC6LCwjpI0AE0BKOwteZ-LzP9cuRzRdXLOhtvr148ZiLLmyNcLeLUHvdiMNOMy7UFJWu5u52OxscQ5rKgjLncLPjJi01oXJomjr3QSDHPWMzy5IzurWKOt0zdU9OsN2qnkVSMauUsEPKrjqHP0SUas-cEsC3d6F5Tk8dPvXGmoF_XKpQDnL8pAs2nPZfX5Cgtx7LZu_Ws5dOLTuxfJPShhC-xzhXDf5zY_fjhfTzTDI0GdlItrOiSScVXKDmyzvHt_DASp8L4jvquAe9BZY8B2yNppdB6UV3A5ILHQU0AogfpPcCa-s-Qy8aJyBfVulBHYheNRTSqa2zamgAB7VQSh7q2pnrFrdbNBD60e7QV2gUhDAkwkjrnL-jlcLf6oVi_mBkuMkuSvEEWc-WYzp24H8mzMGPDxieeH03ifqeXoK6v5HID4Kay1KS_nP9ebcrIIUo7EKjAtVvF848"),
                     __xT("cZ-yIKDqDZuMnyVjOMgw3SIkFsr_Cv9SkR_IRffhBoMHrOQ14KmzZEiuISUIBMxcP954-Alt8soabhJgy0I2kK0R02tCdcd3dUKsSVTUBn-KqsPm7LW-Q_SDwIbaDrXAbgC4ooGnQwgsC9Emm0mX5FAV8l0XiIidoKCkiFndi9zKgm4l9JK430OLrmZqujUJaMQ2lo36bTrGu2wio656uZLIkdadqlumWSfuZs1lCDTjRq5_RoNyC7jezRaRDqzemw793cwlCVaFTDVg76p1PRWD0593nLrvN1SY5QYuEODcG3TX8Iaf_K0pM25GODcpmngFUvQEKxkh-YayPBTPNdezG0nDq-dBOdHkN_qrWf47JZtbMF0rTW7Ddzl3N3kZFDOf78BJqqLRkhKweNVW0_m3li9KrPKhqGYLeUNoXO_3WZDOW9ZUyD2ulwPTV67dPYQVB_k8fHWbBpVqKtBglc8PhHfjGdEH3ll4jp0vWZrTfvMTjUlWGOuzKkKmltAj8REXHYmA7iWJE7p_LaiwSUqoqME6x8QRNIBB-pdvN4Vt48-zDmWSOVTXBF6ByaYSiq5e2VlGcr_zIe7wP5PRvqRW2Yw9NcdVvTDcRaIAyiJhwz6XNlOWj1AJc5_isCLxoBIT3PGbU5SfPrxQ"),
-                    l$
+                    u$
                 ].join(__xT("z_F")), Te = await f({
                     systemPrompt: ma(a ? Ce : we, typeof w == __xT("RDlM-oasRUK6sEp1svQZNr") ? w() : w),
                     taskMessages: [{
@@ -83779,18 +83819,18 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                             placeParentFactBindings: xu(p.floorMemories, Me, new Set(u.scope.coveredFloorIds), Ae),
                             identityProjection: Ne,
                             placeCatalogBindings: Oe.filter((e) => Ae(e.entityId) === e.entityId),
-                            parentEntityIdsByPlaceId: $Q(cn(Me))
+                            parentEntityIdsByPlaceId: e$(cn(Me))
                         }
                     },
                     existingEntities: g,
-                    now: t1(U),
+                    now: n1(U),
                     persistBodyPaths: !0
                 });
                 if (l(u.chatId), a) {
                     let e = new Set(g.map((e) => e.id));
                     Be.foundationPatch.facts = Be.foundationPatch.facts.filter((t) => !e.has(t.placeEntityId) || t.kind === __xT("br_bBGdqsaZZWDcLeAXJE_VGOq7fX0") && t.parentEntityId && !V.some((e) => e.placeEntityId === t.placeEntityId) && !Object.hasOwn(at.placeWorkspace?.placesByEntityId?.[t.placeEntityId] ?? {}, __xT("crJQd203Nh-lENWqyp8Fx4Oo56L2zWvNAJIser"))), Be.foundationPatch.replaceFields = Be.foundationPatch.replaceFields.filter((e) => Be.foundationPatch.facts.some((t) => t.placeEntityId === e.entityId && t.kind === e.kind)), delete Be.foundationPatch.mapStyle;
                 }
-                let Ve = p$(a ? [] : Ee.placePrunes, {
+                let Ve = m$(a ? [] : Ee.placePrunes, {
                     bindings: Oe,
                     places: m,
                     workspace: at.placeWorkspace,
@@ -83810,7 +83850,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                         code: __xT("B_w6zcYMMb440-sgrQCs6X1SgNKOmzEA21OS9EVa1IJsJugvioP_HzwgWYh_VtkpN7OfETSZWGmrE7qClzr")
                     }))
                 ], Ue = {
-                    at: t1(U),
+                    at: n1(U),
                     acceptedPrunes: Ve.entityIds.length,
                     returnedMerges: Array.isArray(Ee.placeMerges) ? Ee.placeMerges.length : 0,
                     acceptedMerges: Q.order.length,
@@ -83879,13 +83919,13 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                         prunedCount: 0,
                         isolatedCount: He.length
                     };
-                let Ke = e$(p, { identityProjection: {
+                let Ke = t$(p, { identityProjection: {
                         ...at,
                         placeWorkspace: We.data
                     } });
                 return {
                     status: Ge,
-                    ...c$(c, Ke, {
+                    ...l$(c, Ke, {
                         resolvePlace: Ae,
                         prunedIds: Ve.entityIds,
                         unassignedIds: _,
@@ -83900,7 +83940,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         });
     }
     function jn(e, t, n = null) {
-        let r = n ?? W(), i = t1(U), a = {
+        let r = n ?? W(), i = n1(U), a = {
             schemaVersion: 3,
             recordType: __xT("yZ0Njpf0x3KEWfxG"),
             id: r,
@@ -83942,7 +83982,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         }
     }, Ln = (e, t = ut) => !!(e && t?.chatId === e.chatId && t.narrativeGeneration === e.narrativeGeneration), Rn = (e, t) => !e || typeof e != __xT("oJ03jTJ0c3KaWfdG") || !Number.isSafeInteger(e.count) || e.count < 1 || typeof e.lastReason != __xT("MJ00jpZ0x3KtWjlG") ? null : {
         count: e.count,
-        lastReason: p1(e.lastReason),
+        lastReason: m1(e.lastReason),
         code: String(e.code ?? t).slice(0, 120),
         lastFailedAt: typeof e.lastFailedAt == __xT("MJ00jpZ0x3KtWjlG") ? e.lastFailedAt.slice(0, 80) : "",
         ...typeof e.runId == __xT("MJ00jpZ0x3KtWjlG") ? { runId: e.runId.slice(0, 80) } : {},
@@ -83958,9 +83998,9 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         } : null;
     }, Hn = (e, t, n) => ({
         count: Number.isSafeInteger(e?.count) && e.count > 0 ? e.count + 1 : 1,
-        lastReason: p1(t.message),
+        lastReason: m1(t.message),
         code: String(t.code ?? n).slice(0, 120),
-        lastFailedAt: t1(U),
+        lastFailedAt: n1(U),
         ...typeof t.runId == __xT("MJ00jpZ0x3KtWjlG") ? { runId: t.runId.slice(0, 80) } : {},
         ...typeof t.name == __xT("MJ00jpZ0x3KtWjlG") ? { name: t.name.slice(0, 80) } : {},
         ...Number.isInteger(t.httpStatus) ? { httpStatus: t.httpStatus } : {},
@@ -83974,7 +84014,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             return ut;
         let n = {}, r = {}, i = null;
         try {
-            let a = JSON.parse(te?.getItem?.(F1(t.chatId)) || __xT("PTZRkiuiOmo"));
+            let a = JSON.parse(te?.getItem?.(I1(t.chatId)) || __xT("PTZRkiuiOmo"));
             if (a?.narrativeGeneration === t.narrativeGeneration) {
                 for (let t of e.floors ?? []) {
                     let e = Rn(a.failures?.[t.id], __xT("ERPiotSo0v-JJf-kQZY0jnolBDsiPkssG8TDxIkNboqoS1Lgr8V")), i = Rn(a.cseFailures?.[t.id], __xT("rr-Luc4A3VF7_XVToVYVlH3ai04r0a-PqO0"));
@@ -84008,7 +84048,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             cseFailures: i
         };
         try {
-            let e = F1(t.chatId);
+            let e = I1(t.chatId);
             if (Object.keys(r).length || Object.keys(i).length || ut.automationFailure) {
                 let n = { narrativeGeneration: t.narrativeGeneration };
                 Object.keys(r).length && (n.failures = r), Object.keys(i).length && (n.cseFailures = i), ut.automationFailure && (n.automationFailure = ut.automationFailure), te?.setItem?.(e, JSON.stringify(n));
@@ -84105,14 +84145,14 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 automationFailure: null
             });
             try {
-                te?.removeItem?.(F1(t));
+                te?.removeItem?.(I1(t));
             }
             catch { }
         }
     }, rr = (t, n = lm(t)) => {
         let r = e.getState(), i = r.chatId === t?.root?.chatId ? r.pending?.messageIndex : null, a = Number.isSafeInteger(i) ? ra(t) : null;
         return n.liveFloors.filter((e) => !(e.hostLocator.messageIndex === i && !a?.has(e.id)) && !Tt(e, null, t?.checkpoint, { frozen: n.isFrozenFloor(e.id) }));
-    }, { prepareQianshiRejudgeBatch: ir, prepareQianshiRejudgeBatches: ar, prepareQianshiFollowup: or } = zQ({
+    }, { prepareQianshiRejudgeBatch: ir, prepareQianshiRejudgeBatches: ar, prepareQianshiFollowup: or } = BQ({
         qianshiGraphProjector: V,
         liveFloorsFor: rr
     }), sr = (e, t = q) => lm(t).isFrozenFloor(e);
@@ -84148,7 +84188,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
     }
     function lr(e) {
         let t = l.snapshot(), n = t.chat?.[e?.hostLocator?.messageIndex], r = zn(n);
-        if (!e || e.epoch !== G || e.chatId !== Fn() || t.chatId !== e.hostChatId || t.chat !== e.chat || n !== e.message || !r || e.identity && !Rt(e.identity, Lt()) || !w1(e.hostLocator, {
+        if (!e || e.epoch !== G || e.chatId !== Fn() || t.chatId !== e.hostChatId || t.chat !== e.chat || n !== e.message || !r || e.identity && !Rt(e.identity, Lt()) || !T1(e.hostLocator, {
             messageIndex: e.hostLocator.messageIndex,
             swipeId: r.swipeId,
             selectedSwipeIndex: r.selectedSwipeIndex
@@ -84200,7 +84240,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             sanitizerOptions: O()
         });
         lr(e);
-        let i = pm(n, t.chat, e.chatId, r).live, a = lm(n).liveFloors, o = i.findIndex((t) => w1(t.hostLocator, e.hostLocator));
+        let i = pm(n, t.chat, e.chatId, r).live, a = lm(n).liveFloors, o = i.findIndex((t) => T1(t.hostLocator, e.hostLocator));
         if (o < 0 || i[o].memoryExcluded)
             throw $(__xT("fvi96Lch-oD4x1bY8y4t1yEZCRi7MUx66vKxIqzvQHpdBAscLAelUmwxm7u6QcRwIV6xnOKZ"), __xT("NQCVpHYQP29cPXPPjwEliaR4OzcEyXHnYZWmVMT5ltK_puIqzMV"));
         let s = new Map();
@@ -84222,7 +84262,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         }
         if (!d || sr(d.id, n))
             throw $(__xT("0rT8a7TYGw6xVF0M4f8iIBaBLpY7oFsZU7X9nHM5bdMXfu2GaW13eeQsq7dV0vsjfJVYEM0PweXo-LQZqHH_6-3w4YdP28"), __xT("YUoVUXfPrBCdpizyVUWyfCsBfEWy4ketAjlnMnntCAo0IYW1gPy7l3bT3o1tQegD2eFRDw-73fNT3lRhLRy04y22FNXgjJ9m"));
-        let f = x1(n).get(d.id);
+        let f = S1(n).get(d.id);
         if (Yi(f).length > 1)
             return {
                 floorId: f.floorId,
@@ -84257,7 +84297,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             if (!t)
                 continue;
             let o = e.floors[r++];
-            if (!o || n.has(o.id) || !w1(o.hostLocator, {
+            if (!o || n.has(o.id) || !T1(o.hostLocator, {
                 messageIndex: i,
                 swipeId: t.swipeId,
                 selectedSwipeIndex: t.selectedSwipeIndex
@@ -84304,7 +84344,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 runId: null,
                 phase: __xT("bZ0NjTC0xeK6Wf8G"),
                 code: n?.code ?? __xT("lOJ6aBzvcbBzgeEYJisRpYSLzLRi3yqWjTl4pKxZTitkhRs_M3fI8S_j9-znd63mqVVFx1X4uS4THY"),
-                message: p1(n?.message ?? __xT("x1w898tEb130MVhEzesy-dllF6WetOt1PBIBtaf1dnr_vtZp60FrfsRw8RX99NTcV2_dzbCMwOX82OOC")),
+                message: m1(n?.message ?? __xT("x1w898tEb130MVhEzesy-dllF6WetOt1PBIBtaf1dnr_vtZp60FrfsRw8RX99NTcV2_dzbCMwOX82OOC")),
                 ...[
                     __xT("vgay2hVKUY5p9SUxEL8RciM18LSQCLZ4"),
                     __xT("Qgar2hVKD85J9xvxFL8mc3_1QMSQCLz4"),
@@ -84324,7 +84364,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             let e = typeof m == __xT("RDlM-oasRUK6sEp1svQZNr") ? m() : m;
             return Object.freeze({
                 enabled: e?.enabled === !0,
-                batchSize: P1(e?.batchSize)
+                batchSize: F1(e?.batchSize)
             });
         }
         catch {
@@ -84358,7 +84398,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         catch { }
         return !0;
     }, Ar = (e) => ia(e) === null ? __xT("325YabCP9hqFwr") : `${__xT("x8YAZr")}${ia(e)}${__xT("ciQyBY")}`, jr = ({ floor: e, count: t, retry: n }) => `${__xT("0q0")}${Ar(e)}${__xT("2Xtd97_YImo")}${Math.max(0, t)}${__xT("oolgJpbdQg6xJK14MWDrR8")}${n}`, Mr = (e) => {
-        let t = x1(q);
+        let t = S1(q);
         return rr(q).filter((n) => (!e || e.has(n.id)) && t.get(n.id)?.recordStatus !== __xT("bZ0ijpf0x3KkWjjG")).length;
     }, Nr = (e = si()) => {
         let t = vr(), n = Math.max(0, e.stableCount - e.summaryCompletedCount);
@@ -84367,7 +84407,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         let t = vr(), n = Mr();
         if (!t.enabled || e.summaryCoverageStatus !== __xT("ErJZd2l3vZ-hENYqSp8JxWfod1L_z4aNrhIxer") || n === 0 || [__xT("7sBSGqt_mOETwDx8uAD"), __xT("yR0ZjTE0SeKWWjdG")].includes(Fe?.status) && et === Tr() || e.cseFloors.some((e) => e.status === __xT("7sBEGvw_eOETwD08jND")))
             return !1;
-        let r = x1(q), i = rr(q).find((e) => r.get(e.id)?.recordStatus !== __xT("bZ0ijpf0x3KkWjjG")) ?? null;
+        let r = S1(q), i = rr(q).find((e) => r.get(e.id)?.recordStatus !== __xT("bZ0ijpf0x3KkWjjG")) ?? null;
         return kr(`${__xT("kYJ5d293OZ-hENYqSp8sxWfou1Lyz4eNthn1er")}${Tr()}${__xT("S_F")}${i?.id ?? __xT("rxB1GvK_lEErwZV8uID")}${__xT("S_F")}${n}`, {
             kind: __xT("rGBSGqt_lEETwD08jND"),
             text: `${__xT("xYrpr_jIR_rQ4FSs4PZ4CGRTHMBxBeJNAhWrWkvXhxgm6dN4bc9")}${jr({
@@ -84496,7 +84536,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             calls: 0,
             message: "",
             request: null
-        }), Ct?.invalidate(), G += 1, J = null, K?.controller.abort(__xT("AZQz_03s5j-awqDcVE8OfRGlwGveX7JnOYiiT0cKV3N3vY")), K = null, Q?.controller?.abort(__xT("AZQz_03s5j-awqDcVE8OfRGlwGveX7JnOYiiT0cKV3N3vY")), Q = null, Re = null, q = null, Se = __xT("10_yBGoqsuZZWDcLeIXEE_FGOc7GX0"), Ce = __xT("s3Zokiui_Uo"), Te = null, Ee = null, De = null, ct = new Map(), lt = null, ut = null, Qe = m1(0), Ye = null, Xe.clear(), ze = !1, Be = null, He = null, Ue = null, Ge = 0, Ke = null, qe.clear(), Je = null, Y = null, Fe = null, et = null, tt = null, ue = !1, Le = !1, dt.clear(), ft.clear(), Nt.invalidate(), Cr();
+        }), Ct?.invalidate(), G += 1, J = null, K?.controller.abort(__xT("AZQz_03s5j-awqDcVE8OfRGlwGveX7JnOYiiT0cKV3N3vY")), K = null, Q?.controller?.abort(__xT("AZQz_03s5j-awqDcVE8OfRGlwGveX7JnOYiiT0cKV3N3vY")), Q = null, Re = null, q = null, Se = __xT("10_yBGoqsuZZWDcLeIXEE_FGOc7GX0"), Ce = __xT("s3Zokiui_Uo"), Te = null, Ee = null, De = null, ct = new Map(), lt = null, ut = null, Qe = h1(0), Ye = null, Xe.clear(), ze = !1, Be = null, He = null, Ue = null, Ge = 0, Ke = null, qe.clear(), Je = null, Y = null, Fe = null, et = null, tt = null, ue = !1, Le = !1, dt.clear(), ft.clear(), Nt.invalidate(), Cr();
     }, Jr = null, Yr = null;
     Nt.subscribe((e) => {
         pe && (pe.cseChanged = !0), Yr && (Yr.changed = !0);
@@ -84514,8 +84554,8 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             phase: e,
             floorIds: [],
             promise: null,
-            startedAt: t1(U),
-            startedMonotonic: n1()
+            startedAt: n1(U),
+            startedMonotonic: r1()
         };
         return Q = n, Cr(), n.promise = Promise.resolve().then(() => t(n)).finally(() => {
             Q === n && (Q = null), Cr(), je && $a(je) && ao(je);
@@ -84527,14 +84567,14 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             return;
         dt.delete(e), dt.set(e, n);
         let r = [...dt.values()].reduce((e, t) => e + t.length, 0);
-        for (; dt.size > j1 || r > M1;) {
+        for (; dt.size > M1 || r > N1;) {
             let e = dt.keys().next().value;
             if (e === void 0)
                 break;
             r -= dt.get(e)?.length ?? 0, dt.delete(e);
         }
     }, Qr = (e, t) => {
-        ft.set(e, a1(t));
+        ft.set(e, o1(t));
     };
     function $r(e, t, n, r, i, a, o, s) {
         let { reachable: c, timeFallbackByFloor: l, failureScope: u } = s, d = a.isFrozenFloor(e.id), f = d ? a.originForFloor(e.id) : null, p = i.get(e.id);
@@ -84586,7 +84626,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             aiSummary: m?.summary?.aiText ?? "",
             revisionNote: m?.summary?.revisionNote ?? null,
             extractorVersion: m?.extractorVersion ?? aV,
-            counts: Object.freeze(o1(m)),
+            counts: Object.freeze(s1(m)),
             api: h?.api ?? null,
             attempts: h?.attempts ?? 0,
             runId: h?.runId ?? null,
@@ -84649,7 +84689,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         status: (e.completedFloorIds?.length ?? 0) + 1 >= e.targets.length ? __xT("_p-XPV3sIWQCYDjlugpoqom2") : __xT("bZ0ijpf0x3KkWjjG")
     });
     function ai(e, t, n = null) {
-        let { reachable: r, identityProjection: i, failureScope: a } = t, o = n ? null : ra(r), s = x1(r), c = n ? null : C1(S1(r)), l = n ? null : new Map((r?.floors ?? []).map((e) => [e.id, e])), u = new Set(Qe.unmatchedFloorIds ?? []), d = lm(r), f = rr(r, d), p = new Set(f.map((e) => e.id)), m = new Map((r?.migrationDescriptor?.summarySources ?? []).filter((e) => d.isFrozenFloor(e.sourceFloorId)).map((e) => [e.targetFloorId, e])), h = r?.migrationDescriptor ? Object.freeze(r.migrationDescriptor.carriedAliases.map((e) => Object.freeze({
+        let { reachable: r, identityProjection: i, failureScope: a } = t, o = n ? null : ra(r), s = S1(r), c = n ? null : w1(C1(r)), l = n ? null : new Map((r?.floors ?? []).map((e) => [e.id, e])), u = new Set(Qe.unmatchedFloorIds ?? []), d = lm(r), f = rr(r, d), p = new Set(f.map((e) => e.id)), m = new Map((r?.migrationDescriptor?.summarySources ?? []).filter((e) => d.isFrozenFloor(e.sourceFloorId)).map((e) => [e.targetFloorId, e])), h = r?.migrationDescriptor ? Object.freeze(r.migrationDescriptor.carriedAliases.map((e) => Object.freeze({
             aliasId: e.aliasId,
             floorId: e.floorId,
             targetMessageIndex: e.targetMessageIndex
@@ -84661,7 +84701,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 status: n && e.status === __xT("7sBEGvw_eOETwD08jND") ? __xT("VVlo-oNsp6KcsF_1aXQqNr") : e.status === __xT("7sBEGvw_eOETwD08jND") && t ? __xT("yR0ZjTE0SeKWWjdG") : e.status,
                 error: e.error ?? Wn(t)
             });
-        }), S = _1(y), C = S ? Object.freeze({
+        }), S = v1(y), C = S ? Object.freeze({
             floorId: S[0],
             code: S[1].code,
             count: S[1].count,
@@ -84691,7 +84731,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             let e = st.get(r.entities);
             e || (e = new WeakMap(), st.set(r.entities, e));
             let t = e.get(i);
-            t || (t = u1(r.entities, i), e.set(i, t)), A = t.people, M = t.groups, k && (j = t.places);
+            t || (t = d1(r.entities, i), e.set(i, t)), A = t.people, M = t.groups, k && (j = t.places);
         }
         let N = 0, P = null;
         for (let e of f) {
@@ -84749,7 +84789,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         let { failedCount: h, combinedFloors: g, migrationAliases: _, stableCount: v, rememberedCount: y, memoryEntities: b, memoryPlaceEntities: x, memoryGroupEntities: S, rebuildCompletedCount: C, rebuildNextAssistantSeq: w } = p.value, T = {
             ...u,
             ...p.value.cse
-        }, E = Math.min(c === __xT("8S-JgmYIbM8C08") ? y : Qe.summaryCompleted ?? y, v), D = [__xT("Mh0Zjp50gyKWWjdG"), __xT("yR0ZjTE0SeKWWjdG")].includes(s?.status), O = Te?.phase === __xT("bZ0NjTC0xeK6Wf8G"), k = O || Qe.status !== __xT("rxB1GvK_lEErwZV8uID") && Qe.completed < Qe.total || l.canInitialize === !0 || D, A = vr(), j = Q?.kind === __xT("a3ZRk3aiO1o") && Q.mode === __xT("OMYHPBD3TLcrUz7nyDd-md0V7n8") ? __xT("qwYfPu83TwcTUYOnJldRmdxVtk8") : O ? __xT("7sBSGqt_mOETwDx8uAD") : l.canInitialize === !0 ? __xT("crJOdAY3NZ-LE_0qXK8lxWQonULAz4vNtRIser") : [__xT("yR0ZjTE0SeKWWjdG"), __xT("7sBSGqt_mOETwDx8uAD")].includes(Fe?.status) && Qe.status !== __xT("Vllp-JmsVUKXsFw16XQnNr") ? Fe.status : Fe?.status === __xT("Mh0Zjp50gyKWWjdG") && Qe.status !== __xT("Vllp-JmsVUKXsFw16XQnNr") ? __xT("Mh0Zjp50gyKWWjdG") : Qe.status === __xT("Vllp-JmsVUKXsFw16XQnNr") ? __xT("Vllp-JmsVUKXsFw16XQnNr") : Qe.status === __xT("NIar2lsKwr5r9xTxgL8acZM1GtSCCm74") ? __xT("01Za0-wleDMfRH9-zkYA4MkPOcCzqvvhWxbiPSrD") : Qe.status === __xT("ErJZd2l3vZ-hENYqSp8JxWfod1L_z4aNrhIxer") ? __xT("crJOdAY3NZ-LE_0qXK8lxWQonULAz4vNtRIser") : __xT("pDl4-Jes4mKMsEK1aaQmNr"), M = Ln(r?.root, o) ? o.automationFailure : null, N = !Y && Ln(r?.root, o) ? _1(o.failures)?.[1] : null, P = M ? Object.freeze({
+        }, E = Math.min(c === __xT("8S-JgmYIbM8C08") ? y : Qe.summaryCompleted ?? y, v), D = [__xT("Mh0Zjp50gyKWWjdG"), __xT("yR0ZjTE0SeKWWjdG")].includes(s?.status), O = Te?.phase === __xT("bZ0NjTC0xeK6Wf8G"), k = O || Qe.status !== __xT("rxB1GvK_lEErwZV8uID") && Qe.completed < Qe.total || l.canInitialize === !0 || D, A = vr(), j = Q?.kind === __xT("a3ZRk3aiO1o") && Q.mode === __xT("OMYHPBD3TLcrUz7nyDd-md0V7n8") ? __xT("qwYfPu83TwcTUYOnJldRmdxVtk8") : O ? __xT("7sBSGqt_mOETwDx8uAD") : l.canInitialize === !0 ? __xT("crJOdAY3NZ-LE_0qXK8lxWQonULAz4vNtRIser") : [__xT("yR0ZjTE0SeKWWjdG"), __xT("7sBSGqt_mOETwDx8uAD")].includes(Fe?.status) && Qe.status !== __xT("Vllp-JmsVUKXsFw16XQnNr") ? Fe.status : Fe?.status === __xT("Mh0Zjp50gyKWWjdG") && Qe.status !== __xT("Vllp-JmsVUKXsFw16XQnNr") ? __xT("Mh0Zjp50gyKWWjdG") : Qe.status === __xT("Vllp-JmsVUKXsFw16XQnNr") ? __xT("Vllp-JmsVUKXsFw16XQnNr") : Qe.status === __xT("NIar2lsKwr5r9xTxgL8acZM1GtSCCm74") ? __xT("01Za0-wleDMfRH9-zkYA4MkPOcCzqvvhWxbiPSrD") : Qe.status === __xT("ErJZd2l3vZ-hENYqSp8JxWfod1L_z4aNrhIxer") ? __xT("crJOdAY3NZ-LE_0qXK8lxWQonULAz4vNtRIser") : __xT("pDl4-Jes4mKMsEK1aaQmNr"), M = Ln(r?.root, o) ? o.automationFailure : null, N = !Y && Ln(r?.root, o) ? v1(o.failures)?.[1] : null, P = M ? Object.freeze({
             code: M.code,
             name: M.name,
             ...M.httpStatus == null ? {} : { httpStatus: M.httpStatus },
@@ -84898,7 +84938,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 __xT("CQ-WgmsIbt8i08"),
                 __xT("QAaV2hVKZr5U9xexkL8pc3b1QMSECLH4")
             ].filter((t) => e[t] !== void 0).map((t) => [t, e[t]]).concat(e.prefixDifference ? [[__xT("S0pgBchYEUSrhVAFm5S2tjzkR9u2Ouqh1_FstJajeXd"), JR(e.prefixDifference)]] : []))
-        } : null, t = ne(K?.transportBudget?.diagnostic ?? X, K?.transportBudget?.used ?? X?.attempts), n = Nt.getDiagnosticState(), r = Ln(q?.root) ? ut.cseFailures : {}, i = Object.entries(r).reduce((e, t) => !e || String(t[1].lastFailedAt) > String(e[1].lastFailedAt) ? t : e, null), a = Ln(q?.root) ? ut.failures : {}, o = Y ? null : _1(a), s = n.lastCseError ? {
+        } : null, t = ne(K?.transportBudget?.diagnostic ?? X, K?.transportBudget?.used ?? X?.attempts), n = Nt.getDiagnosticState(), r = Ln(q?.root) ? ut.cseFailures : {}, i = Object.entries(r).reduce((e, t) => !e || String(t[1].lastFailedAt) > String(e[1].lastFailedAt) ? t : e, null), a = Ln(q?.root) ? ut.failures : {}, o = Y ? null : v1(a), s = n.lastCseError ? {
             ...r[n.lastCseError.floorId] ?? {},
             ...n.lastCseError
         } : i ? {
@@ -85003,7 +85043,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         let f = new Set(r.floorMemories.filter((e) => e.recordStatus === __xT("bZ0ijpf0x3KkWjjG")).flatMap(Yi));
         for (let e of lm(r).liveFloors) {
             let t = d.candidateByFloorId.get(e.id), n = t?.messageAnchor;
-            if (!t || !w1(e.hostLocator, t.hostLocator) || e.content.rawFingerprint !== t.rawFingerprint || e.content.canonicalFingerprint !== t.canonicalFingerprint || e.content.sanitizerFingerprint !== t.sanitizerFingerprint || n?.status === __xT("PTZckiei_Uo") && f.has(e.id) || n?.status !== __xT("PTZckiei_Uo") && (n?.status !== __xT("Df-TgLdIyw8K08") || n.anchor.floorId !== e.id))
+            if (!t || !T1(e.hostLocator, t.hostLocator) || e.content.rawFingerprint !== t.rawFingerprint || e.content.canonicalFingerprint !== t.canonicalFingerprint || e.content.sanitizerFingerprint !== t.sanitizerFingerprint || n?.status === __xT("PTZckiei_Uo") && f.has(e.id) || n?.status !== __xT("PTZckiei_Uo") && (n?.status !== __xT("Df-TgLdIyw8K08") || n.anchor.floorId !== e.id))
                 return;
         }
         Qe = u, Ce = __xT("s3Zokiui_Uo"), we = null, n.trace.result = __xT("_p-XPVNsBdQDYZ8ldApoqom2"), Cr();
@@ -85020,7 +85060,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 sanitizerOptions: O(),
                 realtimeOrigin: r,
                 yieldControl: t && oe() && n.floors?.length >= 512 ? ce() : void 0
-            }) : m1(0);
+            }) : h1(0);
         }
         finally {
             --Ei;
@@ -85052,8 +85092,8 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             return !1;
         if (l)
             return Ce = __xT("8S-JgmYIbM8C08"), Te = Object.freeze({
-                ...v1(l, u),
-                message: p1(l?.message)
+                ...y1(l, u),
+                message: m1(l?.message)
             }), (!Y || [__xT("PeZckigi_mo"), __xT("NwYKPBj3rtc2UYPnzldRmdFV728")].includes(Y.phase)) && (Y = Object.freeze({
                 floorId: null,
                 runId: null,
@@ -85074,7 +85114,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     a.set(e.id, "");
                     continue;
                 }
-                let n = s.has(e.id) ? null : E1(t, e), d = n && A1(n, i, r).displayText || VH(e.content?.canonicalContent, { calendar: r })?.text || Wv(c.get(e.id));
+                let n = s.has(e.id) ? null : D1(t, e), d = n && j1(n, i, r).displayText || VH(e.content?.canonicalContent, { calendar: r })?.text || Wv(c.get(e.id));
                 a.set(e.id, d || "");
             }
         };
@@ -85166,7 +85206,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             n?.status === __xT("W8avuxzAQoF__SrTElYLlL6aq0430s-PiO0") && n.inspectedStableCount === 0 && t && (Ye?.chatId !== t && (Ye = Object.freeze({
                 chatId: t,
                 narrativeGeneration: null
-            })), Qe = h1());
+            })), Qe = g1());
         }
         else
             throw $(__xT("VkxJtgaOVpaLrS9q09eoV1rMLT6muDqWY-tmBC-k2qRhKk4c6snUxBgU"), `${__xT("8xA0Ff-gLN40Fje2XyW7R8")}${d.status}`);
@@ -85297,7 +85337,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     N.set(t.id, "");
                     return;
                 }
-                let s = f ? {} : null, c = i.has(t.id) ? null : E1(e, t, s), l = () => A1(c, o ?? Dt(), r).displayText, d = c ? f ? f.parse(t.id, [
+                let s = f ? {} : null, c = i.has(t.id) ? null : D1(e, t, s), l = () => j1(c, o ?? Dt(), r).displayText, d = c ? f ? f.parse(t.id, [
                     s.index,
                     c.swipeId,
                     c.selectedSwipeIndex,
@@ -85307,7 +85347,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             };
             if (m) {
                 v = e.chatId;
-                let n = VQ(e, t, o, r, ur, O), i = ON(), a = M ? It({ chatId: c.chatId }, t) : Promise.resolve(A), u = ON(), f, m, [h, g] = await Promise.all([a.then((e) => (f = ON(), s.stage(__xT("OtYjPuj3rtckUYfnzldJmIYVTk8"), i), e)), HQ(t.floors, p, D, d, s).then((e) => (m = ON(), s.stage(__xT("lmZT0aklKDMdRHV-y_YX4MqPNqC1qvehaGbbPxFD"), u), e))]);
+                let n = HQ(e, t, o, r, ur, O), i = ON(), a = M ? It({ chatId: c.chatId }, t) : Promise.resolve(A), u = ON(), f, m, [h, g] = await Promise.all([a.then((e) => (f = ON(), s.stage(__xT("OtYjPuj3rtckUYfnzldJmIYVTk8"), i), e)), UQ(t.floors, p, D, d, s).then((e) => (m = ON(), s.stage(__xT("lmZT0aklKDMdRHV-y_YX4MqPNqC1qvehaGbbPxFD"), u), e))]);
                 if (M && s.addStage?.(__xT("2ZQY_0ys5G-WwvDc248ufTFl3svBXrOn_YiiT0-Ka3NHvY"), Math.max(0, Math.min(f, m) - u)), A = h, j = () => n(l.snapshot(), Dt(), E(c.chatId)), !g || !D())
                     return k(), si();
             }
@@ -85415,8 +85455,8 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             ].includes(Fe?.status) && r !== Tr() && et !== Tr() && ao(__xT("Yhsno7foju--JuLkDRY-j5WlmlsAPE0s_8TMx5-NSDq8SzLgP8V"));
         }).catch((e) => {
             t === G && q === u && l === be && (Ce = __xT("8S-JgmYIbM8C08"), Te = Object.freeze({
-                ...v1(e, __xT("AyZ4kieiN1o")),
-                message: p1(e?.message)
+                ...y1(e, __xT("AyZ4kieiN1o")),
+                message: m1(e?.message)
             }), (!Y || [__xT("PeZckigi_mo"), __xT("NwYKPBj3rtc2UYPnzldRmdFV728")].includes(Y.phase)) && (Y = Object.freeze({
                 floorId: null,
                 runId: null,
@@ -85469,7 +85509,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         await Promise.resolve(), d() && Cr();
         let _ = await g;
         if (t?.stage(__xT("qIaA2hxKw05Y9xexxw86c3q1qwSJCLQ4"), f), a && o && _.status === __xT("8S-JgmYIbM8C08"))
-            return d() ? (Ce = __xT("8S-JgmYIbM8C08"), Te = y1(_), q || (Se = __xT("8S-JgmYIbM8C08")), Cr()) : si();
+            return d() ? (Ce = __xT("8S-JgmYIbM8C08"), Te = b1(_), q || (Se = __xT("8S-JgmYIbM8C08")), Cr()) : si();
         !i && _.status === __xT("oY_SBGVqWaZKWiwLlNXaE_DG_-7uX0") && _.reviewReason?.code === __xT("FYJQd203OR-BENYqop8cx4hod6LXzWANrZIrer") && _.reviewReason?.bindingIssue === __xT("FYJQd203OR-BENYqbK8ExWzoIULMz4vNrZIxer") && typeof e.recoverOrphanTailAnchor == __xT("RDlM-oasRUK6sEp1svQZNr") && (_ = await e.recoverOrphanTailAnchor(l));
         let v = !1;
         if (a && _.status === __xT("oY_SBGVqWaZKWiwLlNXaE_DG_-7uX0") && !_.excludedFloorRecovery && !_.lastError && typeof e.recoverTailDeletion == __xT("RDlM-oasRUK6sEp1svQZNr")) {
@@ -85489,7 +85529,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 forceClocks: x
             });
         if (![__xT("Zf-6gLxIJL8N08"), __xT("W8avuxzAQoF__SrTElYLlL6aq0430s-PiO0")].includes(_.status))
-            return Ce = _.status === __xT("8S-JgmYIbM8C08") ? __xT("8S-JgmYIbM8C08") : __xT("oY_SBGVqWaZKWiwLlNXaE_DG_-7uX0"), we = Ce === __xT("oY_SBGVqWaZKWiwLlNXaE_DG_-7uX0") ? __xT("g0Jwd2G39J-uE_xqgb8cxWJodULfz4aNrJIser") : null, Te = y1(_), q || (Se = _.status === __xT("8S-JgmYIbM8C08") ? __xT("8S-JgmYIbM8C08") : __xT("10_yBGoqsuZZWDcLeIXEE_FGOc7GX0")), Cr();
+            return Ce = _.status === __xT("8S-JgmYIbM8C08") ? __xT("8S-JgmYIbM8C08") : __xT("oY_SBGVqWaZKWiwLlNXaE_DG_-7uX0"), we = Ce === __xT("oY_SBGVqWaZKWiwLlNXaE_DG_-7uX0") ? __xT("g0Jwd2G39J-uE_xqgb8cxWJodULfz4aNrJIser") : null, Te = b1(_), q || (Se = _.status === __xT("8S-JgmYIbM8C08") ? __xT("8S-JgmYIbM8C08") : __xT("10_yBGoqsuZZWDcLeIXEE_FGOc7GX0")), Cr();
         let S = v && Y?.phase === __xT("bZ0NjTC0xeK6Wf8G"), C = !q || !y || Number(y.rootRevision ?? 0) >= Number(q.rootRevision ?? 0) ? y : null;
         return Ii(s, _.status === __xT("W8avuxzAQoF__SrTElYLlL6aq0430s-PiO0") ? { status: __xT("W8avuxzAQoF__SrTElYLlL6aq0430s-PiO0") } : C, {
             ttOpen: t,
@@ -85597,8 +85637,8 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             }
             catch (e) {
                 (!a || ve(a)) && n === G && r === Fn() && (Ce = __xT("8S-JgmYIbM8C08"), Te = Object.freeze({
-                    ...v1(e, __xT("7jBEGvM_LEEAwZo8BAD")),
-                    message: p1(e?.message)
+                    ...y1(e, __xT("7jBEGvM_LEEAwZo8BAD")),
+                    message: m1(e?.message)
                 }), (!q || f.displayPreparing) && (Se = __xT("8S-JgmYIbM8C08")));
             }
         }).then(() => {
@@ -85784,7 +85824,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         if (!Oa(i)) {
             await Hi({ preferCached: !1 });
             let e = i?.status === __xT("ZQ-MgLxIbL8e08");
-            throw $(e ? __xT("d6Dx0snldlM7RLD-kkYA4YnP3qCuqGvh6xbyPcrD") : __xT("cDH6gI3VwyAQR8meMUwso_QVaVIeHsya1Ei0kvdxQXPD7DsJQyaHOZ-myQw_p7bNMUhiZWl3ZBPZ5jJ7"), e ? __xT("yH78ge6BiZm6rvbuxAlEPDl17qmRAFBWcm7YMu9V27LwP-itxMPbreGVoMv-tfETkyl") : p1(i?.lastError ?? __xT("eML2xQUOppaBrksqja7VS9Q3s8o_Z3N85buIY2fYbIaov-o2mJfmvk66")));
+            throw $(e ? __xT("d6Dx0snldlM7RLD-kkYA4YnP3qCuqGvh6xbyPcrD") : __xT("cDH6gI3VwyAQR8meMUwso_QVaVIeHsya1Ei0kvdxQXPD7DsJQyaHOZ-myQw_p7bNMUhiZWl3ZBPZ5jJ7"), e ? __xT("yH78ge6BiZm6rvbuxAlEPDl17qmRAFBWcm7YMu9V27LwP-itxMPbreGVoMv-tfETkyl") : m1(i?.lastError ?? __xT("eML2xQUOppaBrksqja7VS9Q3s8o_Z3N85buIY2fYbIaov-o2mJfmvk66")));
         }
         await Ii(n, e.getReachable?.() ?? null, { readOnlyReview: i.status === __xT("oY_SBGVqWaZKWiwLlNXaE_DG_-7uX0") });
         let a = Ee;
@@ -85853,7 +85893,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 }
             }
         }
-        let l = i ? 1 : Z$;
+        let l = i ? 1 : Q$;
         if (await Promise.all(Array.from({ length: Math.min(l, e.length) }, () => s())), o)
             throw o;
     }
@@ -85875,14 +85915,14 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             if (y && !g.isFrozenFloor(e.id) && !b.has(e.id))
                 continue;
             let n = g.isFrozenFloor(e.id) || d && b && !b.has(e.id) && e.id !== d.floorId;
-            n && !x && (x = S1(t));
+            n && !x && (x = C1(t));
             let r = d?.floorId === e.id ? {
                 ...e,
                 hostLocator: d.hostLocator
             } : b?.has(e.id) ? {
                 ...e,
                 hostLocator: b.get(e.id).hostLocator
-            } : e, i = n ? null : c ? E1(c, r) : T1(l, r);
+            } : e, i = n ? null : c ? D1(c, r) : E1(l, r);
             if (!n && !i)
                 return u?.({
                     kind: __xT("PJQk_HysuG-cwvVctE8OfV0l3svnX7Jn_YiiTHpKTeNivY"),
@@ -85898,21 +85938,21 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 rawFingerprint: e.content.rawFingerprint,
                 canonicalFingerprint: e.content.canonicalFingerprint,
                 liveRawFingerprint: n ? e.content.rawFingerprint : `${__xT("7GBoGv-_wEFgwCr8_ID")}${await a(i.rawContent)}`,
-                storyClockSignature: n ? x[e.id]?.storyClockSignature ?? null : A1(i, p, m).signature
+                storyClockSignature: n ? x[e.id]?.storyClockSignature ?? null : j1(i, p, m).signature
             });
         }
-        let S = new Set(v.map((e) => e.id)), C = o ?? await It(null, t), w = xd(t.entities, S, C).map(({ firstSeenFloorId: e, lastSeenFloorId: t, ...n }) => a1(n)).sort((e, t) => e.id.localeCompare(t.id));
+        let S = new Set(v.map((e) => e.id)), C = o ?? await It(null, t), w = xd(t.entities, S, C).map(({ firstSeenFloorId: e, lastSeenFloorId: t, ...n }) => o1(n)).sort((e, t) => e.id.localeCompare(t.id));
         return {
             chatId: t.root.chatId,
             targetFloorId: n,
             targetFloorGeneration: t.floors[h].narrativeGeneration,
             floorDependencies: v,
-            targetMemory: a1(ra(t).get(n) ?? null),
+            targetMemory: o1(ra(t).get(n) ?? null),
             scopedEntities: w,
-            userIdentity: a1(r ?? null),
+            userIdentity: o1(r ?? null),
             promptGuidance: String(i ?? ""),
             storyClockReferenceTags: p,
-            identityProjection: a1((({ placeWorkspace: e, placeWorkspaceRevision: t, placeDeletedEntityIds: n, unavailableSources: r, ...i }) => ({
+            identityProjection: o1((({ placeWorkspace: e, placeWorkspaceRevision: t, placeDeletedEntityIds: n, unavailableSources: r, ...i }) => ({
                 ...i,
                 deletedEntityIds: (i.deletedEntityIds ?? []).filter((e) => !(n ?? []).includes(e))
             }))(C))
@@ -85941,7 +85981,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         let a = t?.floors?.findIndex((e) => e.id === n) ?? -1;
         if (a < 0)
             return null;
-        let o = t.floors[a], s = i ? E1(i, o) : T1(l, o);
+        let o = t.floors[a], s = i ? D1(i, o) : E1(l, o);
         if (!s)
             return null;
         let c = t.floors.slice(0, a), u = new Set(c.map((e) => e.id)), d = r ?? await It(null, t), f = xd(t.entities, new Set(t.floors.slice(0, a + 1).map((e) => e.id)), d), p = {
@@ -85952,10 +85992,10 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             entities: f
         }, m = {
             canonicalContent: Oe(s.rawContent, O()),
-            precedingUserInput: i ? ll(i, o, O()) : k1(l, o, O()),
+            precedingUserInput: i ? ll(i, o, O()) : A1(l, o, O()),
             identityProjection: d
         }, h = Ct ? Ct.prepare(p, m) : z(p, m);
-        return a1({
+        return o1({
             request: h.request,
             bindings: h.bindings
         });
@@ -86019,11 +86059,11 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             __xT("EYprBcZYxUSWhReFu5Sptf7k-Fu7OB_hM_FytJvjLud"),
             __xT("crJOd203qR-hE_0qcp8NxWJonmLXzWANtZIger")
         ].every((e) => String(c[e] ?? "") === String(u[e] ?? ""))) {
-            let e = D1(l.snapshot(), r.chatId);
+            let e = O1(l.snapshot(), r.chatId);
             for (let o of r.snapshotItems ?? r.items) {
                 if (!o.liveRawFingerprint)
                     continue;
-                let r = s.get(o.floorId), c = r && O1(e, r), l = t.qianshiRejudgeRawWitnesses?.get(o.floorId), u = n && c && l?.rawContent === c.rawContent ? l.fingerprint : c ? `${__xT("7GBoGv-_wEFgwCr8_ID")}${await a(c.rawContent)}` : null;
+                let r = s.get(o.floorId), c = r && k1(e, r), l = t.qianshiRejudgeRawWitnesses?.get(o.floorId), u = n && c && l?.rawContent === c.rawContent ? l.fingerprint : c ? `${__xT("7GBoGv-_wEFgwCr8_ID")}${await a(c.rawContent)}` : null;
                 (!c || u !== o.liveRawFingerprint || c.anchorStatus !== __xT("Df-TgLdIyw8K08") && u !== o.rawFingerprint) && i.add(o.floorId), t.qianshiRejudgeRawWitnesses?.set(o.floorId, {
                     rawContent: c?.rawContent,
                     fingerprint: u
@@ -86050,7 +86090,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             ...e.qianshiDelta,
             status: __xT("7sBEGvw_eOETwD08jND"),
             reason: r,
-            compiledAt: t1(U)
+            compiledAt: n1(U)
         }, { floorIds: [e.floorId] });
         return Ji({
             ...e,
@@ -86073,8 +86113,8 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             __xT("lmZA0-KlmlM8RHo-znYS41bP9cCMqvvhrxbvPxFD"),
             __xT("FYJQdAY3vh-nE_dqyp8rxWQodUL2z2vN7RIker")
         ])
-            Object.hasOwn(t, n) ? e[n] = a1(t[n]) : delete e[n];
-        return JSON.stringify(t.historyReview) !== JSON.stringify(n?.historyReview) && (Object.hasOwn(t, __xT("-0aOuSOA_DFQ_SFTSlYYlLea9Y4h0s-Pw40")) ? e.historyReview = a1(t.historyReview) : delete e.historyReview), e;
+            Object.hasOwn(t, n) ? e[n] = o1(t[n]) : delete e[n];
+        return JSON.stringify(t.historyReview) !== JSON.stringify(n?.historyReview) && (Object.hasOwn(t, __xT("-0aOuSOA_DFQ_SFTSlYYlLea9Y4h0s-Pw40")) ? e.historyReview = o1(t.historyReview) : delete e.historyReview), e;
     }
     async function ba(e, t, n) {
         let r = ra(e), i = [], a = t.qianshiRejudge.calendar, o = t.qianshiProjectionSource === e && t.qianshiProjectionSnapshot ? t.qianshiProjectionSnapshot : V(e, { calendar: a }), s = t.qianshiRejudgeExternalReferences, c = new Set([
@@ -86101,19 +86141,19 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 i.push(await va(n, e, t, __xT("wssPrOpB78cO4Ci60gyWsgob_rznUHMJ_j73-2H-u78sF6fvbYk2fgTp-_fwLye-pPgNHq7e1nCdDOOC")));
                 continue;
             }
-            let a = n.qianshiDelta ?? {}, o = ya(a1(e.qianshiDelta), a, p.get(n.floorId)?.qianshiDelta), s = new Map((a.events ?? []).map((e) => [e.id, e])), l = new Set(a.deletedEventIds ?? []);
+            let a = n.qianshiDelta ?? {}, o = ya(o1(e.qianshiDelta), a, p.get(n.floorId)?.qianshiDelta), s = new Map((a.events ?? []).map((e) => [e.id, e])), l = new Set(a.deletedEventIds ?? []);
             o.events = o.events.map((e) => {
                 let t = s.get(e.id);
-                return t ? l.has(e.id) ? a1(t) : c.has(e.id) ? {
+                return t ? l.has(e.id) ? o1(t) : c.has(e.id) ? {
                     ...e,
                     matterId: t.matterId,
                     updatesMatter: t.updatesMatter,
-                    continuesFromEventIds: a1(t.continuesFromEventIds)
+                    continuesFromEventIds: o1(t.continuesFromEventIds)
                 } : e : e;
             });
             let u = new Set(o.events.map((e) => e.id));
             for (let e of a.events ?? [])
-                u.has(e.id) || (o.events.push(a1(e)), u.add(e.id));
+                u.has(e.id) || (o.events.push(o1(e)), u.add(e.id));
             o.relations = [...new Map([...o.relations.filter((e) => e.type !== __xT("rolo-oAsVUKVsEi12vQdNr") || !c.has(e.toEventId)), ...(a.relations ?? []).filter((e) => e.type === __xT("rolo-oAsVUKVsEi12vQdNr") && c.has(e.toEventId))].map((e) => [e.id, e])).values()];
             let d = await Mn([
                 __xT("G5vuRT3B_ZmmrNMuxPpaB6AzeIOgStg38isjpEc_BOPE51meuJYuSYzYBeNrS0pP6hl"),
@@ -86140,7 +86180,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         for (;;) {
             let e = new Map(h.events.map((e) => [e.id, e])), n = (t.qianshiRejudge.candidateSnapshots ?? []).filter((n) => !t.qianshiRejudgeRetainedFloorIds?.has(n.floorId) && n.events.some((t) => {
                 let r = e.get(t.id);
-                return !r || !t.signature || FQ(r) !== t.signature || n.kind === __xT("oZ0Zjpf0keKWWf8G") && (r.matterId !== n.matterId || !r.updatesMatter);
+                return !r || !t.signature || IQ(r) !== t.signature || n.kind === __xT("oZ0Zjpf0keKWWf8G") && (r.matterId !== n.matterId || !r.updatesMatter);
             }));
             if (!n.length)
                 break;
@@ -86186,23 +86226,23 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         if (f?.mark?.(__xT("7sBaGvc_LOEawZY8jgD")), t.bulkText && Ba(t.bulkText, h), !t.manualRevision && !t.qianshiCreate && !t.qianshiHistory && !t.qianshiTextEdit && h.rootRevision !== n.rootRevision && h.root.headCheckpointId === n.root.headCheckpointId && h.root.sourceSnapshotFingerprint === n.root.sourceSnapshotFingerprint)
             throw $(__xT("d6Dx0snldlM7RLD-kkYA4YnP3qCuqGvh6xbyPcrD"), __xT("zqedwR8VMzBx7t5meOja9Sob3H-lvQwenAatuJ1SBOl4ENNjIZOfEuNj1Jq2BpT4FPC_2hhifZ9FYe-sk-I6ugHYY9r"));
         t.qianshiRejudge && (t.qianshiRejudgeExternalReferences = await _a(h.root.chatId, h)), delete t.qianshiRejected, delete t.qianshiRejectReason;
-        for (let i = 0; i < Q$; i += 1) {
+        for (let i = 0; i < $$; i += 1) {
             let c = t.qianshiRejudge ? t.qianshiRejudge.calendar : Object.hasOwn(t, __xT("HUZT0-Ml0oMiRH0-1_Yk4M2PN-CFqqyh2sb_PxxD")) ? t.qianshiCalendar : E(h.root.chatId), g = t.qianshiProjectionSource === h ? t.qianshiProjectionSnapshot ?? null : null, _ = () => g ??= V(h, { calendar: c }), v = JSON.stringify([
                 h.root.headCheckpointId,
                 h.root.narrativeGeneration,
                 h.root.sourceSnapshotFingerprint
             ]);
             if (t.commitTimestampVersionKey !== v) {
-                let e = Date.parse(t1(U)), n = Math.max(Date.parse(h.root.createdAt), Date.parse(h.root.updatedAt));
+                let e = Date.parse(n1(U)), n = Math.max(Date.parse(h.root.createdAt), Date.parse(h.root.updatedAt));
                 t.commitTimestamp = new Date(Math.max(e, n)).toISOString(), t.commitTimestampVersionKey = v;
             }
             t.qianshiRejudge && await ga(h, t);
             let b = !1, S = null, C = t.qianshiHistory || t.qianshiTextEdit || t.qianshiCreate ? ra(h).get(t.floorId) : null;
             if (t.qianshiHistory && (C?.id !== t.qianshiHistoryTargetMemoryId || JSON.stringify(C) !== t.qianshiHistoryTargetMemorySignature))
-                throw $(__xT("XV09gnaVweAnR83e11w7oNOV2lIwHPNaoOiGkqxxNvPD7DjJNTadODKmYSwnpr2Ny6hlZWW3D-PD5fH7"), `${b1(h.floors.find((e) => e.id === t.floorId))}${__xT("gHBN44pjUrnYY2WfYl67P72zhzxo9Lnn73WC-sZDqWBQ1rf3fUDifrrSakuJSNgc8ZXOjvEz1nC5qEOC")}`);
+                throw $(__xT("XV09gnaVweAnR83e11w7oNOV2lIwHPNaoOiGkqxxNvPD7DjJNTadODKmYSwnpr2Ny6hlZWW3D-PD5fH7"), `${x1(h.floors.find((e) => e.id === t.floorId))}${__xT("gHBN44pjUrnYY2WfYl67P72zhzxo9Lnn73WC-sZDqWBQ1rf3fUDifrrSakuJSNgc8ZXOjvEz1nC5qEOC")}`);
             if (t.qianshiCreate && (!C || C.recordStatus !== __xT("bZ0ijpf0x3KkWjjG") || sr(C.floorId) || JSON.stringify(Yi(C)) !== JSON.stringify(t.floorIds)))
                 throw $(__xT("e7V3VgRjaU8I-gvWHMiXOOsb2VTsOEnAt0sRwiKBL0Pg4chxHuiN3MhUU7d99zZHm3CjdZf_d1P-uqmTq0kgq0"), __xT("s3PGPjs5lnRoVHcvSEGcIkK8kXmeAk1w26NCC08E5b1Ng1h4E3pEfVYclE4pUiKveaSsbr"));
-            let w = h.floors.find((e) => e.id === r.floorId), T = t.extractionTarget ? lr(t.extractionTarget).selected : !t.bulkText && !t.qianshiHistory && !t.qianshiRejudge && w && !t.manualRevision && !t.qianshiTextEdit && !t.qianshiCreate ? T1(l, w) : null, D = T ? `${__xT("7GBoGv-_wEFgwCr8_ID")}${await a(T.rawContent)}` : null, O = !t.manualRevision && !t.qianshiHistory && !t.qianshiCreate && t.floorRawFingerprint && D !== t.floorRawFingerprint;
+            let w = h.floors.find((e) => e.id === r.floorId), T = t.extractionTarget ? lr(t.extractionTarget).selected : !t.bulkText && !t.qianshiHistory && !t.qianshiRejudge && w && !t.manualRevision && !t.qianshiTextEdit && !t.qianshiCreate ? E1(l, w) : null, D = T ? `${__xT("7GBoGv-_wEFgwCr8_ID")}${await a(T.rawContent)}` : null, O = !t.manualRevision && !t.qianshiHistory && !t.qianshiCreate && t.floorRawFingerprint && D !== t.floorRawFingerprint;
             if (!w || w.narrativeGeneration !== r.narrativeGeneration || O)
                 throw t.qianshiHistory ? $(__xT("XV09gnaVweAnR83e11w7oNOV2lIwHPNaoOiGkqxxNvPw7DoJ_3aQODqmoPwnpr2Ny6hlZWW3D-PD5fH7"), `${__xT("x8YAZr")}${r.assistantSeq ?? w?.assistantSeq ?? __xT("xnF")}${__xT("g7y8ZWkzg4SoVuqq7Zd1PscWVfq9AJ6wGNqgABjCWoNnjznsQhno5ALGp9W2vmwnWQCsbr")}`) : t.qianshiTextEdit ? $(__xT("e7V3VgRjaU8I-gvWHMiXOOsb2VTsOEnAt0sRwiKBL0Pg4chx0XiD3MOUizdv9YCHm3CjdZf_d1P-uqmTq0kgq0"), __xT("Yhv4bNraAirRJWML1ZmbHFSZFPp1fvTBdZNFK6uGi-8mYdxiJFLj0jdXHK30nHVN34-FA6Y5oVF-_Qpvp93xw0")) : $(__xT("0h1DV8g53uKlgAZdn6YTAt4U2GypxcUdu80WIs7HVfHj9Ow7PoUtII5jnlsB4Msp"), __xT("fwGrShq_uWU0yPs1XbQaBbDYHIrLO4iAtRyyvOGUzmxcH-NInL4XwzFCfYwZXioi"));
             if (t.qianshiTextEdit) {
@@ -86214,7 +86254,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 let e = new Map(_().events.map((e) => [e.id, e]));
                 if (t.qianshiCandidateSnapshot.some((t) => t.events.some((n) => {
                     let r = e.get(n.id);
-                    return !r || !n.signature || FQ(r) !== n.signature || t.kind === __xT("oZ0Zjpf0keKWWf8G") && (r.matterId !== t.matterId || !r.updatesMatter);
+                    return !r || !n.signature || IQ(r) !== n.signature || t.kind === __xT("oZ0Zjpf0keKWWf8G") && (r.matterId !== t.matterId || !r.updatesMatter);
                 })))
                     throw $(__xT("B_wgzcGMbp4A0-xg6QCY6XeScgKhmzSAPmOc9EDaYgJYJuTv3lPNHzKgWYhhV6pp9HOGEp4ZaGmWE7tC07r"), __xT("tcI__XnsMq5XOVU4FOpgHYyDzgv2DIGlO6W0C81K23c8WxdisHqwQcEpIHtx8lEXjUHRdLACp9l"));
             }
@@ -86222,7 +86262,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             t.qianshiRejudge && (k = await ba(h, t, m), A = k[0]);
             let j = ra(h), M = j.get(A.floorId), N = async (e) => {
                 b = !0, S = e;
-                let n = M?.qianshiDelta ?? xx(A.qianshiDelta, e, t.commitTimestamp ?? t1(U)), r = await Mn([
+                let n = M?.qianshiDelta ?? xx(A.qianshiDelta, e, t.commitTimestamp ?? n1(U)), r = await Mn([
                     __xT("jOJ6adEvbbBCghHYgis3pMhL2LRE3ocWK3llpl8Z-pt0h6V_gyfR8XKjDqzJdrAmDoV8xYe4lP4KHY"),
                     A.id,
                     M?.id ?? null,
@@ -86251,14 +86291,14 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                         }) && await N(__xT("GC3XkSRqIBrIbNv6x2TOhbMxIcdIgD0AirAaJdrIHwe5hnoBWyIG88"));
                     }
                     catch (e) {
-                        if (e?.name === __xT("wtYIPuV3ptckU1SnYVdXmdFVT28") || $$.has(e?.code))
+                        if (e?.name === __xT("wtYIPuV3ptckU1SnYVdXmdFVT28") || e1.has(e?.code))
                             throw e;
                         await N(__xT("hvH3QCieEDaQgnOSUYmS5CTxz1Jkp9po0SBRhb15BPkVAovzgBl_w6eJrCG"));
                     }
             }
-            let I = Y$(t.dependencySnapshot, t.currentIdentityDependency, t.identityResult);
+            let I = X$(t.dependencySnapshot, t.currentIdentityDependency, t.identityResult);
             if (I.size && (A = Ji({
-                ...X$(A, I, b),
+                ...Z$(A, I, b),
                 id: await Mn([
                     __xT("-HbqBY7cvPKtMZIjc0h_UOABpnYxXjB0MfVmMkHyl0ToNLjwXtqVwWvonjZneJyhKdGIkr"),
                     A.id,
@@ -86267,7 +86307,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             }, { expectedChatId: A.chatId }), o = o.filter((e) => !I.has(e.id) && !I.has(e.mergedIntoEntityId))), t.manualRevision) {
                 if (!M || M.chatId !== t.manualRevisionBase.chatId || M.narrativeGeneration !== t.manualRevisionBase.narrativeGeneration || JSON.stringify(Yi(M)) !== JSON.stringify(Yi(t.manualRevisionBase)))
                     throw $(__xT("cDH6gI3VwyAQR8meMUwso_QVaVIUHsva15iKkqDxqXPB7DYJOyaNOD2mJPwmprtNy1h5ZWD3ZcPQ5fh7"), __xT("eJ4TUOj9jgwBUGLR8QlAyoDWKGzskzeMSuD7Ezimqfd"));
-                let e = t.manualRevisionBase, n = { ...M }, r = S1(h)[M.floorId] ?? {};
+                let e = t.manualRevisionBase, n = { ...M }, r = C1(h)[M.floorId] ?? {};
                 for (let i of t.manualRevisionFields) {
                     let t = JSON.stringify(M[i]) !== JSON.stringify(e[i]), a = i === __xT("7GB4Gvq_l5EawZY8ngD") ? Object.fromEntries(Object.entries(A.summary).filter(([t, n]) => t !== __xT("bZ0QjRf0c3KJWfdG") && JSON.stringify(n) !== JSON.stringify(e.summary[t]))) : null;
                     if (i === __xT("7GB4Gvq_l5EawZY8ngD") ? Object.hasOwn(a, __xT("7VlJ-oms7mKmsEi14aQBNr")) && M.summary.userText !== e.summary.userText : (i === __xT("_LY0PB83rMc7UYZnbldtmd9VV_8") && r.timeEdited || i === __xT("9i-XPVasuFQ5YDxldIpcqJv2") && r.locationsEdited || i === __xT("NAaV2hrKZr5S9xuxkL8kc3p1qwSjCLQ4") && r.participantsEdited) && t)
@@ -86335,8 +86375,8 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 }, { expectedChatId: M.chatId });
             }
             if (t.qianshiCreate) {
-                let e = t.qianshiCreate.event, n = a1(M.qianshiDelta ?? r.qianshiDelta);
-                n.events.some((t) => t.id === e.id) || n.events.push(a1(e)), n.status === __xT("8S-AgmFIzL8N08") && (n.status = __xT("Zf-6gLxIJL8N08")), n.manualEventIds = [...new Set([...n.manualEventIds ?? [], e.id])], A = Ji({
+                let e = t.qianshiCreate.event, n = o1(M.qianshiDelta ?? r.qianshiDelta);
+                n.events.some((t) => t.id === e.id) || n.events.push(o1(e)), n.status === __xT("8S-AgmFIzL8N08") && (n.status = __xT("Zf-6gLxIJL8N08")), n.manualEventIds = [...new Set([...n.manualEventIds ?? [], e.id])], A = Ji({
                     ...M,
                     id: await Mn([
                         __xT("dh1DVi15OuKWgWRdL1YKArPUTxbNxx3dLr0nIaHH-fHy9q27tDUKIdEjmVsE4zWp"),
@@ -86364,7 +86404,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 }, { expectedChatId: M.chatId });
             }
             if (!t.qianshiRejudge && [__xT("VxBVGqk_LEEawDo8dAD"), __xT("qb-oPVysdWQ5YZ8lnAp1qJm2")].includes(u) && M) {
-                let e = S1(h)[M.floorId] ?? {};
+                let e = C1(h)[M.floorId] ?? {};
                 A = Ji({
                     ...A,
                     ...M.summary.effectiveSource === __xT("23ZtkiAiv6o") ? { summary: {
@@ -86380,7 +86420,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             }
             let L = null;
             if (!t.qianshiRejudge && [__xT("VxBVGqk_LEEawDo8dAD"), __xT("qb-oPVysdWQ5YZ8lnAp1qJm2")].includes(u) && M) {
-                let e = S1(h)[M.floorId] ?? {}, t = await yh(await Wx(A, M), M, e);
+                let e = C1(h)[M.floorId] ?? {}, t = await yh(await Wx(A, M), M, e);
                 A = Ji(t.memory, { expectedChatId: A.chatId }), L = t;
             }
             if (!t.qianshiRejudge && [__xT("VxBVGqk_LEEawDo8dAD"), __xT("qb-oPVysdWQ5YZ8lnAp1qJm2")].includes(u) && A.qianshiDelta && M?.qianshiDelta) {
@@ -86399,7 +86439,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     }, { expectedChatId: A.chatId });
                 }
                 else {
-                    let t = $y(e, a1(A.qianshiDelta)), n = new Map(t.events.map((e, t) => [e.id, t])), r = null;
+                    let t = $y(e, o1(A.qianshiDelta)), n = new Map(t.events.map((e, t) => [e.id, t])), r = null;
                     for (let i of e.manualEventOverrides ?? []) {
                         let e = n.get(i.eventId);
                         if (e === void 0) {
@@ -86527,7 +86567,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                             p = [...d].some((e) => !n.has(e));
                         }
                         catch (e) {
-                            if (e?.name === __xT("wtYIPuV3ptckU1SnYVdXmdFVT28") || $$.has(e?.code))
+                            if (e?.name === __xT("wtYIPuV3ptckU1SnYVdXmdFVT28") || e1.has(e?.code))
                                 throw e;
                             p = !0;
                         }
@@ -86555,7 +86595,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     }
                 }
                 catch (e) {
-                    if (e?.name === __xT("wtYIPuV3ptckU1SnYVdXmdFVT28") || $$.has(e?.code))
+                    if (e?.name === __xT("wtYIPuV3ptckU1SnYVdXmdFVT28") || e1.has(e?.code))
                         throw e;
                     await N(__xT("xYt-pHjR-EG-sWIJ10SE30QqO_wKEhTpvJ9B-kN-rmDSA0H1zMV"));
                 }
@@ -86600,7 +86640,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 floors: h.floors,
                 floorMemories: z,
                 stateDeltas: H
-            }), ee = new Set(z.flatMap((e) => [...Zi(e)])), te = new Set(W.flatMap((e) => [...Qi(e)])), K = new Set(h.baseline ? [h.baseline.userPersona.entityId, h.baseline.characterCard.entityId] : []), X = new Set(h.floors.map((e) => e.id)), ne = [...B.values()].filter((e) => _d(e) || X.has(e.firstSeenFloorId) || ee.has(e.id) || te.has(e.id) || K.has(e.id)), re = R && o.length === 0 && ne.length === h.entities.length, ie = t.commitTimestamp ??= t1(U), ae = await Mn([
+            }), ee = new Set(z.flatMap((e) => [...Zi(e)])), te = new Set(W.flatMap((e) => [...Qi(e)])), K = new Set(h.baseline ? [h.baseline.userPersona.entityId, h.baseline.characterCard.entityId] : []), X = new Set(h.floors.map((e) => e.id)), ne = [...B.values()].filter((e) => _d(e) || X.has(e.firstSeenFloorId) || ee.has(e.id) || te.has(e.id) || K.has(e.id)), re = R && o.length === 0 && ne.length === h.entities.length, ie = t.commitTimestamp ??= n1(U), ae = await Mn([
                 __xT("IbIs7ul0_9b2A1bKh-vUtcv7bAhca6BZGhRdTtzhRRU1QV48sX2YG8"),
                 t.runId,
                 h.root.headCheckpointId,
@@ -86626,7 +86666,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 entities: ne,
                 existingIndexes: Z,
                 now: ie
-            }), ue = le.map((e) => p.recordKey(e)), de = new Set(Z.map((e) => p.recordKey(e))), fe = le.filter((e, t) => !de.has(ue[t])), pe = fe.map((e) => p.recordKey(e)), me = S1(h);
+            }), ue = le.map((e) => p.recordKey(e)), de = new Set(Z.map((e) => p.recordKey(e))), fe = le.filter((e, t) => !de.has(ue[t])), pe = fe.map((e) => p.recordKey(e)), me = C1(h);
             for (let e of k) {
                 let n = me[e.floorId] ?? {}, r = t.bulkText?.flags.get(e.floorId), i = L?.legacyIds ?? [...new Set([...n.manualEvidenceTextIds ?? [], ...r?.manualEvidenceTextIds ?? []])], a = L?.fields ?? _h(n.manualFactFields, r?.manualFactFields), o = new Set(dh.flatMap((t) => e[t].map((e) => e.itemId))), c = i.filter((e) => o.has(e)), l = Object.fromEntries(Object.entries(a).filter(([e, t]) => t.deleted || o.has(e)));
                 me[e.floorId] = {
@@ -86687,7 +86727,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 updatedAt: ie,
                 recordStatus: __xT("bZ0ijpf0x3KkWjjG"),
                 supersedes: null
-            }, { expectedChatId: h.root.chatId }), Se = z.some((e) => e.recordStatus === __xT("bZ0ijpf0x3KkWjjG")), Ce = await i1([
+            }, { expectedChatId: h.root.chatId }), Se = z.some((e) => e.recordStatus === __xT("bZ0ijpf0x3KkWjjG")), Ce = await a1([
                 h.root.narrativeGeneration,
                 h.floors.map((e) => e.id),
                 h.floors.map((e) => e.content.canonicalFingerprint)
@@ -86738,13 +86778,13 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 updatedAt: ie,
                 recordStatus: __xT("bZ0ijpf0x3KkWjjG"),
                 supersedes: null
-            }, { expectedChatId: h.root.chatId }), De = new Date(Math.max(Date.parse(t1(U)), Date.parse(h.root.createdAt), Date.parse(h.root.updatedAt))).toISOString(), Oe = Lr({
+            }, { expectedChatId: h.root.chatId }), De = new Date(Math.max(Date.parse(n1(U)), Date.parse(h.root.createdAt), Date.parse(h.root.updatedAt))).toISOString(), Oe = Lr({
                 ...h.root,
                 capabilities: Te,
                 headCheckpointId: ce,
                 activeStateRefs: ve ? [ve.id] : [],
                 indexManifest: {
-                    ...e1(),
+                    ...t1(),
                     floor: ue.filter((e) => e.includes(__xT("fgat2l9Kw85k9SIx1t8Ec3M1QtSICeR4")) || e.includes(__xT("X8a3uxzAQoFZ_xVTcoYUlmNaq04m0P2Ph50"))),
                     entity: ue.filter((e) => e.includes(__xT("bVlt-oasr6KcsFw14XG3Nr"))),
                     reverseRef: ue.filter((e) => e.includes(__xT("fgab2lxKZ05z9SIxSt8acZ21QtSvCeR4")))
@@ -86811,7 +86851,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             }
             if (t.rootCommitReturned = ke.status, t.rootCommitSucceeded = ke.status === __xT("ZQ-TgmrIJw8K08"), t.rootCommitConflict = ke.status === __xT("Vll4-oasVmKgsEp1-vQBNr"), ke.status === __xT("Vll4-oasVmKgsEp1-vQBNr") && t.bulkText)
                 throw Ra();
-            if (ke.status === __xT("Vll4-oasVmKgsEp1-vQBNr") && i + 1 < Q$) {
+            if (ke.status === __xT("Vll4-oasVmKgsEp1-vQBNr") && i + 1 < $$) {
                 f?.mark?.(__xT("qAar2hWKCY5g9xUxFL8Rc3-1vtSQCLQ4")), h = await fa(t), f?.mark?.(__xT("7sBaGvc_LOEawZY8jgD"));
                 continue;
             }
@@ -86874,11 +86914,11 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             attempts: i.attempts ?? 1,
             transportAttempts: i.transportAttempts ?? null,
             validationErrors: wc(i.validationErrors ?? []),
-            api: f1(i.metadata ?? t?.taskMetadata),
-            message: p1(t?.message)
+            api: p1(i.metadata ?? t?.taskMetadata),
+            message: m1(t?.message)
         }), Xn(n, Y);
         try {
-            let t = t1(U), r = [
+            let t = n1(U), r = [
                 __xT("NtY8PBd3ptcaUYRnzldRmdxVtk8"),
                 __xT("vwY5PuW37wc2UYPnzldRmdxVtk8"),
                 __xT("_LYKPus3rwcTUzEnzldRmdxVtk8")
@@ -86992,10 +87032,10 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                             ...e,
                             hostLocator: C.get(e.id).hostLocator
                         } : e) } : {}
-                } : null, D = (e) => sr(e, T) || !!(s && C && !C.has(e) && e !== t), k = _ ? ka(T, C) : T, A = ra(k), j = r ? x1(T) : ra(T), M = rr(T), N = !r && !n?.length && t ? M.filter((e) => e.id === t) : M, P = new Set(N.filter((e) => {
+                } : null, D = (e) => sr(e, T) || !!(s && C && !C.has(e) && e !== t), k = _ ? ka(T, C) : T, A = ra(k), j = r ? S1(T) : ra(T), M = rr(T), N = !r && !n?.length && t ? M.filter((e) => e.id === t) : M, P = new Set(N.filter((e) => {
                     if (_ && !C.has(e.id))
                         return !1;
-                    let t = E1(g, e);
+                    let t = D1(g, e);
                     return !t || Oe(t.rawContent, O()).trim();
                 }).map((e) => e.id));
                 if (!r && !n?.length && t && M.some((e) => e.id === t) && !P.has(t))
@@ -87012,7 +87052,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     })();
                 let L = F ?? [I], R = L.map((e) => ({
                     floor: e,
-                    selected: E1(g, e)
+                    selected: D1(g, e)
                 }));
                 if (R.some((e) => !e.selected))
                     throw $(__xT("d6Dx0snldlM7RLD-kkYA4YnP3qCuqGvh6xbyPcrD"), __xT("H8BAYS2NB5gmNCYvQoFo1e2mgEbX9btvGZTGQJVUbWjqp6HA1HOUwvd94PAqnKoi"));
@@ -87023,7 +87063,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 let te = L.length > 1 ? j.get(I.id) : null, G = R.map(({ floor: e, selected: t }) => {
                     let n = Oe(t.rawContent, O()), r = ll(g, e, O());
                     d = __xT("18_zBGlqWXZpWDpL0NXAE_xG_-7IX0");
-                    let i = A1(t, H, U);
+                    let i = j1(t, H, U);
                     d = __xT("mbz5nf2YFVxAqSC0lG69Y64x31FzaiR5pDchmKvi0X2ITp3O");
                     let a = j.get(e.id), o = a?.sourceFloorSnapshots?.find((t) => t.floorId === e.id) ?? te?.sourceFloorSnapshots?.find((t) => t.floorId === e.id), s = o ? Object.hasOwn(o, __xT("AhQk_0asIs-WwvDcPO8OfpjlUGvjX7hnG8iwTHiKRyNivY")) && o.locationReference === null : a?.floorId === e.id && Object.hasOwn(a, __xT("3_z7Hgw-MipASL6Tv0BN_5mOfKG3EgUTndcOK4ZNR-iuvYLGeQ74wXA5kHl8Y8")) && a.sourceLocationReference === null, c = s ? null : Si(t.rawContent);
                     return {
@@ -87075,11 +87115,11 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 } : ce, me = k.floors.slice(0, se + 1), he = new Map(me.map((e, t) => [e.id, t])), ge = pe.unavailableSources?.includes(__xT("Mh09jTO0XyKWWfDG")), _e = null;
                 d = __xT("18_zBGlqWXZpWDpL0NXAE_xG_-7IX0");
                 for (let e = se - 1; e >= 0 && !_e; --e)
-                    D(k.floors[e].id) || Tt(k.floors[e], g.chat, T.checkpoint) || (_e = A1(E1(g, k.floors[e]), H, U).clock);
+                    D(k.floors[e].id) || Tt(k.floors[e], g.chat, T.checkpoint) || (_e = j1(D1(g, k.floors[e]), H, U).clock);
                 d = __xT("H1Zr0atlKoMKRHo-xkYQ4MqP9cCXqvvhWxbZPSjD");
-                let ve = le ? k.floors[ue - 1]?.assistantSeq ?? 0 : Infinity, ye = Kt(() => s1(k, ue, de, A, pd(T.entities, pe.placeWorkspace), ce, ve, !_ && !le && Z.status === __xT("Zf-6gLxIJL8N08") ? Z : null), () => ({}));
+                let ve = le ? k.floors[ue - 1]?.assistantSeq ?? 0 : Infinity, ye = Kt(() => c1(k, ue, de, A, pd(T.entities, pe.placeWorkspace), ce, ve, !_ && !le && Z.status === __xT("Zf-6gLxIJL8N08") ? Z : null), () => ({}));
                 at.unavailableSources?.includes(__xT("Mh09jTO0XyKWWfDG")) && (ge = !0, ce = Gt(ce), pe = Gt(pe));
-                let be = new Set(fe ? ce.placeWorkspace.foundation?.entities?.map((e) => e.id) : []), xe = xd(pd(T.entities, pe.placeWorkspace), new Set(he.keys()), pe).filter((e) => e.entityType !== __xT("ZP-2gLxIoM8e08") || !ge && (!be.has(e.id) || ye.placeTreeById?.has(e.id))), Se = c1(k, se, A, ye, ue, g.chat, D);
+                let be = new Set(fe ? ce.placeWorkspace.foundation?.entities?.map((e) => e.id) : []), xe = xd(pd(T.entities, pe.placeWorkspace), new Set(he.keys()), pe).filter((e) => e.entityType !== __xT("ZP-2gLxIoM8e08") || !ge && (!be.has(e.id) || ye.placeTreeById?.has(e.id))), Se = l1(k, se, A, ye, ue, g.chat, D);
                 d = __xT("PZQS_0Ts5G--wv8csE8ofV0l8svuX7JnOYiiT0cKV3NHvY");
                 let Ce = {
                     ...k,
@@ -87097,7 +87137,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     Te = !K && Ct ? Ct.prepare(Ce, we) : z(Ce, we);
                 }
                 catch (e) {
-                    if (e?.name === __xT("wtYIPuV3ptckU1SnYVdXmdFVT28") || $$.has(e?.code))
+                    if (e?.name === __xT("wtYIPuV3ptckU1SnYVdXmdFVT28") || e1.has(e?.code))
                         throw e;
                     De = !0;
                 }
@@ -87139,14 +87179,14 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     placeWorldbookSources: Q,
                     identityProjection: pe,
                     userIdentity: ie,
-                    recentIdentitySummaries: l1(k, ue, A, g.chat, D, ye.projectSummary, xe.filter((e) => e.entityType === __xT("Mh0CjpZ0gyK6WjrG") && e.specialRole !== __xT("23ZtkiAiv6o")).map((e) => e.firstSeenFloorId)),
+                    recentIdentitySummaries: u1(k, ue, A, g.chat, D, ye.projectSummary, xe.filter((e) => e.entityType === __xT("Mh0CjpZ0gyK6WjrG") && e.specialRole !== __xT("23ZtkiAiv6o")).map((e) => e.firstSeenFloorId)),
                     storyClock: X.clock,
                     previousStoryClock: _e,
                     previousFloorContext: Se,
                     sourceUserInputSnapshot: ne,
                     sourceVariableReference: re,
                     qianshiCandidates: Te
-                }), Ae = await i1(ke.request.payload), je = typeof S == __xT("RDlM-oasRUK6sEp1svQZNr") ? S() : S, Me = typeof w == __xT("RDlM-oasRUK6sEp1svQZNr") ? w() : w, Ne = aa();
+                }), Ae = await a1(ke.request.payload), je = typeof S == __xT("RDlM-oasRUK6sEp1svQZNr") ? S() : S, Me = typeof w == __xT("RDlM-oasRUK6sEp1svQZNr") ? w() : w, Ne = aa();
                 if (d = __xT("KKzLnfcYSDxpqSZ05x6iY6QxU1F3aiE57VcDmKmi0a2ITTXO"), !x())
                     continue;
                 let Pe = await oa(T, I.id, {
@@ -87175,7 +87215,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 }
                 if (!x())
                     continue;
-                let Fe = G.every((e) => T1(l, e.floor)?.rawContent === e.selected.rawContent);
+                let Fe = G.every((e) => E1(l, e.floor)?.rawContent === e.selected.rawContent);
                 if (!Ea(i) || JSON.stringify(ie ?? null) !== JSON.stringify(Ne ?? null) || !Fe || !Pe)
                     throw $(__xT("0h1DV8g53uKlgAZdn6YTAt4U2GypxcUdu80WIs7HVfHj9Ow7PoUtII5jnlsB4Msp"), __xT("CwO3rd_f98hqxl1yIN4LpcrefUKgqzc71H6TaRebQdQfJcHWSzDif7ICT1aFX36zON4KuaEzzIr8P5OC"));
                 return {
@@ -87209,12 +87249,12 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     sourceFloorIds: Object.freeze(L.map((e) => e.id)),
                     aggregate: K,
                     qianshiUnavailable: De,
-                    qianshiDependency: Te ? a1({
+                    qianshiDependency: Te ? o1({
                         request: Te.request,
                         bindings: Te.bindings
                     }) : null,
                     preflightTiming: Object.freeze({
-                        prepareMs: r1(o.startedMonotonic),
+                        prepareMs: i1(o.startedMonotonic),
                         rootChecks: u,
                         reprepareCount: f
                     })
@@ -87236,8 +87276,8 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         let d = !1;
         try {
             let p = i ?? {
-                startedAt: t1(U),
-                startedMonotonic: n1()
+                startedAt: n1(U),
+                startedMonotonic: r1()
             }, m = r?.intent ?? {
                 epoch: G,
                 chatId: Fn(),
@@ -87255,7 +87295,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             o ||= h.aggregate === !0;
             let M = typeof w == __xT("RDlM-oasRUK6sEp1svQZNr") ? w() : w, N = `${__xT("7GBoGv-_wEFgwCr8_ID")}${await a(xa(M))}`, P = ft.get(v.id) ?? null;
             P && (!ca(P.dependencySnapshot, E) || P.chatId !== _.root.chatId || P.narrativeGeneration !== _.root.narrativeGeneration || P.sourceRawFingerprint !== b || (P.processingPromptFingerprint ? P.processingPromptFingerprint !== N : P.processingPrompt !== String(M ?? ""))) && (ft.delete(v.id), P = null);
-            let F = P?.runId ?? h.runId, I = P?.semanticInputFingerprint ?? A, L = () => (!c || !!lr(c)) && Ea(m) && _.root.chatId === m.chatId && h.sourceSelections.every((e) => T1(l, _.floors.find((t) => t.id === e.floorId))?.rawContent === e.rawContent) && JSON.stringify(aa() ?? null) === JSON.stringify(S ?? null);
+            let F = P?.runId ?? h.runId, I = P?.semanticInputFingerprint ?? A, L = () => (!c || !!lr(c)) && Ea(m) && _.root.chatId === m.chatId && h.sourceSelections.every((e) => E1(l, _.floors.find((t) => t.id === e.floorId))?.rawContent === e.rawContent) && JSON.stringify(aa() ?? null) === JSON.stringify(S ?? null);
             if (!L())
                 throw $(__xT("0h1DV8g53uKlgAZdn6YTAt4U2GypxcUdu80WIs7HVfHj9Ow7PoUtII5jnlsB4Msp"), __xT("r5bhO6CBXNvH4DBR73umzzkHTva4GX6skFaDV79d4R2huzns-Jmy5Cxc0AV0qBt3vHQsbr"));
             let R = {
@@ -87279,7 +87319,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 semanticInputFingerprint: I,
                 preflightTiming: P?.preflightTiming ?? Object.freeze({
                     ...h.preflightTiming,
-                    requestDispatchMs: r1(p.startedMonotonic)
+                    requestDispatchMs: i1(p.startedMonotonic)
                 })
             };
             X = null, P || (R.transportBudget = {
@@ -87310,7 +87350,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     floor: v,
                     calendar: h.calendar,
                     existingEntities: O,
-                    now: t1(U),
+                    now: n1(U),
                     supersedes: y?.id ?? null,
                     preservedSummary: y?.summary?.effectiveSource === __xT("23ZtkiAiv6o") ? y.summary : null,
                     expectedScope: D,
@@ -87388,7 +87428,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 }
             }
             catch (e) {
-                if (c && (V ||= !!R.committedReachable, e?.name !== __xT("wtYIPuV3ptckU1SnYVdXmdFVT28") && (e.message = `${__xT("dJsDb8EkrJXddS2087XCCkRcEls")}${V ? __xT("teSzsRGbz0lAfILOrz6B_TBx43xeOUIyIqd") : R.rootCommitAttempted && !R.rootCommitConflict ? __xT("ZCx8Bcit0PMa-k4t1-N4hSbY") : __xT("q2xe9iCPChnwO0")}${__xT("JDl")}${e.message}`)), B && !V && (!c || !R.rootCommitAttempted || R.rootCommitConflict) && e?.name !== __xT("wtYIPuV3ptckU1SnYVdXmdFVT28") && !$$.has(e?.code) ? Qr(v.id, {
+                if (c && (V ||= !!R.committedReachable, e?.name !== __xT("wtYIPuV3ptckU1SnYVdXmdFVT28") && (e.message = `${__xT("dJsDb8EkrJXddS2087XCCkRcEls")}${V ? __xT("teSzsRGbz0lAfILOrz6B_TBx43xeOUIyIqd") : R.rootCommitAttempted && !R.rootCommitConflict ? __xT("ZCx8Bcit0PMa-k4t1-N4hSbY") : __xT("q2xe9iCPChnwO0")}${__xT("JDl")}${e.message}`)), B && !V && (!c || !R.rootCommitAttempted || R.rootCommitConflict) && e?.name !== __xT("wtYIPuV3ptckU1SnYVdXmdFVT28") && !e1.has(e?.code) ? Qr(v.id, {
                     chatId: _.root.chatId,
                     narrativeGeneration: _.root.narrativeGeneration,
                     sourceRawFingerprint: b,
@@ -87403,7 +87443,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     qianshiDependency: R.qianshiDependency,
                     qianshiUnavailable: R.qianshiUnavailable,
                     result: B
-                }) : (V || c && R.rootCommitAttempted || e?.name === __xT("wtYIPuV3ptckU1SnYVdXmdFVT28") || $$.has(e?.code)) && ft.delete(v.id), e?.name !== __xT("wtYIPuV3ptckU1SnYVdXmdFVT28") && !$$.has(e?.code))
+                }) : (V || c && R.rootCommitAttempted || e?.name === __xT("wtYIPuV3ptckU1SnYVdXmdFVT28") || e1.has(e?.code)) && ft.delete(v.id), e?.name !== __xT("wtYIPuV3ptckU1SnYVdXmdFVT28") && !e1.has(e?.code))
                     await Ta(R, e, _);
                 else {
                     let t = e?.code === __xT("0h1DV8g53uKlgAZdn6YTAt4U2GypxcUdu80WIs7HVfHj9Ow7PoUtII5jnlsB4Msp") ? JR(e.prefixDifference) : null;
@@ -87418,7 +87458,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                         validationErrors: [],
                         api: null,
                         ...t ? { prefixDifference: t } : {},
-                        message: p1(e?.message ?? __xT("wHvDMoTcMtjQMbaxp_TnimKNSsfC4eBMJ6NXMB1dZ3wHAKiDzUnrVjrGZYh94CXxkyl"))
+                        message: m1(e?.message ?? __xT("wHvDMoTcMtjQMbaxp_TnimKNSsfC4eBMJ6NXMB1dZ3wHAKiDzUnrVjrGZYh94CXxkyl"))
                     });
                 }
                 ee?.warn?.(__xT("yPTsjfk9nbywx9oGKvacMDhFsbCk9YxlysvFPDrc9Gb517UEe4I3IDeXj4dV4rWSTIibwJPVLNIrpPCPLwd5ZFi_"), { code: e?.code ?? e?.name ?? __xT("ERPiotSo0v-JJf-kQZY0jnolBDsiPkssG8TDxIkNboqoS1Lgr8V") });
@@ -87469,7 +87509,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             throw $(__xT("d6Dx0snldlM7RLD-kkYA4YnP3qCuqGvh6xbyPcrD"), __xT("xLRP87YQH2GQioTVJ8eO9X7iO_U-BmUSpTz3NmQwTHB3txhzzMV"));
         if (sr(t, e))
             throw $(__xT("mOljdNInQev4BD9c4sNwGPb6Yc39u35I8nI2Mrp5lL5KxdOlFX6PljGuaT9V5k0UQoqy_1kIz2l"), __xT("Wwml06ds94d9ubE6ezajwJJPz48CGi6oLVPneeyFOvpYUY"));
-        let c = t1(U), l = await Mn([
+        let c = n1(U), l = await Mn([
             __xT("wFQlK6yOWLExptY92ogy-vnNEyBTMPUGtd60glMNb5H3EjkDoEBslwlSkUG"),
             s.id,
             n,
@@ -87576,7 +87616,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                         e,
                         n
                     ]),
-                    entityId: r && g1(r.name) === g1(n) ? r.entityId ?? null : null,
+                    entityId: r && _1(r.name) === _1(n) ? r.entityId ?? null : null,
                     name: n,
                     change: r?.change ?? __xT("7sBaGvc_L4EAwD08dAD"),
                     participantEntityIds: r?.participantEntityIds ?? [],
@@ -87604,7 +87644,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 let t = e.displayName, n = await Mn([
                     __xT("X0oBdax3vh-OE_sqkiCkx45oI6LPzWyNtZITer"),
                     l,
-                    g1(t)
+                    _1(t)
                 ]), r = Xi({
                     schemaVersion: 3,
                     recordType: __xT("yZ0Njpf0x3KEWfxG"),
@@ -87615,7 +87655,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     displayName: t,
                     aliases: [{
                             name: t,
-                            normalized: g1(t),
+                            normalized: _1(t),
                             kind: __xT("_p-YPVNsf9QwYDxlnIpYqo62"),
                             evidenceRefs: [],
                             baselineClaimIds: []
@@ -87672,7 +87712,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             supersedes: s.id
         };
         m && (T.exactAnchors = f, Object.assign(T, Ux(s, f)), p.length ? T.suppressedExactAnchorIds = p : delete T.suppressedExactAnchorIds);
-        let E = Ji(T, { expectedChatId: s.chatId }), D = S1(e)[t] ?? {};
+        let E = Ji(T, { expectedChatId: s.chatId }), D = C1(e)[t] ?? {};
         return {
             floor: o,
             old: s,
@@ -87807,7 +87847,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         if (!e || !za(e) || t?.status !== __xT("Zf-6gLxIJL8N08") || !Kr(e.source, t.root, t.rootRevision) || e.strictIdentity && e.identityProjection !== at)
             throw Ra();
         if (e.boundAliases?.length && e.identityProjection !== at) {
-            let n = NO(d1(t.entities, at));
+            let n = NO(f1(t.entities, at));
             if (e.boundAliases.some(({ entityId: e, name: t }) => !n(e, t)))
                 throw Ra();
         }
@@ -87829,7 +87869,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         Ba(o, i);
         let s = e === __xT("pVlt-o6sTUKVsEp1aXQdNr") && !r ? await b?.readReplacementItems?.(i) : null;
         Ba(o, q);
-        let c = lm(i), l = new Set(i.floors.filter((e) => e.narrativeGeneration === i.root.narrativeGeneration && !c.isFrozenFloor(e.id) && !Tt(e, null, i.checkpoint)).map((e) => e.id)), u = e === __xT("7xBJGv-_lEExwD98BgD") ? new Map(Yo().events.map((e) => [e.id, e])) : null, d = u ? d1(i.entities, at) : [], { changes: f, flags: p, timeEdits: m, boundAliases: h, ...g } = (r ? (e) => _$(e, r) : PO)({
+        let c = lm(i), l = new Set(i.floors.filter((e) => e.narrativeGeneration === i.root.narrativeGeneration && !c.isFrozenFloor(e.id) && !Tt(e, null, i.checkpoint)).map((e) => e.id)), u = e === __xT("7xBJGv-_lEExwD98BgD") ? new Map(Yo().events.map((e) => [e.id, e])) : null, d = u ? f1(i.entities, at) : [], { changes: f, flags: p, timeEdits: m, boundAliases: h, ...g } = (r ? (e) => v$(e, r) : PO)({
             source: i,
             scope: e,
             find: t,
@@ -87865,7 +87905,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     epoch: t.epoch,
                     store: r,
                     controller: i,
-                    startedAt: t1(U),
+                    startedAt: n1(U),
                     runId: W(),
                     floorIds: [...new Set(t.changes.flatMap(Yi))],
                     floorId: t.changes[0]?.floorId,
@@ -87930,7 +87970,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         let n = q?.floors?.find((t) => t.id === e), r = si().floors.find((t) => t.floorId === e);
         if (!n || !r)
             throw $(__xT("fvi96LchPVDRx1KYUy4c1b7ZURiMMUW67vKsIv7vOzpUBAWcKNefUmtxm7uSQXPwdD6XnOBZ"), __xT("tUfnxCiXlg2Ayt4EGFdE3r"));
-        let i = r.memory, a = S1(q)[e] ?? {}, o = Ln(q.root) ? ut.failures[e] ?? null : null, s = Y?.floorId === e && Y.chatId === q.root.chatId && Y.narrativeGeneration === q.root.narrativeGeneration ? Y : null, c = K?.floorId === e && K.epoch === G ? K : null, l = s || o, u = c ? c.runId ?? null : l ? (s ?? o).runId ?? null : r.runId ?? null, d = c ? c.identityResult?.metadata ? f1(c.identityResult.metadata) : null : l ? s?.api ?? null : r.api ?? null, f = c ? c.identityResult?.attempts ?? c.transportBudget?.used ?? null : l ? s?.attempts ?? null : r.attempts, p = c ? c.identityResult?.transportAttempts ?? c.transportBudget?.used ?? null : l ? s?.transportAttempts ?? null : a.transportAttempts ?? null, m = s ? o?.runId && o.runId === s.runId ? o : null : o, h = l ? {
+        let i = r.memory, a = C1(q)[e] ?? {}, o = Ln(q.root) ? ut.failures[e] ?? null : null, s = Y?.floorId === e && Y.chatId === q.root.chatId && Y.narrativeGeneration === q.root.narrativeGeneration ? Y : null, c = K?.floorId === e && K.epoch === G ? K : null, l = s || o, u = c ? c.runId ?? null : l ? (s ?? o).runId ?? null : r.runId ?? null, d = c ? c.identityResult?.metadata ? p1(c.identityResult.metadata) : null : l ? s?.api ?? null : r.api ?? null, f = c ? c.identityResult?.attempts ?? c.transportBudget?.used ?? null : l ? s?.attempts ?? null : r.attempts, p = c ? c.identityResult?.transportAttempts ?? c.transportBudget?.used ?? null : l ? s?.transportAttempts ?? null : a.transportAttempts ?? null, m = s ? o?.runId && o.runId === s.runId ? o : null : o, h = l ? {
             ...m ?? {},
             message: m?.lastReason ?? s.message,
             ...s ? {
@@ -87946,7 +87986,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         } : null, g = (e) => ({
             ...e,
             quotedText: t ? e.quotedText : `${__xT("ZpPtgkrgR8I6VAh7_gVTqYU2")}${e.quotedText.length}${__xT("w1J2ETRJ")}`
-        }), _ = i ? a1(i) : null;
+        }), _ = i ? o1(i) : null;
         if (_ && !t) {
             delete _.sourceCanonicalContent, delete _.sourceLocationReference, delete _.sourceFloorSnapshots, _.sourceUserInputSnapshot && (_.sourceUserInputSnapshot.messages = _.sourceUserInputSnapshot.messages.map((e) => ({
                 ...e,
@@ -88024,7 +88064,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         429
     ].includes(Number(e?.httpStatus ?? e?.status)), Za = (e) => e?.name === __xT("wtYIPuV3ptckU1SnYVdXmdFVT28") || Xa(e) || __xR("7mpMrQaaDfS4OQearJ6L0kW2y7LbKfW-FtRf9InU65IaD3sumcY-tRBuHbMT0zL--wJgfoDc3bP0qFhyK0Up_NAanFgSdZ9TJvetMpN7m3z-OiaV2x5rnZuLKOe4PLxT9k2gVKrq7qglC65nreYXxZH6eUPibkY5MV_Scj8bdbk488CSTwo", "").test(e?.code ?? "");
     async function Qa(t = __xT("H1Zk0-MlLoMdRHo-F_Yn41tP_cCaqvvhAxbDPxVD"), n = null) {
-        let r = vr(), i = t === z$, a = i && Le === !0, o = i || t === __xT("o0_EBGdqsXZZWD2L5AXSENrGvq70X0"), c = o || !!n, u = i ? Ie : null;
+        let r = vr(), i = t === B$, a = i && Le === !0, o = i || t === __xT("o0_EBGdqsXZZWD2L5AXSENrGvq70X0"), c = o || !!n, u = i ? Ie : null;
         if (!Ut() || !i && !r.enabled || i && !u || n && (!(Dr() || Fo()) || q?.root?.chatId !== n.chatId) || Q || K || Nt.getState().activeCse)
             return si();
         let d = {
@@ -88082,16 +88122,16 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                                     if (!Za(e)) {
                                         E.add(a.id), T = {
                                             floor: a,
-                                            message: p1(e?.message ?? __xT("V3KVZHOC2Evmo1vts-kq-uJhnpDk10"))
+                                            message: m1(e?.message ?? __xT("V3KVZHOC2Evmo1vts-kq-uJhnpDk10"))
                                         };
                                         continue;
                                     }
                                     D = !0, O = {
                                         floor: a,
                                         serial: s,
-                                        message: p1(e?.message ?? __xT("PMiFz5kv3XqeU-Hiq-mox6N_"))
+                                        message: m1(e?.message ?? __xT("PMiFz5kv3XqeU-Hiq-mox6N_"))
                                     }, Ce = __xT("8S-JgmYIbM8C08"), Te = Object.freeze({
-                                        ...v1(e, __xT("RGB-Gvc_n4EywD08fND")),
+                                        ...y1(e, __xT("RGB-Gvc_n4EywD08fND")),
                                         message: O.message
                                     }), d.phase = __xT("7GBRGvw_K4ETwD08jND"), Cr(), o && kr(`${__xT("VllJ-oms4UK-sEk1-vGHNr")}${t}${__xT("S_F")}${f ?? Tr()}${__xT("S_F")}${a.id}${__xT("S_F")}${k}`, {
                                         kind: __xT("rGBSGqt_lEETwD08jND"),
@@ -88112,9 +88152,9 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                                 O = {
                                     floor: e,
                                     serial: n,
-                                    message: p1(r?.message ?? __xT("Wu3sb4zJdyn5nBtp6yHKA3yOdT9Q1DOO"))
+                                    message: m1(r?.message ?? __xT("Wu3sb4zJdyn5nBtp6yHKA3yOdT9Q1DOO"))
                                 }, Ce = __xT("8S-JgmYIbM8C08"), Te = Object.freeze({
-                                    ...v1(r, __xT("RGB-Gvc_n4EywD08fND")),
+                                    ...y1(r, __xT("RGB-Gvc_n4EywD08fND")),
                                     message: O.message
                                 }), d.phase = __xT("7GBRGvw_K4ETwD08jND"), Cr(), o && kr(`${__xT("VllJ-oms4UK-sEk1-vGHNr")}${t}${__xT("S_F")}${f ?? Tr()}${__xT("S_F")}${e.id}${__xT("S_F")}${k}`, {
                                     kind: __xT("rGBSGqt_lEETwD08jND"),
@@ -88136,7 +88176,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                             S = !0;
                             continue;
                         }
-                        throw d.foundationFailure = w.lastErrorDiagnostic, $(__xT("cDH6gI3VwyAQR8meMUwso_QVaVIeHsya1Ei0kvdxQXPD7DsJQyaHOZ-myQw_p7bNMUhiZWl3ZBPZ5jJ7"), p1(w.lastError ?? __xT("01SXMht5fu8pp8ztq-Zk0UN_")));
+                        throw d.foundationFailure = w.lastErrorDiagnostic, $(__xT("cDH6gI3VwyAQR8meMUwso_QVaVIeHsya1Ei0kvdxQXPD7DsJQyaHOZ-myQw_p7bNMUhiZWl3ZBPZ5jJ7"), m1(w.lastError ?? __xT("01SXMht5fu8pp8ztq-Zk0UN_")));
                     }
                     let D = e.getReachable?.() ?? null;
                     N && await Da(G, D) || await Ii(G, D, { readOnlyReview: w.status === __xT("oY_SBGVqWaZKWiwLlNXaE_DG_-7uX0") });
@@ -88209,7 +88249,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                         let t = new Set(K.map((e) => e.id)), n = q.floors.findIndex((t) => t.id === e.id), r = [];
                         for (let e = n; e < q.floors.length && r.length < 10; e += 1) {
                             let n = q.floors[e];
-                            if (!t.has(n.id) || x1(q).has(n.id))
+                            if (!t.has(n.id) || S1(q).has(n.id))
                                 break;
                             r.push(n);
                         }
@@ -88269,7 +88309,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                                     message: n.message
                                 }), kr(`${__xT("uKnp7nr0GWb-A1BKLqv5tXm7RIhQa6-ZvRRiTtHh7ZwXQVz8WXAVG8")}${t}${__xT("S_F")}${f ?? W}${__xT("S_F")}${e.id}`, {
                                     kind: __xT("rGBSGqt_lEETwD08jND"),
-                                    text: `${__xT("wex2EJZWfIiMdal9TwJSDGU4xVs")}${n.floorLabel}${__xT("2NWBwuT7hmFhXKhduvoQSRGUc_AxnyK9UI-TEkxV")}${p1(n.message)}`
+                                    text: `${__xT("wex2EJZWfIiMdal9TwJSDGU4xVs")}${n.floorLabel}${__xT("2NWBwuT7hmFhXKhduvoQSRGUc_AxnyK9UI-TEkxV")}${m1(n.message)}`
                                 }), Cr();
                             }
                             if (_ ??= J[0].assistantSeq, v = e.assistantSeq, y.push(...J.map((e) => e.hostLocator?.messageIndex)), m += J.length, Ao())
@@ -88292,7 +88332,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                                     }));
                                 }
                                 catch (e) {
-                                    if (!j() || e?.name === __xT("wtYIPuV3ptckU1SnYVdXmdFVT28") || $$.has(e?.code) || ![
+                                    if (!j() || e?.name === __xT("wtYIPuV3ptckU1SnYVdXmdFVT28") || e1.has(e?.code) || ![
                                         __xT("H1Zr0atlKoMKRHo-xkYQ4MqP9cCXqvvhWxbZPSjD"),
                                         __xT("mbz5nf2YFVxAqSC0lG69Y64x31FzaiR5pDchmKvi0X2ITp3O"),
                                         __xT("18_zBGlqWXZpWDpL0NXAE_xG_-7IX0"),
@@ -88321,7 +88361,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                                                 floor: e,
                                                 count: r,
                                                 retry: __xT("vt-vxJMKLgEjvXDCwDsdYyXPS5l8tD-y9Z1kWqG8K4kxjtawfLkTGvWFkMoyMpoi")
-                                            })}${__xT("kkF")}${p1(n.message)}`
+                                            })}${__xT("kkF")}${m1(n.message)}`
                                         });
                                     }
                                     continue;
@@ -88367,7 +88407,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                                     message: O.message
                                 }), o && kr(`${__xT("Mr_7BGdq4vZQWDtLlgX_ENxG_-rLX0")}${t}${__xT("S_F")}${f ?? W}${__xT("S_F")}${O.floor.id}${__xT("S_F")}${k}`, {
                                     kind: __xT("rGBSGqt_lEETwD08jND"),
-                                    text: `${__xT("h8cVYWnbEkzG4_0wjpjEXn0s_A2kLuLKGh8n8wsBWNIRlSNHmUlOWMWq375-ITi9")}${p1(O.message)}${__xT("VhPA7WoIw9YQs8afqMt0avETS7ThXnhbyeMd-yInP1YQRd6lzMV")}`
+                                    text: `${__xT("h8cVYWnbEkzG4_0wjpjEXn0s_A2kLuLKGh8n8wsBWNIRlSNHmUlOWMWq375-ITi9")}${m1(O.message)}${__xT("VhPA7WoIw9YQs8afqMt0avETS7ThXnhbyeMd-yInP1YQRd6lzMV")}`
                                 }), Cr();
                             if (A === k ? Y = Qe : (Y = await Oi(G), A = k), T) {
                                 let e = T.floor;
@@ -88386,7 +88426,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                                     message: T.message
                                 }), o && kr(`${__xT("P8avuxCAQDFn_S9TElYjlLuaZr4q0s-P0E0")}${t}${__xT("S_F")}${f ?? W}${__xT("S_F")}${e.id}${__xT("S_F")}${Mr(V)}`, {
                                     kind: __xT("rGBSGqt_lEETwD08jND"),
-                                    text: `${__xT("3q6eccRETlzSlC_u7hCf2E6ZdT9Q1Zg3")}${Ar(e)}${__xT("810zp7zFKUEXSwaQT7ZKyKf8X7vV0aPjxnA_MItsVn8ZQnO6cAdvQsN06CU7V002EhrhZ1YgJjkWHNO4s1rsijGVy8nMeP_7aTebT5Vu-79")}${p1(T.message)}`
+                                    text: `${__xT("3q6eccRETlzSlC_u7hCf2E6ZdT9Q1Zg3")}${Ar(e)}${__xT("810zp7zFKUEXSwaQT7ZKyKf8X7vV0aPjxnA_MItsVn8ZQnO6cAdvQsN06CU7V002EhrhZ1YgJjkWHNO4s1rsijGVy8nMeP_7aTebT5Vu-79")}${m1(T.message)}`
                                 }), Cr();
                             }
                             if (!b.length)
@@ -88428,7 +88468,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                                     throw e;
                                 E.add(o.id), T = {
                                     floor: o,
-                                    message: p1(e?.message ?? __xT("V3KVZHOC2Evmo1vts-kq-uJhnpDk10"))
+                                    message: m1(e?.message ?? __xT("V3KVZHOC2Evmo1vts-kq-uJhnpDk10"))
                                 };
                                 continue;
                             }
@@ -88461,7 +88501,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                                 let e = M ? __xT("cRi__pS7qIPQoEmzQGcvPozkuAlGQ8") : m > 0 ? __xT("dnNWykuk0H6z-L62-0SfWTxzTf12j6ZPzWONwmsHnom_U4R31SQWHr1uS3K-hkFHXmcHQBh9") : __xT("cRi__pS7qIPQoEmzQGxRNAACuAlGQ8"), n = Mr(V), a = n > 0 ? __xT("ed0-lfbsUw8cjJkEaMDyBzV2_nGcPUkfY_lrJR17SHZNL_dNb2jBnEZnsEiJg2PKyOCWfwPk3qvKeO2POPD04xdFs-kTHlVMLAD") : __xT("2KX-ksB773BobQQx0ZiPvTxv7BQWnfJHxyKLUXys2B9Y_byIXfDaqUdtdbDJRbUQ4Q5EeLPtcLzCMJlm7yL-yoqPHKz2p8");
                                 return kr(`${__xT("P8avuxCAQDFn_S9TElYjlLuaZr4q0s-P0E0")}${t}${__xT("S_F")}${f ?? W}${__xT("S_F")}${o.id}${__xT("S_F")}${n}`, {
                                     kind: __xT("rGBSGqt_lEETwD08jND"),
-                                    text: `${e}${__xT("JDl")}${Ar(o)}${__xT("flfZDKCVLLa0rR5ltzONLGrwYbaB4I_X9S-Wer")}${n}${__xT("w1J0JmXI")}${a}${p1(Fe.message)}`
+                                    text: `${e}${__xT("JDl")}${Ar(o)}${__xT("flfZDKCVLLa0rR5ltzONLGrwYbaB4I_X9S-Wer")}${n}${__xT("w1J0JmXI")}${a}${m1(Fe.message)}`
                                 }), Cr();
                             }
                             if (h += 1, await Bi(G), Y = await Oi(G), Y.status === __xT("rxB1GvK_lEErwZV8uID"))
@@ -88481,7 +88521,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                                 let e = Mr(V), n = e > 0 ? __xT("SqtPXEAjEhyJeI_dAK21tqutSlKZuVOO") : __xT("fSuN90pXqZsAEjPLK7t5Eeycom1QAvlIfzVx9MjRgPk3PzTVHG5E_gRLrCG");
                                 kr(`${__xT("P8avuxCAQDFn_S9TElYjlLuaZr4q0s-P0E0")}${t}${__xT("S_F")}${f ?? W}${__xT("S_F")}${T.floor.id}${__xT("S_F")}${e}`, {
                                     kind: __xT("rGBSGqt_lEETwD08jND"),
-                                    text: `${__xT("3q6eccRETlzSlC_u7hCf2E6ZdT9Q1Zg3")}${Ar(T.floor)}${__xT("flfZDKCVLLa0rR5ltzONLGrwYbaB4I_X9S-Wer")}${e}${__xT("w1J0JLOh")}${n}${p1(T.message)}`
+                                    text: `${__xT("3q6eccRETlzSlC_u7hCf2E6ZdT9Q1Zg3")}${Ar(T.floor)}${__xT("flfZDKCVLLa0rR5ltzONLGrwYbaB4I_X9S-Wer")}${e}${__xT("w1J0JLOh")}${n}${m1(T.message)}`
                                 });
                             }
                             return Cr();
@@ -88600,9 +88640,9 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                         processed: m,
                         cseProcessed: h,
                         failedItems: Object.freeze([...b]),
-                        message: p1(s(e, { fallback: __xT("PcjbJp1nzPIcxTZIQ8tTog_yXuxGSeyXn6ucY9swkYyCd-iHlyeG88") }))
+                        message: m1(s(e, { fallback: __xT("PcjbJp1nzPIcxTZIQ8tTog_yXuxGSeyXn6ucY9swkYyCd-iHlyeG88") }))
                     }), er(q, {
-                        message: p1(e?.message ?? Fe.message),
+                        message: m1(e?.message ?? Fe.message),
                         code: a.code ?? __xT("VkxJtgaOppawrxxq09eEVMYMhe6LuDqWoqtqBC-k2qRhKk4c6snUxBgU"),
                         name: a.name,
                         httpStatus: a.httpStatus,
@@ -88627,13 +88667,13 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         })(), d.promise;
     }
     function $a(e) {
-        return Ut() ? e === z$ ? !!Ie : e === __xT("o0_EBGdqsXZZWD2L5AXSENrGvq70X0") ? vr().enabled : vr().enabled && Fe?.status !== __xT("Mh0Zjp50gyKWWjdG") : !1;
+        return Ut() ? e === B$ ? !!Ie : e === __xT("o0_EBGdqsXZZWD2L5AXSENrGvq70X0") ? vr().enabled : vr().enabled && Fe?.status !== __xT("Mh0Zjp50gyKWWjdG") : !1;
     }
     function eo() {
         Pe?.unsubscribe?.(), Pe = null;
     }
     function to(e, n) {
-        if (e === z$ || e === __xT("o0_EBGdqsXZZWD2L5AXSENrGvq70X0"))
+        if (e === B$ || e === __xT("o0_EBGdqsXZZWD2L5AXSENrGvq70X0"))
             return !1;
         let r = t?.();
         if (!r?.getActivityState().busy)
@@ -88680,11 +88720,11 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         }), ao(e.reason, e.authorization);
     }
     function ao(e = __xT("H1Zk0-MlLoMdRHo-F_Yn41tP_cCaqvvhAxbDPxVD"), t = null) {
-        return _i && !_i.incrementAt && e !== z$ && e !== __xT("o0_EBGdqsXZZWD2L5AXSENrGvq70X0") && Object.assign(_i, {
+        return _i && !_i.incrementAt && e !== B$ && e !== __xT("o0_EBGdqsXZZWD2L5AXSENrGvq70X0") && Object.assign(_i, {
             incrementAt: Date.now(),
             incrementRevision: q?.rootRevision,
             awaitingAtIncrement: ue
-        }), $a(e) ? Ne && e !== z$ && e !== __xT("o0_EBGdqsXZZWD2L5AXSENrGvq70X0") && Ne.chatId === Fn() && no() ? (t && (Ne.authorization = t), Promise.resolve(si())) : (je = e, t && (Me = t), ke || (ke = Promise.resolve().then(() => {
+        }), $a(e) ? Ne && e !== B$ && e !== __xT("o0_EBGdqsXZZWD2L5AXSENrGvq70X0") && Ne.chatId === Fn() && no() ? (t && (Ne.authorization = t), Promise.resolve(si())) : (je = e, t && (Me = t), ke || (ke = Promise.resolve().then(() => {
             if (Q || K || Nt.getState().activeCse)
                 return si();
             let e = je, t = Me;
@@ -88694,7 +88734,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         }), ke)) : Promise.resolve(si());
     }
     function oo() {
-        return Ut() ? (vr().enabled ? (Pr(), Fr(e.getState())) : (Ne = null, eo(), je !== z$ && (je = null), Q?.kind === __xT("a3ZRk3aiO1o") && (Q.mode === __xT("rDlt-oUsT6K6sEp1sXQvNr") || Q.mode === __xT("OMYHPBD3TLcrUz7nyDd-md0V7n8") && Q.reason !== z$ && Q.phase === __xT("NtY8PBd3ptcaUYRnzldRmdxVtk8") && !K) && (Ae += 1, Q.preflight?.abort(), K?.controller.abort(), Nt.cancelActive?.())), Promise.resolve(Cr())) : (Vr(), Promise.resolve(Cr()));
+        return Ut() ? (vr().enabled ? (Pr(), Fr(e.getState())) : (Ne = null, eo(), je !== B$ && (je = null), Q?.kind === __xT("a3ZRk3aiO1o") && (Q.mode === __xT("rDlt-oUsT6K6sEp1sXQvNr") || Q.mode === __xT("OMYHPBD3TLcrUz7nyDd-md0V7n8") && Q.reason !== B$ && Q.phase === __xT("NtY8PBd3ptcaUYRnzldRmdxVtk8") && !K) && (Ae += 1, Q.preflight?.abort(), K?.controller.abort(), Nt.cancelActive?.())), Promise.resolve(Cr())) : (Vr(), Promise.resolve(Cr()));
     }
     let so = (t) => Object.freeze({
         hostChatId: String(t?.chatId ?? "").trim(),
@@ -88932,7 +88972,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 attempts: 0,
                 validationErrors: [],
                 api: null,
-                message: p1(e?.message)
+                message: m1(e?.message)
             }), Cr());
         }), !0) : !1;
     }
@@ -88990,11 +89030,11 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                         floorId: null,
                         runId: null,
                         phase: __xT("PeZckigi_mo"),
-                        ...v1(e, __xT("7jBEGvM_LEEAwZo8BAD"), __xT("VkxJtgaOVpaLrS9q09eoV1rMLT6muDqWY-tmBC-k2qRhKk4c6snUxBgU")),
+                        ...y1(e, __xT("7jBEGvM_LEEAwZo8BAD"), __xT("VkxJtgaOVpaLrS9q09eoV1rMLT6muDqWY-tmBC-k2qRhKk4c6snUxBgU")),
                         attempts: 0,
                         validationErrors: [],
                         api: null,
-                        message: p1(e?.message)
+                        message: m1(e?.message)
                     }), Ce = __xT("8S-JgmYIbM8C08"), Te = Y, q || (Se = __xT("8S-JgmYIbM8C08")), Cr();
                 }
             }
@@ -89025,7 +89065,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     a();
                     return;
                 }
-                [__xT("7jB4Gvw_lEETwD08jND"), __xT("s3Zokiui_Uo")].includes(e?.status) || (ue = !1, Ce = e?.status === __xT("8S-JgmYIbM8C08") ? __xT("8S-JgmYIbM8C08") : __xT("oY_SBGVqWaZKWiwLlNXaE_DG_-7uX0"), we = Ce === __xT("oY_SBGVqWaZKWiwLlNXaE_DG_-7uX0") ? __xT("l6Zr0atl0oM0RHV-JnYC4MwPNBC9qv3h2xbDPxVD") : null, Te = y1(e), q || (Se = e?.status === __xT("8S-JgmYIbM8C08") ? __xT("8S-JgmYIbM8C08") : __xT("10_yBGoqsuZZWDcLeIXEE_FGOc7GX0")), Cr());
+                [__xT("7jB4Gvw_lEETwD08jND"), __xT("s3Zokiui_Uo")].includes(e?.status) || (ue = !1, Ce = e?.status === __xT("8S-JgmYIbM8C08") ? __xT("8S-JgmYIbM8C08") : __xT("oY_SBGVqWaZKWiwLlNXaE_DG_-7uX0"), we = Ce === __xT("oY_SBGVqWaZKWiwLlNXaE_DG_-7uX0") ? __xT("l6Zr0atl0oM0RHV-JnYC4MwPNBC9qv3h2xbDPxVD") : null, Te = b1(e), q || (Se = e?.status === __xT("8S-JgmYIbM8C08") ? __xT("8S-JgmYIbM8C08") : __xT("10_yBGoqsuZZWDcLeIXEE_FGOc7GX0")), Cr());
             }
         });
         let s = i.GENERATION_STOPPED, c = i.GENERATION_ENDED, u = i.GENERATION_STARTED, d = () => {
@@ -89078,7 +89118,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     attempts: 0,
                     validationErrors: [],
                     api: null,
-                    message: p1(e?.message)
+                    message: m1(e?.message)
                 }), Cr();
             }), Cr();
         }));
@@ -89093,7 +89133,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 requireContent: !0
             });
         });
-        for (let e of L$) {
+        for (let e of R$) {
             let n = i[e];
             n && t.on(n, (...t) => {
                 let n = t[1];
@@ -89145,7 +89185,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     Je = null, ue = !0, wr(), Cr();
                     return;
                 }
-                if (R$.has(e)) {
+                if (z$.has(e)) {
                     e === __xT("uUZI0sklBVMRRLx-E_Yp4zcP8cCCqQNhpsbcPcVD") && zt() && (_t?.controller.abort(__xT("LKzKnfbYSoxsqxZ0Hj6ZY6PxiUFbaZC5rVcdmeNiKa20TpXO")), Ht(), pt = null, mt = null), Be?.proven === !1 && (Be = null);
                     let t = K;
                     t && q?.root?.chatId === Fn() && oa(q, t.floorId, {
@@ -89227,14 +89267,14 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     request: null
                 })), G += 1, K?.controller.abort(e), K = null, Q = null;
                 let c = s?.noChat === !0;
-                if (Se = c ? __xT("10_yBGoqsuZZWDcLeIXEE_FGOc7GX0") : __xT("7GBRGvw_K4ETwD08jND"), q = null, Ce = c ? __xT("s3Zokiui_Uo") : __xT("7GBRGvw_K4ETwD08jND"), Te = null, ct = new Map(), lt = null, Qe = m1(0), Y = null, dt.clear(), ft.clear(), e === __xT("3Naf2esKQr5n9XuxMw8IcD_1ZLSSC0H4") ? (X = null, Nt.clearView?.()) : Nt.invalidate(), ue = !c, e === __xT("3Naf2esKQr5n9XuxMw8IcD_1ZLSSC0H4") && !c && _e(), ![__xT("Zga02KVKG85Z9XvxYL8DcZ-1ZtSyCHH4"), __xT("18pfBxQYomSdhp3FmOSQtB7kPWufOfLhE_FDtbyjuad")].includes(e)) {
+                if (Se = c ? __xT("10_yBGoqsuZZWDcLeIXEE_FGOc7GX0") : __xT("7GBRGvw_K4ETwD08jND"), q = null, Ce = c ? __xT("s3Zokiui_Uo") : __xT("7GBRGvw_K4ETwD08jND"), Te = null, ct = new Map(), lt = null, Qe = h1(0), Y = null, dt.clear(), ft.clear(), e === __xT("3Naf2esKQr5n9XuxMw8IcD_1ZLSSC0H4") ? (X = null, Nt.clearView?.()) : Nt.invalidate(), ue = !c, e === __xT("3Naf2esKQr5n9XuxMw8IcD_1ZLSSC0H4") && !c && _e(), ![__xT("Zga02KVKG85Z9XvxYL8DcZ-1ZtSyCHH4"), __xT("18pfBxQYomSdhp3FmOSQtB7kPWufOfLhE_FDtbyjuad")].includes(e)) {
                     let t = Ye, n = Lt({ allowUnprepared: !0 });
                     e === __xT("3Naf2esKQr5n9XuxMw8IcD_1ZLSSC0H4") && t?.preparationObserved && Rt(t, {
                         ...n,
                         ...t.chatId === null ? { chatId: null } : {}
                     }) || (Ye = null), et = null, tt = null;
                 }
-                [__xT("Zga02KVKG85Z9XvxYL8DcZ-1ZtSyCHH4"), __xT("18pfBxQYomSdhp3FmOSQtB7kPWufOfLhE_FDtbyjuad")].includes(e) && vr().enabled && (je = e), (e === __xT("3Naf2esKQr5n9XuxMw8IcD_1ZLSSC0H4") || e === __xT("3Naf2esKQr5n9cIxYL8hcDp1itSSC0H4") || R$.has(e)) && (Fe = null), Cr();
+                [__xT("Zga02KVKG85Z9XvxYL8DcZ-1ZtSyCHH4"), __xT("18pfBxQYomSdhp3FmOSQtB7kPWufOfLhE_FDtbyjuad")].includes(e) && vr().enabled && (je = e), (e === __xT("3Naf2esKQr5n9XuxMw8IcD_1ZLSSC0H4") || e === __xT("3Naf2esKQr5n9cIxYL8hcDp1itSSC0H4") || z$.has(e)) && (Fe = null), Cr();
             });
         }
         return le = !0, !0;
@@ -89302,7 +89342,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 hostChatId: u.hostChatId,
                 explicitEnable: !0,
                 narrativeGeneration: null
-            }), Qe = h1());
+            }), Qe = g1());
         }
         if (u && Xe.delete(Ze(u)), o && !Rt(o, Lt()))
             return si();
@@ -89323,7 +89363,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
     function jo(e = 0, t = 0) {
         return Fe = Object.freeze({
             status: __xT("7sBSGqt_mOETwDx8uAD"),
-            reason: z$,
+            reason: B$,
             mode: __xT("OMYHPBD3TLcrUz7nyDd-md0V7n8"),
             phase: __xT("bZ0NjTC0xeK6Wf8G"),
             processed: e,
@@ -89351,17 +89391,17 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             catch { }
             return Cr();
         }
-        let n = await e.refreshStatus(z$, { verifyRoot: !0 });
+        let n = await e.refreshStatus(B$, { verifyRoot: !0 });
         if (!Oa(n)) {
             Fe = Object.freeze({
                 status: __xT("yR0ZjTE0SeKWWjdG"),
-                reason: z$,
+                reason: B$,
                 mode: __xT("OMYHPBD3TLcrUz7nyDd-md0V7n8"),
                 phase: __xT("MY_SBGxqAvZNWDiLKNXoE_DGOq7vX0"),
                 batchSize: vr().batchSize,
                 floorId: null,
                 assistantSeq: null,
-                message: p1(n.lastError ?? __xT("01SXMht5fu8pp8ztq-Zk0UN_"))
+                message: m1(n.lastError ?? __xT("01SXMht5fu8pp8ztq-Zk0UN_"))
             });
             try {
                 g?.({
@@ -89388,10 +89428,10 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             catch { }
             return Cr();
         }
-        return !q?.root || ![__xT("ErJZd2l3vZ-hENYqSp8JxWfod1L_z4aNrhIxer"), __xT("NIar2lsKwr5r9xTxgL8acZM1GtSCCm74")].includes(a.status) ? Cr() : (Ie = q.root.chatId, Le = t?.aggregate === !0, ao(z$));
+        return !q?.root || ![__xT("ErJZd2l3vZ-hENYqSp8JxWfod1L_z4aNrhIxer"), __xT("NIar2lsKwr5r9xTxgL8acZM1GtSCCm74")].includes(a.status) ? Cr() : (Ie = q.root.chatId, Le = t?.aggregate === !0, ao(B$));
     }
     async function No() {
-        if ((await e.refreshStatus(z$, { verifyRoot: !0 })).status !== __xT("Zf-6gLxIJL8N08"))
+        if ((await e.refreshStatus(B$, { verifyRoot: !0 })).status !== __xT("Zf-6gLxIJL8N08"))
             throw $(__xT("cDH6gI3VwyAQR8meMUwso_QVaVIeHsya1Ei0kvdxQXPD7DsJQyaHOZ-myQw_p7bNMUhiZWl3ZBPZ5jJ7"), __xT("gMBJq2IKuU4k4E0bseUqmYFOyvyt_hnJ-QTkFwDKX4d9xIuLP4GfndpKZo5bx8"));
         let t = e.getReachable?.() ?? null;
         await Da(G, t) || await Ii(G, t);
@@ -89406,9 +89446,9 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
     let Po = () => !!(Ut() && (Ie && q?.root?.chatId === Ie || Q?.mode === __xT("_LY_Puj3-tcAUY7nzDdRmdoVtn8"))), Fo = () => !!(ym(q) || Ye && (q?.root ? !Ye.preparationObserved && Ye.chatId === q.root.chatId && (Ye.narrativeGeneration === null || Ye.narrativeGeneration === q.root.narrativeGeneration) : Ye.narrativeGeneration === null && Ye.chatId === Fn()));
     function Io() {
         let e = Ie !== null || Q?.kind === __xT("a3ZRk3aiO1o") && Q.mode === __xT("OMYHPBD3TLcrUz7nyDd-md0V7n8"), t = Q?.token ?? Ae;
-        return Ie = null, Le = !1, je === z$ && (je = null), Q?.kind === __xT("a3ZRk3aiO1o") && Q.mode === __xT("OMYHPBD3TLcrUz7nyDd-md0V7n8") && (Ae += 1, Q.preflight?.abort(), K?.controller.abort(), Nt.cancelActive?.()), e && (Fe = Object.freeze({
+        return Ie = null, Le = !1, je === B$ && (je = null), Q?.kind === __xT("a3ZRk3aiO1o") && Q.mode === __xT("OMYHPBD3TLcrUz7nyDd-md0V7n8") && (Ae += 1, Q.preflight?.abort(), K?.controller.abort(), Nt.cancelActive?.()), e && (Fe = Object.freeze({
             status: __xT("Mh0Zjp50gyKWWjdG"),
-            reason: z$,
+            reason: B$,
             mode: __xT("OMYHPBD3TLcrUz7nyDd-md0V7n8"),
             batchSize: vr().batchSize,
             available: Math.max(0, Qe.total - Qe.completed),
@@ -89458,7 +89498,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         }
         let a = {
             kind: __xT("a3ZRk3aiO1o"),
-            reason: B$,
+            reason: V$,
             mode: __xT("_LY_Puj3-tcAUY7nzDdRmdoVtn8"),
             token: ++Ae,
             phase: __xT("MY_SBGxqAvZNWDiLKNXoE_DGOq7vX0"),
@@ -89468,7 +89508,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         Q = a, Cr();
         let o = () => Q === a && a.token === Ae && r === G && i === Fn() && Ut() && !Wt();
         return a.promise = (async () => {
-            let t = await e.refreshStatus(B$, { verifyRoot: !0 });
+            let t = await e.refreshStatus(V$, { verifyRoot: !0 });
             if (!o())
                 return si();
             if (t.status !== __xT("Zf-6gLxIJL8N08"))
@@ -89530,7 +89570,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 }
                 let u = Nt.getState(), d = u.cseFloors.find((e) => e.floorId === t.floorId);
                 if (l || ![__xT("Zf-6gLxIJL8N08"), __xT("pDl4-yNsp6KbsEk1avQvNr")].includes(d?.status) || !d.deltaId || d.deltaId === c) {
-                    if (l ??= u.lastCseError, s ??= p1(l?.message ?? __xT("V3KVZHOC2Evmo1vtG-JdraJhnpDk10")), Re = ri(i, i.completedFloorIds, __xT("yR0ZjTE0SeKWWjdG"), s), i = Re, Cr(), Za(l))
+                    if (l ??= u.lastCseError, s ??= m1(l?.message ?? __xT("V3KVZHOC2Evmo1vtG-JdraJhnpDk10")), Re = ri(i, i.completedFloorIds, __xT("yR0ZjTE0SeKWWjdG"), s), i = Re, Cr(), Za(l))
                         break;
                     continue;
                 }
@@ -89562,12 +89602,12 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 Re = Re ? Object.freeze({
                     ...Re,
                     status: __xT("yR0ZjTE0SeKWWjdG"),
-                    error: p1(e?.message)
+                    error: m1(e?.message)
                 }) : null;
                 try {
                     g?.({
                         kind: __xT("8S-JgmYIbM8C08"),
-                        text: `${__xT("wLYkPjj3MLSmyaFsT6i0DchexVs")}${p1(e?.message)}${Re ? __xT("EhqkBSKGs5A0_3PHfX2fvl7yT2i2T2pN7yI2anO3dvbYUY") : ""}`
+                        text: `${__xT("wLYkPjj3MLSmyaFsT6i0DchexVs")}${m1(e?.message)}${Re ? __xT("EhqkBSKGs5A0_3PHfX2fvl7yT2i2T2pN7yI2anO3dvbYUY") : ""}`
                     });
                 }
                 catch { }
@@ -89723,7 +89763,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 entityId: e,
                 name: t.name
             };
-        }), m = t1(U), h = {
+        }), m = n1(U), h = {
             id: r,
             matterId: i,
             updatesMatter: !0,
@@ -89782,7 +89822,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 identityProjection: at
             }).some((e) => e.entityType === __xT("Mh0CjpZ0gyK6WjrG") && bd(e.displayName) === bd(i)))
                 throw $(__xT("_FQlKRXOpwEGprj9Vogn-QiNR3BNM-mGPF6sgeLNc5HbEB_D-EBUl8oSz1G"), __xT("pqGQ9AIV97dC55ViwtGuU3Y5biJcg79_9MRdvstPa_uWM7T4"));
-            let y = t1(U), b = W(), x = W(), S = W(), C = Xi({
+            let y = n1(U), b = W(), x = W(), S = W(), C = Xi({
                 schemaVersion: 3,
                 recordType: __xT("yZ0Njpf0x3KEWfxG"),
                 id: b,
@@ -89792,7 +89832,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 displayName: i,
                 aliases: [{
                         name: i,
-                        normalized: g1(i),
+                        normalized: _1(i),
                         kind: __xT("_p-YPVNsf9QwYDxlnIpYqo62"),
                         evidenceRefs: [],
                         baselineClaimIds: []
@@ -89846,7 +89886,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     kind: __xT("NK-4PR1sIdQGYDDlugpXqJN2"),
                     promptVersion: iV,
                     extractorVersion: aV,
-                    floorProvenance: S1(l),
+                    floorProvenance: C1(l),
                     validationErrors: []
                 },
                 startedAt: t.startedAt,
@@ -89871,7 +89911,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 ...u,
                 headCheckpointId: x,
                 indexManifest: {
-                    ...e1(),
+                    ...t1(),
                     floor: E.filter((e) => e.includes(__xT("fgat2l9Kw85k9SIx1t8Ec3M1QtSICeR4")) || e.includes(__xT("X8a3uxzAQoFZ_xVTcoYUlmNaq04m0P2Ph50"))),
                     entity: E.filter((e) => e.includes(__xT("bVlt-oasr6KcsFw14XG3Nr"))),
                     reverseRef: E.filter((e) => e.includes(__xT("fgab2lxKZ05z9SIxSt8acZ21QtSvCeR4")))
@@ -89934,7 +89974,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             }, {
                 oldReachable: q,
                 replacement: d,
-                provenanceEntry: S1(q)[a.floorId] ?? {},
+                provenanceEntry: C1(q)[a.floorId] ?? {},
                 action: __xT("HUZT0-Ml0oMiRH0-1_Ys4MkPq-C4qQNh2sbwPxVD"),
                 validationErrors: []
             }), !Qo(c))
@@ -90076,7 +90116,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     epoch: G,
                     store: i,
                     controller: a,
-                    startedAt: t1(U),
+                    startedAt: n1(U),
                     runId: W(),
                     phase: __xT("_LYKPus3rwcTUzEnzldRmdxVtk8")
                 }, s = await da(o, q);
@@ -90098,13 +90138,13 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                             __xT("_wYKPBj3rtc2UMZnbVdPmdYVt_8"),
                             __xT("_ga22lrKw8579xgxFw8Dc3_1GtSZCmh4")
                         ].includes(t.kind)) {
-                            let n = _$({
+                            let n = v$({
                                 source: h,
                                 scope: [__xT("7GB4Gvq_l5EawZY8ngD"), __xT("s8aeuxzAqDFi_xdTkVYKl0aa98450P_PwO0")].includes(t.kind) ? __xT("pVlt-o6sTUKVsEp1aXQdNr") : __xT("7xBJGv-_lEExwD98BgD"),
                                 effectiveSummary: na,
                                 isEditableFloor: (e) => l.has(e),
                                 visibleEvents: a ? new Map(a.events.map((e) => [e.id, e])) : null,
-                                peopleDirectory: d1(h.entities, at),
+                                peopleDirectory: f1(h.entities, at),
                                 lookupEvent: (e) => bt(e, h)
                             }, [t]);
                             e = n.changes[0], m.push(...n.boundAliases), r = n.flags.get(e.floorId) ?? null;
@@ -90113,7 +90153,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                             let n = ra(h).get(t.data.floorId);
                             if (!n || n.id !== t.memoryId || !Yi(n).every((e) => l.has(e)))
                                 throw $(__xT("cDH6gI3VwyAQR8meMUwso_QVaVIUHsva15iKkqDxqXPB7DYJOyaNOD2mJPwmprtNy1h5ZWD3ZcPQ5fh7"), __xT("gBLPbErppfrYtxRi3Q90xmN_"));
-                            let i = a1(n), a = uO(i, t, new Set(h.entities.map((e) => e.id))), o = await gh(a.original);
+                            let i = o1(n), a = uO(i, t, new Set(h.entities.map((e) => e.id))), o = await gh(a.original);
                             r = { manualFactFields: { [t.data.itemId]: {
                                         ...a,
                                         original: o
@@ -90125,7 +90165,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                                 throw $(__xT("cDH6gI3VwyAQR8meMUwso_QVaVIUHsva15iKkqDxqXPB7DYJOyaNOD2mJPwmprtNy1h5ZWD3ZcPQ5fh7"), __xT("gBLPbErppfrYtxRi3Q90xmN_"));
                             let a = await Na(h, t.data.floorId, __xT("qga72ljKZr5O9x3xxw8Ac3M1GtSjCmZ4"), { metadata: t.metadata });
                             if (a) {
-                                let t = a1(a.replacement);
+                                let t = o1(a.replacement);
                                 ql(i, t, {
                                     summaryChanged: String(na(t) ?? "").trim() !== String(na(i) ?? "").trim(),
                                     locationsChanged: JSON.stringify(t.locations) !== JSON.stringify(i.locations),
@@ -90179,7 +90219,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                         let n = typeof e?.code == __xT("MJ00jpZ0x3KtWjlG") ? e.code : null, r = n && String(e.message).startsWith(n + __xT("S_F")) ? String(e.message).slice(n.length + 1) : null;
                         v.push({
                             id: t.id,
-                            message: p1(e?.message),
+                            message: m1(e?.message),
                             code: n,
                             ...r && __xR("Bv3Y60KhboD3x1KYd3421YQZfh3vMwY6guK-IqZvQzp0BsrclAe4Uhwx_zBqQFEw3l6fnqLZ", "u").test(r) ? { detail: r } : {}
                         });
@@ -90263,7 +90303,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             let { fields: u } = l;
             if (!q.floors.find((e) => e.id === s.sourceFloorId) || !Yi(o).includes(s.sourceFloorId))
                 throw $(__xT("e7V3VgRjaU8I-gvWHMiXOOsb2VTsOEnAt0sRwiKBL0Pg4chx0XiD3MOUizdv9YCHm3CjdZf_d1P-uqmTq0kgq0"), __xT("ioDeQvDdCzduHREkr05ICx-SwZhBNWutug0"));
-            let d = t1(U), f = S1(q)[o.floorId] ?? {};
+            let d = n1(U), f = C1(q)[o.floorId] ?? {};
             if (i && ![
                 __xT("y8_SBG0qWXZ0WDBLjNXaE_VGOq7fX0"),
                 __xT("7olo-oUsRUKSsEp1suQGNr"),
@@ -90303,7 +90343,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     sourceFloorId: s.sourceFloorId,
                     manualAction: i,
                     fields: u,
-                    baseline: a1(r),
+                    baseline: o1(r),
                     baselineOverride: (o.qianshiDelta[_] ?? []).find((e) => e.matterId === i?.matterId) ?? null
                 }
             };
@@ -90440,7 +90480,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             }, c);
             if (!u?.root || u.status !== __xT("Zf-6gLxIJL8N08") || i?.chatId && u.root.chatId !== i.chatId)
                 throw $(__xT("ja366mKh-lDcx1tYC34a1bSZDhioMwG66vK7IqQvQHpdBAscLAelUmwxm7u6QcRwIV6xnOKZ"), __xT("UJrvwNdmam5kmlfJ4wpTOR2gXpLKiGTGug0"));
-            let d = Math.max(4e3, Math.min(2e5, Math.floor(Number(t) || 7e4))), f = Math.max(1e3, Math.min(3e4, Math.floor(Number(n) || 3e4))), { items: p, unavailable: m, aggregateSkippedFloors: h, batches: g, budgetSkippedFloors: _ } = LQ(u, rr(u), r, d, q$), v = await Mn([
+            let d = Math.max(4e3, Math.min(2e5, Math.floor(Number(t) || 7e4))), f = Math.max(1e3, Math.min(3e4, Math.floor(Number(n) || 3e4))), { items: p, unavailable: m, aggregateSkippedFloors: h, batches: g, budgetSkippedFloors: _ } = RQ(u, rr(u), r, d, J$), v = await Mn([
                 __xT("3kzpHkL-oipgSL3Ti8u9_5aOBKGCEkTTndchK2ENb-i9vYpGmP76wgT5XChlY8"),
                 u.root.chatId,
                 u.root.narrativeGeneration,
@@ -90582,7 +90622,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 for (let t of _.items) {
                     let r = m.floors.find((e) => e.id === t.floorId), i = ra(m).get(t.floorId);
                     if (!r || !i || r.content.rawFingerprint !== t.rawFingerprint || i.id !== t.memoryId) {
-                        e += 1, d(t.floorId, __xT("yR0ZjTE0SeKWWjdG"), __xT("ja366mKh-lDcx1tYC34a1bSZDhioMwG66vK7IqQvQHp_BAVc0IeQULqxKHuSQXzwID6xnOKZ"), `${b1(t)}${__xT("JTTSASCo_t0PrmzmC1Q0WqTn9oqt2Yoi5QbIIr")}`);
+                        e += 1, d(t.floorId, __xT("yR0ZjTE0SeKWWjdG"), __xT("ja366mKh-lDcx1tYC34a1bSZDhioMwG66vK7IqQvQHp_BAVc0IeQULqxKHuSQXzwID6xnOKZ"), `${x1(t)}${__xT("JTTSASCo_t0PrmzmC1Q0WqTn9oqt2Yoi5QbIIr")}`);
                         continue;
                     }
                     let a = m.floors.findIndex((e) => e.id === r.id), o = m.floors.slice(0, a), s = new Set(o.map((e) => e.id)), c = {
@@ -90628,7 +90668,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                             candidate: c,
                             matterId: o.matterId,
                             latestEventIds: o.latestEventIds
-                        }), u = [...new Set([o.originEventId, ...o.latestEventIds ?? []].filter(Boolean))], d = Object.fromEntries(u.map((e) => [e, x.has(e) ? FQ(x.get(e)) : null])), f = E.get(l), p = !1;
+                        }), u = [...new Set([o.originEventId, ...o.latestEventIds ?? []].filter(Boolean))], d = Object.fromEntries(u.map((e) => [e, x.has(e) ? IQ(x.get(e)) : null])), f = E.get(l), p = !1;
                         if (!f) {
                             let e = `${__xT("_LY5Pur36LcTUYEnoDdFmd8Vz_8")}${T.length + 1}`;
                             f = {
@@ -90646,10 +90686,10 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                         t.push(f.key), r.push({
                             ...f.binding,
                             semanticSignatures: d
-                        }), q$(k()) > n.maxInputTokens && (t.pop(), r.pop(), p && (T.pop(), E.delete(l)));
+                        }), J$(k()) > n.maxInputTokens && (t.pop(), r.pop(), p && (T.pop(), E.delete(l)));
                     }
                 }
-                let A = k(), j = ma(`${V$}${__xT("JbG0Zr")}${U$}`, t), M = q$(A);
+                let A = k(), j = ma(`${H$}${__xT("JbG0Zr")}${W$}`, t), M = J$(A);
                 if (M > n.maxInputTokens) {
                     e += y.length;
                     for (let e of y)
@@ -90686,7 +90726,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                         endedAt: null
                     });
                     let i = $s(t, [[__xT("yR09jT70SyKcWfDG")]]);
-                    N = Array.isArray(i.floors) ? { floors: i.floors.map(K$) } : i;
+                    N = Array.isArray(i.floors) ? { floors: i.floors.map(q$) } : i;
                 }
                 catch (t) {
                     if (r.signal.aborted) {
@@ -90698,8 +90738,8 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                         ...lI(t)
                     }, e += y.length;
                     for (let e of y)
-                        d(e.item.floorId, __xT("yR0ZjTE0SeKWWjdG"), t?.code ?? __xT("L4hyd_1nQyvMBDVc-GNfGsK6Yc3lui7IDnIcM7M50L5Ix5Zlgu6xljWu4e9T5gFUGDqo_1qIykl"), p1(t?.message), !0);
-                    if (se(a, r.signal.aborted ? __xT("_p-YPVNsu9Q9YDWldgpoqom2") : __xT("yR0ZjTE0SeKWWjdG"), t), c(u(__xT("7jB4Gvw_lEETwD08jND"), `${__xT("tVfh8jOBm1X_-BaUVFaV2MxkhRD0RDFCPYbUE8")}${p1(t?.message)}`)), Xa(t))
+                        d(e.item.floorId, __xT("yR0ZjTE0SeKWWjdG"), t?.code ?? __xT("L4hyd_1nQyvMBDVc-GNfGsK6Yc3lui7IDnIcM7M50L5Ix5Zlgu6xljWu4e9T5gFUGDqo_1qIykl"), m1(t?.message), !0);
+                    if (se(a, r.signal.aborted ? __xT("_p-YPVNsu9Q9YDWldgpoqom2") : __xT("yR0ZjTE0SeKWWjdG"), t), c(u(__xT("7jB4Gvw_lEETwD08jND"), `${__xT("tVfh8jOBm1X_-BaUVFaV2MxkhRD0RDFCPYbUE8")}${m1(t?.message)}`)), Xa(t))
                         break;
                     continue;
                 }
@@ -90726,10 +90766,10 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     }
                     let f = s, h = Array.isArray(f?.events) ? f.events : [], g = new Set([...h.flatMap((e) => _x(e).map((e) => e.candidateKey)), ...Array.isArray(f?.order) ? f.order.flatMap((e) => typeof e == __xT("MJ00jpZ0x3KtWjlG") ? [e] : [e?.before, e?.after]) : []].filter(Boolean)), _ = g.size ? new Map(w().events.map((e) => [e.id, e])) : x, y = (O.get(t.item.floorId) ?? []).some((e) => g.has(e.key) && Object.entries(e.semanticSignatures ?? {}).some(([t, n]) => {
                         let r = _.get(t);
-                        return !r || !n || FQ(r) !== n || e.matterId !== null && t !== e.originEventId && (r.matterId !== e.matterId || !r.updatesMatter);
+                        return !r || !n || IQ(r) !== n || e.matterId !== null && t !== e.originEventId && (r.matterId !== e.matterId || !r.updatesMatter);
                     })), b = I.some((e) => g.has(e.key) && (e.stale || (e.latestEventIds ?? []).some((t) => {
                         let n = _.get(t);
-                        return !n || e.kind === __xT("oZ0Zjpf0keKWWf8G") && (n.matterId !== e.matterId || !n.updatesMatter) || FQ(n) !== e.semanticSignature;
+                        return !n || e.kind === __xT("oZ0Zjpf0keKWWf8G") && (n.matterId !== e.matterId || !n.updatesMatter) || IQ(n) !== e.semanticSignature;
                     })));
                     if (y || b) {
                         e += 1, p += 1, d(t.item.floorId, __xT("yR0ZjTE0SeKWWjdG"), __xT("B_wgzcGMbp4A0-xg6QCY6XeScgKhmzSAPmOc9EDaYgJYJuTv3lPNHzKgWYhhV6pp9HOGEp4ZaGmWE7tC07r"), __xT("I-LlSf_D3G_Xba3keIc8_Lk9Xara_AlQ_w3DYtIdwxrUyep7Ntit4fpkmMVGa1u9kyl"), !0), c(u(__xT("7jB4Gvw_lEETwD08jND"), __xT("dv_B2tJSgvdCZOPQa_92oAc5TXSK3h8qdbDkjjLC_-H-7j2JYC7-353aTyrq_94sgdvMrXxlg4Rd_DNLCUr")));
@@ -90749,11 +90789,11 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                             entities: m.entities,
                             identityProjection: v,
                             compiledBindings: k,
-                            now: t1(U)
+                            now: n1(U)
                         });
                     }
                     catch (n) {
-                        e += 1, d(t.item.floorId, __xT("yR0ZjTE0SeKWWjdG"), n?.code ?? __xT("XV09gnaVweAnR83e11w7oNOV2lIwHPNaoOiGkqxxNvPL7DoJQ3aqODbmySwCp7_NJmhlZWo33qPD5fH7"), p1(n?.message ?? __xT("PO0iBE1V2HDXh0aQZ5D")), !0);
+                        e += 1, d(t.item.floorId, __xT("yR0ZjTE0SeKWWjdG"), n?.code ?? __xT("XV09gnaVweAnR83e11w7oNOV2lIwHPNaoOiGkqxxNvPL7DoJQ3aqODbmySwCp7_NJmhlZWo33qPD5fH7"), m1(n?.message ?? __xT("PO0iBE1V2HDXh0aQZ5D")), !0);
                         continue;
                     }
                     if (E.status === __xT("7sBEGvw_eOETwD08jND")) {
@@ -90767,7 +90807,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                             id: t,
                             signature: e.semanticSignatures?.[t] ?? e.semanticSignature ?? null
                         }))
-                    })), j = t1(U), M = await Mn([
+                    })), j = n1(U), M = await Mn([
                         __xT("G5vuRT3B_ZmmrNMuxPpaB6AzeIOgS6U3wisZpEk_f4Ps5M1euJYCSYzYjyNaS0tPRhl"),
                         t.memory.id,
                         E,
@@ -90804,7 +90844,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     };
                     try {
                         ae(a, __xT("MJ0Zjph0x3KtWjlG"));
-                        let n = S1(m)[t.floor.id] ?? {};
+                        let n = C1(m)[t.floor.id] ?? {};
                         if (a.commitOperation = R, m = await Ca(R, {
                             oldReachable: m,
                             replacement: N,
@@ -90842,7 +90882,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                                 object: i.object,
                                 latestEventIds: [i.id],
                                 stale: !1,
-                                semanticSignature: FQ(i),
+                                semanticSignature: IQ(i),
                                 sourceFloorId: i.sourceFloorId,
                                 sourceAssistantSeq: t.floor.assistantSeq,
                                 latestStoryTime: i.storyTime,
@@ -90863,11 +90903,11 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                                 continue;
                             }
                             if (!i.rootCommitConflict) {
-                                e += 1, d(t.floor.id, __xT("k8JwdAx39h-LENWqsp8txWzo5mLzz4eNRZITer"), __xT("e7V3VgRjaU8I-gvWHMiXO9GbWVTpOEnAp0s1w3MBerPP4XhxKvi3314U3Cdm9YHHeyCfdZ5_5UPouq6T_0kPq0"), `${b1(t.floor)}${__xT("JvV7x_2UptNMyslzy4N13ewR2uVB2DYH4q5CMZAXfXug2hEEPMHJVdBzSt8jONSTkyl")}`, !0);
+                                e += 1, d(t.floor.id, __xT("k8JwdAx39h-LENWqsp8txWzo5mLzz4eNRZITer"), __xT("e7V3VgRjaU8I-gvWHMiXO9GbWVTpOEnAp0s1w3MBerPP4XhxKvi3314U3Cdm9YHHeyCfdZ5_5UPouq6T_0kPq0"), `${x1(t.floor)}${__xT("JvV7x_2UptNMyslzy4N13ewR2uVB2DYH4q5CMZAXfXug2hEEPMHJVdBzSt8jONSTkyl")}`, !0);
                                 continue;
                             }
                         }
-                        e += 1, r?.code === __xT("B_wgzcGMbp4A0-xg6QCY6XeScgKhmzSAPmOc9EDaYgJYJuTv3lPNHzKgWYhhV6pp9HOGEp4ZaGmWE7tC07r") && (p += 1), d(t.item.floorId, __xT("yR0ZjTE0SeKWWjdG"), r?.code ?? __xT("h4o9au5vcKBpgKZYMbskpYHL1LR_3bnWjylFpeFZ6itAhVs_oyfe8xpjGcznd63mqVVFx1X4uS4THY"), p1(r?.message ?? __xT("WELrehAFyQ0Xh0aQZ5D")), !0);
+                        e += 1, r?.code === __xT("B_wgzcGMbp4A0-xg6QCY6XeScgKhmzSAPmOc9EDaYgJYJuTv3lPNHzKgWYhhV6pp9HOGEp4ZaGmWE7tC07r") && (p += 1), d(t.item.floorId, __xT("yR0ZjTE0SeKWWjdG"), r?.code ?? __xT("h4o9au5vcKBpgKZYMbskpYHL1LR_3bnWjylFpeFZ6itAhVs_oyfe8xpjGcznd63mqVVFx1X4uS4THY"), m1(r?.message ?? __xT("WELrehAFyQ0Xh0aQZ5D")), !0);
                     }
                     c(u(__xT("7jB4Gvw_lEETwD08jND"), e ? `${e}${__xT("EhQWHDnnnVBjoWL0fGvg4Eh7g4_PWSi0lZvFM51EeCtYUY")}` : ""));
                 }
@@ -90887,7 +90927,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 stage: a.committing ? __xT("MJ0Zjph0x3KtWjlG") : __xT("qi-tPVysIWQGYZ8l5Apcqou2"),
                 ...lI(e)
             });
-            let t = u(r.signal.aborted ? __xT("7GBWGvi_LOEcwDs8jAD") : __xT("yR0ZjTE0SeKWWjdG"), r.signal.aborted ? __xT("It7j-ibxm7o") : p1(e?.message));
+            let t = u(r.signal.aborted ? __xT("7GBWGvi_LOEcwDs8jAD") : __xT("yR0ZjTE0SeKWWjdG"), r.signal.aborted ? __xT("It7j-ibxm7o") : m1(e?.message));
             return c(t), structuredClone(t);
         }).finally(() => {
             pt === n && (pt = null), Vt(n.store), _t === a && (_t = null), Cr();
@@ -90916,7 +90956,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
     async function gs({ fromMessageIndex: e = null, toMessageIndex: t = null, onlyIncomplete: n = !1, includeFollowup: r = !0, maxInputTokens: i = Py, maxOutputTokens: o = Fy, targetIdentity: s = Lt() } = {}) {
         if (_t)
             throw $(__xT("vkzKHEL-xipNSH3Tq8BA_naOKKGzEETTLdcRK4EN2BigvMLG5Q7mwxy5YCl1Y8"), __xT("cRDwG14jfn_EziAjhxwYsr1wCb0k10"));
-        let c = s && Rt(s, Lt()) ? D1(l.snapshot(), s.chatId) : null, u = Bt(s), d = !1;
+        let c = s && Rt(s, Lt()) ? O1(l.snapshot(), s.chatId) : null, u = Bt(s), d = !1;
         try {
             let l = q?.root && (!s || q.root.chatId === s.chatId) ? q : null, f = await da({
                 epoch: G,
@@ -90931,12 +90971,12 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             let m = ra(p), h = new Map(p.floors.map((e) => [e.id, e])), g = [], _ = [], v = async (e, t) => {
                 if (!c)
                     return null;
-                let n = O1(c, t);
+                let n = k1(c, t);
                 if (!n)
-                    throw $(__xT("XV09gnaVweAnR83e11w7o_zVWlIIHPvay4i5kvjxNvPw7DoJ_3aQODqmoPwnpr2Ny6hlZWW3D-PD5fH7"), `${b1(e)}${__xT("TDI7_D9DVnCTAu2rciTfY2bwBcnHASN4NdWT2QLTWhcvjCnsOnzNbJtCvIbw8mWetQhsbr")}`);
+                    throw $(__xT("XV09gnaVweAnR83e11w7o_zVWlIIHPvay4i5kvjxNvPw7DoJ_3aQODqmoPwnpr2Ny6hlZWW3D-PD5fH7"), `${x1(e)}${__xT("TDI7_D9DVnCTAu2rciTfY2bwBcnHASN4NdWT2QLTWhcvjCnsOnzNbJtCvIbw8mWetQhsbr")}`);
                 let r = `${__xT("7GBoGv-_wEFgwCr8_ID")}${await a(n.rawContent)}`;
                 if (n.anchorStatus !== __xT("Df-TgLdIyw8K08") && r !== e.rawFingerprint)
-                    throw $(__xT("XV09gnaVweAnR83e11w7o_zVWlIIHPvay4i5kvjxNvPw7DoJ_3aQODqmoPwnpr2Ny6hlZWW3D-PD5fH7"), `${b1(e)}${__xT("3aMYvYkipyhgSRz3MH28xgeRyMxnpGbJcv0-9MjR87PzPO6xHxtkQPCwrCG")}`);
+                    throw $(__xT("XV09gnaVweAnR83e11w7o_zVWlIIHPvay4i5kvjxNvPw7DoJ_3aQODqmoPwnpr2Ny6hlZWW3D-PD5fH7"), `${x1(e)}${__xT("3aMYvYkipyhgSRz3MH28xgeRyMxnpGbJcv0-9MjR87PzPO6xHxtkQPCwrCG")}`);
                 return e.liveRawFingerprint = r, n.rawContent;
             }, y = await It(s, p), b = V(p, {
                 calendar: p.calendar,
@@ -90987,7 +91027,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                         sourceCanonicalContent: a,
                         sourceUserInputSnapshot: t.sourceUserInputSnapshot ?? null,
                         effectiveSummary: na(t) || "",
-                        records: RQ(p, t).map(({ event: e, key: t }) => ({
+                        records: zQ(p, t).map(({ event: e, key: t }) => ({
                             event: {
                                 ...e,
                                 ...r.manualEventOverrides?.find((t) => t.eventId === e.id)
@@ -90995,8 +91035,8 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                             key: t
                         })).map(({ event: e, key: n }) => ({
                             key: n,
-                            ...e.narrativeEventId ? { narrativeRecordKey: RQ(p, t).find((t) => t.event.id === e.narrativeEventId)?.key } : {},
-                            ...r.events.some((t) => t.narrativeEventId === e.id) ? { effectRecordKeys: RQ(p, t).filter((t) => t.event.narrativeEventId === e.id).map((e) => e.key) } : {},
+                            ...e.narrativeEventId ? { narrativeRecordKey: zQ(p, t).find((t) => t.event.id === e.narrativeEventId)?.key } : {},
+                            ...r.events.some((t) => t.narrativeEventId === e.id) ? { effectRecordKeys: zQ(p, t).filter((t) => t.event.narrativeEventId === e.id).map((e) => e.key) } : {},
                             title: e.title,
                             description: e.description,
                             object: e.object,
@@ -91041,7 +91081,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     continue;
                 let n = Oe(t, O());
                 if (!n.trim())
-                    throw $(__xT("L4hyd_1nQyvMBDVc-GNfGP-6Mc3QuiRI3kIAMrL50L5_x5Plgv6Pljlu-T9c5gWUQDqW_M_Iz2l"), `${b1(e)}${__xT("RaHnbOq13HkLk9z18fiGb8P5iOGEsTN85bBRZsuvENb5tVjN8R4qv_66")}`);
+                    throw $(__xT("L4hyd_1nQyvMBDVc-GNfGP-6Mc3QuiRI3kIAMrL50L5_x5Plgv6Pljlu-T9c5gWUQDqW_M_Iz2l"), `${x1(e)}${__xT("RaHnbOq13HkLk9z18fiGb8P5iOGEsTN85bBRZsuvENb5tVjN8R4qv_66")}`);
                 e.input.sourceCanonicalContent = n;
             }
             let M = await _a(p.root.chatId, p), N = JSON.stringify(M?.map((e) => [
@@ -91068,14 +91108,14 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                 for (let e of R.get(z.pop()) ?? [])
                     F.has(e) && !I.has(e) && (I.add(e), z.push(e));
             for (let e of j)
-                RQ(p, m.get(e.floorId)).forEach(({ event: t, key: n }) => {
+                zQ(p, m.get(e.floorId)).forEach(({ event: t, key: n }) => {
                     I.has(t.id) && (e.input.records.find((e) => e.key === n).preserveLine = !0);
                 });
-            let B = Math.max(4e3, Math.min(2e5, Math.floor(Number(i) || 7e4))), H = Math.max(1e3, Math.min(Fy, Math.floor(Number(o) || 3e4))), U = typeof w == __xT("RDlM-oasRUK6sEp1svQZNr") ? w() : w, W = ma(`${H$}${__xT("JbG0Zr")}${U$}`, U), ee = `${pa(U)}${__xT("JbG0Zr")}${W}`, { batches: te, singleBatchRequest: K } = ar(p, j, y, {
+            let B = Math.max(4e3, Math.min(2e5, Math.floor(Number(i) || 7e4))), H = Math.max(1e3, Math.min(Fy, Math.floor(Number(o) || 3e4))), U = typeof w == __xT("RDlM-oasRUK6sEp1svQZNr") ? w() : w, W = ma(`${U$}${__xT("JbG0Zr")}${W$}`, U), ee = `${pa(U)}${__xT("JbG0Zr")}${W}`, { batches: te, singleBatchRequest: K } = ar(p, j, y, {
                 maxInput: B,
                 maxOutput: H,
                 budgetSystemPrompt: ee
-            }), J = ma(W$, U), Y, X, ne = new Set(j.map((e) => e.floorId)), re = [...x].filter((e) => !ne.has(e)).length;
+            }), J = ma(G$, U), Y, X, ne = new Set(j.map((e) => e.floorId)), re = [...x].filter((e) => !ne.has(e)).length;
             if (A)
                 Y = {
                     status: __xT("QIaA2hFKG05z9SexxL8aci-1OMSQCmH4"),
@@ -91118,7 +91158,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                         apiCalls: 0,
                         estimatedInputTokens: 0,
                         reasonCode: e.code,
-                        message: p1(e.message)
+                        message: m1(e.message)
                     }, !j.length)
                         throw e;
                 }
@@ -91308,7 +91348,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
             failedFloors: o.filter((e) => e.status === __xT("yR0ZjTE0SeKWWjdG")).length,
             skippedFloors: 0,
             outcomes: o,
-            followup: a1(p),
+            followup: o1(p),
             ...a.failure ? { failure: a.failure } : {},
             message: i,
             request: ie()
@@ -91353,7 +91393,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                             ...n.qianshiDelta,
                             status: __xT("7sBEGvw_eOETwD08jND"),
                             reason: a.slice(0, 500),
-                            compiledAt: t1(U)
+                            compiledAt: n1(U)
                         }, { floorIds: [o.floorId] });
                         b.push(Ji({
                             ...n,
@@ -91364,7 +91404,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                             ]),
                             qianshiDelta: s,
                             supersedes: n.id,
-                            updatedAt: t1(U)
+                            updatedAt: n1(U)
                         }, { expectedChatId: t.chatId })), e.push({
                             floorId: o.floorId,
                             assistantSeq: o.assistantSeq,
@@ -91409,7 +91449,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                             parseMode: __xT("rllt-o6sR1KFsFw1PXQ9Nr"),
                             transportBudget: a.transportBudget
                         }), i) {
-                            let e = UQ(C, [[__xT("psBJGqp_mOErwZY8ngD")], [__xT("RDl4-oTsT6KEsFq1AXQnNr"), __xT("RDl4-oTsT6KEsFq16XQnNr")]]);
+                            let e = WQ(C, [[__xT("psBJGqp_mOErwZY8ngD")], [__xT("RDl4-oTsT6KEsFq1AXQnNr"), __xT("RDl4-oTsT6KEsFq16XQnNr")]]);
                             O = {
                                 ...i,
                                 promptSnapshot: r,
@@ -91457,8 +91497,8 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     ae(a, __xT("9b-XPRAsfFQGYDWl5Ap2qoe2"));
                     let k;
                     try {
-                        let e = $s(C, [[__xT("yR09jT70SyKcWfDG")]]), t = K$(e);
-                        if (k = Array.isArray(e.floors) ? e.floors.map(K$) : h.length === 1 && J$(t) ? [{
+                        let e = $s(C, [[__xT("yR09jT70SyKcWfDG")]]), t = q$(e);
+                        if (k = Array.isArray(e.floors) ? e.floors.map(q$) : h.length === 1 && Y$(t) ? [{
                                 floorKey: h[0].item.input.floorKey,
                                 ...t
                             }] : null, !k)
@@ -91473,7 +91513,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     }
                     let j = new Map(h.map((e) => {
                         let t = k.filter((t) => t?.floorKey === e.item.input.floorKey);
-                        return [e.item.input.floorKey, t.length === 1 ? J$(t[0]) : null];
+                        return [e.item.input.floorKey, t.length === 1 ? Y$(t[0]) : null];
                     })), M = [];
                     for (let o of h) {
                         if (n.signal.aborted)
@@ -91541,7 +91581,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                                         sourceFloorId: a.sourceFloorId,
                                         sourceAssistantSeq: a.sourceAssistantSeq
                                     } : {},
-                                    semanticSignatures: Object.fromEntries(l.map((e) => [e, FQ(i.get(e))]))
+                                    semanticSignatures: Object.fromEntries(l.map((e) => [e, IQ(i.get(e))]))
                                 }), f.add(e));
                             };
                             for (let e of n.events)
@@ -91562,9 +91602,9 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                                     after: _(e.after)
                                 } : e)
                             });
-                            let v = RQ(D, l), C = v.map(({ event: e }) => e), w = v.map(({ event: e, key: t }) => ({
+                            let v = zQ(D, l), C = v.map(({ event: e }) => e), w = v.map(({ event: e, key: t }) => ({
                                 key: t,
-                                event: a1(e),
+                                event: o1(e),
                                 preserveMatterIdOnNewLine: !!(e.matterId && F.has(e.id))
                             })), T = new Map(w.map((e) => [e.key, e.event])), E = new Map(s.input.records.map((e) => [e.key, e])), O = new Set(), k = n.events.map((e, t) => {
                                 let n = String(e?.key ?? ""), r = __xR("RHblBz4cnQKoMZAjx0heUOeBJ_zMXf_0zSV8Mkzyl0TpNLjwatqjwP6o_GDwebUhDWQIkr", "u").test(n) ? n : `${__xT("7jBEGvp_l4ESwDW8vgD")}${2 ** 53 - 1 - t}`, i = T.get(r), a = E.get(r), o = {
@@ -91598,7 +91638,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                                 identityProjection: A,
                                 compiledBindings: z,
                                 compilationIssues: B,
-                                now: t1(U)
+                                now: n1(U)
                             }), W = B.length > 0 && B.every((e) => [__xT("B_wgzcGMbp4A0-xg6QCY6X1SFIKwmYZA21O19EFayNJJJuyvClP_Hz_g40hHV6np_HOfEpSZ2jmRE7bC0zr"), __xT("sqOACHTS-TS7q81yenwH_OegkMzyUWNvpf_E7qk1cpeD7jSR_XHK9QYlm78mad2BRe-f-R8s2KYZCTU3INhtgUJdmISfvaJfU5D")].includes(e.code)) && k.every((e) => T.has(e.key));
                             if (H.status === __xT("7sBEGvw_eOETwD08jND") && !W)
                                 throw $(__xT("XV09gnaVweAnR83e11w7o_zVWlIIHPvay4i5kvjxNvPL7DoJQ3aqODbmySwCp7_NJmhlZWo33qPD5fH7"), H.reason || __xT("AekoZVGuKortGUrW6zHygNYBcbzCf1ZuXveqYeKEqfd"));
@@ -91625,13 +91665,13 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                                     ...o ? {
                                         matterId: n.matterId,
                                         updatesMatter: n.updatesMatter,
-                                        continuesFromEventIds: a1(n.continuesFromEventIds)
+                                        continuesFromEventIds: o1(n.continuesFromEventIds)
                                     } : {},
                                     ...n.narrativeEventId ? { narrativeEventId: n.narrativeEventId } : {},
                                     title: n.title,
                                     description: n.description,
                                     object: n.object,
-                                    people: a1(n.people ?? []),
+                                    people: o1(n.people ?? []),
                                     storyTime: n.storyTime,
                                     scheduledTime: n.scheduledTime,
                                     ...n.scheduleChange ? { scheduleChange: n.scheduleChange } : {},
@@ -91639,8 +91679,8 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                                 };
                             }), X = new Set(Y.map((e) => e.id));
                             for (let e of w)
-                                (!G.has(e.key) || !X.has(e.event.id)) && (K.push(e.key), X.has(e.event.id) || (Y.push(a1(e.event)), X.add(e.event.id)));
-                            Y.push(...l.qianshiDelta.events.filter((e) => D.followingReviewEventIds?.includes(e.id)).map(a1));
+                                (!G.has(e.key) || !X.has(e.event.id)) && (K.push(e.key), X.has(e.event.id) || (Y.push(o1(e.event)), X.add(e.event.id)));
+                            Y.push(...l.qianshiDelta.events.filter((e) => D.followingReviewEventIds?.includes(e.id)).map(o1));
                             let ne = new Set([...Y.map((e) => e.id), ...l.qianshiDelta.deletedEventIds ?? []]), re = (l.qianshiDelta.relations ?? []).filter((e) => ne.has(e.fromEventId) && ne.has(e.toEventId) && (!C.some((t) => t.id === e.fromEventId) || !C.some((t) => t.id === e.toEventId) || [...w].some((t) => (K.includes(t.key) || ee.has(t.key)) && (t.event.id === e.fromEventId || t.event.id === e.toEventId)))), ie = new Set(w.filter((e) => J.has(e.key)).map((e) => e.event.id)), oe = H.relations.filter((e) => e.type !== __xT("rolo-oAsVUKVsEi12vQdNr") || !ie.has(e.toEventId)), se = (l.qianshiDelta.relations ?? []).filter((e) => L.has(e.id) && ie.has(e.toEventId)), ce = [...new Map([
                                     ...oe,
                                     ...re,
@@ -91659,18 +91699,18 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                                 __xT("lmZA0-KlmlM8RHo-znYS41bP9cCMqvvhrxbvPxFD"),
                                 __xT("-0aOuSOA_DFQ_SFTSlYYlLea9Y4h0s-Pw40"),
                                 __xT("FYJQdAY3vh-nE_dqyp8rxWQodUL2z2vN7RIker")
-                            ].filter((e) => Object.hasOwn(l.qianshiDelta, e)).map((e) => [e, a1(l.qianshiDelta[e])]));
+                            ].filter((e) => Object.hasOwn(l.qianshiDelta, e)).map((e) => [e, o1(l.qianshiDelta[e])]));
                             if (ue.historyReview) {
                                 let e = new Map((l.qianshiDelta.relations ?? []).map((e) => [e.id, JSON.stringify(e)]));
                                 ue.historyReview.candidates = ue.historyReview.candidates.filter((t) => {
                                     let n = w.find((e) => e.event.id === t.event.id);
-                                    return !(n && G.has(n.key) && X.has(n.event.id) && !O.has(n.key) && !K.includes(n.key) && !H.reason && t.decision === __xT("7sBEGvw_eOETwD08jND") && !t.recommendedEventId && !t.matchBasis.length && FQ(t.event) === FQ(n.event) && t.relations.every((t) => e.get(t.id) === JSON.stringify(t)));
+                                    return !(n && G.has(n.key) && X.has(n.event.id) && !O.has(n.key) && !K.includes(n.key) && !H.reason && t.decision === __xT("7sBEGvw_eOETwD08jND") && !t.recommendedEventId && !t.matchBasis.length && IQ(t.event) === IQ(n.event) && t.relations.every((t) => e.get(t.id) === JSON.stringify(t)));
                                 });
                             }
                             let de = ue.historyReview?.candidates.some((e) => e.decision === __xT("7sBEGvw_eOETwD08jND"));
                             de && le.push(__xT("9yY4O5KTwTl0G_qpcxF_bIB2cbzCfShdfQaqYeKEqfd"));
                             let fe = new Set(l.qianshiDelta.deletedEventIds ?? []);
-                            Y.push(...l.qianshiDelta.events.filter((e) => fe.has(e.id)).map(a1));
+                            Y.push(...l.qianshiDelta.events.filter((e) => fe.has(e.id)).map(o1));
                             let pe = W && !nb(l) && !K.length && !Z && !de && k.every((e) => _x(e).filter((e) => e.kind === __xT("rolo-oAsVUKVsEi12vQdNr")).length <= 1), me = mi({
                                 ...H,
                                 ...pe ? { associationReviewRequired: !1 } : {},
@@ -91679,7 +91719,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                                 reason: le.length ? le.join(__xT("Jll")).slice(0, 500) : null,
                                 events: Y,
                                 relations: ce
-                            }, { floorIds: [c.id] }), he = t1(U), ge = await Mn([
+                            }, { floorIds: [c.id] }), he = n1(U), ge = await Mn([
                                 __xT("G5vuRT3B_ZmmrNMuxPpaB6AzeIOgStg38isjpEc_BOPE51meuJYCSYzYjyNaS0tPRhl"),
                                 l.id,
                                 me,
@@ -91703,7 +91743,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                                     ...n,
                                     ...r
                                 };
-                                delete i.eventId, S.set(i.id, FQ(i)), M.push({
+                                delete i.eventId, S.set(i.id, IQ(i)), M.push({
                                     key: `${s.input.floorKey}${__xT("S_F")}${t}`,
                                     title: i.title,
                                     people: i.people,
@@ -91718,7 +91758,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                                     latestStoryTime: i.storyTime,
                                     latestScheduledTime: i.scheduledTime,
                                     ...i.scheduleChange ? { scheduleChange: i.scheduleChange } : {},
-                                    semanticSignatures: { [i.id]: FQ(i) }
+                                    semanticSignatures: { [i.id]: IQ(i) }
                                 });
                             }
                             let be = new Set([
@@ -91780,14 +91820,14 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                                             reason: __xT("pLY9aM0wb9Eq6ZvWj8SfMyhiZCahXnHOd-Oi215n56njVTuuzMV")
                                         }
                                     };
-                                let n = ya(a1(t.qianshiDelta), e.qianshiDelta, s.get(e.floorId)?.qianshiDelta), r = new Map(e.qianshiDelta.events.map((e) => [e.id, e]));
+                                let n = ya(o1(t.qianshiDelta), e.qianshiDelta, s.get(e.floorId)?.qianshiDelta), r = new Map(e.qianshiDelta.events.map((e) => [e.id, e]));
                                 return n.events = n.events.map((e) => {
                                     let t = r.get(e.id);
-                                    return t ? n.deletedEventIds?.includes(e.id) ? a1(t) : d.has(t.matterId) ? {
+                                    return t ? n.deletedEventIds?.includes(e.id) ? o1(t) : d.has(t.matterId) ? {
                                         ...e,
                                         matterId: t.matterId,
                                         updatesMatter: t.updatesMatter,
-                                        continuesFromEventIds: a1(t.continuesFromEventIds)
+                                        continuesFromEventIds: o1(t.continuesFromEventIds)
                                     } : e : e;
                                 }), {
                                     ...e,
@@ -91912,7 +91952,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                                 }
                                 u.set(i.group, M), r < o.batches.length - 1 && se(a, __xT("_p-XPV3sIWQCYDjlugpoqom2"));
                             }
-                            let C = await BQ(h, o, s, A, r, () => t1(U));
+                            let C = await VQ(h, o, s, A, r, () => n1(U));
                             if (C) {
                                 C = Ji({
                                     ...C,
@@ -91943,7 +91983,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                             ...p,
                             status: __xT("yR0ZjTE0SeKWWjdG"),
                             reasonCode: e.code ?? __xT("vkzKHEL-xipNSH3Tq8BA_n3OepGaEFeTLdcrK45NWcibv1BGIP7hwx6517lzY8"),
-                            message: p1(s({
+                            message: m1(s({
                                 code: e?.code,
                                 name: e?.name,
                                 httpStatus: e?.httpStatus ?? e?.status,
@@ -91991,7 +92031,7 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
                     qianshiProjectionSource: k,
                     qianshiProjectionSnapshot: j,
                     runId: await Mn([__xT("G5vuRT3B_ZmmrNMuxPpaB6AzeIOgStg38isjpEc_BOPE51meuJYqSYOYjyNsSHBPTZl"), r]),
-                    startedAt: t1(U)
+                    startedAt: n1(U)
                 };
                 a.commitOperation = z, u = __xT("MJ0Zjph0x3KtWjlG"), a.committing = !0, a.commitStatus = __xT("_K-RPR1sBFQ8YZ9lugpoqom2"), _(v(__xT("7jB4Gvw_lEETwD08jND"), y.length, __xT("oMHj730gO9HSP1aJDMThw6JgSUzLUdJKe5SpTXIDNxQa4uyizMV"), e)), a.requestActive = !0, ae(a, __xT("MJ0Zjph0x3KtWjlG"), {
                     outcome: __xT("7jB4Gvw_lEETwD08jND"),
@@ -92267,13 +92307,13 @@ function R1({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
         }
     });
 }
-var z1 = (e) => structuredClone(e), B1 = (e, t) => Array.isArray(e) && Array.isArray(t) && e.length === t.length && e.every((e, n) => Xt(e, t[n]));
-function V1(e, t) {
-    let n = z1(e), r = (e, t) => {
+var B1 = (e) => structuredClone(e), V1 = (e, t) => Array.isArray(e) && Array.isArray(t) && e.length === t.length && e.every((e, n) => Xt(e, t[n]));
+function H1(e, t) {
+    let n = B1(e), r = (e, t) => {
         let n = t?.[Et];
-        n === void 0 ? delete e?.[Et] : e[Et] = z1(n);
+        n === void 0 ? delete e?.[Et] : e[Et] = B1(n);
         let r = t?.[Ct];
-        r === void 0 ? delete e?.[Ct] : e[Ct] = z1(r);
+        r === void 0 ? delete e?.[Ct] : e[Ct] = B1(r);
     };
     return t?.extra && typeof t.extra == __xT("oJ03jTJ0c3KaWfdG") && (t.extra.qianqianjie_floor !== void 0 || n.extra && typeof n.extra == __xT("oJ03jTJ0c3KaWfdG")) && ((!n.extra || typeof n.extra != __xT("oJ03jTJ0c3KaWfdG")) && (n.extra = {}), r(n.extra, t.extra)), Array.isArray(n.swipe_info) && Array.isArray(t?.swipe_info) && (n.swipe_info = n.swipe_info.map((e, n) => {
         let i = t.swipe_info[n];
@@ -92289,7 +92329,7 @@ function V1(e, t) {
         return r(s.extra, i.extra), s;
     })), n;
 }
-function H1(e, t, n) {
+function U1(e, t, n) {
     let r = {}, i = Array.isArray(e?.characters) ? e.characters[e.characterId] : e?.characters?.[e.characterId], a = i?.data ?? {}, o = {
         name: i?.name ?? a.name,
         avatar: i?.avatar ?? a.avatar,
@@ -92306,14 +92346,14 @@ function H1(e, t, n) {
             extensions: { world: a.extensions?.world },
             character_book: a.character_book ? {
                 name: a.character_book.name,
-                entries: z1(a.character_book.entries ?? [])
+                entries: B1(a.character_book.entries ?? [])
             } : void 0
         }
     };
     return r.name1 = String(e?.name1 ?? ""), r.name2 = String(e?.name2 ?? o.name ?? t.characterName), r.characterId = 0, r.characters = [o], r.personaId = String(e?.personaId ?? ""), r.personaDescription = String(e?.personaDescription ?? e?.powerUserSettings?.persona_description ?? e?.persona?.description ?? ""), r.powerUserSettings = {
         persona_description: r.personaDescription,
         persona_description_lorebook: e?.powerUserSettings?.persona_description_lorebook
-    }, r.extensionSettings = { note: z1(e?.extensionSettings?.note ?? {}) }, r.chatWorldInfo = {
+    }, r.extensionSettings = { note: B1(e?.extensionSettings?.note ?? {}) }, r.chatWorldInfo = {
         getNames: () => [...e?.chatWorldInfoNames ?? []],
         globalSelection: [...e?.chatWorldInfoGlobalSelection ?? []]
     }, r.getCharaFilename = () => String(o.avatar ?? t.avatarUrl).replace(__xR("2ohW-bgsAmeFsgb1SvGqNr", "u"), ""), r.getCharaAuxWorlds = () => [...e?.characterAuxWorlds ?? []], r.chatId = t.hostChatId, r.getCurrentChatId = () => t.hostChatId, r.groupId = null, r.characterAvatar = t.avatarUrl, r.name2 ??= t.characterName, r.characterId ??= 0, r.characters ??= [{
@@ -92324,13 +92364,13 @@ function H1(e, t, n) {
         avatar: t.avatarUrl
     }, r.characters[r.characterId].name ??= t.characterName, r.characters[r.characterId].avatar ??= t.avatarUrl, r.userAvatar = String(e?.userAvatar ?? ""), r.chat = n, r.chatMetadata = {}, r.getRequestHeaders = () => t.requestHeaders, r;
 }
-async function U1({ identity: e, provisionalIdentity: t = !1, target: n, cleanedChat: r, sourceContext: i, sourceWorldInfo: a = {}, sourceUserIdentity: o, client: s, coreRecordCache: c = null, isEnabled: l = !0, newUuid: u, sanitizerOptions: d = () => ({}), scanCandidates: f, generateAnalysisTask: p, generateUtilityTask: m, automationSettings: h = () => ({
+async function W1({ identity: e, provisionalIdentity: t = !1, target: n, cleanedChat: r, sourceContext: i, sourceWorldInfo: a = {}, sourceUserIdentity: o, client: s, coreRecordCache: c = null, isEnabled: l = !0, newUuid: u, sanitizerOptions: d = () => ({}), scanCandidates: f, generateAnalysisTask: p, generateUtilityTask: m, automationSettings: h = () => ({
     enabled: !1,
     batchSize: 1
 }), notifyUser: g = null, extractorPromptGuidance: _ = () => "", csePromptGuidance: v = () => "", processingPrompt: y = () => "", storyClockReferenceTags: b = () => "", storyCalendarForChat: x = () => null, filterWorldInfoSources: S = (e) => e, identityProjectionProvider: C = null, qianshiExternalReferenceProvider: w = () => [], persistAnchors: T = null, generateTimeTask: E = null, isTimeEvolutionEnabled: D = () => !1, aggregate: O = !1, forceMigrationRebuild: k = !1, fetchImpl: A = globalThis.fetch, logger: j = console, onTaskControl: M = null } = {}) {
     if (!e?.chatId || !n?.hostChatId || !r?.header || !Array.isArray(r.chat))
         throw TypeError(__xT("63XNEoaKNh7oHGsOitCn90hHWfl"));
-    let N = r.chat, P = { ...n }, F = H1(i, P, N);
+    let N = r.chat, P = { ...n }, F = U1(i, P, N);
     F.getWorldInfoNames = () => [...a.names ?? []], F.loadWorldInfo = (e) => a.loadWorldInfo?.(e) ?? null;
     let I = Object.freeze({
         getSelectedWorldInfo: () => a.selected ?? [],
@@ -92342,12 +92382,12 @@ async function U1({ identity: e, provisionalIdentity: t = !1, target: n, cleaned
         getGlobalWorldInfoSelection: () => a.globalSelection ?? [],
         loadWorldInfo: (e) => a.loadWorldInfo?.(e) ?? null
     });
-    F.chatMetadata = z1(r.header.chat_metadata ?? {});
+    F.chatMetadata = B1(r.header.chat_metadata ?? {});
     let L = iJ({
         globalRef: { SillyTavern: { getContext: () => F } },
         worldInfoBindings: I,
         personaIdentifierProvider: () => o?.personaIdentifier ?? e.personaLocator
-    }), R = z1(r.header), z = null, B = Jt(N), V = (e) => z ? B1(z, e) : Yt(B, e);
+    }), R = B1(r.header), z = null, B = Jt(N), V = (e) => z ? V1(z, e) : Yt(B, e);
     async function H(e = N) {
         let t = await rn(P, {
             fetchImpl: A,
@@ -92355,9 +92395,9 @@ async function U1({ identity: e, provisionalIdentity: t = !1, target: n, cleaned
         });
         if (!Vt(R.chat_metadata ?? {}, t.header.chat_metadata ?? {}) || !V(t.chat))
             throw Object.assign(Error(__xT("lZkUZjZXCSaL-BOdDaiURqowakDow7LZyMqIIr")), { code: __xT("ja3g6m2h2DDXx1iYwT4V1bEZZZitMwY6VaK1Iqzv_Hp9B2lclIeCUm2xLCuWQcCwdD6Mn9LZ") });
-        let n = z1(t.header);
-        F.chatMetadata.qianqianjie === void 0 ? delete n.chat_metadata.qianqianjie : n.chat_metadata.qianqianjie = z1(F.chatMetadata.qianqianjie);
-        let r = t.chat.map((t, n) => V1(t, e[n])), i = [n, ...r], a = await A(__xT("31Za0ablHl1nRHs-1nYO41cPQq81qvmhAxbjPSrD"), {
+        let n = B1(t.header);
+        F.chatMetadata.qianqianjie === void 0 ? delete n.chat_metadata.qianqianjie : n.chat_metadata.qianqianjie = B1(F.chatMetadata.qianqianjie);
+        let r = t.chat.map((t, n) => H1(t, e[n])), i = [n, ...r], a = await A(__xT("31Za0ablHl1nRHs-1nYO41cPQq81qvmhAxbjPSrD"), {
             method: __xT("6eZqkD1iimo"),
             cache: __xT("pDl4-Y6sRUKbsEB1PaQvNr"),
             headers: P.requestHeaders ?? {},
@@ -92377,7 +92417,7 @@ async function U1({ identity: e, provisionalIdentity: t = !1, target: n, cleaned
         });
         if (!Ut(r, o.chat) || o.header.chat_metadata?.qianqianjie?.chatId !== P.chatId || !Vt(n.chat_metadata ?? {}, o.header.chat_metadata ?? {}, { includeFile: !0 }))
             throw Object.assign(Error(__xT("lZkUZjZXCSaL-0f8z1S947pcViNU6BkDhPBIIr")), { code: __xT("e7VuVg5jAm8n-gAWLLioO99b4oTYOEpA7Ys7w3qB0rP24c4xLXif31OUizdD9YQHLyC8dZJ_d1PWuqaTq0kgq0") });
-        return R = z1(o.header), z = r, B = null, o.header.chat_metadata?.qianqianjie === void 0 ? delete F.chatMetadata.qianqianjie : F.chatMetadata.qianqianjie = z1(o.header.chat_metadata.qianqianjie), o;
+        return R = B1(o.header), z = r, B = null, o.header.chat_metadata?.qianqianjie === void 0 ? delete F.chatMetadata.qianqianjie : F.chatMetadata.qianqianjie = B1(o.header.chat_metadata.qianqianjie), o;
     }
     F.saveChat = async () => (await H(N), !0), F.saveChatMetadata = async () => (await H(N), !0);
     let U = Mq({
@@ -92425,8 +92465,8 @@ async function U1({ identity: e, provisionalIdentity: t = !1, target: n, cleaned
         newUuid: u,
         logger: j,
         fetchImpl: A
-    }), K = NQ({
-        store: jQ({ client: s }),
+    }), K = PQ({
+        store: MQ({ client: s }),
         foundationStore: ee,
         hostAdapter: L,
         session: W,
@@ -92439,7 +92479,7 @@ async function U1({ identity: e, provisionalIdentity: t = !1, target: n, cleaned
         getReachable: () => G.getReachable(),
         getMemoryState: () => q?.getActivityState?.() ?? q?.getState?.(),
         isEnabled: D
-    }), q = R1({
+    }), q = z1({
         storyCalendarProvider: () => te,
         foundationRuntime: G,
         store: ee,
@@ -92552,32 +92592,32 @@ async function U1({ identity: e, provisionalIdentity: t = !1, target: n, cleaned
     catch { }
     return se.start({ aggregate: O === !0 });
 }
-var W1 = (e) => {
+var G1 = (e) => {
     try {
         return structuredClone(e);
     }
     catch {
         return null;
     }
-}, G1 = (e) => Array.isArray(e) ? e.filter((e) => typeof e == __xT("MJ00jpZ0x3KtWjlG") && e.trim()) : typeof e == __xT("MJ00jpZ0x3KtWjlG") && e.trim() ? [e] : [];
-function K1(e, { chatId: t = e?.context?.chatMetadata?.qianqianjie?.chatId, worldInfoBindings: n = {}, getCharacterLorebooks: r = () => null, getGlobalSelection: i = () => null, loadWorldInfo: a = async () => null, calendarForChat: o = () => null } = {}) {
+}, K1 = (e) => Array.isArray(e) ? e.filter((e) => typeof e == __xT("MJ00jpZ0x3KtWjlG") && e.trim()) : typeof e == __xT("MJ00jpZ0x3KtWjlG") && e.trim() ? [e] : [];
+function q1(e, { chatId: t = e?.context?.chatMetadata?.qianqianjie?.chatId, worldInfoBindings: n = {}, getCharacterLorebooks: r = () => null, getGlobalSelection: i = () => null, loadWorldInfo: a = async () => null, calendarForChat: o = () => null } = {}) {
     let s = e?.context;
     if (!s || typeof s != __xT("oJ03jTJ0c3KaWfdG"))
         throw TypeError(__xT("uJZA_Teu8W5Wk6fLlG7d6ShUEIsCt8"));
     let c = (e, t = null) => {
         try {
-            return W1(e?.()) ?? t;
+            return G1(e?.()) ?? t;
         }
         catch {
             return t;
         }
     }, l = null, u = null;
     try {
-        l = W1(r());
+        l = G1(r());
     }
     catch { }
     try {
-        u = W1(i());
+        u = G1(i());
     }
     catch { }
     let d = Array.isArray(s.characters) ? s.characters[s.characterId] : s.characters?.[s.characterId], f = d?.data ?? {}, p = {
@@ -92596,48 +92636,48 @@ function K1(e, { chatId: t = e?.context?.chatMetadata?.qianqianjie?.chatId, worl
             extensions: { world: f.extensions?.world },
             character_book: f.character_book ? {
                 name: f.character_book.name,
-                entries: W1(f.character_book.entries) ?? []
+                entries: G1(f.character_book.entries) ?? []
             } : void 0
         }
     }, m = (() => {
         try {
-            return W1(s.getCharaAuxWorlds?.(String(p.avatar ?? "").replace(__xR("2ohW-bgsAmeFsgb1SvGqNr", "u"), "")));
+            return G1(s.getCharaAuxWorlds?.(String(p.avatar ?? "").replace(__xR("2ohW-bgsAmeFsgb1SvGqNr", "u"), "")));
         }
         catch {
             return null;
         }
     })() ?? [], h = (() => {
         try {
-            return W1(s.chatWorldInfo?.getNames?.());
+            return G1(s.chatWorldInfo?.getNames?.());
         }
         catch {
             return null;
         }
     })() ?? [], g = (() => {
         try {
-            return W1(s.chatWorldInfo?.globalSelection);
+            return G1(s.chatWorldInfo?.globalSelection);
         }
         catch {
             return null;
         }
     })() ?? [], _ = c(n.getSelectedWorldInfo, []), v = c(n.getWorldInfoSettings, {}), y = null;
     try {
-        y = W1(o(t));
+        y = G1(o(t));
     }
     catch { }
     let b = [...new Set([
-            ...G1(_),
-            ...G1(c(n.getWorldInfoNames, [])),
-            ...G1(u),
-            ...G1(l?.primary),
-            ...G1(l?.additional),
-            ...G1(s.chatMetadata?.world_info),
-            ...G1(h),
-            ...G1(g),
-            ...G1(m),
-            ...G1(f.extensions?.world),
-            ...G1(d?.extensions?.world),
-            ...G1(s.powerUserSettings?.persona_description_lorebook)
+            ...K1(_),
+            ...K1(c(n.getWorldInfoNames, [])),
+            ...K1(u),
+            ...K1(l?.primary),
+            ...K1(l?.additional),
+            ...K1(s.chatMetadata?.world_info),
+            ...K1(h),
+            ...K1(g),
+            ...K1(m),
+            ...K1(f.extensions?.world),
+            ...K1(d?.extensions?.world),
+            ...K1(s.powerUserSettings?.persona_description_lorebook)
         ])], x = Object.freeze({
         selected: _,
         settings: v,
@@ -92645,7 +92685,7 @@ function K1(e, { chatId: t = e?.context?.chatMetadata?.qianqianjie?.chatId, worl
         caseSensitive: n.getDefaultCaseSensitive?.() === !0,
         matchWholeWords: n.getDefaultMatchWholeWords?.() === !0,
         characterLorebooks: l ?? {},
-        globalSelection: G1(u),
+        globalSelection: K1(u),
         loadWorldInfo: (e) => a(e)
     }), S = Object.freeze({
         name1: String(s.name1 ?? ""),
@@ -92659,19 +92699,19 @@ function K1(e, { chatId: t = e?.context?.chatMetadata?.qianqianjie?.chatId, worl
             persona_description: s.powerUserSettings?.persona_description,
             persona_description_lorebook: s.powerUserSettings?.persona_description_lorebook
         },
-        extensionSettings: { note: W1(s.extensionSettings?.note) ?? {} },
+        extensionSettings: { note: G1(s.extensionSettings?.note) ?? {} },
         characterAuxWorlds: m,
         chatWorldInfoNames: h,
         chatWorldInfoGlobalSelection: g
     });
     return Object.freeze({
         context: S,
-        userIdentity: W1(e.userIdentity),
+        userIdentity: G1(e.userIdentity),
         worldInfo: x,
         storyCalendar: y
     });
 }
-var q1 = () => globalThis.performance.now(), J1 = 65536, Y1 = 16, X1 = (e) => {
+var J1 = () => globalThis.performance.now(), Y1 = 65536, X1 = 16, Z1 = (e) => {
     let t = JSON.stringify(e, (e, t) => {
         if (typeof t == __xT("RDlM-oasRUK6sEp1svQZNr") || typeof t == __xT("MJ0fjT40XTK6WjWG") || typeof t == __xT("oR0HjT40XTKWWf8G") && !Number.isFinite(t))
             throw TypeError();
@@ -92692,21 +92732,21 @@ var q1 = () => globalThis.performance.now(), J1 = 65536, Y1 = 16, X1 = (e) => {
         }
         return t;
     });
-    if (!t || t.length > J1)
+    if (!t || t.length > Y1)
         throw RangeError();
     return t;
-}, Z1 = (e) => {
+}, Q1 = (e) => {
     let t = new Map();
     for (let n of e)
         t.set(n, (t.get(n) ?? 0) + 1);
     return [...t];
 };
-function Q1(e, t, n) {
+function $1(e, t, n) {
     let r = e.reminders;
     if (r.length !== 2 || n !== 0 && n !== 1 || r.some((e) => typeof e.rankText != __xT("MJ00jpZ0x3KtWjlG") || e.rankText.length > 2048))
         throw RangeError();
     let i = r.map((e) => Zm(e.rankText)), a = i.reduce((e, t) => e + t.length, 0);
-    return X1([
+    return Z1([
         Xm,
         [
             t.text,
@@ -92717,22 +92757,22 @@ function Q1(e, t, n) {
             if (e != null && (typeof e != __xT("MJ00jpZ0x3KtWjlG") || e.length > 4096))
                 throw RangeError();
             let t = Zm(e);
-            return [t, Z1(t)];
+            return [t, Q1(t)];
         }),
         i,
         i.length,
         a,
         a / i.length || 1,
-        Z1(i.flatMap((e) => [...new Set(e)])),
+        Q1(i.flatMap((e) => [...new Set(e)])),
         r.map((e) => [e.itemId, e.subjectEntityId]),
         r[1 - n].itemId
     ]);
 }
-function $1(e, t) {
+function e0(e, t) {
     let { timeProjection: n, qianshiProgress: r, qianshiCandidates: i, sourceReadAttempts: a, qianshiCurrentStoryTime: o, qianshiDeletedEvents: s, qianshiVerificationRows: c, qianshiBackgroundLines: l, ...u } = e;
     if (r || i?.length || l?.length || u.degradedReasons?.length || u.status !== __xT("Zf-6gLxIJL8N08") || !u.coverage || u.floorMemories.length > 8 || u.entities.length > 24 || u.currentState.length > 8 || u.cseChanges?.length > 24 || t.prequelSourceText?.trim() || !t.queryContext || !Number.isFinite(t.contextSize) || !Number.isFinite(t.recallTokenLimit))
         throw RangeError();
-    return X1([
+    return Z1([
         u,
         t.queryContext,
         t.contextSize,
@@ -92740,8 +92780,8 @@ function $1(e, t) {
         t.locationReferenceSnapshot
     ]);
 }
-function e0(e) {
-    return X1([
+function t0(e) {
+    return Z1([
         e.selectedFloors,
         e.selectedStates,
         e.selectedCseChanges,
@@ -92754,7 +92794,7 @@ function e0(e) {
         e.injectionText
     ]);
 }
-function t0(e, t, n) {
+function n0(e, t, n) {
     try {
         let r = e.replayOptions, i = e.result, a = i.timeDependencies.reminders[0], o = DL(e.source.timeProjection);
         if (!t || !o?.pair || !o.headRevision || !n || !r || !a || e.overdueOverride || r.queryContext !== t.queryContext || r.contextSize !== t.contextSize || (r.recallTokenLimit ?? 8e3) !== t.recallTokenLimit || r.maxFloors != null || r.maxItems != null || e.reservedCharacters || e.reservedTokens || r.excludedHistoryCandidates?.length || r.excludedCseCandidates?.length || r.priorityCandidates?.length || r.preferSummaryOverUnprioritizedRaw || r.changeRank || e.historyContext.semantic?.length || e.timeRanked.length !== 1 || n.poolCount > 48 || i.timeDependencies.reminders.length !== 1 || i.timeDependencies.corrections.length || i.stages.budgetDroppedCount || i.stages.timeBudgetDropped || i.manualPlaces?.length || i.locationReferences?.length || !i.injectionText || i.injectionText.length > 8192)
@@ -92772,9 +92812,9 @@ function t0(e, t, n) {
             index: l,
             revision: o.headRevision,
             local: !!r.plainLocal,
-            context: $1(e.source, t),
-            stats: Q1(c, t.queryContext, l),
-            output: X1([n, i]),
+            context: e0(e.source, t),
+            stats: $1(c, t.queryContext, l),
+            output: Z1([n, i]),
             label: c.reminders[l].label
         };
     }
@@ -92782,7 +92822,7 @@ function t0(e, t, n) {
         return;
     }
 }
-async function n0(e, t, n) {
+async function r0(e, t, n) {
     if (!(!e || n.inputCount !== 2 || n.selectedCount !== 1 || n.unselectedCount !== 1 || n.replayCount || !n.projection || !n.evidence || t.qianshiProgress || t.timeDependencies.renderPlan?.knowledgeLimits || t.selectorDiagnostic?.mode && t.selectorDiagnostic.mode !== __xT("UP-WgLoIow8B08")))
         try {
             let { scope: r, index: i, revision: o, local: s } = e, [c, l, u, d, f] = await Promise.all([
@@ -92790,7 +92830,7 @@ async function n0(e, t, n) {
                 e.stats,
                 e.output,
                 e.label,
-                e0(t)
+                t0(t)
             ].map((e) => a(e)));
             return Object.freeze({
                 scope: r,
@@ -92809,17 +92849,17 @@ async function n0(e, t, n) {
             return;
         }
 }
-function r0(e, t, n = q1) {
+function i0(e, t, n = J1) {
     let r = n();
     for (let i = 0; i < 512; i++) {
-        if (t?.aborted || n() - r >= Y1)
+        if (t?.aborted || n() - r >= X1)
             return;
         let i = e.next();
         if (i.done)
-            return !t?.aborted && n() - r < Y1 ? i.value : void 0;
+            return !t?.aborted && n() - r < X1 ? i.value : void 0;
     }
 }
-async function i0(e, t, n, r, i) {
+async function a0(e, t, n, r, i) {
     let o = r.pairSeed, s = DL(t), c = e.timeDependencies.selectionCertificate;
     if (!o || !r.liveReceipt || !r.originalProjection || r.readOnly || !c?.projection || c.evidence !== o.evidence || t?.fingerprint === __xT("7GBoGv-_wEFgwCr8_ID") + c.projection || !s?.pair || s.pair.scope !== o.scope || s.pair.index !== o.index || !(s.headRevision > o.revision) || r.pairAttempted)
         return !1;
@@ -92828,7 +92868,7 @@ async function i0(e, t, n, r, i) {
     try {
         if (r.selectionGate = __xT("10_yBGoqsuZZWDcLeIXEE_FGOc7GX0"), !u() || r.prequelSourceText?.trim() || (r.selectionGate = __xT("Ni-FPVgsBdQ9YZ8lIApcqJm2"), r.batchBudgetChanged))
             return !1;
-        let s = Q1(t, r.queryContext, o.index);
+        let s = $1(t, r.queryContext, o.index);
         if (await a(s) !== o.stats || !u())
             return !1;
         let c = t.reminders[o.index].label;
@@ -92841,7 +92881,7 @@ async function i0(e, t, n, r, i) {
         let f = {
             ...d,
             timeProjection: t
-        }, p = $1(f, r), [m, h] = await Promise.all([a(p), a(e0(e))]);
+        }, p = e0(f, r), [m, h] = await Promise.all([a(p), a(t0(e))]);
         if (!u())
             return !1;
         if (m !== o.context || h !== o.bindings)
@@ -92849,10 +92889,10 @@ async function i0(e, t, n, r, i) {
         r.selectionGate = __xT("OK-JPVysfdQ5YDxlnIpYqo62");
         let g, _ = { capture(e) {
                 let t = i(e);
-                t && (g = X1([t, e.result]));
-            } }, v = q1();
+                t && (g = Z1([t, e.result]));
+            } }, v = J1();
         r.pairRuns = 1;
-        let y = r0(Dw({
+        let y = i0(Dw({
             source: f,
             queryContext: r.queryContext,
             contextSize: r.contextSize,
@@ -92863,31 +92903,31 @@ async function i0(e, t, n, r, i) {
                 selectedCseCandidates: [],
                 selectedAnnualReminderIds: []
             }
-        }), l), b = !!y && !!g && y.injectionText === e.injectionText && await a(g) === o.output && $1(f, r) === p && u();
-        return r.pairMs = Math.max(0, q1() - v), l?.aborted ? (r.selectionGate = __xT("10_yBGoqsuZZWDcLeIXEE_FGOc7GX0"), !1) : !y || r.pairMs >= Y1 ? (r.selectionGate = __xT("UP-agLjIyw8i08"), !1) : b;
+        }), l), b = !!y && !!g && y.injectionText === e.injectionText && await a(g) === o.output && e0(f, r) === p && u();
+        return r.pairMs = Math.max(0, J1() - v), l?.aborted ? (r.selectionGate = __xT("10_yBGoqsuZZWDcLeIXEE_FGOc7GX0"), !1) : !y || r.pairMs >= X1 ? (r.selectionGate = __xT("UP-agLjIyw8i08"), !1) : b;
     }
     catch {
         return r.selectionGate = __xT("10_yBGoqsuZZWDcLeIXEE_FGOc7GX0"), !1;
     }
 }
-async function a0(e, t) {
+async function o0(e, t) {
     try {
-        return !t.qianshiProgress && await a(e0(t)) === e.pairSeed.bindings;
+        return !t.qianshiProgress && await a(t0(t)) === e.pairSeed.bindings;
     }
     catch {
         return !1;
     }
 }
-var o0 = (e, t, n, r) => i0(e, t, n, r, g0), s0 = 96, c0 = 131072, l0 = (e) => __xR("o0JpdAj3dh-jEvFqspC-x2Sofmm4zsANpJnser", "u").test(e), u0 = [
+var s0 = (e, t, n, r) => a0(e, t, n, r, _0), c0 = 96, l0 = 131072, u0 = (e) => __xR("o0JpdAj3dh-jEvFqspC-x2Sofmm4zsANpJnser", "u").test(e), d0 = [
     __xT("AeZckimiOmo"),
     __xT("7jBSGvw_h4ETwD08jND"),
     __xT("VDl4-JmsTmK1sEK12uQmNr"),
     __xT("qwYfPu036wcSUYSnbVd-md8VTk8"),
     __xT("OK-cPVIsBFQvYZdl5ApXqoA2")
-], d0 = (e) => {
+], f0 = (e) => {
     let t = JSON.stringify(e);
-    return t && t.length <= c0 ? t : null;
-}, f0 = (e) => [
+    return t && t.length <= l0 ? t : null;
+}, p0 = (e) => [
     e.floorId,
     e.floorMemoryId,
     e.itemId,
@@ -92900,8 +92940,8 @@ var o0 = (e, t, n, r) => i0(e, t, n, r, g0), s0 = 96, c0 = 131072, l0 = (e) => _
     e.sourceAssistantSeq,
     e.stableKey,
     e.text
-], p0 = (e) => [
-    f0(e),
+], m0 = (e) => [
+    p0(e),
     e.score,
     e.priority,
     e.branchScores,
@@ -92910,7 +92950,7 @@ var o0 = (e, t, n, r) => i0(e, t, n, r, g0), s0 = 96, c0 = 131072, l0 = (e) => _
     e._relationEvidence,
     e._relationAnchorStableKey,
     e._relationAnchorCseKey
-], m0 = (e) => [
+], h0 = (e) => [
     e.floors,
     e.states,
     e.cseChanges,
@@ -92918,7 +92958,7 @@ var o0 = (e, t, n, r) => i0(e, t, n, r, g0), s0 = 96, c0 = 131072, l0 = (e) => _
     e.locationReferences,
     e.manualPlaces,
     e.timeDependencies.corrections
-], h0 = (e) => d0([
+], g0 = (e) => f0([
     e.selectedFloors,
     e.selectedStates,
     e.selectedCseChanges,
@@ -92927,7 +92967,7 @@ var o0 = (e, t, n, r) => i0(e, t, n, r, g0), s0 = 96, c0 = 131072, l0 = (e) => _
     e.storylines,
     e.timeDependencies.renderPlan?.limits
 ]);
-function g0({ source: e, requested: t, recentHistory: n, historyContext: r, cseContext: i, competition: a, orderedCompetition: o, timeRanked: s, result: c, reservedTokens: l, reservedCharacters: u }) {
+function _0({ source: e, requested: t, recentHistory: n, historyContext: r, cseContext: i, competition: a, orderedCompetition: o, timeRanked: s, result: c, reservedTokens: l, reservedCharacters: u }) {
     let d = [
         t,
         n,
@@ -92936,17 +92976,17 @@ function g0({ source: e, requested: t, recentHistory: n, historyContext: r, cseC
         i?.states ?? [],
         i?.changes ?? []
     ];
-    if (d.reduce((e, t) => e + t.length, a.length) > s0 || e.entities.length > s0 || s.length > s0 || c.injectionText.length > c0)
+    if (d.reduce((e, t) => e + t.length, a.length) > c0 || e.entities.length > c0 || s.length > c0 || c.injectionText.length > l0)
         return null;
-    let f = (e) => e.filter((e) => e.kind !== __xT("2eZEkiIi_Uo")).map((e) => [e.kind, p0(e.value)]), { maxFloors: p, maxItems: m, maxCharacters: h, estimatedTokenBudget: g } = c.limits, _ = c.stages;
+    let f = (e) => e.filter((e) => e.kind !== __xT("2eZEkiIi_Uo")).map((e) => [e.kind, m0(e.value)]), { maxFloors: p, maxItems: m, maxCharacters: h, estimatedTokenBudget: g } = c.limits, _ = c.stages;
     return {
-        pool: d0([d.map((e) => e.map(f0)), e.entities.map((e) => [e.entityId, e.displayName])]),
-        ranking: d0([
-            d.map((e) => e.map(p0)),
+        pool: f0([d.map((e) => e.map(p0)), e.entities.map((e) => [e.entityId, e.displayName])]),
+        ranking: f0([
+            d.map((e) => e.map(m0)),
             f(a),
             f(o)
         ]),
-        boundary: d0([
+        boundary: f0([
             p,
             m,
             h,
@@ -92969,22 +93009,22 @@ function g0({ source: e, requested: t, recentHistory: n, historyContext: r, cseC
             _.dropVisibility,
             c.skipReasons
         ]),
-        references: d0(m0(c)),
+        references: f0(h0(c)),
         injection: c.injectionText,
-        time: d0([
-            s.map(p0),
+        time: f0([
+            s.map(m0),
             o.map((e) => e.kind),
             c.timeDependencies.reminders
         ]),
         poolCount: t.length + n.length + a.length
     };
 }
-var _0 = (e) => e?.queryContext && !e.prequelSourceText?.trim() && Number.isFinite(e.contextSize) && Number.isFinite(e.recallTokenLimit) ? d0([
+var v0 = (e) => e?.queryContext && !e.prequelSourceText?.trim() && Number.isFinite(e.contextSize) && Number.isFinite(e.recallTokenLimit) ? f0([
     e.queryContext,
     e.contextSize,
     e.recallTokenLimit
 ]) : null;
-function v0(e, t, n) {
+function y0(e, t, n) {
     let r = e.timeProjection, i = r?.reminders;
     if (!Array.isArray(i) || !i.some((e) => typeof e.itemId == __xT("MJ00jpZ0x3KtWjlG") && !e.itemId.startsWith(__xT("RxB1Gvw_m5EawDd8_ID"))))
         return;
@@ -92993,12 +93033,12 @@ function v0(e, t, n) {
         model(e, t, n, r, i) {
             u = {};
             try {
-                e.length + t.length < c0 && (u.modelInput = d0([
+                e.length + t.length < l0 && (u.modelInput = f0([
                     e,
                     t,
                     0,
                     8192
-                ])), u.modelOutput = d0(n), i.reduce((e, t) => e + t.length, 0) <= 384 && (u.modelPool = d0(i.map((e) => e.map((e) => [
+                ])), u.modelOutput = f0(n), i.reduce((e, t) => e + t.length, 0) <= 384 && (u.modelPool = f0(i.map((e) => e.map((e) => [
                     e.key,
                     e.itemId,
                     e.stableKey,
@@ -93016,7 +93056,7 @@ function v0(e, t, n) {
                     __xT("Mh0ejT50gyKWWfdG"),
                     __xT("40amuxHANVFi_SrTyoYKlmNaOr4h0sKPZE0")
                 ].map((e) => typeof r?.[e] == __xT("MJ00jpZ0x3KtWjlG") ? r[e].slice(0, 256) : null);
-                a.some(Boolean) && (u.modelContext = d0(a));
+                a.some(Boolean) && (u.modelContext = f0(a));
             }
             catch { }
         },
@@ -93036,11 +93076,11 @@ function v0(e, t, n) {
                             tokenLimit: n.recallTokenLimit
                         };
                     }
-                    c = g0(r), s?.pair && !u && !t?.trim() && (d = t0(r, n, c));
+                    c = _0(r), s?.pair && !u && !t?.trim() && (d = n0(r, n, c));
                     let { result: a } = r, p = a.timeDependencies.reminders;
-                    return f = !p.length && !r.timeRanked.length && !!o && l0(s?.excludedScope) && i[0].reviewOverdue && i[0].distance < -7 && !r.overdueOverride, !c || u || t?.trim() || i.length !== 1 || !f && (p.length !== 1 || p[0].itemId !== i[0].itemId || r.timeRanked.length !== 1) || a.timeDependencies.corrections.length || a.stages.budgetDroppedCount !== 0 || a.stages.timeBudgetDropped || p[0]?.qianshiRef || e.qianshiProgress || a.manualPlaces?.length || a.locationReferences?.length || e.floorMemories.length > 32 || e.currentState.length > 32 || e.cseChanges?.length > s0 || u0.some((e) => !c[e]) || !c.time ? void 0 : (m = 1, { capture(e) {
+                    return f = !p.length && !r.timeRanked.length && !!o && u0(s?.excludedScope) && i[0].reviewOverdue && i[0].distance < -7 && !r.overdueOverride, !c || u || t?.trim() || i.length !== 1 || !f && (p.length !== 1 || p[0].itemId !== i[0].itemId || r.timeRanked.length !== 1) || a.timeDependencies.corrections.length || a.stages.budgetDroppedCount !== 0 || a.stages.timeBudgetDropped || p[0]?.qianshiRef || e.qianshiProgress || a.manualPlaces?.length || a.locationReferences?.length || e.floorMemories.length > 32 || e.currentState.length > 32 || e.cseChanges?.length > c0 || d0.some((e) => !c[e]) || !c.time ? void 0 : (m = 1, { capture(e) {
                             try {
-                                l = g0(e);
+                                l = _0(e);
                             }
                             catch {
                                 l = null;
@@ -93063,7 +93103,7 @@ function v0(e, t, n) {
                 reason: _ ? __xT("US-WgLWIJw8B08") : __xT("vtYePuV3ttcxUYSnYVdgmd8Vtn8")
             };
             o && (v.projection = o);
-            let y = d0([
+            let y = f0([
                 e.chatId,
                 e.headCheckpointId,
                 e.rootRevision,
@@ -93078,32 +93118,32 @@ function v0(e, t, n) {
                 ...u
             };
             if (c) {
-                for (let e of u0)
+                for (let e of d0)
                     b[e] = c[e];
                 b.time = c.time, v.reason = _ ? __xT("US-WgLWIJw8B08") : __xT("ZQ-VgLlIYL8e08");
             }
-            if (i.length <= s0 && (b.inputs = d0(i)), !_ && p === 1 && l && r.length === +!f) {
-                b.bindings = h0(e);
+            if (i.length <= c0 && (b.inputs = f0(i)), !_ && p === 1 && l && r.length === +!f) {
+                b.bindings = g0(e);
                 let i = __xT("ih1_Vig5OuKYgW5dB6YeArOUVGy3xxAdl00nIaZHRSHY9_t7VDU3IdRjlosX4olp"), a = f ? i : __xT("HwYMPKHMeI4feepnkD5emjYV1n8") + r[0].text + i;
-                f && (b.localContext = _0(n)), v.reason = __xT("Ni-FPVgsBdQ9YZ8lIApcqJm2"), c.injection.endsWith(a) && c.injection === e.injectionText && c.references === d0(m0(t)) && l.injection === c.injection.slice(0, -a.length) + i && u0.every((e) => e === __xT("OK-cPVIsBFQvYZdl5ApXqoA2") || c[e] && c[e] === l[e]) && c.poolCount === l.poolCount + +!f && !e.qianshiProgress && !t.knowledgeLimits && (!f || b.localContext && s.headRevision > 0) && !e.stages?.budgetDroppedCount && !e.stages?.timeBudgetDropped && y && b.inputs && b.bindings && (v.proof = __xT("k8Jwd2G39J-vE_sqki8YxWfonmL2zWaNrJIVer"), v.reason = __xT("8S-ygmsIow8B08"), f && (v.excludedScope = s.excludedScope, v.excludedRevision = s.headRevision), b.without = l.injection);
+                f && (b.localContext = v0(n)), v.reason = __xT("Ni-FPVgsBdQ9YZ8lIApcqJm2"), c.injection.endsWith(a) && c.injection === e.injectionText && c.references === f0(h0(t)) && l.injection === c.injection.slice(0, -a.length) + i && d0.every((e) => e === __xT("OK-cPVIsBFQvYZdl5ApXqoA2") || c[e] && c[e] === l[e]) && c.poolCount === l.poolCount + +!f && !e.qianshiProgress && !t.knowledgeLimits && (!f || b.localContext && s.headRevision > 0) && !e.stages?.budgetDroppedCount && !e.stages?.timeBudgetDropped && y && b.inputs && b.bindings && (v.proof = __xT("k8Jwd2G39J-vE_sqki8YxWfonmL2zWaNrJIVer"), v.reason = __xT("8S-ygmsIow8B08"), f && (v.excludedScope = s.excludedScope, v.excludedRevision = s.headRevision), b.without = l.injection);
             }
             let x = Object.entries(b).filter(([, e]) => e), S = await Promise.all(x.map(([, e]) => a(e)));
             return x.forEach(([e], t) => {
                 v[e] = S[t];
-            }), v.evidence = await a(JSON.stringify(v)), d && !_ && p === 1 && c?.injection === e.injectionText && c.references === d0(m0(t)) && !t.knowledgeLimits && (n.pairSeed = await n0(d, e, v)), Object.freeze(v);
+            }), v.evidence = await a(JSON.stringify(v)), d && !_ && p === 1 && c?.injection === e.injectionText && c.references === f0(h0(t)) && !t.knowledgeLimits && (n.pairSeed = await r0(d, e, v)), Object.freeze(v);
         }
     };
 }
-var y0 = (e) => e?.version === 1 && e.proof === __xT("k8Jwd2G39J-vE_sqki8YxWfonmL2zWaNrJIVer") && e.reason === __xT("8S-ygmsIow8B08") && e.inputCount === 1 && e.selectedCount === 1 && e.replayCount === 1 && e.unselectedCount === 0 && [
-    ...u0,
+var b0 = (e) => e?.version === 1 && e.proof === __xT("k8Jwd2G39J-vE_sqki8YxWfonmL2zWaNrJIVer") && e.reason === __xT("8S-ygmsIow8B08") && e.inputCount === 1 && e.selectedCount === 1 && e.replayCount === 1 && e.unselectedCount === 0 && [
+    ...d0,
     __xT("RGBMGvw_mOEAwZ98dAD"),
     __xT("2eZEkiIi_Uo"),
     __xT("JZ0NjpQ0k3KEWfDG"),
     __xT("VDl--oasV6KcsEk1avQdNr"),
     __xT("rGBJGqk_hOErwZs8dAD"),
     __xT("RVlY-o1sV6KMsEk1-vQvNr")
-].every((t) => l0(e[t])), b0 = (e) => e?.version === 1 && e.proof === __xT("k8Jwd2G39J-vE_sqki8YxWfonmL2zWaNrJIVer") && e.reason === __xT("8S-ygmsIow8B08") && e.inputCount === 1 && e.selectedCount === 0 && e.replayCount === 1 && e.unselectedCount === 1 && e.injection === e.without && Number.isSafeInteger(e.excludedRevision) && e.excludedRevision > 0 && [
-    ...u0,
+].every((t) => u0(e[t])), x0 = (e) => e?.version === 1 && e.proof === __xT("k8Jwd2G39J-vE_sqki8YxWfonmL2zWaNrJIVer") && e.reason === __xT("8S-ygmsIow8B08") && e.inputCount === 1 && e.selectedCount === 0 && e.replayCount === 1 && e.unselectedCount === 1 && e.injection === e.without && Number.isSafeInteger(e.excludedRevision) && e.excludedRevision > 0 && [
+    ...d0,
     __xT("RGBMGvw_mOEAwZ98dAD"),
     __xT("2eZEkiIi_Uo"),
     __xT("JZ0NjpQ0k3KEWfDG"),
@@ -93113,10 +93153,10 @@ var y0 = (e) => e?.version === 1 && e.proof === __xT("k8Jwd2G39J-vE_sqki8YxWfonm
     __xT("qMYNPuV37tcAUYRnzldRmdFV728"),
     __xT("s8aduxOAQDFK_xrTglYel0vaQr4L0PkPi50"),
     __xT("QAaA2lVK8Y5F9Xuxgt8RciM1QtS0CLH4")
-].every((t) => l0(e[t]));
-async function x0(e, t, n) {
-    let r = h0(t), i = _0(n);
-    if (!b0(e) || !r || !i || t.injectionText.length > c0 || t.timeDependencies.reminders.length || t.timeDependencies.corrections.length || t.qianshiProgress || t.selectorDiagnostic?.mode && t.selectorDiagnostic.mode !== __xT("UP-WgLoIow8B08"))
+].every((t) => u0(e[t]));
+async function S0(e, t, n) {
+    let r = g0(t), i = v0(n);
+    if (!x0(e) || !r || !i || t.injectionText.length > l0 || t.timeDependencies.reminders.length || t.timeDependencies.corrections.length || t.qianshiProgress || t.selectorDiagnostic?.mode && t.selectorDiagnostic.mode !== __xT("UP-WgLoIow8B08"))
         return !1;
     let [o, s, c] = await Promise.all([
         a(t.injectionText),
@@ -93125,38 +93165,38 @@ async function x0(e, t, n) {
     ]);
     return e.without !== o || e.bindings !== s ? !1 : e.localContext === c || (n.sourcesOnly = n.timeProof?.(n.projectionStart)?.matched === !0, !1);
 }
-async function S0(e, t) {
-    let n = h0(t);
-    if (!y0(e) || !n || t.injectionText.length > c0)
+async function C0(e, t) {
+    let n = g0(t);
+    if (!b0(e) || !n || t.injectionText.length > l0)
         return !1;
     let [r, i] = await Promise.all([a(t.injectionText), a(n)]);
     return e.without === r && e.bindings === i;
 }
-async function C0(e, t) {
+async function w0(e, t) {
     let n = t?.reminders;
-    if (!l0(e?.inputs) || !Array.isArray(n) || n.length !== e.inputCount || n.length > s0)
+    if (!u0(e?.inputs) || !Array.isArray(n) || n.length !== e.inputCount || n.length > c0)
         return !1;
-    let r = d0(n);
+    let r = f0(n);
     return !!r && e.inputs === await a(r);
 }
-var w0 = (e) => !e.itemId.startsWith(__xT("RxB1Gvw_m5EawDd8_ID")), T0 = (e) => e?.reminders?.some(w0) || e?.corrections?.some(w0);
-function E0(e, t, n) {
+var T0 = (e) => !e.itemId.startsWith(__xT("RxB1Gvw_m5EawDd8_ID")), E0 = (e) => e?.reminders?.some(T0) || e?.corrections?.some(T0);
+function D0(e, t, n) {
     let r = e.timeDependencies;
     return t?.trim() ? __xT("7sBaGvc_L5EgwDs8uAD") : e.selectorDiagnostic?.mode && e.selectorDiagnostic.mode !== __xT("UP-WgLoIow8B08") ? __xT("7jBSGvw_h4ETwD08jND") : e.stages?.budgetDroppedCount !== 0 || e.stages?.timeBudgetDropped ? __xT("bR0HjTf0cyKWWfdG") : r.corrections.length ? __xT("_LYKPB83ptcAUYRnzldRmdFV728") : e.qianshiProgress || r.reminders.some((e) => e.qianshiRef || e.linkedSchedule || e.linkedDeadline) || e.selectedFloors.some((e) => e.backgroundRefs?.length) ? __xT("oh0QjTR0xyKWWjdG") : r.renderPlan?.manualTimeItems?.some((e) => e.schedule || e.correctionKeys?.length || e.revision && e.revision !== n?.manualTimeItems?.[e.itemId]?.revision) ? __xT("oZ0ZjTR0k3KsWjWG") : r.renderPlan?.knowledgeLimits || e.selectedPlaces?.length || e.selectedLocationReferences?.length ? __xT("MJ0_jp50gTKaWjjG") : null;
 }
-function D0(e, t, n) {
+function O0(e, t, n) {
     let r = e.timeDependencies, i = DL(t);
-    !T0(r) || !i?.headRevision || (r.renderPlan.timeBasis = {
+    !E0(r) || !i?.headRevision || (r.renderPlan.timeBasis = {
         revision: i.headRevision,
-        scope: E0(e, n) ?? __xT("rDlt-o6sp1KFsEw1aXQ5Nr"),
+        scope: D0(e, n) ?? __xT("rDlt-o6sp1KFsEw1aXQ5Nr"),
         ...i.batchCount > 1 && { multiBatch: !0 }
     });
 }
-function O0(e, t) {
+function k0(e, t) {
     let n = DL(t);
     return !!n && (n.batchCount > 1 || e.renderPlan?.timeBasis?.multiBatch === !0 || e.selectionCertificate?.inputCount > 1);
 }
-async function k0(e, t, n, r) {
+async function A0(e, t, n, r) {
     let i = e.timeDependencies, a = i.selectionCertificate, o = () => WL(r, __xT("epzKnf-Yxox7qc70nj65YthxC6FyaZf5tochmeyiLv20TpXO"), __xT("MJ0_jp50gTKaWjjG")), s = new Map();
     for (let e of n.reminders ?? []) {
         if (s.has(e.itemId))
@@ -93164,9 +93204,9 @@ async function k0(e, t, n, r) {
         s.set(e.itemId, e);
     }
     let c = (e, t) => t && e.itemId === t.itemId && e.text === t.text && e.sourceSignature === (t.sourceSignature ?? null), l = t.timeDependencies;
-    if (l.reminders.some((e) => w0(e) && !c(e, s.get(e.itemId))) || l.corrections.some((e) => w0(e) && !c(e, n.corrections?.[e.key])))
+    if (l.reminders.some((e) => T0(e) && !c(e, s.get(e.itemId))) || l.corrections.some((e) => T0(e) && !c(e, n.corrections?.[e.key])))
         return o();
-    if (!a?.projection || await C0(a, n))
+    if (!a?.projection || await w0(a, n))
         return !0;
     if (e === t || !l.reminders.length || s.size !== l.reminders.length || i.reminders.length !== l.reminders.length)
         return o();
@@ -93181,9 +93221,9 @@ async function k0(e, t, n, r) {
     }
     return f || o();
 }
-function A0(e, t, n, r) {
+function j0(e, t, n, r) {
     let i = e.timeDependencies, a = i?.selectionCertificate;
-    if (!T0(i) && !a?.unselectedCount)
+    if (!E0(i) && !a?.unselectedCount)
         return !0;
     let o = DL(t), s = i.renderPlan?.timeBasis, c = (e, t) => (!n.readOnly && t === __xT("Ni-FPRAsBFQvYZdldIptqJy2") && o?.discard(), WL(n, e, t));
     if (!t)
@@ -93199,12 +93239,12 @@ function A0(e, t, n, r) {
         if (a.excludedScope && (a.excludedScope !== o?.excludedScope || o.headRevision < a.excludedRevision))
             return c(__xT("P2SttE6OapaRrXxq5Fe5VzxMee6ruitWS-t1B8qkrcRRKEJcWGn1xfgU"), __xT("7jBSGvw_h4ETwD08jND"));
         if (e && !n.pairVerified) {
-            if (!n.liveReceipt || !b0(a) || o?.headRevision <= a.excludedRevision || a.excludedScope !== o?.excludedScope)
+            if (!n.liveReceipt || !x0(a) || o?.headRevision <= a.excludedRevision || a.excludedScope !== o?.excludedScope)
                 return c(__xT("P2SttE6OapaRrXxq5Fe5VzxMee6ruitWS-t1B8qkrcRRKEJcWGn1xfgU"), __xT("7jBSGvw_h4ETwD08jND"));
             n.verifyExcluded = !0;
         }
     }
-    let l = Array.isArray(t.presentItemIds) ? t.presentItemIds : null, u = [...i.reminders, ...i.corrections].filter(w0), d = new Set(u.map((e) => e.itemId));
+    let l = Array.isArray(t.presentItemIds) ? t.presentItemIds : null, u = [...i.reminders, ...i.corrections].filter(T0), d = new Set(u.map((e) => e.itemId));
     if (l) {
         for (let e of l)
             if (d.delete(e) && !d.size)
@@ -93223,10 +93263,10 @@ function A0(e, t, n, r) {
         return c(__xT("h1Zr0-BlmoMdRHl-YkYj4MnPNBCgqQah2xb_PSVD"), __xT("Ni-FPRAsBFQvYZdldIptqJy2"));
     if (o && !s)
         return c(__xT("WhQz_H6sns-1wvrc-E8OfVdlZGvcX74nN0i9THwKryNGvY"), __xT("rxB1GvK_lEErwZV8uID"));
-    let f = s && s.scope !== __xT("rDlt-o6sp1KFsEw1aXQ5Nr") ? s.scope : E0(e, n.prequelSourceText, t);
-    return f ? c(__xT("WhQz_H6sns-1wvrc-E8OfVdlZGvcX74nN0i9THwKryNGvY"), f) : !y0(a) || d.size !== 1 || i.reminders.length !== 1 || !d.has(i.reminders[0].itemId) ? c(__xT("WhQz_H6sns-1wvrc-E8OfVdlZGvcX74nN0i9THwKryNGvY"), __xT("7jBSGvw_h4ETwD08jND")) : !i.renderPlan?.floors || !i.renderPlan.limits ? c(__xT("WhQz_H6sns-1wvrc-E8OfVdlZGvcX74nN0i9THwKryNGvY"), __xT("MJ0_jp50gTKaWjjG")) : (n.confirmedTimeRemoval = d, !0);
+    let f = s && s.scope !== __xT("rDlt-o6sp1KFsEw1aXQ5Nr") ? s.scope : D0(e, n.prequelSourceText, t);
+    return f ? c(__xT("WhQz_H6sns-1wvrc-E8OfVdlZGvcX74nN0i9THwKryNGvY"), f) : !b0(a) || d.size !== 1 || i.reminders.length !== 1 || !d.has(i.reminders[0].itemId) ? c(__xT("WhQz_H6sns-1wvrc-E8OfVdlZGvcX74nN0i9THwKryNGvY"), __xT("7jBSGvw_h4ETwD08jND")) : !i.renderPlan?.floors || !i.renderPlan.limits ? c(__xT("WhQz_H6sns-1wvrc-E8OfVdlZGvcX74nN0i9THwKryNGvY"), __xT("MJ0_jp50gTKaWjjG")) : (n.confirmedTimeRemoval = d, !0);
 }
-function j0(e, t, n) {
+function M0(e, t, n) {
     let r = n.confirmedTimeRemoval;
     if (!r)
         return !0;
@@ -93243,15 +93283,15 @@ function j0(e, t, n) {
     let { maxCharacters: f, estimatedTokenBudget: p } = i.renderPlan.limits, m = MS(n.contextSize, {}, n.recallTokenLimit);
     return !Number.isSafeInteger(f) || !Number.isSafeInteger(p) || d.length > Math.min(f, m.totalCharacters) || Km(d) > Math.min(p, m.totalTokens) ? WL(n, __xT("k0J5dA93NR-BENWqyp8axWhoI6Lgz4AN7JIser"), __xT("bR0HjTf0cyKWWfdG")) : !0;
 }
-var M0 = (e) => Gm(String(e ?? "").normalize(__xT("RTZ3kZUiU1o"))).replace(__xR("J8J6d4F3qZ-CEOdqFp8Ix45ofmLCzWuN-Jnter", "gu"), ""), N0 = {
+var N0 = (e) => Gm(String(e ?? "").normalize(__xT("RTZ3kZUiU1o"))).replace(__xR("J8J6d4F3qZ-CEOdqFp8Ix45ofmLCzWuN-Jnter", "gu"), ""), P0 = {
     planned: __xT("3m6DH0"),
     inProgress: __xT("PI5YfCVk"),
     completed: __xT("pimYE68i"),
     cancelled: __xT("piLAk2Y9"),
     occurred: __xT("piLPk6s0"),
     unknown: __xT("CD4UzNFa")
-}, P0 = (e) => e.sourceFloorIds?.length ? e.sourceFloorIds : [e.floorId];
-function* F0(e, t) {
+}, F0 = (e) => e.sourceFloorIds?.length ? e.sourceFloorIds : [e.floorId];
+function* I0(e, t) {
     let n = new Set();
     for (let [e, r] of t.entries()) {
         e % 64 == 0 && (yield);
@@ -93338,11 +93378,11 @@ function* F0(e, t) {
     }
     return d;
 }
-var I0 = (e) => e.text ?? e.description, L0 = (e) => e.records.length === 1 ? [[e.records[0], __xT("oh0Zjpf0c3KXWfdG")]] : [[e.records[0], __xT("oJ0ejTE0cyKVWjrG")], [e.records.at(-1), __xT("oh0Zjpf0c3KXWfdG")]], R0 = (e, t) => (t?.floorMemories ?? e.floorMemories ?? []).filter((t) => t.assistantSeq <= e.coverage.stableThroughAssistantSeq && t.floorMemoryId), z0 = (e) => new Set(e.bodyMatch?.recentBodyFloorIds ?? e.bodyMatch?.coveredFloorIds ?? []), B0 = (e, t) => String(e ?? "").replace(__xR("j1JB-CSJ", "gu"), __xT("kkF")).trim().slice(0, t);
-function* V0({ source: e, historyContext: t, historyCandidates: n = [], qianshiCandidates: r = [], recentContinuation: i = [], work: a }) {
+var L0 = (e) => e.text ?? e.description, R0 = (e) => e.records.length === 1 ? [[e.records[0], __xT("oh0Zjpf0c3KXWfdG")]] : [[e.records[0], __xT("oJ0ejTE0cyKVWjrG")], [e.records.at(-1), __xT("oh0Zjpf0c3KXWfdG")]], z0 = (e, t) => (t?.floorMemories ?? e.floorMemories ?? []).filter((t) => t.assistantSeq <= e.coverage.stableThroughAssistantSeq && t.floorMemoryId), B0 = (e) => new Set(e.bodyMatch?.recentBodyFloorIds ?? e.bodyMatch?.coveredFloorIds ?? []), V0 = (e, t) => String(e ?? "").replace(__xR("j1JB-CSJ", "gu"), __xT("kkF")).trim().slice(0, t);
+function* H0({ source: e, historyContext: t, historyCandidates: n = [], qianshiCandidates: r = [], recentContinuation: i = [], work: a }) {
     if (a?.background(), e?.status !== __xT("Zf-6gLxIJL8N08"))
         return [];
-    let o = R0(e, t), s = new Set(o.flatMap(P0)), c = z0(e), l = [
+    let o = z0(e, t), s = new Set(o.flatMap(F0)), c = B0(e), l = [
         ...n.map((e) => e.text),
         ...r.flatMap(({ fact: e }) => [
             e?.description,
@@ -93351,27 +93391,27 @@ function* V0({ source: e, historyContext: t, historyCandidates: n = [], qianshiC
         ]),
         ...i.map((e) => e.summary),
         e.qianshiProgress?.text
-    ].map(M0).filter((e) => e.length >= 12), u = (e, t) => {
+    ].map(N0).filter((e) => e.length >= 12), u = (e, t) => {
         if (!e.length)
             return !1;
-        let n = M0(t);
+        let n = N0(t);
         return n.length >= 12 && e.some((e) => e.includes(n) || n.includes(e));
-    }, d = new Set([...r.flatMap((e) => [...e.matterIds ?? [], ...(e.eventRows ?? []).map((e) => e.matterId)]), ...e.qianshiProgress?.matterIds ?? []]), f = new Set([...r.flatMap((e) => e.eventIds ?? []), ...e.qianshiProgress?.eventIds ?? []]), p = (e.qianshiBackgroundLines ?? []).filter((e) => e.trackingOverride === !1).flatMap((e) => e.records.map((e) => M0(e.description))).filter((e) => e.length >= 12), m = (e.qianshiBackgroundLines ?? []).filter((e) => e.trackingOverride !== !1 && !d.has(e.matterId) && !e.records.some((e) => f.has(e.eventId)) && (new Set(e.records.map((e) => e.floorId)).size > 1 || e.trackingOverride === !0)).map((e) => ({
+    }, d = new Set([...r.flatMap((e) => [...e.matterIds ?? [], ...(e.eventRows ?? []).map((e) => e.matterId)]), ...e.qianshiProgress?.matterIds ?? []]), f = new Set([...r.flatMap((e) => e.eventIds ?? []), ...e.qianshiProgress?.eventIds ?? []]), p = (e.qianshiBackgroundLines ?? []).filter((e) => e.trackingOverride === !1).flatMap((e) => e.records.map((e) => N0(e.description))).filter((e) => e.length >= 12), m = (e.qianshiBackgroundLines ?? []).filter((e) => e.trackingOverride !== !1 && !d.has(e.matterId) && !e.records.some((e) => f.has(e.eventId)) && (new Set(e.records.map((e) => e.floorId)).size > 1 || e.trackingOverride === !0)).map((e) => ({
         ...e,
         kind: __xT("7xBJGv-_lEExwD98BgD")
-    })), h = o.filter((e) => e.summary?.trim() && !P0(e).every((e) => c.has(e)) && !u(p, e.summary)), g = [...m, ...yield* F0(h, e.entities ?? [])], _ = [], v = 0;
+    })), h = o.filter((e) => e.summary?.trim() && !F0(e).every((e) => c.has(e)) && !u(p, e.summary)), g = [...m, ...yield* I0(h, e.entities ?? [])], _ = [], v = 0;
     for (let e of g.sort((e, t) => t.records.at(-1).assistantSeq - e.records.at(-1).assistantSeq)) {
-        let t = L0(e).filter(([e]) => s.has(e.floorId) && !c.has(e.floorId));
-        if (!t.some(([e, t]) => t === __xT("oh0Zjpf0c3KXWfdG") && I0(e)?.trim()) || t.every(([e]) => !I0(e)?.trim() || u(l, I0(e))))
+        let t = R0(e).filter(([e]) => s.has(e.floorId) && !c.has(e.floorId));
+        if (!t.some(([e, t]) => t === __xT("oh0Zjpf0c3KXWfdG") && L0(e)?.trim()) || t.every(([e]) => !L0(e)?.trim() || u(l, L0(e))))
             continue;
         let n = t.map(([e, t]) => ({
             role: t,
             assistantSeq: e.assistantSeq,
-            fact: B0(I0(e), 140)
+            fact: V0(L0(e), 140)
         })), r = {
             key: `${__xT("t_F")}${_.length + 1}`,
-            title: B0(e.title, 70),
-            ...e.kind === __xT("7xBJGv-_lEExwD98BgD") ? { status: N0[e.status] ?? e.status } : {},
+            title: V0(e.title, 70),
+            ...e.kind === __xT("7xBJGv-_lEExwD98BgD") ? { status: P0[e.status] ?? e.status } : {},
             evidence: n
         }, i = JSON.stringify(r).length;
         if (!(v + i > 1800) && (_.push({
@@ -93382,7 +93422,7 @@ function* V0({ source: e, historyContext: t, historyCandidates: n = [], qianshiC
     }
     return _;
 }
-function* H0({ source: e, selection: t, queryContext: n, historyContext: r = null, selectedBackgroundCandidates: i = [], qianshiProgress: a = e?.qianshiProgress, excludedHistoryCandidates: o = [], excludedQianshiCandidates: s = [], contextSize: c = 8192, recallTokenLimit: l = 8e3, reservedTokens: u = 0, reservedCharacters: d = 0 } = {}) {
+function* U0({ source: e, selection: t, queryContext: n, historyContext: r = null, selectedBackgroundCandidates: i = [], qianshiProgress: a = e?.qianshiProgress, excludedHistoryCandidates: o = [], excludedQianshiCandidates: s = [], contextSize: c = 8192, recallTokenLimit: l = 8e3, reservedTokens: u = 0, reservedCharacters: d = 0 } = {}) {
     if (e?.status !== __xT("Zf-6gLxIJL8N08") || !t || !n?.latestUserText || !i.length)
         return t;
     let { characterLimit: f, tokenLimit: p } = MS(c, {
@@ -93391,10 +93431,10 @@ function* H0({ source: e, selection: t, queryContext: n, historyContext: r = nul
     }, l), m = Km(__xT("uMpFxtkD3Tw87oDapDEfdfA5KjwyodqMKf1bbXWQC59aIDoFDXaU0gxx3nwRCuomnHif7FCgAH9dVdinEbsv3sIkpnI46V44RGRCF0qisXzaVmj4E4CF3P8akuFwSifQDANTw7x68FX6xMJFHmpdMkhB-YQyBCenCcmlGQMFh8tJYJD0")) + 1;
     if (p - Km(t.injectionText) < m || f - t.injectionText.length < 67)
         return t;
-    let h = new Map(), g = (e) => (h.has(e) || h.set(e, M0(e)), h.get(e)), _ = (e, t) => {
+    let h = new Map(), g = (e) => (h.has(e) || h.set(e, N0(e)), h.get(e)), _ = (e, t) => {
         let n = g(e), r = g(t);
         return n.length >= 12 && r.length >= 12 && (n.includes(r) || r.includes(n));
-    }, v = R0(e, r), y = new Map(v.flatMap((e) => P0(e).map((t) => [t, e]))), b = z0(e), x = o.map((e) => e.value ?? e), S = new Set(x.filter((e) => e.kind === __xT("7GB4Gvq_l5EawZY8ngD")).flatMap((e) => [e.floorId, ...e.sourceFloorIds ?? []])), C = x.map((e) => e._coreText ?? e.text).filter(Boolean), w = new Set(s.flatMap((e) => [...e.matterIds ?? [], ...(e.eventRows ?? []).map((e) => e.matterId)]).filter(Boolean)), T = new Set(s.flatMap((e) => e.eventIds ?? [])), E = (e.qianshiBackgroundLines ?? []).filter((e) => e.trackingOverride === !1 || w.has(e.matterId) || e.records.some((e) => T.has(e.eventId))), D = E.flatMap((e) => e.records.map((e) => e.description)).filter(Boolean), O = [
+    }, v = z0(e, r), y = new Map(v.flatMap((e) => F0(e).map((t) => [t, e]))), b = B0(e), x = o.map((e) => e.value ?? e), S = new Set(x.filter((e) => e.kind === __xT("7GB4Gvq_l5EawZY8ngD")).flatMap((e) => [e.floorId, ...e.sourceFloorIds ?? []])), C = x.map((e) => e._coreText ?? e.text).filter(Boolean), w = new Set(s.flatMap((e) => [...e.matterIds ?? [], ...(e.eventRows ?? []).map((e) => e.matterId)]).filter(Boolean)), T = new Set(s.flatMap((e) => e.eventIds ?? [])), E = (e.qianshiBackgroundLines ?? []).filter((e) => e.trackingOverride === !1 || w.has(e.matterId) || e.records.some((e) => T.has(e.eventId))), D = E.flatMap((e) => e.records.map((e) => e.description)).filter(Boolean), O = [
         ...(t.floors ?? []).flatMap((e) => e.items.map((e) => e.text)),
         ...(t.states ?? []).map((e) => e.text),
         ...(t.cseChanges ?? []).flatMap((e) => [e.before?.text, e.after?.text]),
@@ -93428,10 +93468,10 @@ function* H0({ source: e, selection: t, queryContext: n, historyContext: r = nul
             reminders: []
         }
     }), z = t.injectionText, B = 0, V = (e, t, n, r) => {
-        let i = t.memory ?? y.get(t.floorId), a = I0(t);
-        if (!i || !a?.trim() || b.has(t.floorId) || e.kind === __xT("7GB4Gvq_l5EawZY8ngD") && P0(i).some((e) => S.has(e)) || C.some((e) => _(e, a)) || e.kind === __xT("7GB4Gvq_l5EawZY8ngD") && D.some((e) => _(e, a)) || M.some((t) => _(t, a) && (e.kind !== __xT("7xBJGv-_lEExwD98BgD") || n !== __xT("oh0Zjpf0c3KXWfdG") || t.includes(N0[e.status] ?? e.status))))
+        let i = t.memory ?? y.get(t.floorId), a = L0(t);
+        if (!i || !a?.trim() || b.has(t.floorId) || e.kind === __xT("7GB4Gvq_l5EawZY8ngD") && F0(i).some((e) => S.has(e)) || C.some((e) => _(e, a)) || e.kind === __xT("7GB4Gvq_l5EawZY8ngD") && D.some((e) => _(e, a)) || M.some((t) => _(t, a) && (e.kind !== __xT("7xBJGv-_lEExwD98BgD") || n !== __xT("oh0Zjpf0c3KXWfdG") || t.includes(P0[e.status] ?? e.status))))
             return null;
-        let o = e.kind === __xT("7xBJGv-_lEExwD98BgD") && n === __xT("oh0Zjpf0c3KXWfdG") && (e.following || ![__xT("7sBYGv-_lEE7wDs8jAD"), __xT("OtYePf93ptcrUYJnYVd4m5dVTk8")].includes(e.status)) ? `${__xT("0Zw-MPTezFRzHLLU0DnkQRyP4DoE5hg3")}${N0[e.status] ?? e.status}` : "", s = e.kind === __xT("7xBJGv-_lEExwD98BgD") && Number.isSafeInteger(t.assistantSeq) && t.assistantSeq !== i.assistantSeq ? `${__xT("H98uEDbn1aVQY3GlHATzqYv2")}${t.assistantSeq}${__xT("zVl")}` : "", c = `${n === __xT("oJ0ejTE0cyKVWjrG") ? e.kind === __xT("7GB4Gvq_l5EawZY8ngD") ? __xT("tnuHowNQa3mKP0xsdmYqZzQHFDs") : __xT("vnetkwNQa3mKP0xsdmYqZzQHFDs") : __xT("LJPTFLNQa3mKP0xsdmYqZzQHFDs")}${s}${o}${__xT("JDl")}${a}`;
+        let o = e.kind === __xT("7xBJGv-_lEExwD98BgD") && n === __xT("oh0Zjpf0c3KXWfdG") && (e.following || ![__xT("7sBYGv-_lEE7wDs8jAD"), __xT("OtYePf93ptcrUYJnYVd4m5dVTk8")].includes(e.status)) ? `${__xT("0Zw-MPTezFRzHLLU0DnkQRyP4DoE5hg3")}${P0[e.status] ?? e.status}` : "", s = e.kind === __xT("7xBJGv-_lEExwD98BgD") && Number.isSafeInteger(t.assistantSeq) && t.assistantSeq !== i.assistantSeq ? `${__xT("H98uEDbn1aVQY3GlHATzqYv2")}${t.assistantSeq}${__xT("zVl")}` : "", c = `${n === __xT("oJ0ejTE0cyKVWjrG") ? e.kind === __xT("7GB4Gvq_l5EawZY8ngD") ? __xT("tnuHowNQa3mKP0xsdmYqZzQHFDs") : __xT("vnetkwNQa3mKP0xsdmYqZzQHFDs") : __xT("LJPTFLNQa3mKP0xsdmYqZzQHFDs")}${s}${o}${__xT("JDl")}${a}`;
         return c.length > 4e3 ? null : {
             memory: i,
             content: a,
@@ -93478,7 +93518,7 @@ function* H0({ source: e, selection: t, queryContext: n, historyContext: r = nul
     for (let e of j) {
         if (yield, !e.records.length || F.length >= 256)
             continue;
-        let t = `${__xT("bY_EBGxq2vZwWZwLegXPE_dG_crDX0")}${N.length + 1}`, n = L0(e).map(([n, r]) => V(e, n, r, t)).filter(Boolean), r = e.records.at(-1), i = b.has(r.floorId) || O.some((t) => _(t, r.text ?? r.description) && (e.kind !== __xT("7xBJGv-_lEExwD98BgD") || t.includes(N0[e.status] ?? e.status)));
+        let t = `${__xT("bY_EBGxq2vZwWZwLegXPE_dG_crDX0")}${N.length + 1}`, n = R0(e).map(([n, r]) => V(e, n, r, t)).filter(Boolean), r = e.records.at(-1), i = b.has(r.floorId) || O.some((t) => _(t, r.text ?? r.description) && (e.kind !== __xT("7xBJGv-_lEExwD98BgD") || t.includes(P0[e.status] ?? e.status)));
         if (!n.length || !n.some((e) => e.item.backgroundRole === __xT("oh0Zjpf0c3KXWfdG")) && !i)
             continue;
         let a = String(e.title ?? __xT("u7IHe0")).replace(__xR("8NaO2hrKqr5g9c1xbt8icZi1wxHlCHR4", "gu"), __xT("kkF")).replace(__xR("j1JB-CSJ", "g"), __xT("kkF")).trim().slice(0, 145);
@@ -93516,24 +93556,24 @@ function* H0({ source: e, selection: t, queryContext: n, historyContext: r = nul
         })
     }) : t;
 }
-var U0 = [
+var W0 = [
     __xT("t1qUD05t_kyq3Cqjhss1Rtk-Y18SDPHcsO-CKaAwjdUHW5L_KAhOP_y746dxVssjHVs6dQXDi3Zkj7Zu2HMkRkVxC0mvCKeNGDrsnkxLFLOnkNonc6JF_3DOAOO7tTCIBIxbOJSxo3LAta0lW5Fx7g-OHD5FXzbV38Lf9-agk9JMX4jHrcigg1eH8_QTa4pcYlvx-66EDYdyrkjNameMFG0rSx4lIMvG-wSuUGDuJU6X__Y_jDc2c0cb9NrDJs4JYFcz59AQygvq_stSHSyWQfvlGRiv18IqNWcA4I3YiCYLCohUCVrW2DrCZ15UxnYO1PQWWQK97a9ESq0ykL7JNr8Vyn3WYTyl-XfIUHgvo-gbboKI6gtm6RWlFIJ8swwLO8Bnk4O1okSLKq0pnmn_uSWoQlmFNOOmkR6kFYHhN-tEizP7Tloq91YoxyhHZNXFnnPskfc_hr3ve7ROJjBPFfh7aGLkr-l6XIPvBSrHGV19BleCpSB6Ekz300d"),
     __xT("1zRHWvi-PodertdihLuMLnuKUOQsAJbkymRZ-RM6KYlnSq8_U-24w_tmqJiX-jTBv3S731GzSCWlJ2mVn0azEhjRz9XKu1wqITxPEormdLp8HZaO_LXA3N2UzA6H9Wj-WUqbfnYRH7WRS8FP7oHMsqzzjQwgUMZWbHJ0g2OsXYY_MPTv7waJIxwyujGPr38Hukdq6mJbnPPE8eTt_7tVCMDPvnMBRNHN1_1UBi3yLz3RYlCekvunNAH7k5LJO3R7tiW-q6ig6ttOxCfRU0yI_rnIpflGv_WEEAxlMhD4XCOor-M04v8gY5d1QW1hM1ALPIscCVBy3y5m9RQ8JzvIuZI7L5tlnL5IzReB5AM7yZ3AHd6Y7zLZNfAampO_8UugMU9_L-4awV8osM3aUMBmNcSojIvclwvLOohd0jKjmxAlilgRo0cvKNmN0-t1cNryYlQ_TypSSHRx1phbH-tUZdwn-V2WSiA7EWwBmA11DpMuPZ8m2nu5SlGcAVgzE7HOJaa_hEKdAr2P_nnrExJQmMaQbjrWB44X_DW7D31QGhHjxYMH1TBdBguuMT9lXd_9ciHOoi7IszgwsMizEGTblWw1Gz4q0On37DPpKR6M4dB54w9sqnhQt2-1b3c7iny12LNtu6qTGH8lwzRv4UHktcUpWJGD3fDPzIsSFxvmkwGmn69iOC4yEpvCSGOaOlOpwddCMliMvwZ8upVuszlkmFeTsdTlfphvci0k_3ApqVIn4oVGpb3VM0CxnbzzP7vH517Cjg-4VKRz4DEC6Vp_XSgwbh0wvBLMzJb8esmsBN9g6D5Y-Dc6FM7TP0Qw1zHbMcwHYQBbrDm2wn4c-b3IXcZjfgjQKqnoQJOV3vjtwfDDQqrtva0bnYXA"),
     __xT("61vdeSHJGz5jyeHDpMw15qi19L2_qLydfH40PLuKsxluiWw3yb4z8jxUOhSlqni9UmgA6n6n-roWk3nkVGSKNf8xvHxV8SdrEbrTko3i_Svl-x16emZJepnM9maFMa4ICOiE_b25TOuwJ22Gy3Z5PM5OM5UsSpBsOuNywKbtSg3ZLIu34shFF8ASo4SdL7Z1CG-ex1HAricnoxrCGfwniy3DzA2zIDaFGv08zsPNQueT0dOBvr06Ef7QZGpuKdYOjlBmLhwEecw4Fhxv6xBwk0SSIUB_Nx5dxA5nTESBuMwFmz4-WP7xtRdDbceMI8OQGsbSMf2x4poMeFdzLIUR62c__FlkWeaNZFWcmLRkF9gsl73Tj69KSzD_HGN1t5dytQrm_S3IdaUMffnMJzHdSpTLdmXpyqCCVuxZUvVMLk4RPd09G1K4yUbXp_Hv7oE5FGAKYSSML1g7b1RR4cThN4S_tarEaJojWE3wVsU6D_X8heXbYWS0PU5yVYShdPwHiCVqlNO2dz16JG3hcXA_IhCal5XLyfC1PRkyDAIX38-8h1-o-anV9gMKeBqCTo8fDLuUdkZ5DzGuhAZnc0MOkBcxFuV"),
     __xT("3CJM6WlUgXAC41n81Ft5u5PVjIK3zrGUpwVWz03G4z9AvngTAAXg2oq69KyfzWDPVHDMHcCEibrmsMHvmEjosXX3cg3_5UX3SPkk-MkJN__XesCTBx1dng4sPPRCWccHWzJxorCq1v_u4aJ51StO3nRp84ENhcXbOijQzEjaEhEvFgZt9voNfpEbO-rrBWU00ogeXt0igmMTimDiMhtdMjGKOb5fB6uHXzNp8NPUfY5BQUGgK7jMVuDZHvHvZoH5bjpLslB9WzQv-lHw3a35iEcOwvrl8V68akSF1Q-1YSkanG6Nas1YdgbhnLsZzHuqjpBGTETcWtIXax_qUh2yr7n3iooSMPTPCDe9EY1osSvSl0WekvrXAMqm5qWB9HySWCFaGGspP48qKELOonyqPuFfzCWYqTO30siB4-mjStb0i4cWWaCfO1XSwyczJOwATePYLaaFQ4n_42A2RMYzgeX5Buo9hxbh0Xk3jPaVzgfKdhn1_RFhiKvJJZDJ3H-ZEa16I1sG3DjVIR1kWLL7mGw9WXzJlBe1Hcx9YCkmVdJll2RB17iSxqwlhA0TN5cwbVUdS4mStrjFFJBrMonoPUtfQ9u7aS6eYql8Es0bNuRqmCX2BQ1WG1FHx0Dc0Y27MvTUHFf1aoWpozsVQtc2aLYXMZ1tY8kwSIkE58HFEZyP6FaCJHVruY")
-].join(__xT("z_F")), W0 = 14, G0 = 1200, K0 = 420, q0 = 12, J0 = 4, Y0 = {
+].join(__xT("z_F")), G0 = 14, K0 = 1200, q0 = 420, J0 = 12, Y0 = 4, X0 = {
     discovered: __xT("_MpnbY"),
     told: __xT("xUjgH0"),
     overheard: __xT("2Vr8g88p"),
     written: __xT("5-YgH0"),
     shown: __xT("Jr0gH0")
-}, X0 = __xT("h2Y7HgL-MpptS0ITCrB8_5mOfKGuEgeT5WcwK47NVBiKvY-GKS74wc15XzhnY8"), Z0 = __xR("VIDkflhJZo0BL88QnuhvHhSAXo6CI2FEhvCvZ1LNFjIZqJDKRUm7rOb9h6y231iIJ1Pn1oFxXPvg3Hy66_JcwU-Ep2r", "u"), Q0 = __xR("wKdB972k_dunS04cavrbtTnAL4JYmhdQv4RA_ydEvKeDA1H8M925wgpLSkQSnvOqRy9Ut8o4hLE7wfr_qYxeqfo8y9It625jvR7FDcEOkiHQuHRCDBIveWrFO08", "u"), $0 = __xR("Y7JoOgXmhExLB5pldgwcHZC7jFdQHZc-uR9QR7opH8saiIUDvC3mlxBlTf5ikEF7Fn1cuwWX3o_zw0d4j8T7CKk2nS29LFpAd18hr29ShZqYI5lT_O-gLapalTQW8tyXEevhGDy0f13vzGkFpIjOE7Z0WJi0nc4sqEhZQAVrXAyt2ts6obm-5x5hzEjwRxIj9iNNj6zVSFaNx8bcsHqrON499oVXXxt70D97o5xAMbJeEh5cc1V7rjM_zokWOXgMrhhREYPgKFEqwiy-kn6ibK-s_z9", "iu"), e2 = (e) => typeof e == __xT("MJ00jpZ0x3KtWjlG") ? e.normalize(__xT("RTZ3kZUiU1o")) : "", t2 = (e) => e2(e).replace(__xR("j1JB-CSJ", "gu"), __xT("kkF")).trim();
-function n2(e) {
+}, Z0 = __xT("h2Y7HgL-MpptS0ITCrB8_5mOfKGuEgeT5WcwK47NVBiKvY-GKS74wc15XzhnY8"), Q0 = __xR("VIDkflhJZo0BL88QnuhvHhSAXo6CI2FEhvCvZ1LNFjIZqJDKRUm7rOb9h6y231iIJ1Pn1oFxXPvg3Hy66_JcwU-Ep2r", "u"), $0 = __xR("wKdB972k_dunS04cavrbtTnAL4JYmhdQv4RA_ydEvKeDA1H8M925wgpLSkQSnvOqRy9Ut8o4hLE7wfr_qYxeqfo8y9It625jvR7FDcEOkiHQuHRCDBIveWrFO08", "u"), e2 = __xR("Y7JoOgXmhExLB5pldgwcHZC7jFdQHZc-uR9QR7opH8saiIUDvC3mlxBlTf5ikEF7Fn1cuwWX3o_zw0d4j8T7CKk2nS29LFpAd18hr29ShZqYI5lT_O-gLapalTQW8tyXEevhGDy0f13vzGkFpIjOE7Z0WJi0nc4sqEhZQAVrXAyt2ts6obm-5x5hzEjwRxIj9iNNj6zVSFaNx8bcsHqrON499oVXXxt70D97o5xAMbJeEh5cc1V7rjM_zokWOXgMrhhREYPgKFEqwiy-kn6ibK-s_z9", "iu"), t2 = (e) => typeof e == __xT("MJ00jpZ0x3KtWjlG") ? e.normalize(__xT("RTZ3kZUiU1o")) : "", n2 = (e) => t2(e).replace(__xR("j1JB-CSJ", "gu"), __xT("kkF")).trim();
+function r2(e) {
     let t = zx(e), { byName: n, person: r } = t, i = (e, i) => {
-        let a = e2(e);
-        if (e !== e?.trim?.() || !__xR("j2wWzXWMFK4m0-sg-QCM6STSMNK_mMOA41OQ9kGaoAJuJHXvkisXHb_gY0l4V6Lpi791ErZZbxLQE6pC9zr", "u").test(a) || $0.test(a) || Q0.test(e))
+        let a = t2(e);
+        if (e !== e?.trim?.() || !__xR("j2wWzXWMFK4m0-sg-QCM6STSMNK_mMOA41OQ9kGaoAJuJHXvkisXHb_gY0l4V6Lpi791ErZZbxLQE6pC9zr", "u").test(a) || e2.test(a) || $0.test(e))
             return !1;
-        if (n.has(t2(a).toLocaleLowerCase(__xT("if--gKjIxM8P08"))))
+        if (n.has(n2(a).toLocaleLowerCase(__xT("if--gKjIxM8P08"))))
             return !!(r(a) && t.mentions(i).has(r(a)));
         if ([...a].length < 2)
             return !1;
@@ -93548,8 +93588,8 @@ function n2(e) {
         visible: i
     };
 }
-function r2(e, t, n, r) {
-    if (!a2 || !Array.isArray(e))
+function i2(e, t, n, r) {
+    if (!o2 || !Array.isArray(e))
         return null;
     let i = new Map();
     function a(e) {
@@ -93573,7 +93613,7 @@ function r2(e, t, n, r) {
             recent: !1
         });
     }
-    let o = n2(e), s = new Map(e.filter((e) => e.entityType === __xT("Mh0CjpZ0gyK6WjrG") && o.person(e.displayName) === e.entityId && !Q0.test(e.displayName)).map((e) => [e.entityId, e.displayName])), c = [...i.values()].filter((e) => e.memory && e.summaries.length).map((e) => ({
+    let o = r2(e), s = new Map(e.filter((e) => e.entityType === __xT("Mh0CjpZ0gyK6WjrG") && o.person(e.displayName) === e.entityId && !$0.test(e.displayName)).map((e) => [e.entityId, e.displayName])), c = [...i.values()].filter((e) => e.memory && e.summaries.length).map((e) => ({
         ...e,
         recent: e.summaries.some((e) => e.recent)
     })).sort((e, t) => Number(t.recent) - Number(e.recent) || (e.recent ? t.memory.assistantSeq - e.memory.assistantSeq : t.score - e.score || t.memory.assistantSeq - e.memory.assistantSeq)), l = [], u = new Map();
@@ -93583,10 +93623,10 @@ function r2(e, t, n, r) {
             for (let n of t)
                 n.allowGaps = e.summarySource !== __xT("23ZtkiAiv6o") && n.item._summarySource !== __xT("23ZtkiAiv6o");
             for (let e of n) {
-                if (!Object.hasOwn(Y0, e.channel))
+                if (!Object.hasOwn(X0, e.channel))
                     continue;
                 let n = s.get(e.fromEntityId) ?? null, r = e.toEntityIds.map((e) => s.get(e)).filter(Boolean);
-                if (!(!e.claimText.trim() || Z0.test(e.claimText) || e.fromEntityId && !n || !r.length || e.channel === __xT("NMYHPBD3tMcrUzznJDdXmd8Vtn8") && n))
+                if (!(!e.claimText.trim() || Q0.test(e.claimText) || e.fromEntityId && !n || !r.length || e.channel === __xT("NMYHPBD3tMcrUzznJDdXmd8Vtn8") && n))
                     for (let i of t) {
                         i.recent || u.set(i.key, i);
                         let t = {
@@ -93596,7 +93636,7 @@ function r2(e, t, n, r) {
                             to: r,
                             claim: e.claimText
                         };
-                        l.length >= W0 || Km(JSON.stringify([...l, t])) > G0 || (l.push(t), u.set(i.key, i));
+                        l.length >= G0 || Km(JSON.stringify([...l, t])) > K0 || (l.push(t), u.set(i.key, i));
                     }
             }
         }
@@ -93607,7 +93647,7 @@ function r2(e, t, n, r) {
         directory: o
     } : null;
 }
-function i2(e, t, n) {
+function a2(e, t, n) {
     let { item: r, recent: i } = e, a = i ? r.summary : r.text;
     if (typeof a != __xT("MJ00jpZ0x3KtWjlG") || a.endsWith(__xT("ctMlh8PUtxjRnFfJiJW")))
         return null;
@@ -93637,25 +93677,25 @@ function i2(e, t, n) {
         text: a
     } : null;
 }
-var a2 = typeof globalThis.Intl?.Segmenter == __xT("RDlM-oasRUK6sEp1svQZNr") ? {
+var o2 = typeof globalThis.Intl?.Segmenter == __xT("RDlM-oasRUK6sEp1svQZNr") ? {
     graphemes: new Intl.Segmenter(__xT("if--gKjIxM8P08"), { granularity: __xT("Rllo-oUs76KXsEi1sXQvNr") }),
     words: new Intl.Segmenter(__xT("if--gKjIxM8P08"), { granularity: __xT("2yZck3yi_mo") })
-} : null, o2 = __xR("K5ofaffv1iBgglHYrDaUmDrfLiGHhqyXgmxKMwC_-Upo3lZdFHZdldvmTn5UGoqjYHGoWmcgfdRcHY", "u"), s2 = __xR("AjBKGwu2DEgFwij8GAD", "u");
-function c2(e, t) {
-    let n = e[t - 1] ?? "", r = e[t] ?? "";
-    return o2.test(n) && (o2.test(r) || s2.test(r) && o2.test(e[t + 1] ?? "")) || s2.test(n) && o2.test(r) && o2.test(e[t - 2] ?? "");
-}
+} : null, s2 = __xR("K5ofaffv1iBgglHYrDaUmDrfLiGHhqyXgmxKMwC_-Upo3lZdFHZdldvmTn5UGoqjYHGoWmcgfdRcHY", "u"), c2 = __xR("AjBKGwu2DEgFwij8GAD", "u");
 function l2(e, t) {
+    let n = e[t - 1] ?? "", r = e[t] ?? "";
+    return s2.test(n) && (s2.test(r) || c2.test(r) && s2.test(e[t + 1] ?? "")) || c2.test(n) && s2.test(r) && s2.test(e[t - 2] ?? "");
+}
+function u2(e, t) {
     let n = "", r = new Map([[0, 0]]);
-    for (let { segment: t, index: i } of a2.graphemes.segment(e))
-        n += e2(t), r.set(n.length, i + t.length);
-    if (n !== e2(e))
+    for (let { segment: t, index: i } of o2.graphemes.segment(e))
+        n += t2(t), r.set(n.length, i + t.length);
+    if (n !== t2(e))
         return null;
-    let i = [...a2.words.segment(n)].filter((e) => e.isWordLike), a = (e, t) => e.index < t && t < e.index + e.segment.length, o = [], s = 0;
+    let i = [...o2.words.segment(n)].filter((e) => e.isWordLike), a = (e, t) => e.index < t && t < e.index + e.segment.length, o = [], s = 0;
     for (let e = n.indexOf(t); e >= 0; e = n.indexOf(t, e + 1)) {
         s++;
         let c = e + t.length;
-        if (c2(n, e) || c2(n, c))
+        if (l2(n, e) || l2(n, c))
             return null;
         if (!r.has(e) || !r.has(c))
             continue;
@@ -93671,7 +93711,7 @@ function l2(e, t) {
         end: null
     } : null;
 }
-function u2({ actor: e, topic: t, quote: n }, r, i, a) {
+function d2({ actor: e, topic: t, quote: n }, r, i, a) {
     if (!n)
         return !1;
     let o = new Set([...a, ...lh(t, a)]), s = lh(n, o), c = n.replace(__xR("ErNNLNbryCWZWCpL_JLtE9lGdBrQX0", "u"), "");
@@ -93684,12 +93724,12 @@ function u2({ actor: e, topic: t, quote: n }, r, i, a) {
         return [...s].some((e) => n.has(e) && (__xR("kRsFo7HoBX-XJuMkZZYWjdFlKDPRPglswYTxx5nNkDvISztgF8V", "u").test(e) || __xR("vP-bgmDIct8v08", "u").test(e)));
     });
 }
-var d2 = {
+var f2 = {
     gap: (e, t) => e + __xT("0uWQWc2r3ko") + t + __xT("M9F"),
     partial: (e, t) => e + __xT("E16SFaxtqQgcAm2ka1IGjQkg") + t + __xT("iHB3VEoZm7o"),
     old: (e, t) => e + __xT("faD") + t + __xT("Yp57JzRh4egEnRWOfLwlO9ElgW8")
 };
-function f2(e, t) {
+function p2(e, t) {
     let n = new Map(), r = new Map(), i = [];
     for (let t of e) {
         let { start: e, end: i, actor: a, access: o, topic: s } = t;
@@ -93701,12 +93741,12 @@ function f2(e, t) {
                 names: new Set()
             }), n.get(t).names.add(a);
         }
-        let c = e2(a) + __xT("skF") + o;
+        let c = t2(a) + __xT("skF") + o;
         r.has(c) || r.set(c, {
             actor: a,
             access: o,
             topics: new Map()
-        }), r.get(c).topics.set(e2(s), s);
+        }), r.get(c).topics.set(t2(s), s);
     }
     for (let { start: e, end: t, names: r } of n.values())
         i.push({
@@ -93721,54 +93761,54 @@ function f2(e, t) {
     return r.size && i.push({
         at: t.length - 23,
         order: 2,
-        text: __xT("E-uGn2mjpfhrnGHfCED") + [...r.values()].map(({ actor: e, access: t, topics: n }) => d2[t](e, [...n.values()].join(__xT("MWF")))).join("") + __xT("nmqLC9y7IVDDnFXl9UAFAaKGahBWkWzhNafQ5zIHGrGBboqfWIKsyY6XupjGNVs2imcIPCJl4UxSX2gpRqB5A5uzbFIXoz9tlP7Lh4Mqdwh_-WqG4sG")
+        text: __xT("E-uGn2mjpfhrnGHfCED") + [...r.values()].map(({ actor: e, access: t, topics: n }) => f2[t](e, [...n.values()].join(__xT("MWF")))).join("") + __xT("nmqLC9y7IVDDnFXl9UAFAaKGahBWkWzhNafQ5zIHGrGBboqfWIKsyY6XupjGNVs2imcIPCJl4UxSX2gpRqB5A5uzbFIXoz9tlP7Lh4Mqdwh_-WqG4sG")
     }), i.sort((e, t) => e.at - t.at || e.order - t.order);
 }
-function p2(e) {
+function m2(e) {
     return e && typeof e == __xT("oJ03jTJ0c3KaWfdG") && !Array.isArray(e) && [
         __xT("CS-VgmWIbM8C08"),
         __xT("DP-WgmFIyw8008"),
         __xT("MJ0_jp50gTKaWjjG"),
         __xT("bZ0ijTC0c3KXWfDG"),
         __xT("ZS-1gLlIzL8e08")
-    ].every((t) => Object.hasOwn(e, t) && typeof e[t] == __xT("MJ00jpZ0x3KtWjlG")) && __xR("Db-IPp6smdQrYiWlIgTgqYm2", "u").test(e.source) && (e.access === __xT("wQ-4gLlIzM8f08") || e.access === __xT("rxB1Gvp_lOEAwDx85ID") || Object.hasOwn(d2, e.access));
+    ].every((t) => Object.hasOwn(e, t) && typeof e[t] == __xT("MJ00jpZ0x3KtWjlG")) && __xR("Db-IPp6smdQrYiWlIgTgqYm2", "u").test(e.source) && (e.access === __xT("wQ-4gLlIzM8f08") || e.access === __xT("rxB1Gvp_lOEAwDx85ID") || Object.hasOwn(f2, e.access));
 }
-function m2(e) {
+function h2(e) {
     return e.length ? Bm + e.map(({ reference: e, channel: t, from: n, to: r, claim: i, quote: a, topicOnly: o }) => {
-        let s = r.join(__xT("MWF")) + (n ? __xT("0q0") + n + __xT("1XG") : "") + Y0[t];
+        let s = r.join(__xT("MWF")) + (n ? __xT("0q0") + n + __xT("1XG") : "") + X0[t];
         return i === void 0 ? `${__xT("T3ZOkwXiI1o")}${e.item.assistantSeq}${__xT("Yol")}${s}${o ? __xT("WAomavQCuZT4Dr") : ""}${__xT("YFF")}${a}${__xT("YWF")}${o ? __xT("qf2Iw0vqd0fEKXmb2lBocmXd192Nx2p64nDvBnw2") : ""}${__xT("M9F")}` : `${__xT("T3ZOkwXiI1o")}${e.item.assistantSeq}${__xT("Yol")}${s}${__xT("iHuZ-I_jlPd")}${i}${__xR("Zpaw76RwCirwY8GlGIpjqYm2", "u").test(i) ? "" : __xT("M9F")}`;
     }).join("") + __xT("TFibZYH_zzJE7oOUAT8u2sKP7tWEjvgGuDzv1E1SDBbrAGBbEjKtewbA-aY2IwC4FGq4Kpsk2s5LKlVnoZQaOX-_") : "";
 }
-function h2(e) {
-    if (!e?.endsWith(__xT("z_F") + X0))
+function g2(e) {
+    if (!e?.endsWith(__xT("z_F") + Z0))
         return null;
     let t = Um(e, { preserveHeaders: !0 });
-    if (!t.valid || t.text.split(X0).length !== 2)
+    if (!t.valid || t.text.split(Z0).length !== 2)
         return null;
     let n = t.text;
     for (let [e, r] of t.blocks)
         n = n.replace(e, () => __xT("MkF").repeat(r.length));
     return n;
 }
-function g2(e, t = [], n = []) {
-    if (!a2 || !t.length && !n.length)
+function _2(e, t = [], n = []) {
+    if (!o2 || !t.length && !n.length)
         return e;
-    let r = e.injectionText, i = h2(r);
+    let r = e.injectionText, i = g2(r);
     if (!i)
         return e;
-    let a = new Map(), o = (t) => (a.has(t) || a.set(t, i2(t, e, i)), a.get(t)), s = [], c = [], l = r, u = r.length - 23, d = (t, n = []) => {
-        let i = m2(n), a = "", o = 0, s = 0;
-        for (let e of [...f2(t, r), {
+    let a = new Map(), o = (t) => (a.has(t) || a.set(t, a2(t, e, i)), a.get(t)), s = [], c = [], l = r, u = r.length - 23, d = (t, n = []) => {
+        let i = h2(n), a = "", o = 0, s = 0;
+        for (let e of [...p2(t, r), {
                 at: u,
                 text: i
             }])
             a += r.slice(o, e.at) + e.text, o = e.at, s += e.text.length;
-        return a += r.slice(o), s <= K0 && a.length <= e.limits.maxCharacters && Km(a) <= e.limits.estimatedTokenBudget ? a : null;
+        return a += r.slice(o), s <= q0 && a.length <= e.limits.maxCharacters && Km(a) <= e.limits.estimatedTokenBudget ? a : null;
     };
     for (let e of t) {
-        if (s.length >= q0)
+        if (s.length >= J0)
             break;
-        let t = o(e.reference), n = t && l2(t.text, e2(e.quote));
+        let t = o(e.reference), n = t && u2(t.text, t2(e.quote));
         if (!n)
             continue;
         let r = {
@@ -93776,13 +93816,13 @@ function g2(e, t = [], n = []) {
             start: n.start === null ? null : t.start + n.start,
             end: n.end === null ? null : t.start + n.end
         }, i = (e) => r.start === e.start && r.end === e.end;
-        if (s.some((e) => r.start !== null && e.start !== null && !i(e) && r.start < e.end && r.end > e.start) || s.some((e) => (r.start === null || i(e)) && e2(e.actor) === e2(r.actor) && e2(e.topic) === e2(r.topic) && e.access === r.access))
+        if (s.some((e) => r.start !== null && e.start !== null && !i(e) && r.start < e.end && r.end > e.start) || s.some((e) => (r.start === null || i(e)) && t2(e.actor) === t2(r.actor) && t2(e.topic) === t2(r.topic) && e.access === r.access))
             continue;
         let a = d([...s, r]);
         a && (s.push(r), l = a);
     }
     for (let e of n) {
-        if (c.length >= J0)
+        if (c.length >= Y0)
             break;
         let t = o(e.reference);
         if (!t || e.claim === void 0 && !t.text.includes(e.quote) || c.some((t) => t.reference.item.floorMemoryId === e.reference.item.floorMemoryId && t.reference.item.floorId === e.reference.item.floorId && t.channel === e.channel && t.from === e.from && t.to.join(__xT("MWF")) === e.to.join(__xT("MWF")) && (t.claim ?? t.quote) === (e.claim ?? e.quote)))
@@ -93811,7 +93851,7 @@ function g2(e, t = [], n = []) {
         }
     };
 }
-function _2({ item: e, recent: t }, n = e.text) {
+function v2({ item: e, recent: t }, n = e.text) {
     let { floorId: r, floorMemoryId: i, assistantSeq: a } = e;
     return {
         item: {
@@ -93823,22 +93863,22 @@ function _2({ item: e, recent: t }, n = e.text) {
         recent: t
     };
 }
-function v2(e, t) {
+function y2(e, t) {
     let n = e.indexOf(t);
-    return n >= 0 && n === e.lastIndexOf(t) && !c2(e, n) && !c2(e, n + t.length);
+    return n >= 0 && n === e.lastIndexOf(t) && !l2(e, n) && !l2(e, n + t.length);
 }
-function y2(e) {
-    return e && typeof e.claim == __xT("MJ00jpZ0x3KtWjlG") && e.claim.length > 0 && e.claim.length <= K0 && !Z0.test(e.claim) && e.to.length <= 8 && e.to.every((e) => e.length <= 24) && (e.from?.length ?? 0) <= 24 && (e.channel === __xT("NMYHPBD3tMcrUzznJDdXmd8Vtn8") || e.from);
+function b2(e) {
+    return e && typeof e.claim == __xT("MJ00jpZ0x3KtWjlG") && e.claim.length > 0 && e.claim.length <= q0 && !Q0.test(e.claim) && e.to.length <= 8 && e.to.every((e) => e.length <= 24) && (e.from?.length ?? 0) <= 24 && (e.channel === __xT("NMYHPBD3tMcrUzznJDdXmd8Vtn8") || e.from);
 }
-function b2({ parsed: e, knowledge: t, selection: n, historyKeys: r = [], summaryTexts: i = new Map(), queryContext: a }) {
+function x2({ parsed: e, knowledge: t, selection: n, historyKeys: r = [], summaryTexts: i = new Map(), queryContext: a }) {
     if (!t)
         return n;
-    let o = h2(n.injectionText);
+    let o = g2(n.injectionText);
     if (!o)
         return n;
     let { directory: s } = t, c = new Map(), l = (e) => {
         if (!c.has(e)) {
-            let a = t.byKey.get(e), s = i.get(e), l = a && !r.includes(e) && !(a.recent && s) ? _2(a, s) : null, u = l && i2(l, n, o);
+            let a = t.byKey.get(e), s = i.get(e), l = a && !r.includes(e) && !(a.recent && s) ? v2(a, s) : null, u = l && a2(l, n, o);
             c.set(e, u ? {
                 reference: l,
                 summary: u,
@@ -93847,18 +93887,18 @@ function b2({ parsed: e, knowledge: t, selection: n, historyKeys: r = [], summar
             } : null);
         }
         return c.get(e);
-    }, u = e2(a?.latestUserText), d = [e2(a?.recentAssistantText), e2(a?.previousUserText)], f = d.flatMap((e) => e.split(__xR("8NaO2l8KdLdZpnSL4LCocCjfILSRCeS4", "u"))).filter(Boolean), p = [u, ...d].join(__xT("z_F")), m = new Set([...s.byName.keys()].flatMap((e) => [...lh(e, new Set())])), h = [], g = [], _ = new Map(), v = (e) => JSON.stringify([s.person(e.actor) ?? e2(e.actor), t2(e.topic)]), y = Array.isArray(e?.scene_checks) ? e.scene_checks.filter((e) => p2(e) && l(e.source)?.allowGaps) : [];
+    }, u = t2(a?.latestUserText), d = [t2(a?.recentAssistantText), t2(a?.previousUserText)], f = d.flatMap((e) => e.split(__xR("8NaO2l8KdLdZpnSL4LCocCjfILSRCeS4", "u"))).filter(Boolean), p = [u, ...d].join(__xT("z_F")), m = new Set([...s.byName.keys()].flatMap((e) => [...lh(e, new Set())])), h = [], g = [], _ = new Map(), v = (e) => JSON.stringify([s.person(e.actor) ?? t2(e.actor), n2(e.topic)]), y = Array.isArray(e?.scene_checks) ? e.scene_checks.filter((e) => m2(e) && l(e.source)?.allowGaps) : [];
     for (let e of y) {
         let t = v(e), n = _.get(t) ?? new Set();
-        if (_.set(t, n), !Object.hasOwn(d2, e.access)) {
-            (!e.quote || v2(l(e.source).summary.text, e.quote)) && n.add(e.access);
+        if (_.set(t, n), !Object.hasOwn(f2, e.access)) {
+            (!e.quote || y2(l(e.source).summary.text, e.quote)) && n.add(e.access);
             continue;
         }
-        let r = e2(e.quote), i = e2(e.topic);
-        if (!r || [...r].length < 2 || [...r].length > 60 || [...r].length === 2 && !__xR("kRsFo7HoBX-XJuMkZZYWjdFlKDPRPglswYTxx5nNkDvISztgF8V", "u").test(r) || !__xR("8NaO2hWK38599Syxyw8kciB1iwShCHR4", "u").test(r) || !i || [...i].length < 2 || [...i].length > 28 || e.quote !== e.quote?.trim?.() || e.topic !== e.topic?.trim?.() || Q0.test(e.quote) || Q0.test(e.topic) || __xR("sFlFlKHZxvWqSaseDgtQF9yZ39EJYAoxsoY9ntL6fHCuiym-ZIBznLm3jO5-x9RrNeYv5KwfBWwYxDh6Yu-CXVrtkTuAeejM7ZSc-7PZR-3tEJHDBuJUA9sY2FPeqkO8_1x_nowydwvR1fDp-8yM3sAsbrkdQry04OKVnkCjsM95mfJg8WdFz6x76M2t1npTHd8bUB0-5dthKHO-_7vHQGG7ltreI3MndZWDxUShJBszgfhzsDYWisbUucQWA63xR2cuulccA3lgLOTIkbZ0kcnSushR5vEYYwVM4gxuVlfy4XucBRuns2ZTHhzY-t_mLy2lqcBIrzGSTt53idBYWeqCGP23h8N4LOB-lCZRBxILw_5y59itJQEpaZAhOlj4xK34-IdQFTaV9XuHvdpt4nLi", "u").test(i) || r.includes(i) || i.includes(r) || ![...s.aliases(e.actor)].some((e) => s.visible(e, p)) || !s.visible(e.actor, s.person(e.actor) ? o + __xT("z_F") + p : u))
+        let r = t2(e.quote), i = t2(e.topic);
+        if (!r || [...r].length < 2 || [...r].length > 60 || [...r].length === 2 && !__xR("kRsFo7HoBX-XJuMkZZYWjdFlKDPRPglswYTxx5nNkDvISztgF8V", "u").test(r) || !__xR("8NaO2hWK38599Syxyw8kciB1iwShCHR4", "u").test(r) || !i || [...i].length < 2 || [...i].length > 28 || e.quote !== e.quote?.trim?.() || e.topic !== e.topic?.trim?.() || $0.test(e.quote) || $0.test(e.topic) || __xR("sFlFlKHZxvWqSaseDgtQF9yZ39EJYAoxsoY9ntL6fHCuiym-ZIBznLm3jO5-x9RrNeYv5KwfBWwYxDh6Yu-CXVrtkTuAeejM7ZSc-7PZR-3tEJHDBuJUA9sY2FPeqkO8_1x_nowydwvR1fDp-8yM3sAsbrkdQry04OKVnkCjsM95mfJg8WdFz6x76M2t1npTHd8bUB0-5dthKHO-_7vHQGG7ltreI3MndZWDxUShJBszgfhzsDYWisbUucQWA63xR2cuulccA3lgLOTIkbZ0kcnSushR5vEYYwVM4gxuVlfy4XucBRuns2ZTHhzY-t_mLy2lqcBIrzGSTt53idBYWeqCGP23h8N4LOB-lCZRBxILw_5y59itJQEpaZAhOlj4xK34-IdQFTaV9XuHvdpt4nLi", "u").test(i) || r.includes(i) || i.includes(r) || ![...s.aliases(e.actor)].some((e) => s.visible(e, p)) || !s.visible(e.actor, s.person(e.actor) ? o + __xT("z_F") + p : u))
             continue;
-        let a = l(e.source), c = l2(a.summary.text, r);
-        if (a.original && !v2(a.original, e.quote) || !c || u2({
+        let a = l(e.source), c = u2(a.summary.text, r);
+        if (a.original && !y2(a.original, e.quote) || !c || d2({
             ...e,
             quote: r,
             topic: i
@@ -93875,13 +93915,13 @@ function b2({ parsed: e, knowledge: t, selection: n, historyKeys: r = [], summar
         });
     }
     let b = [...h, ...g].filter((e) => _.get(v(e)).size === 1), x = (e) => {
-        if (!y2(e))
+        if (!b2(e))
             return null;
         let t = l(e.source);
-        if (!t || t.original && v2(t.original, e.claim) && !v2(t.summary.text, e.claim))
+        if (!t || t.original && y2(t.original, e.claim) && !y2(t.summary.text, e.claim))
             return null;
         let { claim: r, channel: i, from: a, to: o } = e, c = n.floors.find((e) => e.floorMemoryId === t.reference.item.floorMemoryId), u = (e, t) => s.person(t) === e;
-        return c?.items.some((e) => e.kind === i && t2(e.text) === t2(r) && (a ? u(e.fromEntityId, a) : !e.fromEntityId) && e.toEntityIds?.length === o.length && o.every((t) => e.toEntityIds.some((e) => u(e, t)))) ? null : {
+        return c?.items.some((e) => e.kind === i && n2(e.text) === n2(r) && (a ? u(e.fromEntityId, a) : !e.fromEntityId) && e.toEntityIds?.length === o.length && o.every((t) => e.toEntityIds.some((e) => u(e, t)))) ? null : {
             reference: t.reference,
             channel: i,
             from: a,
@@ -93890,14 +93930,14 @@ function b2({ parsed: e, knowledge: t, selection: n, historyKeys: r = [], summar
         };
     };
     if (Array.isArray(e?.fact_scopes))
-        return g2(n, b, e.fact_scopes.flatMap((e) => {
+        return _2(n, b, e.fact_scopes.flatMap((e) => {
             let n = Number.isSafeInteger(e) ? e : e?.delivery;
             if (!Number.isSafeInteger(n) || n < 1)
                 return [];
             let r = x(t.deliveryEvidence[n - 1]);
             return r ? [r] : [];
         }));
-    let S = [a?.latestUserText, ...(n.timeDependencies?.reminders ?? []).map((e) => e.text)].map(e2), C = lh(S.join(__xT("kkF")), m), w = lh([a?.recentAssistantText, a?.previousUserText].join(__xT("kkF")), m), T = [...t.byKey.keys()].flatMap((e) => l(e)?.summary.text ?? []), E = t.deliveryEvidence.flatMap((e) => {
+    let S = [a?.latestUserText, ...(n.timeDependencies?.reminders ?? []).map((e) => e.text)].map(t2), C = lh(S.join(__xT("kkF")), m), w = lh([a?.recentAssistantText, a?.previousUserText].join(__xT("kkF")), m), T = [...t.byKey.keys()].flatMap((e) => l(e)?.summary.text ?? []), E = t.deliveryEvidence.flatMap((e) => {
         let t = x(e), n = l(e.source);
         if (!t || n.original)
             return [];
@@ -93905,7 +93945,7 @@ function b2({ parsed: e, knowledge: t, selection: n, historyKeys: r = [], summar
         if (!r.length)
             return [];
         let i = r.filter((e) => C.has(e)).length, a = r.filter((e) => w.has(e)).length, o = t.reference.recent && T.some((t) => t !== n.summary.text && t.includes(e.claim));
-        return !o && !(i && [...e2(e.claim).matchAll(__xR("l9QdKtyOEwEmpro9slgc-QqNPyBdMseGr96pglnNROHVEf-D14Btl3oSA6G", "gu"))].some(([, e]) => S.some((t) => t.includes(e)))) ? [] : [{
+        return !o && !(i && [...t2(e.claim).matchAll(__xR("l9QdKtyOEwEmpro9slgc-QqNPyBdMseGr96pglnNROHVEf-D14Btl3oSA6G", "gu"))].some(([, e]) => S.some((t) => t.includes(e)))) ? [] : [{
                 scope: t,
                 rank: i * 12 + Math.min(a, 4) + (o ? 5 : 0)
             }];
@@ -93914,9 +93954,9 @@ function b2({ parsed: e, knowledge: t, selection: n, historyKeys: r = [], summar
         let t = e.reference.item.floorId;
         (D.has(t) ? k : O).push(e), D.add(t);
     }
-    return g2(n, b, [...O, ...k].slice(0, 2));
+    return _2(n, b, [...O, ...k].slice(0, 2));
 }
-var x2 = [
+var S2 = [
     [__xT("40amuxzAQVF0_xDTXDY_l0aaqr450PqPU40"), __xT("NAab2ljKw85T9xTxxw81cDB1QtSHCLQ4")],
     [__xT("finy7nx0Qdb7AMnK0BvctXa76ghca6LZNhRHTtHh-ZwoQRJ8-X2PG8"), __xT("lKzBnfMYElxTqxf0ux6xYtzxDUF4a3Z5rocHml6iLX2GTT6O")],
     [__xT("mbzUnjkYElxsqXE05x6HY6Qxi6FYaiC5rVckme6iLX2GTT6O"), __xT("SYpxBcZYS1SshpvFf5S7tjOk7WuAOBLhEkFptoejLvd")],
@@ -93933,8 +93973,8 @@ var x2 = [
     [__xT("lKzBnfMYElxTqxf0ux6TY6Pxi1Fsa3C5alcimKuimX2nTT6O"), __xT("k0p7BXQYS1SThVmFfOSftjQkTWugOj_hbnFttJNjLvd")],
     [__xT("NNaT2lxKw05z9cXxEt8tc3b1GLSwCLQ4"), __xT("Mr_kBGVqAuZCW3iLKIXSE_xG9B7IX0")],
     [__xT("yY_EBGxqsaZ2WZiLhgXbENYG_-7IX0"), __xT("NwY5PuD3TLcGUYRnbodxmd8VTk8")]
-], S2 = `${Hm}${__xT("UNIRxidGB3K0GgqveyJtdehM22Z1drz53r2-Knu2OmnkQ2eJicnxKzrLTU6iGINg6-bpecLNNX15inO4kWYXWUoBmgf5dblYAejegOexB3MrTLqp0XYpBjaGfrBLvre4qF5CKPcaLYEe0sr1wZMyUc3BaU_z0VXoYIbPM5ZSM5jkaYXrygfNgdAECtgx6s4djmaKeafjlWVz3pmCDh7mQyo0wdioA7nJ_PrLKM9R8hfq8N5f-kClIzMt1kaSKbWE8RcM5fwBi46m5esOrkmBRFjhsJfwApsL6x6KKgACMSaCH0aqsJJpd2mlaC5Wp2JfJwGrV_NBJ6JvfptbAuvs0y7KWkFTADdWTCCUCZrN0_5y9JdeW4PWbSrd0Mio6y6XVLlUu-wtEjS5ANvrJyl6uX-ivb1xMeVehN3eFj-67aW-jCaLMdl2dQYZkSnktvME5HdulhzKdhhxFyZP-b2g4fd2PKam4OuQNfI_Z7DwBSll_bm3Xpu7Jq0UmeZBe_qYW7dR0V7dAWd5eVBtk6k9jlfbm9bmkaasSgFtmEXPxXR6-vP7xia-gifpbFR42D-Qb7zMaOJusSQGjJxZ4M7BiVmlcMfHWLHWOnb9_EFLxVWUJmK5SbWCfHIDcWtZCO4GP9Yb-ojh6nZ83GQUmJOqmKxYZ5q5fl45-9HryOV1-SOpAN0JHZgWMuDLfETkymS-omJc9sfM-PMXGb_onj9uVL-8BQGyMGUqnAoENBI7vIp6ujozbho9Bb-H_baAOqh3yLgJSsiGHC7OROpFCNOo9k9AZUF9rAg8HY2FNqdChjX_dQqWlrE9-mCB0Z-lTUIyKiwFfXjAWC5G5GAPWGpEU1BzN9x1U3yS4Gw3qXgaEt4KcaHcVSKgE1GIl0aeqFaIc-XeTbNboJ4gDLy3ZozwGyfwAZtJ1RU3cvd-KgBKQLHNsUbf2NnH0N_sYCCM6bpvltO7u4-GCENQid7rISr7uLcGszVjLPFrsqZixZ8AECd5_wGlYwoAhQqTMM6KSHWfP8ksx-flIos-NGRjG5stlOGyxNbhvx0UGukJOV5j6_lU67OHqKFB4QcdD7Ci1K62-mI8c-kOdzq3eGTptmcGNKEEcPxzM_b_hbRwjqD80NPUlpN-q8x07zKxKDPSiLiVF3yLCn7pMoYS4PYc0yxk8zeQiq5CcgdZaRXRaA1h_f4TZIL9dsW5sNb2T_oUYEyoA3zObvyVsDeaehkLxwjbsiqkFV13t3rgvJDuL0DCWk7yTxJTj-usijRqPwxAEq9bmSwWHEUD4_WkECX0sAfA68nRUo-IVdLP4n0mFXW22VAV_Yzk4jM2-R5Fu517LXvt-KmQ1MrE_sXpnmpwpJQyBYHexA02wTENcYKC71VsZOHUJ4ar2FIZzH9Lz30bbC1jtQiuz0CKikKEmtPrL4BkKRuC0eir-MWU1G0r4eQRXw5ZMjVfhEJK0Cs7gYIKMYhlpf42DnuCYKGg4Dck4S2-kpPTzBQ7O0ZD3oszNdneo3W9v6XlWFdjYTDkbh7YP9zxiSGlu-OcUpxretUYtiy3EAJuTaUF1Q7lCvEQfjfXlfKtqVZNWlrGr-2XoT4oSkO0S_lfmCtLUHrC_J95lK3DYXakB8y_3DXlDtUwFsNP2VmFu1TPO0UApksi30UEoCK1u9nUzslSJeRvQdNnzM5W94oMlq_4pmjLWawMkV-QGi9DWo3oOD5H0F73cCWvxEtJU7RfQJpzc6PsDhA_50YWB6Osi0sfZYMMKC0QIHwiPVHDaqgpvAQ2oXIZ63Dp1qYR2F4r9L1y9WJu0bRvQ4GXcQHKyLPt77NML1cEiQaRAI02dmVNhZzpW7qkL6tpFUQPXvKwvfUdp80eKY_j0hcPXGz04vxt5Ymisy-4ud3BvsKvBvN8iSwj6m-YA42RxNxwKLFZaaAR45nIfxwRXXX6BUhX_Q0qWOuyrMt4ZPMX6Ne-YJtaI-8cfjbFnBwhiv5VDvy576_Y_ngyXaFokTPe5nFKGTwHzEVZsuOd2BB9zhMsHYCoBPQcCaMx1DHeYoihRATTMQ0LQT8F0xsBvohzVtiPysLywcrx6vZ0SGs28l1JL4MJim_gYHAnWJh8Ih166xbbBxfIXCbVmBav1uzsJud9WJpkcmDZtBW6k-lcmCH3gmLN7q5NGUa8XNDFVpUqvbVv-OcxAemMgFjrRY3VYqa0AkACuIv3K2hE08DgpUQhn2fXLaFG4DaarTHvT-_LtcpP-9bZd-TyXwfiDKBkuTjqVzfmaAuBLL9iyvdYxmuzGM7JTIlhIBhD_xIUjtdo7K6gA99ivQ3QhRjRMFezjEuf9n84WmVObRphtue0Z-xIdufi_pyxjjQrtE0QT1wd0WDvaowg9RoQe5eWcoDkJqpbWLRr1QjGIUgbTi_xxpphf9TOQm9hRVkcNPeE7iY5X2J9KhBY4b6hm1N9gS95RsWxRdWmKhCEgkSXmzAybhjGA1B1Vei4JGFWl3CUKDmJs-2Zkh3oj1NMRoTTRRmVicQjmj8pzIGruNUmeZaXFTJBh9MRh3-Di7KMT2Ox2tMxtMDi0qtXL5Mp6JChnkYKxsOqqHB4xOoWVxifyal1-2vMr6AMinEiHNCc11-ZtG6JjXA98o49KVjkFzY1g0o9vrL-w-mtwK32KFa5rrFzH_ckZwrAn8vYtAJsD70n53xo82ypVIxvqHjMjOfVbiB_9danGtw1b0wagWKjytWTGFRmhq6vOdkTlKEvOqwwUukAPlfQLb47Wcpx5lq7wnOGOItzVHeO6d6kdKXSvdI1HkE5pRs2Jx84X23iUtuwbK_YfodALTMo2zH1oj0tJRIKUlo8MoiYidkbYCifn1sHuzL1dN-uwUfscMXoT_mgSDjWSHKyUdUMmRCdFzyFTAXbdOOsoYpl1OC2JAd-1IjrzHU5FOjnrqIUA5qDKk9cfQWBcKeCrTkkm1jpf0zW-Em-O731rfGbz7_66kWzvBIQkJUepqQfnxr7QxvkQTaLA_SMMNKG9hAjvKKeSgM8XKDgvhgKGeiJUeowvIhEv4a0k83TGEFmSBDvfP3AMH3AyS0iDcxAn-te8GLiHpNP3eAOYTDkKNh5IhpDyKDAcSImWHrhfpNWG4VNe3qXvMkud1GJPoO-lUsCui9qCpjp0zYUDLpsNoE-HbQ_JWfBBomP2FE-ZSHLfaH-kNQEywQnpP5CYuKfxXt6_oRMP2Obh_VVU_wRB0ih9DJN1Nv7Hrsoz7Vo91ZYaTquEfDv0JYbc5a01ZFR0Rqhh8GiRqkmrlr3_4hdCTiHBS8q6iHU5hqWjHcgXddSL8ZMyVr0UVVGM2v7t_hdZ5dfYc0D-OAhL7sQe2K6vO9pb57ZfPXo9HPPEmh-nxUTlOA9uOfiwljdocbY-KZIUSsMUwGGDtH2H8AszdrFLKbDIUlRdG5QNDU_t3R1xlvf4LBGY2X6cSoVK3Gw8XvQTW5QuR0sQj3GEYi3g-yeyVLLT5mCMYBJDHWEBr4-mMpny7QMePpSSd9teArvZwskFaroiku3_cmSSGXFfh4HAR6yvZjIdB2ssyh9uuqhX87WekesmD-RR2GJ-hjQOTaGSBsny5dQucgRPpt-H3XYEKV15KcIHcjpG1CwOaWVbP10z1CQEtoKzmFir4Ao1woe_TH9VCcw3e2VDzkH9NzFE1GwG0L5xB05p95Wva-rq5Vkqu4l-N8wDdLtYq9GVg5ftUtqXsTgLDyMbNGT9fDWzvBt7VZsXtV3sGVfr-JhcqwZ9-XfCQDoeCTebjjuSZlpgHObnX7vLaK-wrCXabvXInm0TfWnBmugLYnf3SFJJ5ehGUhy61IrJWGMrON0inQIGZOfagkO5zwcSb0H3ISuybuYRpc9aJi90ENPpByMjevr-zYLsYs4TItc9Kp_6RZzM-cwHhglwD7bkIiEg3v4fV_kdB97zsh9p_C67Gqpapji-ZMjxQoc0k6n1Ce9YNa-yM9s-BpCglds-gfe77ygVOGKXjs6hqe1zOGjy3iZoCDlLWWJpuQJlWAXioB94yOmcV5PyZpBMlO8O8rUiVpwpk3y7i2yaXr7nozwDjzkd5IuOcvlbydfCWK__4Y_QzHc6kHkuffwJrK0VvfKrs_KHyXEXGMFjJA62gXxhb3aDBNfjsFEfcw4235tzP986AoVlD8cPpwUg6oaGJu0Z9x1xg7ucCu5Ou6EtoLXZSwr7QwpS9a87H9IqT535Fy0TKPnZhQTOAG_sIA4gBiLscaYwfJEC9zaTWWnru7wmjRogcddLaBVy9bAT1FGNG7U1DZycWHUHRoDLx5tNX_zedO8VP9py9gTbhHYSgvMToCqK4AFMQQ5KL_8zSw6iNIza0ohhC7jrDMS582Dsx331NGLv30lYO4v3dvzn-bI6lrEjVejAen7NOYGgdaETfEl-gNmCCQtASHOHHvZHAZ80PDaK7RhrO40YM4KVFzVLW8dAFn2ia_NrPcQ4_P6znljhfRn76mIICdzg426nNLqJODpkTY5rcqvGzt5ENezWANvOHVO3KOebUkdMJdmZccQ0_9Yd3KtKfJbBnD4KPYYBUPste27eOtgSRryvInMSAfF8aDlUyyXOwS-yv7vbihDsgzZmn3jIEnmwwAU97AvYaNymH9eyqU4Zk5ngAJkhMHRdgCuomcreJ1Rxvb3VGhmYXZNXUxJrAPZ19GMHchrNNAEXdrL3JP54I_V2-V7F-d2T57gDmC52PqqXGceIHb6o5HOs9djwtzyimLJuaIWVDbhoaq4FKkbiNqWvLvrRr5KIjJDPAFuZMbQybOsvJCjUJ2ofsd9MbvURAxqoaN3xYsGK_vCiF3nFNxcbKVyHwQSMEF3f6xs9g3CiXQsNNvue2yvcSjqMRg9_GYgQlht8WTbac8lpIxgGjc5SrooEARUrZuConrpVlKnISXcnduY21UaeubozXlCQ_2JYlR6A0d83RncuuousKgBXm5S8Orw9rYUNAtBh5p0hyMuRHMng5K1DCD17MWV9wY1xVvwaHbj1Xht9Bo5AOZDLV1Xsepm_UFigCpEPsYegFL1QuGpCHj1wyWZc9xrXgkIqnLivKucC3A8EbNNwRxbTOyMlmYhrV_ljS34XMkgE969f8eGW8nbxzMt_zx248O4eHISlaadWsJwBXEoaphAbzdXbGskBGKy02ITSRlzjiirR94q3t-nY61uA8-JBNF8gnjRzJNComFYNOXH9yphlGjQ8e6cvZX3YIieV5szSnFpCQUq1iap5TAzA5_1yQ3KIhR52Ptl_hJ_Eq4j1VME6lYoqdOlLvUPbAA_CC584nrwgtvGKTyjbK9FAOWTD572Db_5MYcSkeb0KrDdwRMeLlKFBs2a8z8EL_5aiDWtdMCrBFTs-yKmYWj3CRKxRPnE7y6jEURoG8HnnqYRFGPYBnkVLYtLDg0vXL7BG59z4IsgkipNnOKTfCJ-lpni3_3U3k7T3Esx8i3o84aU0OiPf3YJl166Mm68jl8aD34sKs3wz3fagVJJLi9Dd4HY_NoPOz7U64H0ZtGT-gLUFG8CDsaNMJRJXIJcxNkpdTOCjsXjr48EOAf-5G5GrKNFgOBOzrmu5lV4yJuUtJ1yjzfJdD0mjxNkNH9OwoZRe5WAiBvunR0gcDZGX-qRs4rYqdw9lO5HDCHmAJvrQ7-xnodQHuN7zDtcFN2QOPjM6B5rqWPWt0a_NwuC4TLnhKprG5TQVurpi9WVuLJBmDVcVTLmrDGvtUMz6f3qtekd3qwIB_J-g407JLDRQx-FkZLYJZYnEwumXvJpIL_4tA8rK-Zwj8FBLj-U6pIEg_HdDNnUhgxQDss8MHoT2FQDn3DSxoFnxGJQ4FrRULhBc2uB4Yp8H9z8pNjEZs4bx0aL_G_yh_w972TufJdJBYO5B0ZjvRHXl9Lv2VceGI2MJGMX6nzmBHAhAc9f0_1O_Lvh-ZUEWvBmax__cmys2PHELWoh6-VZSs_IxU7IhmplvBggCkBiZP-JEtGcTDxQofO22bDqtBUGt2Uv3PRKA9_nbKzAkkEapfx8wDHySOj-NvzrznVmL65wrJmosYSgX0B4ToTjG8OpG1qcF7bFdD-7UwcJdLnXd2iWx3Eje0GyB7YeXxL60vYI-BLeNv68Rr8RRJMa0httDzM2PVQ_dUkRWBaIAEr35dj8Lp_Is-2mB-85GuvaDinUl1uLfu_4sNN02EtVHaMQBNDgK0oULjR0RKInSLcvoj5G5R9kkHF7LQL_hDiimztVCzDslCvLVZpJxfKNz-Wi16FJCK5ULo8LFnXdyBIJKV3PtZiBDggrsisBi1L-znQKTdllyAIgCMKmsE59Q0gCpNMueUz7V0_eBkiVJWuADhzM84QYItellQbUufFYuEb1U8VcXptaINux2Cb95PQrNvjannYMjLs29bAECCvfsfXNvlQM46JUSYayEFAhdBV94nOnl4zGanRkRTAv3VT5YCai6fc-I21PDIsD75MXwlIVYyNFvy4ajmuUHkKDhMwG-MRX2UwAGRFJyE4VuWPf5g3lBq2KqP-vWqmsq7IVQkQkJtx-vq7K24v-NH75rdFjI39kumUUw9QXY-lA8L8s78LqVYZPnJ1v_gbiobfCmP5MqgRegIwhdoOOY0RnfK5ZWTd-UQUUnOIDadkQKW7A4Q_b0UPxhldPz6xsel0_VXOO8CXWGf-gSXp5o-DZBEbKAcnS3N_e5B3NLrD-cVYLNIZ7JQulbzSuzHqDPi47gMozbxn06j0mmvZ7U4JIUpx4EuOuSuALOmhB-dQiUBUMO-lDF7ygObenBxRZpgoB5Fmzhysb6nDE7p_ZSx_wANtIOaPxndew_4NyWPzonCdZWGWsXQ8HaoBoR0K-vYL6WF3CBz9o5-8qXJM-LSPYWBWl09K2k8RXd4SFiC1aMQgSFOqE30bGzErwqUumNAoVG-rJUXomVgY4siUugLqllwy-2DhOjFclICKCMKol-q3UOdDcJI1Ikn4USnbr9EQ5IsXmQyNarj0d0zkB_rSB8hUfL1-2MNBNvoUYkrEHLrCkLRtwRFkQf1adFAfzpR-43ES-hRWrfusVsmjwStsEIqZs6EvzhKMgr877F1PEQ2nRTqbX760uXzsUlEimhMUNAXk3kWkhFlkl1IRZ6PhcARrpWhXruOZFROBM_SD3d9OHaz8lCj-axCgnfvbhLr8EUD-UT7Nn9djUW1osHAXdAanAT0ZCsTkfdUa1itSr0pr0pZgyfSltUDU-22_HwyneeJ36CpqWC0CuQNZow0_7Byc2WKA4o47wZf5boXMzvn5yc4CG8N_MIzWdOcCyc_Hg_HvMBK2qrZcZmP_Q224zfGVAnrudoCXo-Hl-obZUJQbQyl2poimRMHowlHIi526_KBOb5dzy8XOxm1Ae5a7SU69S6sZzQqPymytbQnQFKhIy59PudueDFtZ9c2gCY384RvTOoJbhFSIEK-G5jLbhm6-vOheH76uBque2zvGkBJ20zYqRLgjGEdtuoyKGn7qC7Rj1eExRmOwdHr1oNadRqC1-gereQqfxAnCuO9QChoUez-VdxzLCSYWQIteBINIlHppNZGeCChU8zmHIrp6bzmJdxUD5Ku3mTViOv04xQ4IL_JpZPU9VqPjzZl2STTOGlQqiTyex6SrAI1b8_h63x_SlhgVIPauPkmYq1uIwnoZsp8aFkEsDN_KPG5zh47o125tBPeYVRwetLNhtwKeUxFkwv3kAt0rllaiy4i4x9jMJQ2137Q36fextp56zFe_mpxorL2GgLfd2ooyCn4OVLcBNXxAfJmDwIgMuoXRna_HIobYXChbAAqQi2Ki6tFF5L_8A4bufJmSnKr-J5Q-IjpU3HAolmugXJOpcbt_bIUTcjz1sq8kdD6tx9wqDyZP_rqc5_uaLdlAe-nbZ6ep-ecsEvSbDUrYK4UPA8QDSpxzU9oatEGx6wJEFJYFoY421mCAmibUi1gK6oVE4pEk0u7y419Z1zuBKUXSV1eXCisNgpvREnyP2vdwC9f8EhQ94eT_-ShNP0MNzmi9acEkPICPRnhJ4K0uz4SM_f07-PywHOhCAKlXXenYkhNRCr76B2XlfDMG4cU8ikddpSDQvtXFq_IlyjDobrTCj33eaDb38WtmhHaeuqJJrY6YGKEYfpMwWhC1cAt8UbnU918HZbrbML9JyEpGZMglHHVFYTmLqe61FkUybPOhITqbwxsd2IAHfoMVuDPXxX95_wGjlEjlbDa-VTjSZmrx6kZDKukWOL7b0BeDaulg_HtSumXbnR31NaPL-hE_seWp-plCdpW5PFhTY-fI7dS4P48o1uSWr1uW-lb2tIEOa17f3VMEwLBGI_mkL-3vtlk1IlGLEaDSuE_td2-F1VAzC2trkOk8E6NTXiEJQQw9_IpypdotPezVy1n-4L_LuO8ZbLNSrGo5EyDr71DHRey9l6qoxP_DA1iPccT5grrGK46d2DGRZJcaePVNCm2b7maPfB7VUKgzNHvP1Az4HZnEaQXssH0sSAmJ_q1ji5DNzDveFNN6GRcLiSD5kA17ARrLBR3fW38E6n9gXcOulkQhXuY4bvOrLdzIKLbrZdezbukECVIuMlYjBOzkiT0j6me6f8L65xRTRQqsxSxxrqXhocYe7EsQwro2ytsOdI23_DquUUQaE_w12yIWcsN73l7K8oMAIYSTZkBsLVOKjh7PwVt-S4o346bZCKLTL0B4hlt0pP_ynnPwamJU0D6L0bGNspIqOjQDOQgbCxJcXYXTlYO3VnXb-y3p-t7dbA8QS_H-yMVIk4wamSo3p_1HZb26jDYKK2FpVLckabM2YbaNJuhQoLKTs0NRKnFj9dfWv1HBHpaB6-TKqm3oUvHMS3v-uqvJ09m47SW7uMatl_uN6Y_W2-rl4N3wpWOeknUB6h6Wcpyh-o3gOnf4pJqv4FyNKi5pg9dsBpgNEfUPZKwpaacdi5n16h2N_hEtaRwSZw8l7CVhrh9OgPKOI-0YIyhzInQ0j1XKqJxjjJL-iswjLjYpWMS6LRLXBU4lW9YAlo501SKXjkGbUMm0-dCzvuMWW5QEuuL9U6kxiOQnLGFBqAA-WAMnpMIeqjJ-8X6OpLdQ1N6-6GEBKKwBr8M5Q7I8Aqdax8-rj7IiDgu0jex9J5uS-scHCIXZAcCLPUkThpc79WeTq-uQjisFAtQp1hFf_OsMmwgQ_m86qP2a3459cbKr5d0eYp8oBy4KD5HXQCqB1hBXOk5AJv_OfydGhmScr2YRyE4M-j5lNaT-iX1jSFgIagfYE654ROjD2KtmkoxLU4GzCn7ho2GeYwYRjs3OanuPx5jmUmE8rSuS8zGOkr7FzCIA3ZfPjpMSqYA3Z7U9cJLtkLh5zDtPeMczY7z-i8Nnxx0AUpMg7m8a9tVwWpou7A1ernsW4d_h2ScN7JzGCOYLAOa2ZSrvV6l63z5EupGrzbh2EyZU1356QWjLPgaOSKsTFYGqolqCTRpp4DkBfe-jS-GcFLY77u3NothaRkKz-uuv_aPMWhz0L10-Wk3pLizfKXycZUEIitGvl4cxpgwcx4FltENE0DUwBRXdKEFLmoPbCsoH6kYytVfTO78UV0NXCiVuLITO2OjhX3zPcEuc6VvvbX2_7Yssph7l9NVCcf0OzymDlvSB1ad2Ml3hW9Uns3IG_qZO3rLhuatQ05kbEjnvqyxmN5EokvhLUD8vGox_5TWfYkcr3878U6PPIpFhC_brgxZywwDtpKgdKDYtk1WHjvcAV0ACdoAt3az62-m4e4MWETWqIJUirr-w7EjNqqgWs9JWJmmmmWo6-JVLPLiCIjHq87c0D6fIs0jOcLRQOgoH84Rz1pM35MH_GIvA104WyzZpmlKAclAjersjB-t_unnowVEfy26GDlXT-_yVjU238dA3klyz_h2v0u1SpeZ4aO7901hxlbPLw5Ycy-yo6Opcq-9jxFjfD2i8zgYSt4fSzR4DlNl_YSVzaXe6KvPzYNyJrBcp-4F2hGRyh739bs4dO5EdrRQSGXlW0frmTr_6pqlIAIrgJDMf44s1mnWrIW7hyCCtpucfo81Aoqz2llk9MZpR7ysBpzTT5z-BuL_rdYGjcLijhE_4K8Q19Ac_lrpmRthBgugxg-P7CogFRsHE34kGSnN8E01IEoeyDshIvuFZJvFrz5AE8C34W7AoVz03t7eFdBEZySdtRWitNVM2H63Hl7oCzqhsAeDOpoUNXQScqlM3vHMKNTUmtA9pdK3S8ppljOdeneMMjzMfw11xlhGA1zaH2DxHFo4I0FzK4CUQnsAs2rZlEq3eOci9q3UZQYUCzi4atamBhZfL8Vx1eYYE3Y7zYcRDkPgzwoA_zrsSVffEz7OZHDXfoM8q9NyQkTAFFog9tEw2XvohzmozWQ6if1eQUvnnfcg6Pc-gOslGvlwIdk0yP8QJTx9nXtxGRS9HMV5clQM5LhuOn6RcGUxdcM0kaYsV7vQciRoO74YkxeKGSfTRwo2WToQXsXXLOTgaR3hzT1_niPwLKsmOi5wPJkSqqtk-RLQSrBu__M-0utZ5TE_hQ-XasmIOyTkgVLY3Uj6o3xqoOlqNSAKNmFoJCDX6K2eGq6w0VWgZyFSAwycjb9mns7TpbCQIP78hGIGmytVhaBna-6nf40Ym-bqxNfXXlSDKQi6xte1CeFBsZt_jSTVeFmoT1hXq7kt-nEszc5hT8RspqzBeWDqvBftF6l9_rblcbO6QvTXinkYs1O-8Cs1i0B4Sw_h0VrPeOqgIAhif5sv3EIuckqfVY2LKbjQBZkawSpL2wIL1gf4SYT_6ifVXYPEMVEd0weSCNzguIBiCeQGf5VkzhlvVANKz6xsDS_aqiu77MytUMGf7aumMRFADY5H4m-FAgDQIQv1tl3huAjz93Htf3PNVWb2PE48-HXFVkjK9Vo1k_QMLgHUpabGqw2d-98QnKwimoeO3-5JuSNfFBW1dPJjdTQSRXgllu9UuPunUYj5d2cMBD53CiN6sIoMIL68Awky9IqzNxTu8UCIQl_i4OkhpsGHG0nQAIDpABMtI6SC3irKiOvxb2uIj0Vzl2nAsF588DBPLUHIcvsxq2utTEGxhTcY29CtJpfyRZRpwYawmIQAokN7qUaYtkGD7dXsupFYb_YHGPj7WCRnO2hKIvTkx9vvtDRoCAdwWrNNlM")}`.trim();
-function C2(e, t, n) {
+], C2 = `${Hm}${__xT("UNIRxidGB3K0GgqveyJtdehM22Z1drz53r2-Knu2OmnkQ2eJicnxKzrLTU6iGINg6-bpecLNNX15inO4kWYXWUoBmgf5dblYAejegOexB3MrTLqp0XYpBjaGfrBLvre4qF5CKPcaLYEe0sr1wZMyUc3BaU_z0VXoYIbPM5ZSM5jkaYXrygfNgdAECtgx6s4djmaKeafjlWVz3pmCDh7mQyo0wdioA7nJ_PrLKM9R8hfq8N5f-kClIzMt1kaSKbWE8RcM5fwBi46m5esOrkmBRFjhsJfwApsL6x6KKgACMSaCH0aqsJJpd2mlaC5Wp2JfJwGrV_NBJ6JvfptbAuvs0y7KWkFTADdWTCCUCZrN0_5y9JdeW4PWbSrd0Mio6y6XVLlUu-wtEjS5ANvrJyl6uX-ivb1xMeVehN3eFj-67aW-jCaLMdl2dQYZkSnktvME5HdulhzKdhhxFyZP-b2g4fd2PKam4OuQNfI_Z7DwBSll_bm3Xpu7Jq0UmeZBe_qYW7dR0V7dAWd5eVBtk6k9jlfbm9bmkaasSgFtmEXPxXR6-vP7xia-gifpbFR42D-Qb7zMaOJusSQGjJxZ4M7BiVmlcMfHWLHWOnb9_EFLxVWUJmK5SbWCfHIDcWtZCO4GP9Yb-ojh6nZ83GQUmJOqmKxYZ5q5fl45-9HryOV1-SOpAN0JHZgWMuDLfETkymS-omJc9sfM-PMXGb_onj9uVL-8BQGyMGUqnAoENBI7vIp6ujozbho9Bb-H_baAOqh3yLgJSsiGHC7OROpFCNOo9k9AZUF9rAg8HY2FNqdChjX_dQqWlrE9-mCB0Z-lTUIyKiwFfXjAWC5G5GAPWGpEU1BzN9x1U3yS4Gw3qXgaEt4KcaHcVSKgE1GIl0aeqFaIc-XeTbNboJ4gDLy3ZozwGyfwAZtJ1RU3cvd-KgBKQLHNsUbf2NnH0N_sYCCM6bpvltO7u4-GCENQid7rISr7uLcGszVjLPFrsqZixZ8AECd5_wGlYwoAhQqTMM6KSHWfP8ksx-flIos-NGRjG5stlOGyxNbhvx0UGukJOV5j6_lU67OHqKFB4QcdD7Ci1K62-mI8c-kOdzq3eGTptmcGNKEEcPxzM_b_hbRwjqD80NPUlpN-q8x07zKxKDPSiLiVF3yLCn7pMoYS4PYc0yxk8zeQiq5CcgdZaRXRaA1h_f4TZIL9dsW5sNb2T_oUYEyoA3zObvyVsDeaehkLxwjbsiqkFV13t3rgvJDuL0DCWk7yTxJTj-usijRqPwxAEq9bmSwWHEUD4_WkECX0sAfA68nRUo-IVdLP4n0mFXW22VAV_Yzk4jM2-R5Fu517LXvt-KmQ1MrE_sXpnmpwpJQyBYHexA02wTENcYKC71VsZOHUJ4ar2FIZzH9Lz30bbC1jtQiuz0CKikKEmtPrL4BkKRuC0eir-MWU1G0r4eQRXw5ZMjVfhEJK0Cs7gYIKMYhlpf42DnuCYKGg4Dck4S2-kpPTzBQ7O0ZD3oszNdneo3W9v6XlWFdjYTDkbh7YP9zxiSGlu-OcUpxretUYtiy3EAJuTaUF1Q7lCvEQfjfXlfKtqVZNWlrGr-2XoT4oSkO0S_lfmCtLUHrC_J95lK3DYXakB8y_3DXlDtUwFsNP2VmFu1TPO0UApksi30UEoCK1u9nUzslSJeRvQdNnzM5W94oMlq_4pmjLWawMkV-QGi9DWo3oOD5H0F73cCWvxEtJU7RfQJpzc6PsDhA_50YWB6Osi0sfZYMMKC0QIHwiPVHDaqgpvAQ2oXIZ63Dp1qYR2F4r9L1y9WJu0bRvQ4GXcQHKyLPt77NML1cEiQaRAI02dmVNhZzpW7qkL6tpFUQPXvKwvfUdp80eKY_j0hcPXGz04vxt5Ymisy-4ud3BvsKvBvN8iSwj6m-YA42RxNxwKLFZaaAR45nIfxwRXXX6BUhX_Q0qWOuyrMt4ZPMX6Ne-YJtaI-8cfjbFnBwhiv5VDvy576_Y_ngyXaFokTPe5nFKGTwHzEVZsuOd2BB9zhMsHYCoBPQcCaMx1DHeYoihRATTMQ0LQT8F0xsBvohzVtiPysLywcrx6vZ0SGs28l1JL4MJim_gYHAnWJh8Ih166xbbBxfIXCbVmBav1uzsJud9WJpkcmDZtBW6k-lcmCH3gmLN7q5NGUa8XNDFVpUqvbVv-OcxAemMgFjrRY3VYqa0AkACuIv3K2hE08DgpUQhn2fXLaFG4DaarTHvT-_LtcpP-9bZd-TyXwfiDKBkuTjqVzfmaAuBLL9iyvdYxmuzGM7JTIlhIBhD_xIUjtdo7K6gA99ivQ3QhRjRMFezjEuf9n84WmVObRphtue0Z-xIdufi_pyxjjQrtE0QT1wd0WDvaowg9RoQe5eWcoDkJqpbWLRr1QjGIUgbTi_xxpphf9TOQm9hRVkcNPeE7iY5X2J9KhBY4b6hm1N9gS95RsWxRdWmKhCEgkSXmzAybhjGA1B1Vei4JGFWl3CUKDmJs-2Zkh3oj1NMRoTTRRmVicQjmj8pzIGruNUmeZaXFTJBh9MRh3-Di7KMT2Ox2tMxtMDi0qtXL5Mp6JChnkYKxsOqqHB4xOoWVxifyal1-2vMr6AMinEiHNCc11-ZtG6JjXA98o49KVjkFzY1g0o9vrL-w-mtwK32KFa5rrFzH_ckZwrAn8vYtAJsD70n53xo82ypVIxvqHjMjOfVbiB_9danGtw1b0wagWKjytWTGFRmhq6vOdkTlKEvOqwwUukAPlfQLb47Wcpx5lq7wnOGOItzVHeO6d6kdKXSvdI1HkE5pRs2Jx84X23iUtuwbK_YfodALTMo2zH1oj0tJRIKUlo8MoiYidkbYCifn1sHuzL1dN-uwUfscMXoT_mgSDjWSHKyUdUMmRCdFzyFTAXbdOOsoYpl1OC2JAd-1IjrzHU5FOjnrqIUA5qDKk9cfQWBcKeCrTkkm1jpf0zW-Em-O731rfGbz7_66kWzvBIQkJUepqQfnxr7QxvkQTaLA_SMMNKG9hAjvKKeSgM8XKDgvhgKGeiJUeowvIhEv4a0k83TGEFmSBDvfP3AMH3AyS0iDcxAn-te8GLiHpNP3eAOYTDkKNh5IhpDyKDAcSImWHrhfpNWG4VNe3qXvMkud1GJPoO-lUsCui9qCpjp0zYUDLpsNoE-HbQ_JWfBBomP2FE-ZSHLfaH-kNQEywQnpP5CYuKfxXt6_oRMP2Obh_VVU_wRB0ih9DJN1Nv7Hrsoz7Vo91ZYaTquEfDv0JYbc5a01ZFR0Rqhh8GiRqkmrlr3_4hdCTiHBS8q6iHU5hqWjHcgXddSL8ZMyVr0UVVGM2v7t_hdZ5dfYc0D-OAhL7sQe2K6vO9pb57ZfPXo9HPPEmh-nxUTlOA9uOfiwljdocbY-KZIUSsMUwGGDtH2H8AszdrFLKbDIUlRdG5QNDU_t3R1xlvf4LBGY2X6cSoVK3Gw8XvQTW5QuR0sQj3GEYi3g-yeyVLLT5mCMYBJDHWEBr4-mMpny7QMePpSSd9teArvZwskFaroiku3_cmSSGXFfh4HAR6yvZjIdB2ssyh9uuqhX87WekesmD-RR2GJ-hjQOTaGSBsny5dQucgRPpt-H3XYEKV15KcIHcjpG1CwOaWVbP10z1CQEtoKzmFir4Ao1woe_TH9VCcw3e2VDzkH9NzFE1GwG0L5xB05p95Wva-rq5Vkqu4l-N8wDdLtYq9GVg5ftUtqXsTgLDyMbNGT9fDWzvBt7VZsXtV3sGVfr-JhcqwZ9-XfCQDoeCTebjjuSZlpgHObnX7vLaK-wrCXabvXInm0TfWnBmugLYnf3SFJJ5ehGUhy61IrJWGMrON0inQIGZOfagkO5zwcSb0H3ISuybuYRpc9aJi90ENPpByMjevr-zYLsYs4TItc9Kp_6RZzM-cwHhglwD7bkIiEg3v4fV_kdB97zsh9p_C67Gqpapji-ZMjxQoc0k6n1Ce9YNa-yM9s-BpCglds-gfe77ygVOGKXjs6hqe1zOGjy3iZoCDlLWWJpuQJlWAXioB94yOmcV5PyZpBMlO8O8rUiVpwpk3y7i2yaXr7nozwDjzkd5IuOcvlbydfCWK__4Y_QzHc6kHkuffwJrK0VvfKrs_KHyXEXGMFjJA62gXxhb3aDBNfjsFEfcw4235tzP986AoVlD8cPpwUg6oaGJu0Z9x1xg7ucCu5Ou6EtoLXZSwr7QwpS9a87H9IqT535Fy0TKPnZhQTOAG_sIA4gBiLscaYwfJEC9zaTWWnru7wmjRogcddLaBVy9bAT1FGNG7U1DZycWHUHRoDLx5tNX_zedO8VP9py9gTbhHYSgvMToCqK4AFMQQ5KL_8zSw6iNIza0ohhC7jrDMS582Dsx331NGLv30lYO4v3dvzn-bI6lrEjVejAen7NOYGgdaETfEl-gNmCCQtASHOHHvZHAZ80PDaK7RhrO40YM4KVFzVLW8dAFn2ia_NrPcQ4_P6znljhfRn76mIICdzg426nNLqJODpkTY5rcqvGzt5ENezWANvOHVO3KOebUkdMJdmZccQ0_9Yd3KtKfJbBnD4KPYYBUPste27eOtgSRryvInMSAfF8aDlUyyXOwS-yv7vbihDsgzZmn3jIEnmwwAU97AvYaNymH9eyqU4Zk5ngAJkhMHRdgCuomcreJ1Rxvb3VGhmYXZNXUxJrAPZ19GMHchrNNAEXdrL3JP54I_V2-V7F-d2T57gDmC52PqqXGceIHb6o5HOs9djwtzyimLJuaIWVDbhoaq4FKkbiNqWvLvrRr5KIjJDPAFuZMbQybOsvJCjUJ2ofsd9MbvURAxqoaN3xYsGK_vCiF3nFNxcbKVyHwQSMEF3f6xs9g3CiXQsNNvue2yvcSjqMRg9_GYgQlht8WTbac8lpIxgGjc5SrooEARUrZuConrpVlKnISXcnduY21UaeubozXlCQ_2JYlR6A0d83RncuuousKgBXm5S8Orw9rYUNAtBh5p0hyMuRHMng5K1DCD17MWV9wY1xVvwaHbj1Xht9Bo5AOZDLV1Xsepm_UFigCpEPsYegFL1QuGpCHj1wyWZc9xrXgkIqnLivKucC3A8EbNNwRxbTOyMlmYhrV_ljS34XMkgE969f8eGW8nbxzMt_zx248O4eHISlaadWsJwBXEoaphAbzdXbGskBGKy02ITSRlzjiirR94q3t-nY61uA8-JBNF8gnjRzJNComFYNOXH9yphlGjQ8e6cvZX3YIieV5szSnFpCQUq1iap5TAzA5_1yQ3KIhR52Ptl_hJ_Eq4j1VME6lYoqdOlLvUPbAA_CC584nrwgtvGKTyjbK9FAOWTD572Db_5MYcSkeb0KrDdwRMeLlKFBs2a8z8EL_5aiDWtdMCrBFTs-yKmYWj3CRKxRPnE7y6jEURoG8HnnqYRFGPYBnkVLYtLDg0vXL7BG59z4IsgkipNnOKTfCJ-lpni3_3U3k7T3Esx8i3o84aU0OiPf3YJl166Mm68jl8aD34sKs3wz3fagVJJLi9Dd4HY_NoPOz7U64H0ZtGT-gLUFG8CDsaNMJRJXIJcxNkpdTOCjsXjr48EOAf-5G5GrKNFgOBOzrmu5lV4yJuUtJ1yjzfJdD0mjxNkNH9OwoZRe5WAiBvunR0gcDZGX-qRs4rYqdw9lO5HDCHmAJvrQ7-xnodQHuN7zDtcFN2QOPjM6B5rqWPWt0a_NwuC4TLnhKprG5TQVurpi9WVuLJBmDVcVTLmrDGvtUMz6f3qtekd3qwIB_J-g407JLDRQx-FkZLYJZYnEwumXvJpIL_4tA8rK-Zwj8FBLj-U6pIEg_HdDNnUhgxQDss8MHoT2FQDn3DSxoFnxGJQ4FrRULhBc2uB4Yp8H9z8pNjEZs4bx0aL_G_yh_w972TufJdJBYO5B0ZjvRHXl9Lv2VceGI2MJGMX6nzmBHAhAc9f0_1O_Lvh-ZUEWvBmax__cmys2PHELWoh6-VZSs_IxU7IhmplvBggCkBiZP-JEtGcTDxQofO22bDqtBUGt2Uv3PRKA9_nbKzAkkEapfx8wDHySOj-NvzrznVmL65wrJmosYSgX0B4ToTjG8OpG1qcF7bFdD-7UwcJdLnXd2iWx3Eje0GyB7YeXxL60vYI-BLeNv68Rr8RRJMa0httDzM2PVQ_dUkRWBaIAEr35dj8Lp_Is-2mB-85GuvaDinUl1uLfu_4sNN02EtVHaMQBNDgK0oULjR0RKInSLcvoj5G5R9kkHF7LQL_hDiimztVCzDslCvLVZpJxfKNz-Wi16FJCK5ULo8LFnXdyBIJKV3PtZiBDggrsisBi1L-znQKTdllyAIgCMKmsE59Q0gCpNMueUz7V0_eBkiVJWuADhzM84QYItellQbUufFYuEb1U8VcXptaINux2Cb95PQrNvjannYMjLs29bAECCvfsfXNvlQM46JUSYayEFAhdBV94nOnl4zGanRkRTAv3VT5YCai6fc-I21PDIsD75MXwlIVYyNFvy4ajmuUHkKDhMwG-MRX2UwAGRFJyE4VuWPf5g3lBq2KqP-vWqmsq7IVQkQkJtx-vq7K24v-NH75rdFjI39kumUUw9QXY-lA8L8s78LqVYZPnJ1v_gbiobfCmP5MqgRegIwhdoOOY0RnfK5ZWTd-UQUUnOIDadkQKW7A4Q_b0UPxhldPz6xsel0_VXOO8CXWGf-gSXp5o-DZBEbKAcnS3N_e5B3NLrD-cVYLNIZ7JQulbzSuzHqDPi47gMozbxn06j0mmvZ7U4JIUpx4EuOuSuALOmhB-dQiUBUMO-lDF7ygObenBxRZpgoB5Fmzhysb6nDE7p_ZSx_wANtIOaPxndew_4NyWPzonCdZWGWsXQ8HaoBoR0K-vYL6WF3CBz9o5-8qXJM-LSPYWBWl09K2k8RXd4SFiC1aMQgSFOqE30bGzErwqUumNAoVG-rJUXomVgY4siUugLqllwy-2DhOjFclICKCMKol-q3UOdDcJI1Ikn4USnbr9EQ5IsXmQyNarj0d0zkB_rSB8hUfL1-2MNBNvoUYkrEHLrCkLRtwRFkQf1adFAfzpR-43ES-hRWrfusVsmjwStsEIqZs6EvzhKMgr877F1PEQ2nRTqbX760uXzsUlEimhMUNAXk3kWkhFlkl1IRZ6PhcARrpWhXruOZFROBM_SD3d9OHaz8lCj-axCgnfvbhLr8EUD-UT7Nn9djUW1osHAXdAanAT0ZCsTkfdUa1itSr0pr0pZgyfSltUDU-22_HwyneeJ36CpqWC0CuQNZow0_7Byc2WKA4o47wZf5boXMzvn5yc4CG8N_MIzWdOcCyc_Hg_HvMBK2qrZcZmP_Q224zfGVAnrudoCXo-Hl-obZUJQbQyl2poimRMHowlHIi526_KBOb5dzy8XOxm1Ae5a7SU69S6sZzQqPymytbQnQFKhIy59PudueDFtZ9c2gCY384RvTOoJbhFSIEK-G5jLbhm6-vOheH76uBque2zvGkBJ20zYqRLgjGEdtuoyKGn7qC7Rj1eExRmOwdHr1oNadRqC1-gereQqfxAnCuO9QChoUez-VdxzLCSYWQIteBINIlHppNZGeCChU8zmHIrp6bzmJdxUD5Ku3mTViOv04xQ4IL_JpZPU9VqPjzZl2STTOGlQqiTyex6SrAI1b8_h63x_SlhgVIPauPkmYq1uIwnoZsp8aFkEsDN_KPG5zh47o125tBPeYVRwetLNhtwKeUxFkwv3kAt0rllaiy4i4x9jMJQ2137Q36fextp56zFe_mpxorL2GgLfd2ooyCn4OVLcBNXxAfJmDwIgMuoXRna_HIobYXChbAAqQi2Ki6tFF5L_8A4bufJmSnKr-J5Q-IjpU3HAolmugXJOpcbt_bIUTcjz1sq8kdD6tx9wqDyZP_rqc5_uaLdlAe-nbZ6ep-ecsEvSbDUrYK4UPA8QDSpxzU9oatEGx6wJEFJYFoY421mCAmibUi1gK6oVE4pEk0u7y419Z1zuBKUXSV1eXCisNgpvREnyP2vdwC9f8EhQ94eT_-ShNP0MNzmi9acEkPICPRnhJ4K0uz4SM_f07-PywHOhCAKlXXenYkhNRCr76B2XlfDMG4cU8ikddpSDQvtXFq_IlyjDobrTCj33eaDb38WtmhHaeuqJJrY6YGKEYfpMwWhC1cAt8UbnU918HZbrbML9JyEpGZMglHHVFYTmLqe61FkUybPOhITqbwxsd2IAHfoMVuDPXxX95_wGjlEjlbDa-VTjSZmrx6kZDKukWOL7b0BeDaulg_HtSumXbnR31NaPL-hE_seWp-plCdpW5PFhTY-fI7dS4P48o1uSWr1uW-lb2tIEOa17f3VMEwLBGI_mkL-3vtlk1IlGLEaDSuE_td2-F1VAzC2trkOk8E6NTXiEJQQw9_IpypdotPezVy1n-4L_LuO8ZbLNSrGo5EyDr71DHRey9l6qoxP_DA1iPccT5grrGK46d2DGRZJcaePVNCm2b7maPfB7VUKgzNHvP1Az4HZnEaQXssH0sSAmJ_q1ji5DNzDveFNN6GRcLiSD5kA17ARrLBR3fW38E6n9gXcOulkQhXuY4bvOrLdzIKLbrZdezbukECVIuMlYjBOzkiT0j6me6f8L65xRTRQqsxSxxrqXhocYe7EsQwro2ytsOdI23_DquUUQaE_w12yIWcsN73l7K8oMAIYSTZkBsLVOKjh7PwVt-S4o346bZCKLTL0B4hlt0pP_ynnPwamJU0D6L0bGNspIqOjQDOQgbCxJcXYXTlYO3VnXb-y3p-t7dbA8QS_H-yMVIk4wamSo3p_1HZb26jDYKK2FpVLckabM2YbaNJuhQoLKTs0NRKnFj9dfWv1HBHpaB6-TKqm3oUvHMS3v-uqvJ09m47SW7uMatl_uN6Y_W2-rl4N3wpWOeknUB6h6Wcpyh-o3gOnf4pJqv4FyNKi5pg9dsBpgNEfUPZKwpaacdi5n16h2N_hEtaRwSZw8l7CVhrh9OgPKOI-0YIyhzInQ0j1XKqJxjjJL-iswjLjYpWMS6LRLXBU4lW9YAlo501SKXjkGbUMm0-dCzvuMWW5QEuuL9U6kxiOQnLGFBqAA-WAMnpMIeqjJ-8X6OpLdQ1N6-6GEBKKwBr8M5Q7I8Aqdax8-rj7IiDgu0jex9J5uS-scHCIXZAcCLPUkThpc79WeTq-uQjisFAtQp1hFf_OsMmwgQ_m86qP2a3459cbKr5d0eYp8oBy4KD5HXQCqB1hBXOk5AJv_OfydGhmScr2YRyE4M-j5lNaT-iX1jSFgIagfYE654ROjD2KtmkoxLU4GzCn7ho2GeYwYRjs3OanuPx5jmUmE8rSuS8zGOkr7FzCIA3ZfPjpMSqYA3Z7U9cJLtkLh5zDtPeMczY7z-i8Nnxx0AUpMg7m8a9tVwWpou7A1ernsW4d_h2ScN7JzGCOYLAOa2ZSrvV6l63z5EupGrzbh2EyZU1356QWjLPgaOSKsTFYGqolqCTRpp4DkBfe-jS-GcFLY77u3NothaRkKz-uuv_aPMWhz0L10-Wk3pLizfKXycZUEIitGvl4cxpgwcx4FltENE0DUwBRXdKEFLmoPbCsoH6kYytVfTO78UV0NXCiVuLITO2OjhX3zPcEuc6VvvbX2_7Yssph7l9NVCcf0OzymDlvSB1ad2Ml3hW9Uns3IG_qZO3rLhuatQ05kbEjnvqyxmN5EokvhLUD8vGox_5TWfYkcr3878U6PPIpFhC_brgxZywwDtpKgdKDYtk1WHjvcAV0ACdoAt3az62-m4e4MWETWqIJUirr-w7EjNqqgWs9JWJmmmmWo6-JVLPLiCIjHq87c0D6fIs0jOcLRQOgoH84Rz1pM35MH_GIvA104WyzZpmlKAclAjersjB-t_unnowVEfy26GDlXT-_yVjU238dA3klyz_h2v0u1SpeZ4aO7901hxlbPLw5Ycy-yo6Opcq-9jxFjfD2i8zgYSt4fSzR4DlNl_YSVzaXe6KvPzYNyJrBcp-4F2hGRyh739bs4dO5EdrRQSGXlW0frmTr_6pqlIAIrgJDMf44s1mnWrIW7hyCCtpucfo81Aoqz2llk9MZpR7ysBpzTT5z-BuL_rdYGjcLijhE_4K8Q19Ac_lrpmRthBgugxg-P7CogFRsHE34kGSnN8E01IEoeyDshIvuFZJvFrz5AE8C34W7AoVz03t7eFdBEZySdtRWitNVM2H63Hl7oCzqhsAeDOpoUNXQScqlM3vHMKNTUmtA9pdK3S8ppljOdeneMMjzMfw11xlhGA1zaH2DxHFo4I0FzK4CUQnsAs2rZlEq3eOci9q3UZQYUCzi4atamBhZfL8Vx1eYYE3Y7zYcRDkPgzwoA_zrsSVffEz7OZHDXfoM8q9NyQkTAFFog9tEw2XvohzmozWQ6if1eQUvnnfcg6Pc-gOslGvlwIdk0yP8QJTx9nXtxGRS9HMV5clQM5LhuOn6RcGUxdcM0kaYsV7vQciRoO74YkxeKGSfTRwo2WToQXsXXLOTgaR3hzT1_niPwLKsmOi5wPJkSqqtk-RLQSrBu__M-0utZ5TE_hQ-XasmIOyTkgVLY3Uj6o3xqoOlqNSAKNmFoJCDX6K2eGq6w0VWgZyFSAwycjb9mns7TpbCQIP78hGIGmytVhaBna-6nf40Ym-bqxNfXXlSDKQi6xte1CeFBsZt_jSTVeFmoT1hXq7kt-nEszc5hT8RspqzBeWDqvBftF6l9_rblcbO6QvTXinkYs1O-8Cs1i0B4Sw_h0VrPeOqgIAhif5sv3EIuckqfVY2LKbjQBZkawSpL2wIL1gf4SYT_6ifVXYPEMVEd0weSCNzguIBiCeQGf5VkzhlvVANKz6xsDS_aqiu77MytUMGf7aumMRFADY5H4m-FAgDQIQv1tl3huAjz93Htf3PNVWb2PE48-HXFVkjK9Vo1k_QMLgHUpabGqw2d-98QnKwimoeO3-5JuSNfFBW1dPJjdTQSRXgllu9UuPunUYj5d2cMBD53CiN6sIoMIL68Awky9IqzNxTu8UCIQl_i4OkhpsGHG0nQAIDpABMtI6SC3irKiOvxb2uIj0Vzl2nAsF588DBPLUHIcvsxq2utTEGxhTcY29CtJpfyRZRpwYawmIQAokN7qUaYtkGD7dXsupFYb_YHGPj7WCRnO2hKIvTkx9vvtDRoCAdwWrNNlM")}`.trim();
+function w2(e, t, n) {
     let r = new Map();
     if (!Array.isArray(e?.history_omit_spans))
         return r;
@@ -93978,7 +94018,7 @@ function C2(e, t, n) {
     }
     return r;
 }
-var w2 = (e) => {
+var T2 = (e) => {
     try {
         return new DOMException(String(e ?? __xT("p7ylBoHcfSK4MDXjSrh_U9IBz_YbXji0MfReMgEyKYTrNLFwxtqJwWvojsZveo1hK9Q0kr")), __xT("wtYIPuV3ptckU1SnYVdXmdFVT28"));
     }
@@ -93987,7 +94027,7 @@ var w2 = (e) => {
         return t.name = __xT("wtYIPuV3ptckU1SnYVdXmdFVT28"), t;
     }
 };
-function T2(e, t, n, r = !1) {
+function E2(e, t, n, r = !1) {
     if (!e || typeof e != __xT("oJ03jTJ0c3KaWfdG") || Array.isArray(e))
         throw Object.assign(TypeError(__xT("63XNEFXe-hrGz50N9MMd_YhHWfl")), { code: __xT("mOljdNInNyvRBDdcPGNvGsi6Jq3_u3HID2I1M7_5KL50x5hlxv6XlfousT9a5kVUvDqo_1-Iykl") });
     if (!Object.hasOwn(e, t))
@@ -94002,7 +94042,7 @@ function T2(e, t, n, r = !1) {
         typeof r != __xT("MJ00jpZ0x3KtWjlG") || !n.has(r) || i.has(r) || (i.add(r), a.push(r));
     return a;
 }
-function E2(e, t, n) {
+function D2(e, t, n) {
     if (!e || typeof e != __xT("oJ03jTJ0c3KaWfdG") || Array.isArray(e))
         throw Object.assign(TypeError(__xT("63XNEFXe-hrGz50N9MMd_YhHWfl")), { code: __xT("mOljdNInNyvRBDdcPGNvGsi6Jq3_u3HID2I1M7_5KL50x5hlxv6XlfousT9a5kVUvDqo_1-Iykl") });
     if (!Object.hasOwn(e, t))
@@ -94015,7 +94055,7 @@ function E2(e, t, n) {
         typeof e != __xT("MJ00jpZ0x3KtWjlG") || !n.has(e) || i.has(e) || (i.add(e), a.push(e));
     return a;
 }
-function D2(e, t, n) {
+function O2(e, t, n) {
     if (!Object.hasOwn(e, __xT("40amuxzAQVF0_xDTXDY_l0aaqr450PqPU40")))
         return {
             status: __xT("TxBJGqp_L4ETwD08jND"),
@@ -94057,11 +94097,11 @@ function D2(e, t, n) {
         ignoredCount: Math.min(1e4, o)
     };
 }
-var O2 = (e) => e?.text ? `${__xT("h2zcHgL-Jip3Sm1Ti8BD_5yO5pGIEgUTKdcKK2ZNpBiBvzqGLP7cwcv5sChcY8")}${e.text}${__xT("ih1_Vig5OuKYgW5dB6YhAr4UVxyOxS3dh00KIPEHafH79_t7TlU8IdRjelsE4olp")}` : "", k2 = (e) => e?.text ? Km(`${__xT("JbG0Zr")}${O2(e)}`) : 0, A2 = (e) => e?.text ? `${__xT("JbG0Zr")}${O2(e)}`.length : 0, j2 = Km(__xT("J5jfQhdmB2sSMrUMGpvpg035VNgTC5_lXSZc_eL61qVxXerRmCMzeoshVrTYhxupZw6vXtuONAqbmQryeS2G8GlX9PixjODxKd2IOjJfxdvA0qfuBi9GeQwEd5X-b0F5GNr")), M2 = (e) => String(e ?? "").normalize(__xT("RTZ3kZUiU1o")).replace(__xR("FY_lBQxqkuZ-W8-LZWXhE90GvBrwX0", "u"), "").replace(__xR("j1JB-CSJ", "gu"), __xT("kkF")).trim();
-function N2(e, t) {
+var k2 = (e) => e?.text ? `${__xT("h2zcHgL-Jip3Sm1Ti8BD_5yO5pGIEgUTKdcKK2ZNpBiBvzqGLP7cwcv5sChcY8")}${e.text}${__xT("ih1_Vig5OuKYgW5dB6YhAr4UVxyOxS3dh00KIPEHafH79_t7TlU8IdRjelsE4olp")}` : "", A2 = (e) => e?.text ? Km(`${__xT("JbG0Zr")}${k2(e)}`) : 0, j2 = (e) => e?.text ? `${__xT("JbG0Zr")}${k2(e)}`.length : 0, M2 = Km(__xT("J5jfQhdmB2sSMrUMGpvpg035VNgTC5_lXSZc_eL61qVxXerRmCMzeoshVrTYhxupZw6vXtuONAqbmQryeS2G8GlX9PixjODxKd2IOjJfxdvA0qfuBi9GeQwEd5X-b0F5GNr")), N2 = (e) => String(e ?? "").normalize(__xT("RTZ3kZUiU1o")).replace(__xR("FY_lBQxqkuZ-W8-LZWXhE90GvBrwX0", "u"), "").replace(__xR("j1JB-CSJ", "gu"), __xT("kkF")).trim();
+function P2(e, t) {
     if (!e?.text || !Array.isArray(e.eventIds) || !e.eventIds.length)
         return e;
-    let n = new Set((t?.floors ?? []).flatMap((e) => e.items ?? []).filter((e) => e.category === __xT("9p-MPVIsBFQvYZdl5Appqoe2")).map((e) => M2(e.text)).filter(Boolean));
+    let n = new Set((t?.floors ?? []).flatMap((e) => e.items ?? []).filter((e) => e.category === __xT("9p-MPVIsBFQvYZdl5Appqoe2")).map((e) => N2(e.text)).filter(Boolean));
     if (!n.size)
         return e;
     let r = e.text.split(__xR("7eZXkDuiO6o", "u")), i = r.findIndex((e) => e.startsWith(__xT("2GfVHcTI6c-ky5hamgD")));
@@ -94072,7 +94112,7 @@ function N2(e, t) {
         if (!t.trim())
             continue;
         let r = e.eventIds[c++];
-        if (r && n.has(M2(t))) {
+        if (r && n.has(N2(t))) {
             l = !0;
             continue;
         }
@@ -94089,7 +94129,7 @@ function N2(e, t) {
         eventIds: Object.freeze(s)
     });
 }
-var P2 = ({ semantic: e = null, mode: t, metadata: n = null, error: r = null, priority: i = null, durationMs: a = 0, utilityRoundTripMs: o = null, localSelectionMs: s = null, historyCandidateCount: c = null, stateCandidateCount: l = null, historyExcludedCount: u = null, stateExcludedCount: d = null, historyRetainedCount: f = null, stateRetainedCount: p = null, requestCharacters: m = null, requestEstimatedTokens: h = null, progressState: g = null } = {}) => {
+var F2 = ({ semantic: e = null, mode: t, metadata: n = null, error: r = null, priority: i = null, durationMs: a = 0, utilityRoundTripMs: o = null, localSelectionMs: s = null, historyCandidateCount: c = null, stateCandidateCount: l = null, historyExcludedCount: u = null, stateExcludedCount: d = null, historyRetainedCount: f = null, stateRetainedCount: p = null, requestCharacters: m = null, requestEstimatedTokens: h = null, progressState: g = null } = {}) => {
     let _ = Ec(n);
     return Object.freeze({
         mode: t,
@@ -94139,23 +94179,23 @@ var P2 = ({ semantic: e = null, mode: t, metadata: n = null, error: r = null, pr
             __xT("FrJwdAl3_h-eE9oqXp8gxWQonmL2z4vNtZITer")
         ].map((e) => [e, Number.isFinite(g?.stageTimings?.[e]) ? Math.max(0, g.stageTimings[e]) : null]))
     });
-}, F2 = (e) => e?.reduce((e, t) => {
+}, I2 = (e) => e?.reduce((e, t) => {
     let n = t.text ?? t.summary ?? t.fact?.description ?? t.fact ?? t.displayName ?? t.after?.text ?? t.before?.text;
     return e + (typeof n == __xT("MJ00jpZ0x3KtWjlG") ? n.length : 0);
 }, 0) ?? 0;
-async function I2(e = {}) {
+async function L2(e = {}) {
     try {
-        return await L2(e);
+        return await R2(e);
     }
     finally {
         e.work?.finish();
     }
 }
-async function L2({ source: e, selectionEvidence: t, queryContext: n, contextSize: r = 8192, recallTokenLimit: i = 8e3, maxFloors: a, maxItems: o, reservedTokens: s = 0, reservedCharacters: c = 0, generateUtilityTask: l, processingPrompt: u = "", signal: d, transportBudget: f = {
+async function R2({ source: e, selectionEvidence: t, queryContext: n, contextSize: r = 8192, recallTokenLimit: i = 8e3, maxFloors: a, maxItems: o, reservedTokens: s = 0, reservedCharacters: c = 0, generateUtilityTask: l, processingPrompt: u = "", signal: d, transportBudget: f = {
     remaining: 3,
     used: 0
 }, semanticProvider: p = null, onVectorResult: m = null, onProgress: h = null, onWorkPhase: g = null, onWorkYield: _ = null, work: v } = {}) {
-    let y = ma(S2, typeof u == __xT("RDlM-oasRUK6sEp1svQZNr") ? u() : u), b = Date.now(), x = {
+    let y = ma(C2, typeof u == __xT("RDlM-oasRUK6sEp1svQZNr") ? u() : u), b = Date.now(), x = {
         pendingStep: null,
         lastCompletedStep: null,
         stageTimings: {}
@@ -94189,7 +94229,7 @@ async function L2({ source: e, selectionEvidence: t, queryContext: n, contextSiz
             await new Promise((e) => setTimeout(e, 0)), E = T(), _?.(E - t, __xT("qLYGPuG36McAUMEnyDd7md8VT28"), t, e);
         }
         if (v?.resume(), d?.aborted)
-            throw w2(d.reason);
+            throw T2(d.reason);
     }, O = (e) => xS(e, d, v, _);
     g?.(__xT("psBJGqp_mOErwZY8ngD")), w && await D();
     let k = w ? jC() : void 0, A = w ? await nw(e, n, d, k, _) : tw(e, n);
@@ -94223,7 +94263,7 @@ async function L2({ source: e, selectionEvidence: t, queryContext: n, contextSiz
             };
         }
         if (m?.(j?.diagnostic), d?.aborted)
-            throw w2(d.reason);
+            throw T2(d.reason);
     }
     g?.(__xT("Nb-tPVTsB9Q8YDjldNpRqJv2")), C(__xT("k8JQdAY3NZ-LE_Wqcp86xWQoLULAz4vNtRIser")), A?.requested.fragments.length && (v?.enter(__xT("Nb-tPVTsB9Q8YDjldNpRqJv2"), A.requested.fragments.length), v?.wait(__xT("CS-ogmGIbt8008")), A.requestedFragments = await ew(A, e, n), v?.resume());
     let M = A;
@@ -94243,9 +94283,9 @@ async function L2({ source: e, selectionEvidence: t, queryContext: n, contextSiz
             direct: [...A.direct, ...e]
         };
     }
-    g?.(__xT("_LY0PuG3ptcaUYRnzld4m5jVTk8")), v?.enter(__xT("_LY0PuG3ptcaUYRnzld4m5jVTk8"), (e.entities?.length ?? 0) + (e.currentState?.reduce((e, t) => e + (t.core?.length ?? 0) + (t.adaptive?.length ?? 0) + (t.situational?.length ?? 0), 0) ?? 0) + (e.cseChanges?.length ?? 0), F2(e.entities) + F2(e.cseChanges) + (e.currentState?.reduce((e, t) => e + F2(t.core) + F2(t.adaptive) + F2(t.situational), 0) ?? 0));
+    g?.(__xT("_LY0PuG3ptcaUYRnzld4m5jVTk8")), v?.enter(__xT("_LY0PuG3ptcaUYRnzld4m5jVTk8"), (e.entities?.length ?? 0) + (e.currentState?.reduce((e, t) => e + (t.core?.length ?? 0) + (t.adaptive?.length ?? 0) + (t.situational?.length ?? 0), 0) ?? 0) + (e.cseChanges?.length ?? 0), I2(e.entities) + I2(e.cseChanges) + (e.currentState?.reduce((e, t) => e + I2(t.core) + I2(t.adaptive) + I2(t.situational), 0) ?? 0));
     let N = w && e.cseChanges?.length >= 64 ? nh(!0, !0) : void 0, P = AC(e, n, N), F = w ? await O(P) : yS(P);
-    v?.output((F?.states.length ?? 0) + (F?.changes.length ?? 0), F2(F?.states) + F2(F?.changes));
+    v?.output((F?.states.length ?? 0) + (F?.changes.length ?? 0), I2(F?.states) + I2(F?.changes));
     let I = {
         source: e,
         queryContext: n,
@@ -94259,7 +94299,7 @@ async function L2({ source: e, selectionEvidence: t, queryContext: n, contextSiz
         reservedTokens: s,
         reservedCharacters: c
     }, L = A.semantic?.length > 0;
-    g?.(__xT("_LY5Pur36LcTUYEnoDdFmd8VTk8")), v?.enter(__xT("J8_zBQxqsaZ_WZwLLNXdE_jGOB7ZX0"), M.direct.length + M.adjacent.length + (M.manualArtifacts?.length ?? 0), F2(M.direct) + F2(M.adjacent) + F2(M.manualArtifacts)), w && await D();
+    g?.(__xT("_LY5Pur36LcTUYEnoDdFmd8VTk8")), v?.enter(__xT("J8_zBQxqsaZ_WZwLLNXdE_jGOB7ZX0"), M.direct.length + M.adjacent.length + (M.manualArtifacts?.length ?? 0), I2(M.direct) + I2(M.adjacent) + I2(M.manualArtifacts)), w && await D();
     let R = yw({
         source: e,
         queryContext: n,
@@ -94270,33 +94310,33 @@ async function L2({ source: e, selectionEvidence: t, queryContext: n, contextSiz
     }), z = w ? await O(R) : yS(R);
     k = void 0;
     let B = L ? jw(z, A) : z;
-    v?.output(B.candidates.length, F2(B.candidates)), v?.enter(__xT("qp-RPVTsnWQ9Yi9ldIpXqo62"), F.states.length + F.changes.length, F2(F.states) + F2(F.changes));
+    v?.output(B.candidates.length, I2(B.candidates)), v?.enter(__xT("qp-RPVTsnWQ9Yi9ldIpXqo62"), F.states.length + F.changes.length, I2(F.states) + I2(F.changes));
     let V = Ew({
         source: e,
         queryContext: n,
         cseContext: F,
         historyCandidates: B.candidates
     }), H = w ? await O(V) : yS(V);
-    v?.output(H.candidates.length, H.text.length), v?.enter(__xT("bZ0NjTR0k3KsWjWG"), e.timeProjection?.reminders?.length ?? 0, F2(e.timeProjection?.reminders));
+    v?.output(H.candidates.length, H.text.length), v?.enter(__xT("bZ0NjTR0k3KsWjWG"), e.timeProjection?.reminders?.length ?? 0, I2(e.timeProjection?.reminders));
     let U = yC({
         source: e,
         queryContext: n,
         historyContext: A
     });
-    v?.output(U.length, F2(U));
+    v?.output(U.length, I2(U));
     let W = Array.isArray(e?.qianshiCandidates) ? e.qianshiCandidates : [];
-    v?.enter(__xT("7xBJGv-_lEExwD98BgD"), W.length, F2(W));
-    let ee = k2(e?.qianshiProgress), te = A2(e?.qianshiProgress), G = Math.max(0, s - ee), K = Math.max(0, c - te), q = MS(r, {}, i), J = Math.max(0, Math.min(4e3, q.totalCharacters - K - 49, q.totalTokens - G - j2)), Y = (e) => sx(W, {
+    v?.enter(__xT("7xBJGv-_lEExwD98BgD"), W.length, I2(W));
+    let ee = A2(e?.qianshiProgress), te = j2(e?.qianshiProgress), G = Math.max(0, s - ee), K = Math.max(0, c - te), q = MS(r, {}, i), J = Math.max(0, Math.min(4e3, q.totalCharacters - K - 49, q.totalTokens - G - M2)), Y = (e) => sx(W, {
         excludedKeys: e,
         characterBudget: J
     }), X = W.some((e) => sx([e], { characterBudget: J }).text) ? {
         characters: 49 + J,
-        tokens: j2 + J
+        tokens: M2 + J
     } : {
         characters: 0,
         tokens: 0
     }, ne = [...B.candidates, ...H.candidates];
-    v?.output(W.length, F2(W)), v?.enter(__xT("AeZxkigiO6o"), e.floorMemories?.length ?? 0, F2(e.floorMemories));
+    v?.output(W.length, I2(W)), v?.enter(__xT("AeZxkigiO6o"), e.floorMemories?.length ?? 0, I2(e.floorMemories));
     let re = {
         historyCandidateCount: B.candidates.length,
         stateCandidateCount: H.candidates.length
@@ -94317,30 +94357,30 @@ async function L2({ source: e, selectionEvidence: t, queryContext: n, contextSiz
             ...I,
             selectionEvidence: t,
             plainLocal: !L && !A.requestedFragments?.length && !W.length,
-            reservedTokens: G + k2(r),
-            reservedCharacters: K + A2(r),
+            reservedTokens: G + A2(r),
+            reservedCharacters: K + j2(r),
             selectedHistoryCandidates: [],
             selectedCseCandidates: [],
             selectedAnnualReminderIds: []
         }), a = w ? await O(i) : yS(i);
         g?.(__xT("_wY5PuD37McWUz7nbodEmdxVtn8"));
-        let o = H0({
+        let o = U0({
             ...I,
             qianshiProgress: r,
             selection: a,
-            reservedTokens: G + k2(r),
-            reservedCharacters: K + A2(r)
+            reservedTokens: G + A2(r),
+            reservedCharacters: K + j2(r)
         }), s = w ? await O(o) : yS(o), c = Date.now() - b;
         C(null);
-        let l = r2(e.entities, ae, oe(s), []);
+        let l = i2(e.entities, ae, oe(s), []);
         return Object.freeze({
-            ...b2({
+            ...x2({
                 knowledge: l,
                 selection: s,
                 queryContext: n
             }),
-            qianshiProgress: N2(r, s),
-            selectorDiagnostic: P2({
+            qianshiProgress: P2(r, s),
+            selectorDiagnostic: F2({
                 mode: __xT("UP-WgLoIow8B08"),
                 durationMs: c,
                 utilityRoundTripMs: 0,
@@ -94367,16 +94407,16 @@ async function L2({ source: e, selectionEvidence: t, queryContext: n, contextSiz
         selectedCseCandidates: [],
         selectedAnnualReminderIds: []
     }), Z = w ? await O(ce) : yS(ce), le = new Map(ie.map((e) => [e.floorId, oS(e.chronology ?? [])])), ue = new Map(H.candidates.map((e) => [e.key, e])), de = oe(Z), fe = [...de.values()];
-    v?.output(fe.length, F2(fe)), v?.enter(__xT("k0JQdAl3OR-fENYqxK8txWzoI1LBz4eNtZIVer"), (A.floorMemories ?? ie).length, F2(A.floorMemories ?? ie));
-    let pe = V0({
+    v?.output(fe.length, I2(fe)), v?.enter(__xT("k0JQdAl3OR-fENYqxK8txWzoI1LBz4eNtZIVer"), (A.floorMemories ?? ie).length, I2(A.floorMemories ?? ie));
+    let pe = H0({
         source: e,
         historyContext: A,
         work: v,
         historyCandidates: B.candidates,
         qianshiCandidates: W,
         recentContinuation: fe
-    }), me = w ? await O(pe) : yS(pe), he = v ? me.reduce((e, t) => e + t.title.length + F2(t.evidence), 0) : 0;
-    v?.output(me.length, he), v?.enter(__xT("Ni-oPVTsBWQCYDxldNpoqJv2"), e.timeProjection?.reminders?.length ?? 0, F2(e.timeProjection?.reminders));
+    }), me = w ? await O(pe) : yS(pe), he = v ? me.reduce((e, t) => e + t.title.length + I2(t.evidence), 0) : 0;
+    v?.output(me.length, he), v?.enter(__xT("Ni-oPVTsBWQCYDxldNpoqJv2"), e.timeProjection?.reminders?.length ?? 0, I2(e.timeProjection?.reminders));
     let { overdueCandidates: ge, deadlineCandidates: _e } = bC({
         source: e,
         queryContext: n,
@@ -94387,7 +94427,7 @@ async function L2({ source: e, selectionEvidence: t, queryContext: n, contextSiz
             reservedCharacters: K
         }, i)
     });
-    v?.output(ge.length + _e.length, F2(ge) + F2(_e)), v?.enter(__xT("7sBSGqB_lOErwDx8jAD"), ne.length + U.length + me.length + _e.length + ge.length + W.length, F2(B.candidates) + H.text.length + he + F2(U) + F2(_e) + F2(ge) + F2(W)), _e.length && (y += __xT("kC3mLH9bmViFmUVfoif9xRp5tqc0kbE2oTU00iv8nRc6A_h9h4CVR5rsOylNCjgjz7pIVFQk4TRtdRQmhYx_S52rq9nnqmXQBXigP2kDC2qANs0Mdc51l51UVEJf3LTKk14oNn7Sk2G5g4EECe2MChtpJnZniDdFH5WA1gkYMuwgRLjDlu-QkEPslqcJlM3g3YB-qhx1RQ01AdpsfWmThAyTOofxfILdfH-Ce44RK_X9XjHPqmw3ElXoaDt0WtEtpGC_Sf_bPuN50iuuxjm-JdHPow5FSnZ3ySE9H4vRyxwkduFJhfHxIFncImu0HbyV_YkIRJv2TS9_wLQXd8RRoT3jSdZdWbtm9TZbvZjHssXnWrgmDzkbQo0Kmd6PQvBiIHvNUWjfdH86AeH1RG8C9yaqUHg89WU2rM_Gxr0_y-R7zOpppP9QqOuLAjdvwl2cm3LOskxf8D3PPgaRS2FKNjMd4tr1UqZtYOtnDnTHvjyIiJjJaXknVAga2tCZdxBHWIF4AkoMiKVKRdoty-0Bof39RXWsBMPrFhMhjja-vHik_4T6rdSWdttI0ryBVkPBM66mHmWoYFBRCc1my4b7blv57rx8c1rGNzpz78Q2UGJ3DYmpwCtMlTMie7sq70")), me.length && (y += __xT("HP2d0_Qfbv0QKD5crZauDSyD_gw4JoP_OJ1drOa1N0MpZVy7PPhwlpnx24zRAIB6WIZJurhl6Ma27VTJ9zEph0fd8-CRqKrs6LcqAk31ql8a84UOEOh7RQrjYDd-nZybwN9NElqtRgkxi-Un3fDblYV4gZs51eMEkguN7yRYlofLT0hs1V8V82FW89ZqmBK3hby__ZkeCtGURFiO9MLY_75BY2pmHHMB3H_aiDlx2RCNF7TMIQqlrI3caZnOnPjpgIYK2aqUIk_xmw7-2wImRUw3ZMKrl1j2f4sw-TQ7p6SROb42QT634gmfXiEOxX9A1-w18T4LztJuAferQkvrEbfPDo-UT2XXqyF64-jMZe8i5Fr9GQhZSmgmhv4vHh0mEYZQ8i-xHMPX7Ve_Swi4cUVqzY0")), ge.length && (y += __xT("IN_C8J2jq6XaiTdzN7Q5RrUBb7CvTVMIXl7rMj02wF6z6eKPrVE3KjCsUlkkrbxqbUQmZsBmfISazMAMD4WGOYZaOiwZFVl63HomzDfy7hyG5QeEN1m3ESCSiu1tGIO7Jb9Tn_4SbCcn4hjA7h9Mie9k8Em94xUFxwfJuQhvytDVxCh9lBcXABDO0ZXeFBGMpQOcv64XC8KDOaAsHxm-Qo6LUmdEgVoeypNONhzUfZuJxZFFQDHzVWcAPrGg1ML3rgZ-2cH4MoyMJg0_Kjp7eFVIHt9loaXZ-iE4g1uL-lW3lfRot5T3ceAbemf9OVNfNZ3_ySLd0Y7IYGfn4EGMJ_OnlHn5eJlfVisRgJ5XENLsbrqLsK_wF-AN"));
+    v?.output(ge.length + _e.length, I2(ge) + I2(_e)), v?.enter(__xT("7sBSGqB_lOErwDx8jAD"), ne.length + U.length + me.length + _e.length + ge.length + W.length, I2(B.candidates) + H.text.length + he + I2(U) + I2(_e) + I2(ge) + I2(W)), _e.length && (y += __xT("kC3mLH9bmViFmUVfoif9xRp5tqc0kbE2oTU00iv8nRc6A_h9h4CVR5rsOylNCjgjz7pIVFQk4TRtdRQmhYx_S52rq9nnqmXQBXigP2kDC2qANs0Mdc51l51UVEJf3LTKk14oNn7Sk2G5g4EECe2MChtpJnZniDdFH5WA1gkYMuwgRLjDlu-QkEPslqcJlM3g3YB-qhx1RQ01AdpsfWmThAyTOofxfILdfH-Ce44RK_X9XjHPqmw3ElXoaDt0WtEtpGC_Sf_bPuN50iuuxjm-JdHPow5FSnZ3ySE9H4vRyxwkduFJhfHxIFncImu0HbyV_YkIRJv2TS9_wLQXd8RRoT3jSdZdWbtm9TZbvZjHssXnWrgmDzkbQo0Kmd6PQvBiIHvNUWjfdH86AeH1RG8C9yaqUHg89WU2rM_Gxr0_y-R7zOpppP9QqOuLAjdvwl2cm3LOskxf8D3PPgaRS2FKNjMd4tr1UqZtYOtnDnTHvjyIiJjJaXknVAga2tCZdxBHWIF4AkoMiKVKRdoty-0Bof39RXWsBMPrFhMhjja-vHik_4T6rdSWdttI0ryBVkPBM66mHmWoYFBRCc1my4b7blv57rx8c1rGNzpz78Q2UGJ3DYmpwCtMlTMie7sq70")), me.length && (y += __xT("HP2d0_Qfbv0QKD5crZauDSyD_gw4JoP_OJ1drOa1N0MpZVy7PPhwlpnx24zRAIB6WIZJurhl6Ma27VTJ9zEph0fd8-CRqKrs6LcqAk31ql8a84UOEOh7RQrjYDd-nZybwN9NElqtRgkxi-Un3fDblYV4gZs51eMEkguN7yRYlofLT0hs1V8V82FW89ZqmBK3hby__ZkeCtGURFiO9MLY_75BY2pmHHMB3H_aiDlx2RCNF7TMIQqlrI3caZnOnPjpgIYK2aqUIk_xmw7-2wImRUw3ZMKrl1j2f4sw-TQ7p6SROb42QT634gmfXiEOxX9A1-w18T4LztJuAferQkvrEbfPDo-UT2XXqyF64-jMZe8i5Fr9GQhZSmgmhv4vHh0mEYZQ8i-xHMPX7Ve_Swi4cUVqzY0")), ge.length && (y += __xT("IN_C8J2jq6XaiTdzN7Q5RrUBb7CvTVMIXl7rMj02wF6z6eKPrVE3KjCsUlkkrbxqbUQmZsBmfISazMAMD4WGOYZaOiwZFVl63HomzDfy7hyG5QeEN1m3ESCSiu1tGIO7Jb9Tn_4SbCcn4hjA7h9Mie9k8Em94xUFxwfJuQhvytDVxCh9lBcXABDO0ZXeFBGMpQOcv64XC8KDOaAsHxm-Qo6LUmdEgVoeypNONhzUfZuJxZFFQDHzVWcAPrGg1ML3rgZ-2cH4MoyMJg0_Kjp7eFVIHt9loaXZ-iE4g1uL-lW3lfRot5T3ceAbemf9OVNfNZ3_ySLd0Y7IYGfn4EGMJ_OnlHn5eJlfVisRgJ5XENLsbrqLsK_wF-AN"));
     let ve = new Map(), ye = (e, t, n, r) => {
         if (!e || !t)
             return;
@@ -94524,8 +94564,8 @@ async function L2({ source: e, selectionEvidence: t, queryContext: n, contextSiz
             Ee(t)?.qianshiKeys.push(e.key);
     let De = [...we.values()].filter((e) => Object.values(e).flat().length > 1).map((e) => Object.fromEntries(Object.entries(e).filter(([, e]) => e.length)));
     De.length && (be.sourceGroups = De);
-    let Oe = r2(e.entities, ae, de, B.candidates);
-    Oe && (be.deliveryEvidence = Oe.deliveryEvidence, y += __xT("JbG0Zr") + U0);
+    let Oe = i2(e.entities, ae, de, B.candidates);
+    Oe && (be.deliveryEvidence = Oe.deliveryEvidence, y += __xT("JbG0Zr") + W0);
     let Q = JSON.stringify(be), ke = y.length + Q.length, Ae = Km(`${y}${__xT("z_F")}${Q}`), je = null, Me = Date.now();
     try {
         let r = [{
@@ -94545,9 +94585,9 @@ async function L2({ source: e, selectionEvidence: t, queryContext: n, contextSiz
         });
         let i = Date.now();
         if (d?.aborted)
-            throw w2(d.reason);
+            throw T2(d.reason);
         C(__xT("4raZuSOANDFQ_xdTcVYKl0UaQ04v0PbPi50")), g?.(__xT("ZP-TgmYIYM8e08"));
-        let a = $s(je, x2);
+        let a = $s(je, S2);
         t?.model(y, Q, a, je?.taskMetadata, [
             ne,
             U,
@@ -94556,8 +94596,8 @@ async function L2({ source: e, selectionEvidence: t, queryContext: n, contextSiz
             me,
             W
         ]);
-        let o = new Set(B.candidates.map((e) => e.key)), s = new Set(H.candidates.map((e) => e.key)), c = new Set(B.candidates.filter((e) => e.sourceKind === __xT("FYJQdAY3vh-nE_dqbp8Vx4Oo56LEz4XNrZIxer")).map((e) => e.key)), u = T2(a, __xT("BKnP7nr0N9bWA1KKe-vDtSe7rIhEa6LZvhReT6hh-ZwoQRJ8-X2PG8"), c, !0), p = new Set([...Array.isArray(a.history_exclude_keys) ? a.history_exclude_keys.filter((e) => o.has(e)) : [], ...Array.isArray(a.state_exclude_keys) ? a.state_exclude_keys.filter((e) => s.has(e)) : []]), m = [...new Set(Array.isArray(a.priority_keys) ? a.priority_keys : [])].filter((e) => (o.has(e) || s.has(e)) && !p.has(e) && (!c.has(e) || u.includes(e))).slice(0, 8), h = (e, t, n) => {
-            let r = a[n], i = Array.isArray(r) ? [...r, ...m].filter((t) => e.has(t)) : [], o = Array.isArray(r) && (!r.length || i.length > 0), s = T2(a, t, e, o);
+        let o = new Set(B.candidates.map((e) => e.key)), s = new Set(H.candidates.map((e) => e.key)), c = new Set(B.candidates.filter((e) => e.sourceKind === __xT("FYJQdAY3vh-nE_dqbp8Vx4Oo56LEz4XNrZIxer")).map((e) => e.key)), u = E2(a, __xT("BKnP7nr0N9bWA1KKe-vDtSe7rIhEa6LZvhReT6hh-ZwoQRJ8-X2PG8"), c, !0), p = new Set([...Array.isArray(a.history_exclude_keys) ? a.history_exclude_keys.filter((e) => o.has(e)) : [], ...Array.isArray(a.state_exclude_keys) ? a.state_exclude_keys.filter((e) => s.has(e)) : []]), m = [...new Set(Array.isArray(a.priority_keys) ? a.priority_keys : [])].filter((e) => (o.has(e) || s.has(e)) && !p.has(e) && (!c.has(e) || u.includes(e))).slice(0, 8), h = (e, t, n) => {
+            let r = a[n], i = Array.isArray(r) ? [...r, ...m].filter((t) => e.has(t)) : [], o = Array.isArray(r) && (!r.length || i.length > 0), s = E2(a, t, e, o);
             if (o)
                 for (let t of e)
                     !i.includes(t) && !s.includes(t) && s.push(t);
@@ -94565,20 +94605,20 @@ async function L2({ source: e, selectionEvidence: t, queryContext: n, contextSiz
                 excluded: s,
                 positive: o
             };
-        }, _ = h(o, __xT("finy7nx0Qdb7AMnK0BvctXa76ghca6LZNhRHTtHh-ZwoQRJ8-X2PG8"), __xT("yhsfo7foju-mJBbkiRYvjdYlLlssPFrsCYTxxnLNcDqQSzMgPrV")), S = h(s, __xT("mbzUnjkYElxsqXE05x6HY6Qxi6FYaiC5rVckme6iLX2GTT6O"), __xT("PJQr_0TsBx-EwQjcA58UfRDlwGvLX74ni0iQTHkKt3NHvY")), T = _.excluded, E = S.excluded, k = T2(a, __xT("eizdnjKYEDxWqSJ0KG6nY6hxC6FVaiR56Dckme6iLX2GTT6O"), new Set(U.map((e) => e.key)), !0);
+        }, _ = h(o, __xT("finy7nx0Qdb7AMnK0BvctXa76ghca6LZNhRHTtHh-ZwoQRJ8-X2PG8"), __xT("yhsfo7foju-mJBbkiRYvjdYlLlssPFrsCYTxxnLNcDqQSzMgPrV")), S = h(s, __xT("mbzUnjkYElxsqXE05x6HY6Qxi6FYaiC5rVckme6iLX2GTT6O"), __xT("PJQr_0TsBx-EwQjcA58UfRDlwGvLX74ni0iQTHkKt3NHvY")), T = _.excluded, E = S.excluded, k = E2(a, __xT("eizdnjKYEDxWqSJ0KG6nY6hxC6FVaiR56Dckme6iLX2GTT6O"), new Set(U.map((e) => e.key)), !0);
         if (!(o.size > 0 && (_.positive || Object.hasOwn(a, __xT("finy7nx0Qdb7AMnK0BvctXa76ghca6LZNhRHTtHh-ZwoQRJ8-X2PG8"))) || s.size > 0 && (S.positive || Object.hasOwn(a, __xT("mbzUnjkYElxsqXE05x6HY6Qxi6FYaiC5rVckme6iLX2GTT6O"))) || U.length > 0 && (Array.isArray(a.annual_retain_keys) || _.positive || S.positive || Array.isArray(a.history_exclude_keys) || Array.isArray(a.state_exclude_keys))))
             throw Object.assign(TypeError(__xT("TsHahakcaO6hK93-a-t3367teAnNAKosUymcmmarWHbcdr")), { code: __xT("mOljdNInNyvRBDdcPGNvGsi6Jq3_u3HID2I1MrB5ht5fx57lXu6slfouPT945kYUNoqz_1MIynl") });
-        let A = new Set(W.map((e) => e.key)), M = new Set(a.qianshi_exclude_keys === qs ? A : E2(a, __xT("nKny7Io0_WbSA1tKlBvctXa76ghca6LZNhRHTtHh-ZwoQRJ8-X2PG8"), A)), N = T2(a, __xT("YZsforhoIa-vJuqkwRYvjdYlLlssPFrsCYTxxnLNcDqQSzMgPrV"), A, !0), P = Array.isArray(a.qianshi_retain_keys) && (!a.qianshi_retain_keys.length || N.length > 0), F = W.filter((e) => (e.kind !== __xT("7sBEGvw_eOETwD08jND") || e.fact?.tracking !== __xT("oZ0ZjTR0k3KsWjWG")) && (M.has(e.key) || P && !N.includes(e.key))).map((e) => e.key), L = new Map(me.map((e) => [e.key, e])), R = new Set(a.background_exclude_keys === qs ? L.keys() : E2(a, __xT("Unz-Hkn-JKpaSmXT3YB0_5yOjiGSEg6TuFcDKAPN7-ijvYLGff7pwXe5S7leY8"), new Set([...A, ...L.keys()]))), z = new Set([...F, ...R]), V = T2(a, __xT("3FG3KTuO4tEXp6j92ogz-qiN2TBnMsIGpF6hgh2NJ4HfEBcDROBklwoSxmG"), new Set(L.keys()), !0).filter((e) => !R.has(e)), ee = E2(a, __xT("W_SttE3OabaArcdqddeLV1FMfe6yu3-WkctMBULkt-R_KE7cWxnaxjTU"), new Set(_e.map((e) => e.key))), te = T2(a, __xT("bJsUorZofa-5JB2k8RYvjdYlLlssPFrsCYTxxnLNcDqQSzMgPrV"), new Set(ge.map((e) => e.key)), !0), q = new Map(B.candidates.map((e) => [e.key, e])), J = new Map(H.candidates.map((e) => [e.key, e])), X = T.map((e) => q.get(e)).filter(Boolean), ie = new Set(H.groups.flatMap((e) => e.items).filter((e) => !E.includes(e.key) && e.laterKey).map((e) => e.laterKey)), ae = E.filter((e) => p.has(e) || !ie.has(e)).map((e) => J.get(e)).filter(Boolean), oe = C2(a, B.candidates, T), se = B.candidates.filter((e) => e.sourceKind !== __xT("FYJQdAY3vh-nE_dqbp8Vx4Oo56LEz4XNrZIxer") && !T.includes(e.key)).map((e) => oe.has(e.key) ? {
+        let A = new Set(W.map((e) => e.key)), M = new Set(a.qianshi_exclude_keys === qs ? A : D2(a, __xT("nKny7Io0_WbSA1tKlBvctXa76ghca6LZNhRHTtHh-ZwoQRJ8-X2PG8"), A)), N = E2(a, __xT("YZsforhoIa-vJuqkwRYvjdYlLlssPFrsCYTxxnLNcDqQSzMgPrV"), A, !0), P = Array.isArray(a.qianshi_retain_keys) && (!a.qianshi_retain_keys.length || N.length > 0), F = W.filter((e) => (e.kind !== __xT("7sBEGvw_eOETwD08jND") || e.fact?.tracking !== __xT("oZ0ZjTR0k3KsWjWG")) && (M.has(e.key) || P && !N.includes(e.key))).map((e) => e.key), L = new Map(me.map((e) => [e.key, e])), R = new Set(a.background_exclude_keys === qs ? L.keys() : D2(a, __xT("Unz-Hkn-JKpaSmXT3YB0_5yOjiGSEg6TuFcDKAPN7-ijvYLGff7pwXe5S7leY8"), new Set([...A, ...L.keys()]))), z = new Set([...F, ...R]), V = E2(a, __xT("3FG3KTuO4tEXp6j92ogz-qiN2TBnMsIGpF6hgh2NJ4HfEBcDROBklwoSxmG"), new Set(L.keys()), !0).filter((e) => !R.has(e)), ee = D2(a, __xT("W_SttE3OabaArcdqddeLV1FMfe6yu3-WkctMBULkt-R_KE7cWxnaxjTU"), new Set(_e.map((e) => e.key))), te = E2(a, __xT("bJsUorZofa-5JB2k8RYvjdYlLlssPFrsCYTxxnLNcDqQSzMgPrV"), new Set(ge.map((e) => e.key)), !0), q = new Map(B.candidates.map((e) => [e.key, e])), J = new Map(H.candidates.map((e) => [e.key, e])), X = T.map((e) => q.get(e)).filter(Boolean), ie = new Set(H.groups.flatMap((e) => e.items).filter((e) => !E.includes(e.key) && e.laterKey).map((e) => e.laterKey)), ae = E.filter((e) => p.has(e) || !ie.has(e)).map((e) => J.get(e)).filter(Boolean), oe = w2(a, B.candidates, T), se = B.candidates.filter((e) => e.sourceKind !== __xT("FYJQdAY3vh-nE_dqbp8Vx4Oo56LEz4XNrZIxer") && !T.includes(e.key)).map((e) => oe.has(e.key) ? {
             ...e,
             summaryText: oe.get(e.key)
         } : e);
         se.push(...B.candidates.filter((e) => u.includes(e.key)));
-        let ce = H.candidates.filter((e) => !E.includes(e.key)), Z = D2(a, new Map([...se, ...ce].map((e) => [e.key, e])), new Set([...T, ...E])), le = W.length ? Y(F) : e?.qianshiProgress ?? null;
+        let ce = H.candidates.filter((e) => !E.includes(e.key)), Z = O2(a, new Map([...se, ...ce].map((e) => [e.key, e])), new Set([...T, ...E])), le = W.length ? Y(F) : e?.qianshiProgress ?? null;
         C(__xT("FrJwdAl3_h-eE9oqXp8gxWQonmL2z4vNtZITer"));
         let ue = {
             ...I,
-            reservedTokens: G + k2(le),
-            reservedCharacters: K + A2(le)
+            reservedTokens: G + A2(le),
+            reservedCharacters: K + j2(le)
         };
         w && await D(), g?.(__xT("qp-oPVUsBFQvYZdl5ApXqoA2"));
         let de = Ow({
@@ -94595,7 +94635,7 @@ async function L2({ source: e, selectionEvidence: t, queryContext: n, contextSiz
             excludedCseCandidates: ae
         }), fe = w ? await O(de) : yS(de);
         g?.(__xT("_wY5PuD37McWUz7nbodEmdxVtn8")), w && await D();
-        let pe = H0({
+        let pe = U0({
             ...ue,
             qianshiProgress: le,
             selection: fe,
@@ -94611,7 +94651,7 @@ async function L2({ source: e, selectionEvidence: t, queryContext: n, contextSiz
             ignoredCount: Z.ignoredCount
         }), { prioritySelection: be, ...xe } = he;
         return Object.freeze({
-            ...b2({
+            ...x2({
                 parsed: a,
                 knowledge: Oe,
                 selection: xe,
@@ -94619,8 +94659,8 @@ async function L2({ source: e, selectionEvidence: t, queryContext: n, contextSiz
                 summaryTexts: oe,
                 queryContext: n
             }),
-            qianshiProgress: N2(le, he),
-            selectorDiagnostic: P2({
+            qianshiProgress: P2(le, he),
+            selectorDiagnostic: F2({
                 semantic: j.diagnostic,
                 mode: __xT("01J8-ZRJ"),
                 metadata: je?.taskMetadata,
@@ -94641,11 +94681,11 @@ async function L2({ source: e, selectionEvidence: t, queryContext: n, contextSiz
     }
     catch (e) {
         if (d?.aborted)
-            throw w2(d.reason);
+            throw T2(d.reason);
         let t = je?.taskMetadata ?? e?.taskMetadata ?? null, n = Date.now(), r = je && t ? {
             ...t,
             sourceStage: __xT("c8JOdAF3Nh-5ENWqxK8VxsSoB1LXzW1NVZIPer")
-        } : t, i = P2({
+        } : t, i = F2({
             semantic: j.diagnostic,
             mode: __xT("01J8-ZRJ"),
             metadata: r,
@@ -94661,7 +94701,7 @@ async function L2({ source: e, selectionEvidence: t, queryContext: n, contextSiz
         throw e && (typeof e == __xT("oJ03jTJ0c3KaWfdG") || typeof e == __xT("RDlM-oasRUK6sEp1svQZNr")) && (e.selectorDiagnostic = i, t && (e.taskMetadata = t)), e;
     }
 }
-var R2 = ({ floorId: e, floorMemoryId: t, assistantSeq: n, reasons: r, items: i = [] }) => {
+var z2 = ({ floorId: e, floorMemoryId: t, assistantSeq: n, reasons: r, items: i = [] }) => {
     let a = i.map((e) => e.rawWitness).filter(Boolean), o = i.filter((e) => e.qianshiRef && e.backgroundLineId).map((e) => ({
         lineId: e.backgroundLineId,
         ...e.qianshiRef
@@ -94675,7 +94715,7 @@ var R2 = ({ floorId: e, floorMemoryId: t, assistantSeq: n, reasons: r, items: i 
         ...o.length ? { backgroundRefs: mT(o) } : {}
     };
 };
-function z2(e, t) {
+function B2(e, t) {
     if (!OT(e))
         return !1;
     if (e.mode === __xT("qMYNPuV37tcAUYRnzldRmdFV728"))
@@ -94683,7 +94723,7 @@ function z2(e, t) {
     let n = (e, t) => t && e.itemId === t.itemId && e.text === t.text && e.sourceSignature === (t.sourceSignature ?? null);
     return e.corrections.every((e) => n(e, t?.corrections?.[e.key])) && e.reminders.every((e) => (t?.reminders ?? []).some((t) => n(e, t)));
 }
-function B2(e, t, n, r = __xT("bJsDo7Conv-mJuKkCRYPjIWl0lsJPFYs_8TgxdkNXlqqSYLgW8V"), { trimPlacesFirst: i = !1, placeCorrections: a = new Map() } = {}) {
+function V2(e, t, n, r = __xT("bJsDo7Conv-mJuKkCRYPjIWl0lsJPFYs_8TgxdkNXlqqSYLgW8V"), { trimPlacesFirst: i = !1, placeCorrections: a = new Map() } = {}) {
     let o = e.timeDependencies;
     if (o.mode !== __xT("rllt-oTsV1KJsFw1aXQqNr") || !o.renderPlan)
         return null;
@@ -94775,7 +94815,7 @@ function B2(e, t, n, r = __xT("bJsDo7Conv-mJuKkCRYPjIWl0lsJPFYs_8TgxdkNXlqqSYLgW
         O += 1, D();
     }
     D();
-    let { knowledgeLimits: A, ...j } = o.renderPlan, M = t.unavailableSources?.includes(__xT("Mh0CjT70geK7WjjG")) || !A ? { injectionText: w } : g2({
+    let { knowledgeLimits: A, ...j } = o.renderPlan, M = t.unavailableSources?.includes(__xT("Mh0CjT70geK7WjjG")) || !A ? { injectionText: w } : _2({
         floors: u,
         limits: b,
         injectionText: w
@@ -94814,7 +94854,7 @@ function B2(e, t, n, r = __xT("bJsDo7Conv-mJuKkCRYPjIWl0lsJPFYs_8TgxdkNXlqqSYLgW
     return {
         ...e,
         selectedPlaces: p,
-        selectedFloors: u.map(R2),
+        selectedFloors: u.map(z2),
         selectedStates: d,
         selectedLocationReferences: y,
         selectedCseChanges: f,
@@ -94831,7 +94871,7 @@ function B2(e, t, n, r = __xT("bJsDo7Conv-mJuKkCRYPjIWl0lsJPFYs_8TgxdkNXlqqSYLgW
         skipReasons: [...new Set([...e.skipReasons, ...r ? [r] : []])]
     };
 }
-function V2(e, t) {
+function H2(e, t) {
     if (e.renderPlan?.manualTimeItems)
         return mT(e.renderPlan.manualTimeItems).filter((e) => !e.itemId.startsWith(__xT("RxB1Gvw_m5EawDd8_ID")));
     let n = new Map();
@@ -94854,15 +94894,15 @@ function V2(e, t) {
     }
     return [...n.values()];
 }
-function H2(e, t, n, r = new Set(), i = null) {
+function U2(e, t, n, r = new Set(), i = null) {
     let a = e.timeDependencies;
     if (a?.mode !== __xT("rllt-oTsV1KJsFw1aXQqNr") || !a.renderPlan)
         return e;
-    let o = V2(a, n);
+    let o = H2(a, n);
     if (!o.length)
         return e;
     if (!n)
-        return B2(e, t, null) ?? e;
+        return V2(e, t, null) ?? e;
     let s = !a.renderPlan.manualTimeItems, c = new Map(a.corrections.map((e) => [e.key, e])), l = new Map(a.reminders.map((e) => [e.itemId, e]));
     for (let e of o) {
         let t = n.manualTimeItems?.[e.itemId], a = i?.has(e.itemId) ? !i.get(e.itemId) : Array.isArray(n.presentItemIds) && !n.presentItemIds.includes(e.itemId), o = Object.values(n.qianshiSchedules ?? {}).find((t) => t.itemId === e.itemId), u = o && JSON.stringify(o) !== JSON.stringify(e.schedule);
@@ -94895,7 +94935,7 @@ function H2(e, t, n, r = new Set(), i = null) {
             manualTimeItems: i ? o.filter((e) => i.get(e.itemId) !== !1) : o
         }
     };
-    return B2({
+    return V2({
         ...e,
         timeDependencies: u
     }, t, {
@@ -94903,7 +94943,7 @@ function H2(e, t, n, r = new Set(), i = null) {
         reminders: [...l.values()]
     }, null) ?? e;
 }
-function U2(e, t) {
+function W2(e, t) {
     if (t?.root?.chatId !== e.chatId || t.root.narrativeGeneration !== e.narrativeGeneration)
         return e;
     let n = [...e.selectedStates, ...e.selectedCseChanges], r = new Map(n.map((e) => [e.subjectEntityId, e]));
@@ -94966,12 +95006,12 @@ function U2(e, t) {
         selectedStates: d,
         selectedCseChanges: f
     }, g = Object.fromEntries((e.timeDependencies?.corrections ?? []).map((e) => [e.key, e]));
-    return e.timeDependencies?.renderPlan ? B2(h, { entities: o }, {
+    return e.timeDependencies?.renderPlan ? V2(h, { entities: o }, {
         corrections: g,
         reminders: e.timeDependencies.reminders ?? []
-    }, null) ?? e : W2(e, h);
+    }, null) ?? e : G2(e, h);
 }
-function W2(e, t) {
+function G2(e, t) {
     let n = t.selectedStates, r = t.selectedCseChanges, i = lT(e.strategyVersion), a = Object.fromEntries((e.timeDependencies?.corrections ?? []).map((e) => [e.key, e])), o = Um(e.injectionText, { preserveHeaders: !0 });
     if (!o.valid)
         return e;
@@ -95017,7 +95057,7 @@ function W2(e, t) {
         } : null
     };
 }
-function G2(e, t) {
+function K2(e, t) {
     let n = e.timeDependencies?.renderPlan;
     if (t?.root?.chatId !== e.chatId || t.root.narrativeGeneration !== e.narrativeGeneration)
         return e;
@@ -95158,7 +95198,7 @@ function G2(e, t) {
         let t = m.find((t) => t.floorId === e.floorId);
         t ? (t.floorMemoryId = e.floorMemoryId, t.items.push(...e.items)) : m.push(e);
     }
-    return m.sort((e, t) => e.assistantSeq - t.assistantSeq), B2({
+    return m.sort((e, t) => e.assistantSeq - t.assistantSeq), V2({
         ...e,
         timeDependencies: {
             ...e.timeDependencies,
@@ -95175,7 +95215,7 @@ function G2(e, t) {
         reminders: e.timeDependencies.reminders ?? []
     }, null) ?? e;
 }
-function K2(e, t, n, r) {
+function q2(e, t, n, r) {
     let i = Um(e.injectionText, { preserveHeaders: !0 });
     if (!i.valid)
         return e.injectionText;
@@ -95235,7 +95275,7 @@ function K2(e, t, n, r) {
         o = o.replace(e, () => t);
     return o;
 }
-function q2(e, t, n, r) {
+function J2(e, t, n, r) {
     let i = e.selectedPlaces ?? [], a = e.timeDependencies?.renderPlan, o = t.unavailableSources?.includes(__xT("Mh0CjT70geK7WjjG")), s = t.unavailableSources?.includes(__xT("Mh09jTO0XyKWWfDG")), c = t.identityProjection ?? {}, l = new Map(t.entities.map((e) => [e.entityId, e.displayName])), u = (e) => {
         if (!e?.towardEntityId)
             return e;
@@ -95357,7 +95397,7 @@ function q2(e, t, n, r) {
                     floors: n,
                     ...b ? { effectivePlaceDependency: t.placeWorkspaceDependency } : {}
                 }
-            }, B2(T, t, {
+            }, V2(T, t, {
                 corrections: Object.fromEntries(e.timeDependencies.corrections.map((e) => [e.key, e])),
                 reminders: e.timeDependencies.reminders
             }, null, {
@@ -95365,21 +95405,21 @@ function q2(e, t, n, r) {
                 placeCorrections: y
             }) ?? e;
         }
-        return T.injectionText = K2(e, l, o, s || S), T.stages = e.stages ? {
+        return T.injectionText = q2(e, l, o, s || S), T.stages = e.stages ? {
             ...e.stages,
             estimatedTokenCount: Km(T.injectionText)
-        } : null, m ? W2({
+        } : null, m ? G2({
             ...e,
             injectionText: T.injectionText
         }, T) : T;
     }
 }
-var J2 = __xT("3kzcHk--FKpcSegTNYBK_5NOfpGLEgeTnFcUKAfN2BinvY2GHQ7FwXe5SzlHY8"), Y2 = 2, X2 = 16, Z2 = 12e4, Q2 = 15e3, $2 = 8e3, e4 = (e) => {
+var Y2 = __xT("3kzcHk--FKpcSegTNYBK_5NOfpGLEgeTnFcUKAfN2BinvY2GHQ7FwXe5SzlHY8"), X2 = 2, Z2 = 16, Q2 = 12e4, $2 = 15e3, e4 = 8e3, t4 = (e) => {
     let t = e()?.toISOString?.() ?? String(e());
     if (!Number.isFinite(Date.parse(t)))
         throw TypeError(__xT("_FQlKRXOpMEGp7d9rDgd-QqNR3B0M-6GPF6sgeLNc5HbEB_D-EBUl8oSz1G"));
     return t;
-}, t4 = (e) => String(e?.context?.chatMetadata?.qianqianjie?.chatId ?? "").trim(), n4 = (e) => String(e?.chatId ?? e?.context?.chatId ?? e?.context?.getCurrentChatId?.() ?? "").trim(), r4 = (e) => typeof e?.context?.chatMetadata?.qianqianjiePrequel == __xT("MJ00jpZ0x3KtWjlG") ? e.context.chatMetadata[uU] : "", i4 = new Set([
+}, n4 = (e) => String(e?.context?.chatMetadata?.qianqianjie?.chatId ?? "").trim(), r4 = (e) => String(e?.chatId ?? e?.context?.chatId ?? e?.context?.getCurrentChatId?.() ?? "").trim(), i4 = (e) => typeof e?.context?.chatMetadata?.qianqianjiePrequel == __xT("MJ00jpZ0x3KtWjlG") ? e.context.chatMetadata[uU] : "", a4 = new Set([
     __xT("br_YBGoqsaZbWDkLhNXyE_sG_-7QX0"),
     __xT("10_2BGVqPuZbWDkLhNXyE_sG_-7QX0"),
     __xT("grp4BXOYxUSWhVNF5OSotjSksduTOBwhY2FRtJyjead"),
@@ -95390,7 +95430,7 @@ var J2 = __xT("3kzcHk--FKpcSegTNYBK_5NOfpGLEgeTnFcUKAfN2BinvY2GHQ7FwXe5SzlHY8"),
     __xT("qLYQPB936wcSUzRnJDdWmd8Vtn8"),
     __xT("Rol--JNsR1KosEM1aXQqNr")
 ]);
-function a4(e) {
+function o4(e) {
     let t = e?.chat ?? [];
     for (let e = t.length - 1; e >= 0; --e)
         if (gT(t[e]) && !pn(t, e))
@@ -95400,7 +95440,7 @@ function a4(e) {
             };
     return null;
 }
-function o4(e, t, n) {
+function s4(e, t, n) {
     for (let r = t - 1; r >= 0; --r) {
         let t = e.chat?.[r];
         if (!(!gT(t) || t.is_hidden === !0 || t.hidden === !0 || pn(e.chat, r)))
@@ -95408,7 +95448,7 @@ function o4(e, t, n) {
     }
     return "";
 }
-function s4(e, t, n = null) {
+function c4(e, t, n = null) {
     let r = new Map();
     for (let i of NS({
         coreChat: e,
@@ -95422,19 +95462,19 @@ function s4(e, t, n = null) {
     }
     return r;
 }
-var c4 = (e, t) => {
+var l4 = (e, t) => {
     let n = gn(e?.chat), r = NS({
         coreChat: n,
         assistantTurns: 1,
-        canonicalAssistantByCoreIndex: s4(n, t)
+        canonicalAssistantByCoreIndex: c4(n, t)
     }), i = r.messages.map((e) => [e.role, e.text]);
     if (!r.messages.some((e) => e.role === __xT("23ZtkiAiv6o") && e.index !== r.latestUserCoreIndex && e.text)) {
-        let n = a4(e);
-        n && i.unshift([__xT("NAab2lxKZ05S9xXxxL8FcZb19LSQCLO4"), o4(e, n.index, t)]);
+        let n = o4(e);
+        n && i.unshift([__xT("NAab2lxKZ05S9xXxxL8FcZb19LSQCLO4"), s4(e, n.index, t)]);
     }
     return JSON.stringify(i);
 };
-function l4(e, t, n, r = Infinity) {
+function u4(e, t, n, r = Infinity) {
     let i = Array.isArray(e?.chat) ? e.chat : [], a = 0;
     for (let e = Math.min(i.length - 1, r - 1); e >= 0 && a < Ho(n); --e) {
         let n = i[e];
@@ -95456,7 +95496,7 @@ function l4(e, t, n, r = Infinity) {
     }
     return null;
 }
-function u4(e, t) {
+function d4(e, t) {
     if (e === JSON.stringify(t))
         return !0;
     if (t !== null)
@@ -95469,10 +95509,10 @@ function u4(e, t) {
         return !1;
     }
 }
-function d4(e, t) {
-    return e.schemaVersion >= 18 ? u4(e.locationReferenceDependency, t) : !t?.values?.length;
+function f4(e, t) {
+    return e.schemaVersion >= 18 ? d4(e.locationReferenceDependency, t) : !t?.values?.length;
 }
-function f4(e, t, n) {
+function p4(e, t, n) {
     if (e.generationType !== __xT("Vll4-oasr6KcsEk1AXQvNr") || e.schemaVersion < 18)
         return t;
     try {
@@ -95483,7 +95523,7 @@ function f4(e, t, n) {
     catch { }
     return t;
 }
-function p4(e, t, n, r, i, a) {
+function m4(e, t, n, r, i, a) {
     if (n?.rootVerified !== !0 || !Number.isSafeInteger(e.rootRevision) || !Number.isSafeInteger(t.rootRevision) || t.rootRevision <= e.rootRevision || t.chatId !== e.chatId || t.narrativeGeneration !== e.narrativeGeneration)
         return null;
     let o = eS(e), s = eS(t);
@@ -95511,7 +95551,7 @@ function p4(e, t, n, r, i, a) {
             return null;
         u ??= new Map(e.bodyMatchRefs.map((e) => [e.floorId, e])), d ??= new Map(t.bodyMatchRefs.map((e) => [e.floorId, e]));
         let x = u.get(b), S = d.get(b);
-        if (!A4(x, S) || x.frozen || S.frozen || S.assistantSeq !== n.sourceAssistantSeq || !S.floorMemoryId || S.floorMemoryId !== x.floorMemoryId)
+        if (!j4(x, S) || x.frozen || S.frozen || S.assistantSeq !== n.sourceAssistantSeq || !S.floorMemoryId || S.floorMemoryId !== x.floorMemoryId)
             return null;
         if (!a.has(b)) {
             let e = S.hostLocator, n = i.chat?.[e.messageIndex], r = zn(n), o = $t(n, t.chatId);
@@ -95531,7 +95571,7 @@ function p4(e, t, n, r, i, a) {
         };
     };
 }
-function m4(e, t, n) {
+function h4(e, t, n) {
     for (let [r, i] of e) {
         let e = n.chat?.[i.locator.messageIndex], a = zn(e), o = $t(e, t);
         if (e !== i.message || !a || wt(e) || a.rawContent !== i.body || a.swipeId !== i.locator.swipeId || a.selectedSwipeIndex !== i.locator.selectedSwipeIndex || o.status !== i.marker || o.status === __xT("Df-TgLdIyw8K08") && o.anchor.floorId !== r)
@@ -95539,7 +95579,7 @@ function m4(e, t, n) {
     }
     return !0;
 }
-function h4(e, t, n) {
+function g4(e, t, n) {
     if (!e || ![
         __xT("ayZck3yi_Uo"),
         __xT("VVl6-oUs76K6sEp1AuQvNr"),
@@ -95564,7 +95604,7 @@ function h4(e, t, n) {
     }
     return a || (o ? n ? __xT("9K-FPVXsIdQGYZdl5ApXqoA2") : __xT("qb-oPVgsBFQBYDjldNp1qoe2") : __xT("TxBJGqp_L4ETwD08jND"));
 }
-async function g4(e, t, n, r = () => { }, i = null, a = null) {
+async function _4(e, t, n, r = () => { }, i = null, a = null) {
     let o = (e, t, n) => {
         try {
             r(e, t, n);
@@ -95674,7 +95714,7 @@ async function g4(e, t, n, r = () => { }, i = null, a = null) {
     }
     return !0;
 }
-function _4({ selectedFloors: e = [], selectedStates: t = [], selectedCseChanges: n = [] }, r) {
+function v4({ selectedFloors: e = [], selectedStates: t = [], selectedCseChanges: n = [] }, r) {
     let i = new Map(), a, o = (e) => {
         typeof e == __xT("MJ00jpZ0x3KtWjlG") && e && !i.has(e) && i.set(e, a);
     }, s = new Map((r?.cseChanges ?? []).map((e) => [e.deltaId, e.floorId])), c = new Map((r?.floorMemories ?? []).map((e) => [e.floorId, e])), l = new Map((r?.floorMemories ?? []).map((e) => [`${e.floorId}${__xT("skF")}${e.floorMemoryId}`, e])), u = (e) => {
@@ -95705,7 +95745,7 @@ function _4({ selectedFloors: e = [], selectedStates: t = [], selectedCseChanges
         }, d(t?.floorId), d(t?.before?.sourceFloorId), f(t?.before?.sourceDeltaId), d(t?.after?.sourceFloorId), f(t?.after?.sourceDeltaId);
     return i;
 }
-function v4(e, t, n) {
+function y4(e, t, n) {
     let r = new Map();
     if (!n.size)
         return r;
@@ -95720,23 +95760,23 @@ function v4(e, t, n) {
     }
     return r;
 }
-function y4(e, t) {
+function b4(e, t) {
     return e.swipeId !== t.swipeId || e.selectedSwipeIndex !== t.selectedSwipeIndex;
 }
-function b4(e, t, n, r, i) {
+function x4(e, t, n, r, i) {
     if (wt(e))
         return __xT("c8Jwd2G3qJ-5E_sqyp8axWhod1LAz4AN7JIser");
     let a = zn(e);
     if (!a)
         return __xT("SrpPBXCYk1SYhTvFd4SttfzkVWupOBphM_FrtJUjeXd");
-    if (y4(a, r))
+    if (b4(a, r))
         return __xT("NNa12ljKDr5z9Xuxkw8Ac3_1QLSQCmH4");
     if (i !== void 0 && a.rawContent !== i)
         return __xT("sRQz_0asBx-MwqFcT589fVDlZGv4X7zn9ri9THMKV3N3vY");
     let o = $t(e, t);
     return o.status === __xT("VjBMGqt_e5ETwDV8uID") ? __xT("sraquSQAqlF__xsTFoY-lL3aOY4K0s-PUE0") : o.status === __xT("pxB1GqM_K5EtwDG8jAD") ? __xT("-8avuSfAvlFv_xDTgDY-lL3aOY4K0s-PUE0") : o.status === __xT("Df-TgLdIyw8K08") && o.anchor.floorId !== n ? __xT("a8aCuSQAGVFi_SFTboYKlLNavr4O0sLPiO0") : null;
 }
-function x4(e, t, n, r, i = []) {
+function S4(e, t, n, r, i = []) {
     if (!t)
         return { reason: __xT("FYJZd2l3qR-LE_0qXK8DxWJoI1LTzA1N7JIaer") };
     if (!Array.isArray(n?.chat))
@@ -95749,11 +95789,11 @@ function x4(e, t, n, r, i = []) {
         };
     let a = t.hostLocator.messageIndex, o = i[0] ?? a;
     return {
-        reason: b4(n.chat[o], r, e, t.hostLocator) ?? __xT("bY_zBGdqWaZQWDtLlgXDE_jGvB7fX0"),
+        reason: x4(n.chat[o], r, e, t.hostLocator) ?? __xT("bY_zBGdqWaZQWDtLlgXDE_jGvB7fX0"),
         ...i.length ? { messageIndex: o } : { previousMessageIndex: a }
     };
 }
-function S4(e, t, n, r, i) {
+function C4(e, t, n, r, i) {
     if (!e || !Number.isSafeInteger(e.index))
         return {};
     let a = {
@@ -95765,18 +95805,18 @@ function S4(e, t, n, r, i) {
     }[e.kind], o = t[a]?.[e.index];
     if (!o)
         return {};
-    let s = _4({ [a]: [o] }, n), c = new Map((r.bodyMatchRefs ?? []).map((e) => [e.floorId, e])), l = n.bodyMatchRefs?.find((e) => s.has(e.floorId) && !c.has(e.floorId));
+    let s = v4({ [a]: [o] }, n), c = new Map((r.bodyMatchRefs ?? []).map((e) => [e.floorId, e])), l = n.bodyMatchRefs?.find((e) => s.has(e.floorId) && !c.has(e.floorId));
     if (l) {
-        let e = v4(i?.chat ?? [], n.chatId, new Set([l.floorId])).get(l.floorId);
-        return x4(l.floorId, l, i, n.chatId, e);
+        let e = y4(i?.chat ?? [], n.chatId, new Set([l.floorId])).get(l.floorId);
+        return S4(l.floorId, l, i, n.chatId, e);
     }
     let u = c.get(e.floorId ?? e.sourceFloorId);
     return u ? { messageIndex: u.hostLocator.messageIndex } : {};
 }
-function C4(e, t, n, r) {
+function w4(e, t, n, r) {
     if (t?.readiness?.hostConfirmed !== !0)
         return { guards: [] };
-    let i = _4(e, t), a = _4(e, r), o = $x(r), s = $x(t);
+    let i = v4(e, t), a = v4(e, r), o = $x(r), s = $x(t);
     for (let [e, t] of a)
         o?.has(e) && !i.has(e) && i.set(e, t);
     let c = new Set(e.selectedFloors.flatMap((e) => (e.rawWitnesses ?? []).map((e) => e.floorId))), l = gm(t.readiness)?.candidateByFloorId, u = new Map((t.bodyMatchRefs ?? []).map((e) => [e.floorId, e])), d = new Map((r.bodyMatchRefs ?? []).map((e) => [e.floorId, e])), f = lm(t), p = [];
@@ -95787,7 +95827,7 @@ function C4(e, t, n, r) {
             continue;
         let i = u.get(e);
         if (!i) {
-            let t = v4(n.chat, r.chatId, new Set([e])).get(e), { reason: i, ...a } = x4(e, d.get(e), n, r.chatId, t);
+            let t = y4(n.chat, r.chatId, new Set([e])).get(e), { reason: i, ...a } = S4(e, d.get(e), n, r.chatId, t);
             return {
                 reason: i,
                 reference: {
@@ -95796,7 +95836,7 @@ function C4(e, t, n, r) {
                 }
             };
         }
-        let { messageIndex: h } = i.hostLocator, g = n.chat[h], _ = c.has(e) ? l?.get(e)?.rawContent : void 0, v = d.get(e), y = b4(g, t.chatId, e, i.hostLocator, _) ?? (v && y4(v.hostLocator, i.hostLocator) ? __xT("NNa12ljKDr5z9Xuxkw8Ac3_1QLSQCmH4") : null);
+        let { messageIndex: h } = i.hostLocator, g = n.chat[h], _ = c.has(e) ? l?.get(e)?.rawContent : void 0, v = d.get(e), y = x4(g, t.chatId, e, i.hostLocator, _) ?? (v && b4(v.hostLocator, i.hostLocator) ? __xT("NNa12ljKDr5z9Xuxkw8Ac3_1QLSQCmH4") : null);
         if (y)
             return {
                 reason: y,
@@ -95817,10 +95857,10 @@ function C4(e, t, n, r) {
     }
     return { guards: p };
 }
-function w4(e, t, n) {
+function T4(e, t, n) {
     if (!Array.isArray(n?.chat))
         return { reason: __xT("h1Zp0-MleDMzRH9-Y_Yu4M2P_cCzqqIhAjb3PSrD") };
-    let r = new Set(e.filter((e) => e.marked).map((e) => e.floorId)), i = v4(n.chat, t, r);
+    let r = new Set(e.filter((e) => e.marked).map((e) => e.floorId)), i = y4(n.chat, t, r);
     for (let r of e) {
         let { floorId: e, hostLocator: a, vectorBody: o, reference: s } = r, c = i.get(e) ?? [];
         if (c.length > 1)
@@ -95832,7 +95872,7 @@ function w4(e, t, n) {
                     otherMessageIndex: c[1]
                 }
             };
-        let l = c[0] ?? a.messageIndex, u = n.chat[l], d = b4(u, t, e, a, o);
+        let l = c[0] ?? a.messageIndex, u = n.chat[l], d = x4(u, t, e, a, o);
         if (!d && u !== r.message && (d = __xT("4raZuSZAQDFn_cFTglYUlL6aQ04B0s-PiO0")), !d && r.marked !== ($t(u, t).status === __xT("Df-TgLdIyw8K08")) && (d = __xT("a8aCuSQAGVFi_SFTMVYIlL3avY4n0s-PiO0")), d)
             return {
                 reason: d,
@@ -95844,7 +95884,7 @@ function w4(e, t, n) {
     }
     return null;
 }
-function T4(e, t) {
+function E4(e, t) {
     let n = Promise.resolve(e), r = t?.controller.signal;
     return r ? new Promise((e, t) => {
         let i = () => {
@@ -95857,7 +95897,7 @@ function T4(e, t) {
         }), r.aborted ? i() : r.addEventListener(__xT("CS-RgLlIYt8i08"), i, { once: !0 });
     }) : n;
 }
-function E4(e, t, n, r, i, a) {
+function D4(e, t, n, r, i, a) {
     let o = Ho(i), s = [__xT("ZQ-YgLGIYL8e08"), __xT("qwYfPul36wc7UYSnYVdPm5DVt_8")].includes(n), c = -1;
     if (s) {
         for (let t = e.chat.length - 1; t > r; --t)
@@ -95897,7 +95937,7 @@ function E4(e, t, n, r, i, a) {
         maximumSourceSeq: u.length + l.size
     };
 }
-function D4(e, t, n, r) {
+function O4(e, t, n, r) {
     if (e.migrationDescriptor || e.coverage.stableThroughAssistantSeq > n.maximumSourceSeq || e.readiness?.status === __xT("rxB1GvK_lEErwZV8uID") && e.readiness.hostConfirmed !== !0)
         return !1;
     let i = [...r];
@@ -95923,7 +95963,7 @@ function D4(e, t, n, r) {
         ])
     ].filter(Boolean).every((e) => a.has(e) || o.has(e));
 }
-async function O4(e, t, n, r = 3, i = null) {
+async function k4(e, t, n, r = 3, i = null) {
     let a = Array.isArray(e) ? e : [], o = [];
     for (let e = a.length - 1; e >= 0 && o.length < Ho(r); --e) {
         let r = a[e];
@@ -95944,7 +95984,7 @@ async function O4(e, t, n, r = 3, i = null) {
     }
     return Object.freeze(o.reverse());
 }
-async function k4(e, t, n, r, i, a = 3, o = null) {
+async function A4(e, t, n, r, i, a = 3, o = null) {
     let s = [...new Set(e.readiness?.visibleSummaryFloorIds ?? [])].sort(), c = new Set(), l = 0;
     for (let e = (n?.chat?.length ?? 0) - 1; e >= 0 && l < Ho(a); --e) {
         let t = n.chat[e];
@@ -96086,12 +96126,12 @@ async function k4(e, t, n, r, i, a = 3, o = null) {
         e.match.assistantSeq <= A || (k.push(e.match), A = e.match.assistantSeq);
     return D(k);
 }
-var A4 = (e, t) => !!(e && t && e.assistantSeq === t.assistantSeq && e.rawFingerprint === t.rawFingerprint && e.canonicalFingerprint === t.canonicalFingerprint && e.hostLocator?.messageIndex === t.hostLocator?.messageIndex && e.hostLocator?.swipeId === t.hostLocator?.swipeId && e.hostLocator?.selectedSwipeIndex === t.hostLocator?.selectedSwipeIndex);
-async function j4(e, t, n, r, i) {
+var j4 = (e, t) => !!(e && t && e.assistantSeq === t.assistantSeq && e.rawFingerprint === t.rawFingerprint && e.canonicalFingerprint === t.canonicalFingerprint && e.hostLocator?.messageIndex === t.hostLocator?.messageIndex && e.hostLocator?.swipeId === t.hostLocator?.swipeId && e.hostLocator?.selectedSwipeIndex === t.hostLocator?.selectedSwipeIndex);
+async function M4(e, t, n, r, i) {
     let a = new Map((e.bodyMatchRefs ?? []).map((e) => [`${e.floorId}${__xT("skF")}${e.assistantSeq}`, e])), o = t.bodyMatchRefs ?? [], s = [];
     for (let c of e.bodyMatch?.coveredRefs ?? []) {
-        let e = `${c.floorId}${__xT("skF")}${c.assistantSeq}`, l = a.get(e), u = o.find((e) => A4(l, e));
-        if (!A4(l, u))
+        let e = `${c.floorId}${__xT("skF")}${c.assistantSeq}`, l = a.get(e), u = o.find((e) => j4(l, e));
+        if (!j4(l, u))
             return null;
         if (t.migrationDescriptor?.frozenFloorIds?.includes(u.floorId)) {
             let e = t.migrationDescriptor.carriedAliases?.find((e) => e.floorId === u.floorId);
@@ -96132,13 +96172,13 @@ async function j4(e, t, n, r, i) {
     }
     return Object.freeze(s);
 }
-function M4(e, t, n) {
+function N4(e, t, n) {
     return e.every((e) => {
         let r = zn(t?.chat?.[e.hostLocator.messageIndex]);
         return !!(r && r.swipeId === e.hostLocator.swipeId && r.selectedSwipeIndex === e.hostLocator.selectedSwipeIndex && Oe(r.rawContent, n) === e.canonicalContent);
     });
 }
-function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = null, generateUtilityTask: i = null, processingPrompt: a = () => "", isEnabled: o = !0, memoryStatus: c = () => null, manualMemorySnapshot: l = null, prepareMemory: u = null, preparationTimeoutMs: d = Z2, commitTimeTimeoutMs: f = Q2, realtimeOrigin: p = () => !1, recentBodyFloorLimit: m = () => 3, recallTokenLimit: h = () => 8e3, notifyUser: g = null, sourceReader: _ = _S, selector: v = null, recallSample: y = null, semanticProvider: b = null, queryBuilder: x = FS, fingerprint: S = hT, sanitizerOptions: C = () => ({}), identityProjectionProvider: w = null, timeProjectionProvider: T = null, qianshiProgressProvider: E = null, qianshiDeletionProvider: D = null, now: O = () => new Date(), pluginVersion: k, logger: A = console } = {}) {
+function P4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = null, generateUtilityTask: i = null, processingPrompt: a = () => "", isEnabled: o = !0, memoryStatus: c = () => null, manualMemorySnapshot: l = null, prepareMemory: u = null, preparationTimeoutMs: d = Q2, commitTimeTimeoutMs: f = $2, realtimeOrigin: p = () => !1, recentBodyFloorLimit: m = () => 3, recallTokenLimit: h = () => 8e3, notifyUser: g = null, sourceReader: _ = _S, selector: v = null, recallSample: y = null, semanticProvider: b = null, queryBuilder: x = FS, fingerprint: S = hT, sanitizerOptions: C = () => ({}), identityProjectionProvider: w = null, timeProjectionProvider: T = null, qianshiProgressProvider: E = null, qianshiDeletionProvider: D = null, now: O = () => new Date(), pluginVersion: k, logger: A = console } = {}) {
     if (!e || typeof e.readReachable != __xT("RDlM-oasRUK6sEp1svQZNr"))
         throw TypeError(__xT("npYZndcYFVxsqS50dx6ZY67xl6Fya3C56lc3meNiUa4hcJBx"));
     if (!t || typeof t.snapshot != __xT("RDlM-oasRUK6sEp1svQZNr"))
@@ -96166,7 +96206,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
         catch {
             return !1;
         }
-    }, ie = typeof v == __xT("RDlM-oasRUK6sEp1svQZNr") ? v : (e) => I2({
+    }, ie = typeof v == __xT("RDlM-oasRUK6sEp1svQZNr") ? v : (e) => L2({
         ...e,
         generateUtilityTask: i,
         processingPrompt: a,
@@ -96245,7 +96285,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
         return r ? e.readRoot(null, null, null, r) : e.readRoot();
     }
     async function pe(t, n, { fresh: r = !1, operation: i = null, rootResult: a = null, sourceToVerify: o = null, auxiliarySource: s = null } = {}) {
-        let c = Date.now(), l = Math.max(1, Number(d) || Z2), f = {
+        let c = Date.now(), l = Math.max(1, Number(d) || Q2), f = {
             phase: o ? __xT("bJ0_jT40S3KVWfdG") : __xT("MJ0_jp50gTKaWjjG"),
             mode: r ? __xT("8f-JgLsIYM8n08") : __xT("bJ0ZjTC0xeKWWjdG"),
             stage: __xT("TVl6-omsTmK6sEp1AaQmNr"),
@@ -96267,7 +96307,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                         t && !g && (x = e = n);
                     }).then((e) => (t && !g && e && (x = e), e)),
                     new Promise((t) => {
-                        n = setTimeout(() => t(e), Math.min($2, Math.max(0, l - (Date.now() - c))));
+                        n = setTimeout(() => t(e), Math.min(e4, Math.max(0, l - (Date.now() - c))));
                     }),
                     new Promise((t) => {
                         r = () => t(e), S.signal.addEventListener(__xT("CS-RgLlIYt8i08"), r, { once: !0 });
@@ -96565,7 +96605,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                 entityId: e,
                 displayName: t
             })), n = Object.fromEntries((e.timeDependencies.corrections ?? []).map((e) => [e.key, e]));
-            return B2(m, { entities: t }, {
+            return V2(m, { entities: t }, {
                 corrections: n,
                 reminders: e.timeDependencies.reminders ?? []
             }, null) ?? e;
@@ -96612,7 +96652,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
         let a = t.controller.signal;
         if (a.aborted)
             throw new DOMException(__xT("JrpPBcQYF6SRhRgF_5S7tjPkp9uPOBLhYnFatJyjead"), __xT("wtYIPuV3ptckU1SnYVdXmdFVT28"));
-        let o = n === __xT("bJ0_jT40S3KVWfdG") ? Number.isSafeInteger(f) && f > 0 ? f : Q2 : null;
+        let o = n === __xT("bJ0_jT40S3KVWfdG") ? Number.isSafeInteger(f) && f > 0 ? f : $2 : null;
         n === __xT("MJ0_jp50gTKaWjjG") && (t.modelAudit = wR(e, y, t.timings));
         let s = LR(n, a, o);
         n === __xT("7jBEGvp_e5ETwZF8dAD") && t.allowReselection && (s.sharedGraph = t.sharedGraph = {}), n === __xT("MJ0_jp50gTKaWjjG") && t.reselecting && (s.freshSelection = !0, s.sharedGraph = t.sharedGraph, t.sharedGraph = null), n === __xT("7jBEGvp_e5ETwZF8dAD") && t.swipeGate && s.swipeGate(t.swipeGate), n === __xT("bJ0_jT40S3KVWfdG") && t.type === __xT("oR0_jpZ0S3KsWjWG") && r > 0 && (s.selectedHead = r), t.projectionStart = s.started;
@@ -96632,7 +96672,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                     timeCheck: s,
                     ...i && { swipeBoundary: i }
                 } : { timeCheck: s });
-                c = await T4(r ? Promise.race([a, r]) : a, t);
+                c = await E4(r ? Promise.race([a, r]) : a, t);
             }
             catch (e) {
                 if (a.aborted)
@@ -96675,7 +96715,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
         let c = o.constants?.promptTypes?.IN_CHAT ?? 1, l = o.constants?.promptRoles?.SYSTEM ?? 0;
         e === __xT("UdGeKTAOVtE-pTd9pogo-vpN2yBRMsUGpF6hgeLNJ4H3EjkD64BklwYSS1G") && (I = !!n);
         let u = String(n ?? "");
-        if (s(e, u, c, Y2, !1, l), u) {
+        if (s(e, u, c, X2, !1, l), u) {
             let t = L?.owner === r ? L : null;
             L = Object.freeze({
                 owner: r,
@@ -96693,7 +96733,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
             });
             L = t.recallText || t.prequelText ? t : null;
         }
-    }, xe = (e, t = null, n = null, r = null) => be(J2, e, t, n, r), Se = (e, t = null, n = null, r = null) => be(lU, e, t, n, r), Ce = (e, { preserveSnapshot: n = !1 } = {}) => {
+    }, xe = (e, t = null, n = null, r = null) => be(Y2, e, t, n, r), Se = (e, t = null, n = null, r = null) => be(lU, e, t, n, r), Ce = (e, { preserveSnapshot: n = !1 } = {}) => {
         if (e !== void 0 && F !== null && F !== e)
             return !1;
         let r = n ? L : null;
@@ -96710,7 +96750,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
         }
     }, we = (e, t) => {
         V = e && t ? Object.freeze({
-            chatId: t4(e),
+            chatId: n4(e),
             userMessageIndex: t.index,
             message: t.message,
             text: t.message.mes
@@ -96724,7 +96764,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
         }) : null;
     }, Ee = (e) => {
         let t = e?.controller?.signal?.reason;
-        return i4.has(t) ? t : e?.token === j ? __xT("grp4BXOYxUSWhVNF5OSotjSksduTOBwhY2FRtJyjead") : __xT("qLYQPB936wcSUzRnJDdWmd8Vtn8");
+        return a4.has(t) ? t : e?.token === j ? __xT("grp4BXOYxUSWhVNF5OSotjSksduTOBwhY2FRtJyjead") : __xT("qLYQPB936wcSUzRnJDdWmd8Vtn8");
     }, De = __xT("fq9Am4PV8J0ofyv87GWSEHnm-AlmpJgmHbHJ9sc1Uso6j_a3QXHMKtiM74gIcMHnq4tcEzWgdxpzkxlzYOUAU2nTGBlq8LnboKekXjIGHAZvbmmpJCNzydOl1tMhva-X5UrFkCNrRfaPx9486SuWLUmD7V7HGhJPgBC9dJVEwKvhNTwGNMi3PV0M_zI6wE7exrq4RJIjWzXLQ4l7_8jydaqmDKHuQ8prL_4CV0hJWiYRnynfzDZvIZUM2lD7e-3G-lYsuLGQllFYQugkiPfTvDR298uJlq9rFR6Nz3t5vWefi5yi5M1RsN2C7JWwsq5Q_z64BFX_evFbOafv4Ry9oXrlPU2Kwxe0BAMtOptBPUcG2JAAo4BmQhwoyndoUXnjjej2UBxBkH7siKB15zuD-hLhKSprA1m15I_afTF4l4j2lbnUJ2_Q3_NNXCibEjkSuDBzPdxP6M-s3v97f4NaZHBrWossG7XiDxDf_iKo0GLaXU_kP9G2B9oNXX5zIIyFZEvnmXV-ac7bneoNp6TD0bSUvQKPmZPbpYn88TLO3iJcVwUA2PkwelXheHYgT6xFo8xhb6AE0NQc6fPe2PGWhXfcSw7thrlAoSFYEg5E6reM63xLFv6CURhvMekLYVj_bwtmuXY_5_r1ZotLXrZikDSdKzqFYi0gnpcpzIBmvLnWJHXHkrI9OXku8a9OEOlnNSxDd08KvKc9edOYoPhv_HZiQoTiTO0ntP06ru3P1pl6ovZMCtGWJIfzpY-m6F1b1tvwbQEgKjIOoUa_DaeOfUVYpKQc_kUUr6cGyE3aNmgvpstQEL2KHjYQv1m3AtkttLJgeHd6ptAsGq0PSPr9LGUXcWg1kkHJKrGlShOmSIOvDAErXiuH3XaVV68s2FxAd0EZruDaaRVZ2rQDD9Raqnle_CTfr_kA5bJqznS2S3vAlLFgWUkfl2b9jd1zuslOGZu0WMsRPZ68DgjANI3CKvNHEo7e6GCj_Etpk9VU").split(__xT("F_F"));
     function Oe(e, t) {
         if (P !== e || !De.includes(t))
@@ -96804,7 +96844,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
             userMessageIndex: e.user?.index ?? null,
             reason: Q(t),
             sourceEvent: ke(n),
-            terminatedAt: e4(O),
+            terminatedAt: t4(O),
             phase: [
                 __xT("wS-4gmFIzw8i08"),
                 __xT("MJ0_jp50gTKaWjjG"),
@@ -96831,7 +96871,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
         let r, i;
         try {
             let a = new Promise((e) => {
-                i = () => e(null), n.addEventListener(__xT("CS-RgLlIYt8i08"), i, { once: !0 }), r = setTimeout(i, Math.min(Q2, d || Z2));
+                i = () => e(null), n.addEventListener(__xT("CS-RgLlIYt8i08"), i, { once: !0 }), r = setTimeout(i, Math.min($2, d || Q2));
             }), o = await Promise.race([fe(t, __xT("7jBEGvt_l4EgwD08jAD")), a]);
             return le(e, o) && !o.data.migrationDescriptorId && o.data.baselineId === eS(e)?.baselineId;
         }
@@ -96884,14 +96924,14 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
     function Fe() {
         let e = t.snapshot();
         return Object.freeze({
-            hostChatId: n4(e) || null,
-            text: r4(e)
+            hostChatId: r4(e) || null,
+            text: i4(e)
         });
     }
     let Ie = 0;
     async function Le(e, { expectedHostChatId: n = null, expectedText: r = null } = {}) {
-        let i = String(e ?? ""), a = t.snapshot(), o = n4(a), s = a.context;
-        if (n !== null && o !== n || r !== null && r4(a) !== r)
+        let i = String(e ?? ""), a = t.snapshot(), o = r4(a), s = a.context;
+        if (n !== null && o !== n || r !== null && i4(a) !== r)
             throw Error(__xT("FY84rm2o__nr7VA_J8eO9X7iO_U-BmUSpTz3NmQwTHB3txhzzMV"));
         if (!o)
             throw Object.assign(Error(__xT("dFmFN-9deCh1d9OW97XciYMJVizTrWvoug0")), { code: __xT("fvi96LchWVDXx1iYi34V1b5ZZZiFMU06taK1Iq4vQHpdBAscLAelUmwxm7u6QcRwIV6xnOKZ") });
@@ -96932,7 +96972,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
             characterBudget: n?.characterBudget ?? 0,
             tokenBudget: n?.tokenBudget ?? 0,
             error: t,
-            createdAt: e4(O)
+            createdAt: t4(O)
         });
     };
     function ze(e) {
@@ -96947,11 +96987,11 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                 ok: !1,
                 reason: Ee(e)
             };
-        let n = t.snapshot(), r = a4(n);
-        return n4(n) === e.hostChatId ? r?.index !== e.user.index || r.message !== e.user.message || r.message.mes !== e.userText ? {
+        let n = t.snapshot(), r = o4(n);
+        return r4(n) === e.hostChatId ? r?.index !== e.user.index || r.message !== e.user.message || r.message.mes !== e.userText ? {
             ok: !1,
             reason: __xT("10_2BGVqPuZbWDkLhNXyE_sG_-7QX0")
-        } : c4(n, e.sanitizerOptions) === e.liveFrameKey ? (Se(e.prequelSelection.injectionText, e.token, n.context, {
+        } : l4(n, e.sanitizerOptions) === e.liveFrameKey ? (Se(e.prequelSelection.injectionText, e.token, n.context, {
             chatId: e.chatId,
             hostChatId: e.hostChatId
         }), {
@@ -97031,7 +97071,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
         let o = !1, s, c = null;
         n.monitor?.mark(__xT("c0JOdAl3Nh-LENFqgb8hx4Qod6L1z4XNVhIzer"));
         let u = typeof l == __xT("RDlM-oasRUK6sEp1svQZNr") ? l() : null;
-        if (u && n.allowReselection && (u.root?.chatId !== e.chatId || u.root?.narrativeGeneration !== e.narrativeGeneration || u.rootRevision < e.rootRevision) && (n.allowReselection = !1), u && (e = G2(e, u)), n.monitor?.mark(__xT("H6ZA0-klmlMfR0r-JnYz4McP9cCMqvvhWxbuPx8D")), typeof w == __xT("RDlM-oasRUK6sEp1svQZNr")) {
+        if (u && n.allowReselection && (u.root?.chatId !== e.chatId || u.root?.narrativeGeneration !== e.narrativeGeneration || u.rootRevision < e.rootRevision) && (n.allowReselection = !1), u && (e = K2(e, u)), n.monitor?.mark(__xT("H6ZA0-klmlMfR0r-JnYz4McP9cCMqvvhWxbuPx8D")), typeof w == __xT("RDlM-oasRUK6sEp1svQZNr")) {
             let i = new Map(e.timeDependencies?.renderPlan?.entityNames ?? []);
             for (let t of e.selectedPlaces ?? [])
                 i.has(t.placeEntityId) || i.set(t.placeEntityId, t.text.split(__xT("JDl"))[0]);
@@ -97057,14 +97097,14 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
             if (c?.status === __xT("Zf-6gLxIJL8N08")) {
                 s = c.identityProjection;
                 let i = hS(c, u, e, t);
-                e = await q2(e, i, r, n.controller?.signal);
+                e = await J2(e, i, r, n.controller?.signal);
             }
         }
-        n.monitor?.mark(__xT("NIar2lVKCY5S9Smxxw89ciM1GtSjCmh4")), u && (e = U2(e, u));
+        n.monitor?.mark(__xT("NIar2lVKCY5S9Smxxw89ciM1GtSjCmh4")), u && (e = W2(e, u));
         let d = e.timeDependencies, f = d?.mode === __xT("rllt-oTsV1KJsFw1aXQqNr") && (d.selectionCertificate?.unselectedCount > 0 || [...d.reminders, ...d.corrections].some((e) => !e.itemId.startsWith(__xT("RxB1Gvw_m5EawDd8_ID"))));
         if (f && typeof T != __xT("RDlM-oasRUK6sEp1svQZNr"))
             return WL(n, __xT("EYJUdAl39R-KENFqxb8Mx4OoI6Lfz4aNrJIser"), __xT("MJ0_jp50gTKaWjjG"));
-        if (typeof T == __xT("RDlM-oasRUK6sEp1svQZNr") && (f || d?.renderPlan && V2(d, null).length > 0)) {
+        if (typeof T == __xT("RDlM-oasRUK6sEp1svQZNr") && (f || d?.renderPlan && H2(d, null).length > 0)) {
             n.monitor?.mark(__xT("MY_SBGxqWXZQWZ_L0IXjE_DGO-7GX0"));
             let r;
             if (u?.root?.chatId === e.chatId) {
@@ -97115,14 +97155,15 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                     index: p + 1,
                     head: g.revision,
                     expected: __xT("7GBoGv-_wEFgwCr8_ID") + h.projection,
-                    advanced: a
+                    advanced: a,
+                    coverage: oe() ? e.coverage : null
                 }), n.swipeGate = o ?? (a ? __xT("VVl6-JusR1KFsEB1aXQqNr") : __xT("AyZzkiIi_Uo"));
             }
             if (n.monitor && !n.readOnly)
                 l = await _e(r, n, __xT("7jBEGvp_e5ETwZF8dAD"), { swipeBoundary: _ });
             else
                 try {
-                    Oe(n, __xT("XrJZdAx3Nh-gENYqxK8xxWQonmL2z4vNtZITer")), l = await T4(T(r, {
+                    Oe(n, __xT("XrJZdAx3Nh-gENYqxK8xxWQonmL2z4vNtZITer")), l = await E4(T(r, {
                         readOnly: n.readOnly === !0,
                         ..._ && { swipeBoundary: _ },
                         onTimeExit: (e) => {
@@ -97142,13 +97183,13 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                         return null;
                     let r = await gS(u, O, null, t, n.sanitizerOptions, re(), s);
                     return i(Z(r, s));
-                }), n.pairVerified = await o0(e, l, r, n), n.pairBody = null;
+                }), n.pairVerified = await s0(e, l, r, n), n.pairBody = null;
             }
-            if (!A0(e, l, n, f ?? i?.timeProjections?.at(-1)?.exit))
+            if (!j0(e, l, n, f ?? i?.timeProjections?.at(-1)?.exit))
                 return null;
-            if (h?.unselectedCount && !h.projection && !await C0(h, l))
+            if (h?.unselectedCount && !h.projection && !await w0(h, l))
                 return WL(n, __xT("P2SttE6OapaRrXxq5Fe5VzxMee6ruitWS-t1B8qkrcRRKEJcWGn1xfgU"), __xT("7jBSGvw_h4ETwD08jND"));
-            if (!d.renderPlan && !z2(d, l))
+            if (!d.renderPlan && !B2(d, l))
                 return WL(n, __xT("WhQz_H6sns-1wvrc-E8OfVdlZGvcX74nN0i9THwKryNGvY"), __xT("MJ0_jp50gTKaWjjG"));
             let v = new Set(l?.pausedQianshiReminderIds ?? []), y = v.size && typeof D == __xT("RDlM-oasRUK6sEp1svQZNr") ? (e.timeDependencies.reminders ?? []).filter((e) => e.qianshiRef && v.has(e.itemId)) : [], b = new Set();
             if (y.length) {
@@ -97159,7 +97200,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
             }
             if (l) {
                 let t = e;
-                if (e = H2(e, r, l, b, n.timePresence), o = O0(d, l), o && !h?.unselectedCount && (!h?.projection || l.fingerprint !== __xT("7GBoGv-_wEFgwCr8_ID") + h.projection) && !await k0(t, e, l, n))
+                if (e = U2(e, r, l, b, n.timePresence), o = k0(d, l), o && !h?.unselectedCount && (!h?.projection || l.fingerprint !== __xT("7GBoGv-_wEFgwCr8_ID") + h.projection) && !await A0(t, e, l, n))
                     return null;
             }
         }
@@ -97177,14 +97218,14 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                 };
                 t.sourceFloorIds.push(e), n.set(r.id, t);
             }
-            e = G2(e, {
+            e = K2(e, {
                 root: e,
                 floorMemories: [...n.values()]
             });
         }
-        if (e = await ge(e, u, t, r, n), !j0(a, e, n))
+        if (e = await ge(e, u, t, r, n), !M0(a, e, n))
             return null;
-        if (n.confirmedTimeRemoval && !await S0(a.timeDependencies.selectionCertificate, e))
+        if (n.confirmedTimeRemoval && !await C0(a.timeDependencies.selectionCertificate, e))
             return WL(n, __xT("SrpPBcRYF6SrhR1F5OSstjJksduTOBwhY2FRtJyjead"), __xT("MJ0_jp50gTKaWjjG"));
         let h = e !== a;
         h && !n.readOnly && (e = {
@@ -97194,14 +97235,14 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
         let g = Date.now();
         typeof D == __xT("RDlM-oasRUK6sEp1svQZNr") && (e.qianshiProgress || (e.timeDependencies?.reminders ?? []).some((e) => e.qianshiRef) || e.selectedFloors.some((e) => e.backgroundRefs?.length)) && Oe(n, __xT("lmZA0-KlmlM8RHl-MkY34YMP_cC4qqyh2xb5PxFD")), c ??= await qe(e, n);
         let _ = await Je(e, c);
-        if (n.pairVerified && (_.temporary || _.unavailable || !await a0(n, _.receipt)))
+        if (n.pairVerified && (_.temporary || _.unavailable || !await o0(n, _.receipt)))
             return WL(n, __xT("SrpPBcRYF6SrhR1F5OSstjJksduTOBwhY2FRtJyjead"), __xT("MJ0_jp50gTKaWjjG"));
         if (o) {
             let e = d.renderPlan?.limits, t = MS(n.contextSize, {}, n.recallTokenLimit), r = _.receipt.injectionText;
             if (r.length > t.totalCharacters || (!e || t.totalTokens < e.estimatedTokenBudget || r !== a.injectionText) && Km(r) > t.totalTokens)
                 return WL(n, __xT("k0J5dA93NR-BENWqyp8axWhoI6Lgz4AN7JIser"), __xT("bR0HjTf0cyKWWfdG"));
         }
-        if (n.verifyExcluded && (_.unavailable || _.temporary || !await x0(a.timeDependencies.selectionCertificate, _.receipt, n)))
+        if (n.verifyExcluded && (_.unavailable || _.temporary || !await S0(a.timeDependencies.selectionCertificate, _.receipt, n)))
             return n.sourcesOnly ? WL(n, __xT("3_z2Hkb-yppASmTTi8BN_5yOhpGfEguTfFcUK2SN7ci2vYbGmP76wXu5g7lCY8"), __xT("bR0HjTf0cyKWWfdG")) : WL(n, __xT("SrpPBcRYF6SrhR1F5OSstjJksduTOBwhY2FRtJyjead"), __xT("MJ0_jp50gTKaWjjG"));
         let v = null;
         return h && !_.unavailable && (v = _.temporary ? _.deleted ? (await Je(e, c, { applyManual: !1 })).receipt : e : _.receipt), {
@@ -97216,7 +97257,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
         let i = t.snapshot();
         if (i.chat !== e)
             return null;
-        let a = a4(i), o = t4(i), s = n4(i);
+        let a = o4(i), o = n4(i), s = r4(i);
         if (!a || a.index >= n || !o || !s)
             return null;
         let c = j, l = a.message.mes, u = r.mes, d = V?.message === a.message && V.text === l && L?.chatId === o && L.hostChatId === s ? L : null, f = Ve(a);
@@ -97227,7 +97268,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
             controller: new AbortController(),
             sanitizerOptions: ne(),
             readOnly: !0
-        }, g = m(), _ = (e, t) => d4(e, l4(t, h.sanitizerOptions, g, f4(e, a.index, n))), v = null;
+        }, g = m(), _ = (e, t) => f4(e, u4(t, h.sanitizerOptions, g, p4(e, a.index, n))), v = null;
         for (let e of f) {
             let t = await FT(e, {
                 chatId: o,
@@ -97242,27 +97283,27 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
         if (!v)
             return null;
         let y = d?.recallText === v.injectionText ? d.prequelText : "";
-        h.prequelSourceText = y || r4(i);
+        h.prequelSourceText = y || i4(i);
         let b = gn(e.slice(0, n)), x = FS({
             coreChat: b,
             assistantTurns: 1,
-            canonicalAssistantByCoreIndex: s4(b, h.sanitizerOptions),
-            previousUserText: o4(i, a.index, h.sanitizerOptions)
+            canonicalAssistantByCoreIndex: c4(b, h.sanitizerOptions),
+            previousUserText: s4(i, a.index, h.sanitizerOptions)
         }), C = await He(v, i, h, x);
         if (!C)
             return null;
-        let w = t.snapshot(), T = a4(w);
-        return !X() || P || j !== c || w.chat !== e || e.length - 1 !== n || t4(w) !== o || n4(w) !== s || e[n] !== r || r.mes !== u || T?.index !== a.index || T.message !== a.message || a.message.mes !== l || !_(v, w) || !GL(h, C.receipt, __xT("JZ0NjTJ0c3KaWfdG")) ? null : Object.freeze({
+        let w = t.snapshot(), T = o4(w);
+        return !X() || P || j !== c || w.chat !== e || e.length - 1 !== n || n4(w) !== o || r4(w) !== s || e[n] !== r || r.mes !== u || T?.index !== a.index || T.message !== a.message || a.message.mes !== l || !_(v, w) || !GL(h, C.receipt, __xT("JZ0NjTJ0c3KaWfdG")) ? null : Object.freeze({
             recallText: C.receipt.injectionText,
             prequelText: y,
-            depth: Y2
+            depth: X2
         });
     }
     function We(e, n, r, i = null) {
         if (q?.owner !== e)
             return;
-        let a = t.snapshot(), o = a4(a);
-        t4(a) === e.chatId && n4(a) === e.hostChatId && o?.message === e.userMessage && o.message.mes === e.userText && (q = Object.freeze({
+        let a = t.snapshot(), o = o4(a);
+        n4(a) === e.chatId && r4(a) === e.hostChatId && o?.message === e.userMessage && o.message.mes === e.userText && (q = Object.freeze({
             ...q,
             receiptMs: r,
             receipt: Object.freeze({
@@ -97283,8 +97324,8 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
     function Ge(e, n, r, i = null) {
         if (q?.owner !== e)
             return null;
-        let a = t.snapshot(), o = a4(a);
-        if (t4(a) !== e.chatId || n4(a) !== e.hostChatId || o?.message !== e.userMessage || o.message.mes !== e.userText)
+        let a = t.snapshot(), o = o4(a);
+        if (n4(a) !== e.chatId || r4(a) !== e.hostChatId || o?.message !== e.userMessage || o.message.mes !== e.userText)
             return null;
         let s = r === __xT("YRsHorfodv-lJBckDJYUj5xlKosSPkssUYTTx52NElq3SYLgW8V") ? __xT("rDlt-Jesr1KVsEk1aXQqNr") : r === __xT("PRQz_0asns-JwqYc248VfV0l3svBXt5n9riqTHqKV3N3vY") ? __xT("yR0ZjTE0SeKWWjdG") : __xT("7jB4Gvw_lEETwD08jND"), c = Object.freeze({
             chatId: e.chatId,
@@ -97316,7 +97357,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                     items: t
                 }] : [];
         });
-        return B2({
+        return V2({
             ...e,
             timeDependencies: {
                 ...e.timeDependencies,
@@ -97338,7 +97379,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
             return null;
         let n, r = !1;
         try {
-            if (n = await T4(D({
+            if (n = await E4(D({
                 eventIds: e.qianshiProgress?.eventIds ?? [],
                 matterIds: [...new Set([...e.qianshiProgress?.matterIds ?? [], ...(e.timeDependencies?.reminders ?? []).map((e) => e.qianshiRef?.matterId).filter(Boolean)])],
                 narrativeGeneration: e.narrativeGeneration,
@@ -97478,8 +97519,8 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
         }
         if (e.frozenFailure.reason === __xT("4YaquSHANoFC_xVTMVYIlL3avY4n0s-PiO0") ? !e.receiptSourcesReady : !e.timeProof)
             return !1;
-        let i = t.snapshot(), a = a4(i);
-        return n4(i) === e.hostChatId && t4(i) === n.chatId && a?.index === e.user.index && a.message === e.user.message && a.message.mes === e.userText && c4(i, e.sanitizerOptions) === e.liveFrameKey;
+        let i = t.snapshot(), a = o4(i);
+        return r4(i) === e.hostChatId && n4(i) === n.chatId && a?.index === e.user.index && a.message === e.user.message && a.message.mes === e.userText && l4(i, e.sanitizerOptions) === e.liveFrameKey;
     }
     function Ze({ operation: e, receipt: n, userIndex: r, hostGuard: i }) {
         if (e.token !== j || e.controller.signal.aborted)
@@ -97487,12 +97528,12 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                 ok: !1,
                 reason: Ee(e)
             };
-        let a = t.snapshot(), o = a4(a);
-        if (!(e.token === j && !e.controller.signal.aborted && n4(a) === e.hostChatId && t4(a) === n.chatId && o?.index === r && o.message === i.userMessage && o.message.mes === i.userText && c4(a, e.sanitizerOptions) === e.liveFrameKey))
+        let a = t.snapshot(), o = o4(a);
+        if (!(e.token === j && !e.controller.signal.aborted && r4(a) === e.hostChatId && n4(a) === n.chatId && o?.index === r && o.message === i.userMessage && o.message.mes === i.userText && l4(a, e.sanitizerOptions) === e.liveFrameKey))
             return e.token !== j || e.controller.signal.aborted ? {
                 ok: !1,
                 reason: Ee(e)
-            } : n4(a) !== e.hostChatId || t4(a) !== n.chatId ? {
+            } : r4(a) !== e.hostChatId || n4(a) !== n.chatId ? {
                 ok: !1,
                 reason: __xT("br_YBGoqsaZbWDkLhNXyE_sG_-7QX0")
             } : o?.index !== r || o?.message !== i.userMessage || o?.message?.mes !== i.userText ? {
@@ -97541,8 +97582,8 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                 ok: !1,
                 reason: Ee(e)
             };
-        let v = t.snapshot(), y = a4(v);
-        if (t4(v) !== n.chatId)
+        let v = t.snapshot(), y = o4(v);
+        if (n4(v) !== n.chatId)
             return {
                 ok: !1,
                 reason: __xT("br_YBGoqsaZbWDkLhNXyE_sG_-7QX0")
@@ -97552,7 +97593,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                 ok: !1,
                 reason: __xT("10_2BGVqPuZbWDkLhNXyE_sG_-7QX0")
             };
-        if (c4(v, e.sanitizerOptions) !== e.liveFrameKey)
+        if (l4(v, e.sanitizerOptions) !== e.liveFrameKey)
             return {
                 ok: !1,
                 reason: __xT("grp4BXOYxUSWhVNF5OSotjSksduTOBwhY2FRtJyjead")
@@ -97605,11 +97646,11 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
             let t = Date.now();
             C = Object.freeze({
                 ...C,
-                bodyMatch: await k4(C, e.coreBodyWitness, v, e.sanitizerOptions, S, m(), e.locationReferenceSnapshot)
+                bodyMatch: await A4(C, e.coreBodyWitness, v, e.sanitizerOptions, S, m(), e.locationReferenceSnapshot)
             }), e.timings.commitBodyMatchMs = Date.now() - t;
         }
         Qe(e, __xT("aTZckiaiGUo"));
-        let w = Date.now(), E = C.placeCorrectionLinks === void 0 && typeof l == __xT("RDlM-oasRUK6sEp1svQZNr") && mS(C, h) ? hS(C, l(), h, v) : C, D = await q2(h, E, e.queryContext, e.controller.signal);
+        let w = Date.now(), E = C.placeCorrectionLinks === void 0 && typeof l == __xT("RDlM-oasRUK6sEp1svQZNr") && mS(C, h) ? hS(C, l(), h, v) : C, D = await J2(h, E, e.queryContext, e.controller.signal);
         if (e.timings.commitAuxiliaryMs = Date.now() - w, D !== h && (h = D, p = h.injectionText, c = h.timeDependencies), !OT(c))
             return _(__xT("x0p7BcRYE6SfhRvFB5SptjCkRFu2OB-hMkF2tJyjLvd"), __xT("pxB1GqM_K5EtwDG8jAD")), {
                 ok: !1,
@@ -97618,7 +97659,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
         Qe(e, __xT("_K-VPRmsjFQCYDxlnAptqJy2"));
         let O = h.qianshiProgress?.matterIds?.some((e) => n.timeProjection?.qianshiSchedules?.[e]);
         if (VL(e, c, c.selectionCertificate?.unselectedCount ? n.timeProjection : null), e.requireTimeProof || O || c.mode === __xT("qMYNPuV37tcAUYRnzldRmdFV728") || c.corrections.length || c.reminders.length) {
-            let t = c.mode === __xT("rllt-oTsV1KJsFw1aXQqNr") && c.selectionCertificate?.reason === __xT("US-WgLWIJw8B08") && O0(c, n.timeProjection) && n.timeProjection?.fingerprint ? DL(n.timeProjection)?.headRevision : null;
+            let t = c.mode === __xT("rllt-oTsV1KJsFw1aXQqNr") && c.selectionCertificate?.reason === __xT("US-WgLWIJw8B08") && k0(c, n.timeProjection) && n.timeProjection?.fingerprint ? DL(n.timeProjection)?.headRevision : null;
             if (g = typeof T == __xT("RDlM-oasRUK6sEp1svQZNr") ? await _e(C, e, __xT("bJ0_jT40S3KVWfdG"), { selectedHead: t }) : C.timeProjection, VL(e, c, g), e.token !== j || e.controller.signal.aborted)
                 return {
                     ok: !1,
@@ -97626,13 +97667,13 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                 };
             let r = c.selectionCertificate;
             e.modelAudit?.commit(n.timeProjection, g, c, h, n, C);
-            let i = e.requireTimeProof || c.mode === __xT("rllt-oTsV1KJsFw1aXQqNr") && (O0(c, n.timeProjection) || O0(c, g)), a = r?.projection ? __xT("7GBoGv-_wEFgwCr8_ID") + r.projection : n.timeProjection?.fingerprint;
+            let i = e.requireTimeProof || c.mode === __xT("rllt-oTsV1KJsFw1aXQqNr") && (k0(c, n.timeProjection) || k0(c, g)), a = r?.projection ? __xT("7GBoGv-_wEFgwCr8_ID") + r.projection : n.timeProjection?.fingerprint;
             if ((i || r?.unselectedCount && r.projection) && (!a || g?.fingerprint !== a))
                 return i ? WL(e, g ? __xT("epzKnf-Yxox7qc70nj65YthxC6FyaZf5tochmeyiLv20TpXO") : __xT("EYJUdAl39R-KENFqxb8Mx4OoI6Lfz4aNrJIser"), g ? __xT("MJ0_jp50gTKaWjjG") : __xT("Ni-FPRAsBFQvYZdldIptqJy2")) : WL(e, __xT("P2SttE6OapaRrXxq5Fe5VzxMee6ruitWS-t1B8qkrcRRKEJcWGn1xfgU"), __xT("7jBSGvw_h4ETwD08jND")), {
                     ok: !1,
                     reason: __xT("YJsHorzodv-uJB-k8RYRjIYlLlsXPEWs_8TgxdkNXlqqSYLgW8V")
                 };
-            if (!z2(c, g)) {
+            if (!B2(c, g)) {
                 if (e.commitTimeExpired) {
                     let e = c.renderPlan;
                     if (c.mode !== __xT("rllt-oTsV1KJsFw1aXQqNr") || !Array.isArray(e?.floors) || !TT(e.limits?.estimatedTokenBudget) || !TT(e.limits?.maxCharacters))
@@ -97641,7 +97682,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                             reason: __xT("YJsHorzodv-uJB-k8RYRjIYlLlsXPEWs_8TgxdkNXlqqSYLgW8V")
                         };
                 }
-                if (h = B2(h, C, g, e.commitTimeExpired ? __xT("s_S-tETOapa3rXVqd9ejVz8MjT6gu3KWkBtWBCLkr-R4KEOcAGn6xjgU") : void 0), !h)
+                if (h = V2(h, C, g, e.commitTimeExpired ? __xT("s_S-tETOapa3rXVqd9ejVz8MjT6gu3KWkBtWBCLkr-R4KEOcAGn6xjgU") : void 0), !h)
                     return _(__xT("x0p7BcRYE6SfhRvFB5SptjCkRFu2OB-hMkF2tJyjLvd"), __xT("RGBoGv-_lEEWwDs8jAD")), {
                         ok: !1,
                         reason: __xT("YJsHorzodv-uJB-k8RYRjIYlLlsXPEWs_8TgxdkNXlqqSYLgW8V")
@@ -97671,15 +97712,15 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
         Qe(e, __xT("rolo-oAsVUKVsEi12vQdNr"));
         let k = e.monitor?.section(__xT("qwYfPu036wcSUYSnbVd-md8VTk8"));
         Oe(e, __xT("ebz5njnYcDxrqxZ0hj6GYtOx31FtaiR57lchmKvi0X2ITp3O"));
-        let A = new Map(), M = p4(n, C, e.sourceVerification, h.timeDependencies, v, A), N = M ? o.slice() : o, P = null, F = null;
-        if (!await g4({
+        let A = new Map(), M = m4(n, C, e.sourceVerification, h.timeDependencies, v, A), N = M ? o.slice() : o, P = null, F = null;
+        if (!await _4({
             selectedFloors: i,
             selectedStates: N,
             selectedCseChanges: s
         }, C, n, (e, t, r) => {
-            P = e, e.kind === __xT("ZQ-MgLxIzL8e08") && (F = h4(t, r, n.migrationDescriptor || C.migrationDescriptor));
+            P = e, e.kind === __xT("ZQ-MgLxIzL8e08") && (F = g4(t, r, n.migrationDescriptor || C.migrationDescriptor));
         }, a, M)) {
-            let { reason: e, ...t } = S4(P, {
+            let { reason: e, ...t } = C4(P, {
                 selectedFloors: i,
                 selectedStates: o,
                 selectedCseChanges: s
@@ -97699,7 +97740,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
             rootRevision: C.rootRevision,
             headCheckpointId: C.headCheckpointId
         });
-        let L = e.sanitizerOptions, R = C4({
+        let L = e.sanitizerOptions, R = w4({
             selectedFloors: i,
             selectedStates: o,
             selectedCseChanges: s
@@ -97709,7 +97750,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                 ok: !1,
                 reason: __xT("YJsHorzodv-uJB-k8RYRjIYlLlsXPEWs_8TgxdkNXlqqSYLgW8V")
             };
-        let z = await j4(n, C, v, L, S);
+        let z = await M4(n, C, v, L, S);
         if (z === null)
             return _(__xT("EYppBX5YE6SkhRvFI5S0tjZkRFubOfnhy_FttoAjead"), __xT("RGBoGv-_lEEWwDs8jAD")), {
                 ok: !1,
@@ -97734,12 +97775,12 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                 };
         }
         Qe(e, __xT("ATZJkiTiv1o")), k?.();
-        let B = e.monitor?.section(__xT("Oi-XPRasnWQXYDFlIAp1qoX2")), V = t.snapshot(), H = a4(V), U = w4(R.guards, n.chatId, V), W = !U && m4(A, n.chatId, V);
-        if (!(e.token === j && !e.controller.signal.aborted && n4(V) === e.hostChatId && t4(V) === n.chatId && H?.index === u && H.message === f.userMessage && H.message === y.message && H.message.mes === f.userText && c4(V, e.sanitizerOptions) === e.liveFrameKey && W && M4(z, V, L)))
+        let B = e.monitor?.section(__xT("Oi-XPRasnWQXYDFlIAp1qoX2")), V = t.snapshot(), H = o4(V), U = T4(R.guards, n.chatId, V), W = !U && h4(A, n.chatId, V);
+        if (!(e.token === j && !e.controller.signal.aborted && r4(V) === e.hostChatId && n4(V) === n.chatId && H?.index === u && H.message === f.userMessage && H.message === y.message && H.message.mes === f.userText && l4(V, e.sanitizerOptions) === e.liveFrameKey && W && N4(z, V, L)))
             return e.token !== j || e.controller.signal.aborted ? {
                 ok: !1,
                 reason: Ee(e)
-            } : t4(V) === n.chatId ? H?.index !== u || H?.message !== f.userMessage || H?.message?.mes !== f.userText ? {
+            } : n4(V) === n.chatId ? H?.index !== u || H?.message !== f.userMessage || H?.message?.mes !== f.userText ? {
                 ok: !1,
                 reason: __xT("10_2BGVqPuZbWDkLhNXyE_sG_-7QX0")
             } : W ? (_(__xT("Nb-FPVNsuFQCYiDlfApcqov2"), __xT("grp4BXOYxUSWhVNF5OSotjSksduTOBwhY2FRtJyjead")), {
@@ -97753,12 +97794,12 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                 reason: __xT("br_YBGoqsaZbWDkLhNXyE_sG_-7QX0")
             };
         if (g?.currentBodyWitness) {
-            let e = g.currentBodyWitness, t = V.chat?.[e.hostLocator.messageIndex], r = zn(t), i = e.clockWitness && r?.rawContent !== e.rawContent && (JSON.stringify(SQ(r?.rawContent, e.referenceTags)) !== JSON.stringify(e.clockWitness) || (CQ(r?.rawContent, e.canonicalContent, e.referenceTags, e.calendar)?.signature ?? null) !== e.clockSignature), a = Object.hasOwn(e, __xT("Z9GvKpNOALE5p6j94Dgp-qkN2TBSMPXGp96xglMNo5HnEupDV5BalwlSS1G")) && JSON.stringify(ll(V, {
+            let e = g.currentBodyWitness, t = V.chat?.[e.hostLocator.messageIndex], r = zn(t), i = e.clockWitness && r?.rawContent !== e.rawContent && (JSON.stringify(CQ(r?.rawContent, e.referenceTags)) !== JSON.stringify(e.clockWitness) || (wQ(r?.rawContent, e.canonicalContent, e.referenceTags, e.calendar)?.signature ?? null) !== e.clockSignature), a = Object.hasOwn(e, __xT("Z9GvKpNOALE5p6j94Dgp-qkN2TBSMPXGp96xglMNo5HnEupDV5BalwlSS1G")) && JSON.stringify(ll(V, {
                 chatId: n.chatId,
                 hostLocator: e.hostLocator
             }, L)) !== JSON.stringify(e.livePrecedingUserInput);
-            if (!t || t.is_system === !0 || t.is_hidden === !0 || t.hidden === !0 || wt(t) || i || a || !M4([e], V, L)) {
-                if (h = B2(h, C, null), !h)
+            if (!t || t.is_system === !0 || t.is_hidden === !0 || t.hidden === !0 || wt(t) || i || a || !N4([e], V, L)) {
+                if (h = V2(h, C, null), !h)
                     return _(__xT("0mZT0-LlmlMTRHG-znYH4YMP_cC4qqyh2xb5PxFD"), __xT("RGBoGv-_lEEWwDs8jAD")), {
                         ok: !1,
                         reason: __xT("YJsHorzodv-uJB-k8RYRjIYlLlsXPEWs_8TgxdkNXlqqSYLgW8V")
@@ -97949,7 +97990,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
         };
         if (R = null, z = null, V = null, J = null, r && d)
             try {
-                v.finishHistory = r.start(t4(d));
+                v.finishHistory = r.start(n4(d));
             }
             catch { }
         P = v, B = null, ye();
@@ -97972,8 +98013,8 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                     selectedRefsChanged: __xT("llRFJsPlKTIeyMWsIUvXZwRbcaG")
                 }[e] ?? __xT("llRFJsPl0ezCK8ssCr1XZwRbcaG");
                 if (n?.injectionText?.trim() && P === v && v.token === j && X() && !v.controller.signal.aborted && !u?.stopped) {
-                    let n = t.snapshot(), r = a4(n);
-                    return n4(n) !== v.hostChatId || t4(n) !== v.chatId ? ot(v, y, __xT("br_YBGoqsaZbWDkLhNXyE_sG_-7QX0")) : r?.message !== v.user.message || r.index !== v.user.index || r.message.mes !== v.userText ? ot(v, y, __xT("10_2BGVqPuZbWDkLhNXyE_sG_-7QX0")) : (nt(v), ot(v, y, e));
+                    let n = t.snapshot(), r = o4(n);
+                    return r4(n) !== v.hostChatId || n4(n) !== v.chatId ? ot(v, y, __xT("br_YBGoqsaZbWDkLhNXyE_sG_-7QX0")) : r?.message !== v.user.message || r.index !== v.user.index || r.message.mes !== v.userText ? ot(v, y, __xT("10_2BGVqPuZbWDkLhNXyE_sG_-7QX0")) : (nt(v), ot(v, y, e));
                 }
                 try {
                     g?.({
@@ -98013,18 +98054,18 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                     throw f;
                 let a = e === 0 && d ? d : t.snapshot();
                 d = null;
-                let p = gn(w, a.chat), h = a4(a);
+                let p = gn(w, a.chat), h = o4(a);
                 if (!h)
                     return at(v, __xT("gYJCd2d3vZ-wE9sqkK8Mx4HoH6LzzWgNRJIxer"), y);
-                v.user = h, v.chatId = t4(a), o?.observeTasks(n?.indexTimeline?.(v.chatId)), v.hostChatId = n4(a), v.userText = h.message.mes, v.sanitizerOptions = ne(), v.liveFrameKey = c4(a, v.sanitizerOptions), v.locationReferenceSnapshot = l4(a, v.sanitizerOptions, m(), [__xT("ZQ-YgLGIYL8e08"), __xT("qwYfPul36wc7UYSnYVdPm5DVt_8")].includes(c) ? h.index : void 0), ye(), Oe(v, __xT("NgaY2lxKD05P9Xuxgt8RciM1QtS0CLH4"));
+                v.user = h, v.chatId = n4(a), o?.observeTasks(n?.indexTimeline?.(v.chatId)), v.hostChatId = r4(a), v.userText = h.message.mes, v.sanitizerOptions = ne(), v.liveFrameKey = l4(a, v.sanitizerOptions), v.locationReferenceSnapshot = u4(a, v.sanitizerOptions, m(), [__xT("ZQ-YgLGIYL8e08"), __xT("qwYfPul36wc7UYSnYVdPm5DVt_8")].includes(c) ? h.index : void 0), ye(), Oe(v, __xT("NgaY2lxKD05P9Xuxgt8RciM1QtS0CLH4"));
                 let T = new Map(), E = x({
                     coreChat: p,
                     assistantTurns: 1,
-                    canonicalAssistantByCoreIndex: s4(p, v.sanitizerOptions, T),
+                    canonicalAssistantByCoreIndex: c4(p, v.sanitizerOptions, T),
                     currentUserInput: v.userText,
-                    previousUserText: o4(a, h.index, v.sanitizerOptions)
+                    previousUserText: s4(a, h.index, v.sanitizerOptions)
                 });
-                v.queryContext = E, v.prequelSourceText = r4(a), Oe(v, __xT("S0pgBchYx6SxhRvFd5SCtjSkpFu2OB_hynF2tJvjlud")), v.prequelSelection = yU({
+                v.queryContext = E, v.prequelSourceText = i4(a), Oe(v, __xT("S0pgBchYx6SxhRvFd5SCtjSkpFu2OB_hynF2tJvjlud")), v.prequelSelection = yU({
                     text: v.prequelSourceText,
                     queryContext: E,
                     contextSize: i,
@@ -98045,14 +98086,14 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                         userIndex: h.index,
                         userFingerprint: F
                     }, S);
-                    if (n && d4(n, v.locationReferenceSnapshot)) {
+                    if (n && f4(n, v.locationReferenceSnapshot)) {
                         I = n, L = t;
                         break;
                     }
                 }
                 if (!E.latestUserText && !I)
                     throw b();
-                let V = !E.latestUserText || v.prequelSourceText.trim() ? null : E4(a, p, c, h.index, m(), v.sanitizerOptions), H = null, U = null, W = 0;
+                let V = !E.latestUserText || v.prequelSourceText.trim() ? null : D4(a, p, c, h.index, m(), v.sanitizerOptions), H = null, U = null, W = 0;
                 if (V && (!I || I.coverage.stableThroughAssistantSeq <= V.maximumSourceSeq)) {
                     v.phase = r.phase = __xT("MJ0_jp50gTKaWjjG"), o?.mark(__xT("MJ0_jp50gTKaWjjG")), Oe(v, __xT("MJ0_jp50gTKaWjjG"));
                     let n = Date.now();
@@ -98064,23 +98105,23 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                     if (i)
                         throw i;
                     if (H?.status === __xT("Zf-6gLxIJL8N08") && !H.migrationDescriptor && H.coverage.stableThroughAssistantSeq <= V.maximumSourceSeq) {
-                        Oe(v, __xT("bY_bBGrq-XZtWDcL0IXyE_VGvB7IX0")), U = await O4(V.core, v.sanitizerOptions, S, V.limit, T);
+                        Oe(v, __xT("bY_bBGrq-XZtWDcL0IXyE_VGvB7IX0")), U = await k4(V.core, v.sanitizerOptions, S, V.limit, T);
                         let e = V.targetIndexes.size ? {
                             ...a,
                             chat: a.chat.map((e, t) => V.targetIndexes.has(t) ? null : e)
                         } : a, n = {
                             ...H,
-                            bodyMatch: await k4(H, U, e, v.sanitizerOptions, S, V.limit, v.locationReferenceSnapshot)
+                            bodyMatch: await A4(H, U, e, v.sanitizerOptions, S, V.limit, v.locationReferenceSnapshot)
                         };
-                        if (D4(H, n, V, U)) {
-                            let e = t.snapshot(), n = a4(e);
-                            return t4(e) !== v.chatId || n4(e) !== v.hostChatId ? ot(v, y, __xT("br_YBGoqsaZbWDkLhNXyE_sG_-7QX0")) : n?.message !== h.message || n?.message?.mes !== v.userText ? ot(v, y, __xT("10_2BGVqPuZbWDkLhNXyE_sG_-7QX0")) : c4(e, v.sanitizerOptions) === v.liveFrameKey ? at(v, __xT("c0JOdAl3Nh-lENWqbi8ExWOof6L8z4mNtRIzer"), y) : ot(v, y, __xT("grp4BXOYxUSWhVNF5OSotjSksduTOBwhY2FRtJyjead"));
+                        if (O4(H, n, V, U)) {
+                            let e = t.snapshot(), n = o4(e);
+                            return n4(e) !== v.chatId || r4(e) !== v.hostChatId ? ot(v, y, __xT("br_YBGoqsaZbWDkLhNXyE_sG_-7QX0")) : n?.message !== h.message || n?.message?.mes !== v.userText ? ot(v, y, __xT("10_2BGVqPuZbWDkLhNXyE_sG_-7QX0")) : l4(e, v.sanitizerOptions) === v.liveFrameKey ? at(v, __xT("c0JOdAl3Nh-lENWqbi8ExWOof6L8z4mNtRIzer"), y) : ot(v, y, __xT("grp4BXOYxUSWhVNF5OSotjSksduTOBwhY2FRtJyjead"));
                         }
                     }
                 }
                 let ee = null;
                 if (I && (v.liveReceipt = !!L, v.originalProjection = L && q?.owner === L ? q.projectionToken : null, v.batchSelection = v.originalProjection ? q.batchSelection : null, v.pairSeed = v.originalProjection ? q.pairSeed : null, v.pairSeed && p.length <= 64 && a.chat?.length <= 64 && (v.pairBody = async (e) => {
-                    let t = m(), n = await k4(e, await O4(p, v.sanitizerOptions, S, t, T), a, v.sanitizerOptions, S, t, v.locationReferenceSnapshot);
+                    let t = m(), n = await A4(e, await k4(p, v.sanitizerOptions, S, t, T), a, v.sanitizerOptions, S, t, v.locationReferenceSnapshot);
                     return {
                         ...e,
                         bodyMatch: n
@@ -98145,7 +98186,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                 v.reselecting && (y.reselectedReceipt = !0);
                 let te = v.sanitizerOptions;
                 Oe(v, __xT("bY_bBGrq-XZtWDcL0IXyE_VGvB7IX0"));
-                let [G, K] = await Promise.all([U && V.core === p ? U : O4(p, te, S, m(), T), S(E.text)]);
+                let [G, K] = await Promise.all([U && V.core === p ? U : k4(p, te, S, m(), T), S(E.text)]);
                 v.coreBodyWitness = G, v.sanitizerOptions = te, o?.mark(__xT("MJ0_jp50gTKaWjjG")), v.phase = r.phase = __xT("MJ0_jp50gTKaWjjG"), ye(), Oe(v, __xT("MJ0_jp50gTKaWjjG"));
                 let Y = Date.now(), re = await ve(a, te, {
                     fresh: e > 0,
@@ -98156,7 +98197,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                     return C(__xT("PJQk_HysuG-cwvVctE8OfV0l3svnX7Jn_YiiTHpKTeNivY"), v.previousReceipt);
                 if (re?.status === __xT("Zf-6gLxIJL8N08") && (Oe(v, __xT("bY_bBGrq-XZtWDcL0IXyE_VGvB7IX0")), ce = Object.freeze({
                     ...re,
-                    bodyMatch: await k4(re, G, a, te, S, m(), v.locationReferenceSnapshot)
+                    bodyMatch: await A4(re, G, a, te, S, m(), v.locationReferenceSnapshot)
                 })), ce?.status === __xT("Zf-6gLxIJL8N08") && (Oe(v, __xT("HUZT0-Ml0oMiRH0-1_YW41pPNqCgqveh2xb5PxFD")), ce = await he(ce, E, a)), y.sourceMs = W + Date.now() - Y, ce?.sourceReadAttempts && (y.sourceReadAttempts = mT(ce.sourceReadAttempts)), ce?.status === __xT("Zf-6gLxIJL8N08") && (r.coverage = mT(ce.coverage)), ce.status !== __xT("Zf-6gLxIJL8N08")) {
                     let e = ce.status === __xT("W8avuxzAQoF__SrTElYLlL6aq0430s-PiO0") ? __xT("W8avuxzAQoF__SrTElYLlL6aq0430s-PiO0") : ce.status === __xT("rsBJGvq_e5ErwZs8dAD") ? __xT("uJMmVw15vaKMg4hdjUYeArOUrsy3xSUdK80NIa7H4SHS99B7RVUBIdRjHlsc4Ysp") : ce.sourceReadAttempts?.exitPoint === __xT("Ckz2HkM-oKpkSmUTO0BK_5NO5iGLEkXTdWcLKAENpBiev1BGmP7RwX65g7lCY8") ? __xT("Ckz2HkM-oKpkSmUTO0BK_5NO5iGLEkXTdWcLKAENpBiev1BGmP7RwX65g7lCY8") : ce.status === __xT("ZQ-MgLxIbL8e08") ? __xT("Mr_bBQVqPuZiWDBL5gXsE_oGOc7GX0") : __xT("PJQk_HysuG-cwvVctE8OfV0l3svnX7Jn_YiiTHpKTeNivY"), t = se(ce);
                     if (t)
@@ -98199,17 +98240,17 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                     v.prequelSelection.injectionText,
                     v.prequelSelection.estimatedTokens,
                     v.prequelSelection.estimatedCharacters
-                ])) : K, fe = ue ? await S(JSON.stringify([de, le])) : de, ge = await S(JSON.stringify([fe, v.locationReferenceSnapshot])), _e = ce.timeProjection?.fingerprint ? await S(JSON.stringify([ge, ce.timeProjection.fingerprint])) : ge, be = t.snapshot(), xe = a4(be);
+                ])) : K, fe = ue ? await S(JSON.stringify([de, le])) : de, ge = await S(JSON.stringify([fe, v.locationReferenceSnapshot])), _e = ce.timeProjection?.fingerprint ? await S(JSON.stringify([ge, ce.timeProjection.fingerprint])) : ge, be = t.snapshot(), xe = o4(be);
                 if (_ !== j || v.controller.signal.aborted)
                     return ot(v, y);
-                if (t4(be) !== ce.chatId)
+                if (n4(be) !== ce.chatId)
                     return ot(v, y, __xT("br_YBGoqsaZbWDkLhNXyE_sG_-7QX0"));
                 if (xe?.index !== h.index || xe?.message !== M.userMessage || await S(xe?.message?.mes) !== F)
                     return ot(v, y, __xT("10_2BGVqPuZbWDkLhNXyE_sG_-7QX0"));
                 v.phase = r.phase = __xT("qp-oPVUsBFQvYZdl5Apcqou2"), r.selectionStatus = __xT("OtYePuD3rMc6Uz4nbld4m5DVt_8"), Oe(v, __xT("4YaZux7AvlFG_SrTElYHl03a90450PMP850")), ye();
                 let Se = Date.now(), Te, Ee = ce.qianshiProgress?.text ? `${__xT("JbG0Zr")}${Rw(ce.qianshiProgress)}`.length : 0, De = Vw(ce.qianshiProgress);
                 o?.mark(__xT("psBJGqp_mOErwZY8ngD"));
-                let Q = v0(ce, v.prequelSourceText, v), ke = Q && v.modelAudit;
+                let Q = y0(ce, v.prequelSourceText, v), ke = Q && v.modelAudit;
                 try {
                     Te = await ie({
                         source: ce,
@@ -98266,7 +98307,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                         mode: __xT("qMYNPuV37tcAUYRnzldRmdFV728"),
                         fingerprint: ce.timeProjection?.fingerprint ?? null
                     }),
-                    selectedFloors: Te.floors.map(R2),
+                    selectedFloors: Te.floors.map(z2),
                     selectedStates: Te.states.map((e) => ({
                         stateId: e.stateId,
                         sourceFloorId: e.sourceFloorId,
@@ -98359,7 +98400,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                     } : null,
                     timings: HT(y),
                     skipReasons: [...new Set([...Te.skipReasons ?? [], ...Z])],
-                    createdAt: e4(O)
+                    createdAt: t4(O)
                 };
                 if (je.timeDependencies.mode === __xT("rllt-oTsV1KJsFw1aXQqNr") && Te.limits && (typeof l == __xT("RDlM-oasRUK6sEp1svQZNr") || Te.knowledgeLimits || Te.manualPlaces?.length || Te.floors.some((e) => e.items.some((e) => e.requestedFloorLabel || e.placeEntityId || e.kind === __xT("FYJQdAY3vh-nE_dqbp8Vx4Oo56LEz4XNrZIxer") || e.backgroundLineId)) || je.timeDependencies.corrections.length || je.timeDependencies.reminders.length)) {
                     je.timeDependencies.renderPlan = {
@@ -98377,8 +98418,8 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                             estimatedTokenBudget: Te.limits.estimatedTokenBudget
                         }
                     }, Te.knowledgeLimits && (je.timeDependencies.renderPlan.knowledgeLimits = mT(Te.knowledgeLimits)), typeof ce.placeWorkspaceDependency == __xT("MJ00jpZ0x3KtWjlG") && ce.effectiveMemory && (je.timeDependencies.renderPlan.effectivePlaceDependency = ce.placeWorkspaceDependency);
-                    let e = V2(je.timeDependencies, ce.timeProjection);
-                    e.length && (je.timeDependencies.renderPlan.manualTimeItems = e), D0(je, ce.timeProjection, v.prequelSourceText);
+                    let e = H2(je.timeDependencies, ce.timeProjection);
+                    e.length && (je.timeDependencies.renderPlan.manualTimeItems = e), O0(je, ce.timeProjection, v.prequelSourceText);
                 }
                 if (Q && je.timeDependencies.mode === __xT("rllt-oTsV1KJsFw1aXQqNr") && (je.timeDependencies.selectionCertificate = await Q.seal(je, Te), _ !== j || v.controller.signal.aborted))
                     return ot(v, y);
@@ -98480,8 +98521,8 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                 if (o?.end(), _ !== j || v.controller.signal.aborted)
                     return ot(v, y);
                 if (n?.code === __xT("VkxJtgaOtiaLrSrqLFeAVMoMLT6quZbWz-tDBCbkPBRHKkEcRsnLxuuU")) {
-                    let e = t.snapshot(), n = a4(e);
-                    if (t4(e) !== v.chatId || n4(e) !== v.hostChatId)
+                    let e = t.snapshot(), n = o4(e);
+                    if (n4(e) !== v.chatId || r4(e) !== v.hostChatId)
                         return ot(v, y, __xT("br_YBGoqsaZbWDkLhNXyE_sG_-7QX0"));
                     if (n?.index !== v.user.index || n.message !== v.user.message || n.message.mes !== v.userText)
                         return ot(v, y, __xT("10_2BGVqPuZbWDkLhNXyE_sG_-7QX0"));
@@ -98532,7 +98573,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                     ...et(v, y, !0),
                     skipReasons: Object.freeze([__xT("8S-JgmYIbM8C08")]),
                     error: u,
-                    createdAt: e4(O)
+                    createdAt: t4(O)
                 }), Te(v);
                 try {
                     g?.({
@@ -98584,7 +98625,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
             ...et(e, n),
             skipReasons: Object.freeze([...r]),
             error: null,
-            createdAt: e4(O)
+            createdAt: t4(O)
         }), e.prequelCommitted && (z = Re(e)), Te(e), P = null, ye(), Ne();
     }
     function ot(e, t, n = Ee(e)) {
@@ -98603,14 +98644,14 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
             receiptPersistence: __xT("PTZckiei_Uo"),
             stages: null,
             ...et(e, t),
-            skipReasons: Object.freeze([i4.has(n) ? n : __xT("grp4BXOYxUSWhVNF5OSotjSksduTOBwhY2FRtJyjead")]),
+            skipReasons: Object.freeze([a4.has(n) ? n : __xT("grp4BXOYxUSWhVNF5OSotjSksduTOBwhY2FRtJyjead")]),
             error: null,
-            createdAt: e4(O)
+            createdAt: t4(O)
         }), z = null, Te(e), rt(e, n), ye()), Ne();
     }
     function st(e = __xT("J0_yBQWq4XZ9WDcLlIXEENrG_-7QX0"), t = __xT("PRQ7_0NsBx-Jwvlc-E8XfVxl3svnX77nNriUTH2KreNivY")) {
         let n = P;
-        P = null, G.clear(), j += 1, n && (oe() && ![__xT("7GBWGvi_LOEcwDs8jAD"), __xT("Rol--JNsR1KosEM1aXQqNr")].includes(e) && nt(n), je(n, e, t), n.controller.abort(i4.has(e) ? e : __xT("qLYQPB936wcSUzRnJDdWmd8Vtn8"))), [__xT("UdGvKTeOWMEAptV9ADg5-q2N4eB7MPmGRW6hgl_NxOHGEjMDTEBAlUlSE1G"), __xT("LKzBnjnYSDxlqSH0nj6jY6Zxi6F4a3R5WVc0meAiKa20TpXO")].includes(e) || (q = null), W.length = 0, N = 0, ee = null, te = null, Ce(), R = null, z = null, V = null, J = null, B = null, ye();
+        P = null, G.clear(), j += 1, n && (oe() && ![__xT("7GBWGvi_LOEcwDs8jAD"), __xT("Rol--JNsR1KosEM1aXQqNr")].includes(e) && nt(n), je(n, e, t), n.controller.abort(a4.has(e) ? e : __xT("qLYQPB936wcSUzRnJDdWmd8Vtn8"))), [__xT("UdGvKTeOWMEAptV9ADg5-q2N4eB7MPmGRW6hgl_NxOHGEjMDTEBAlUlSE1G"), __xT("LKzBnjnYSDxlqSH0nj6jY6Zxi6F4a3R5WVc0meAiKa20TpXO")].includes(e) || (q = null), W.length = 0, N = 0, ee = null, te = null, Ce(), R = null, z = null, V = null, J = null, B = null, ye();
     }
     function ct(e, t) {
         return _n(e, t) || !!(te && te.chat === e && (t === void 0 || t === __xT("oR0_jpZ0S3KsWjWG") && !te.stopped && e[te.index] === te.message));
@@ -98685,7 +98726,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
             roundStartedAt: new Date(n.started).toISOString(),
             skipReasons: Object.freeze([t]),
             error: null,
-            createdAt: e4(O)
+            createdAt: t4(O)
         }), z = null, Te(n), ye(), !0;
     }
     function pt() {
@@ -98703,7 +98744,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
         for (let t of W)
             t.chainId === e.chainId && (t.stopped = !0);
         let t = [...new Set(W.filter((e) => e.stopped).map((e) => e.chainId))];
-        for (; t.length > X2;) {
+        for (; t.length > Z2;) {
             let e = t.shift();
             for (let t = W.length - 1; t >= 0; --t)
                 W[t].chainId === e && W.splice(t, 1);
@@ -98746,8 +98787,8 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                 let r = t.snapshot(), i = e === __xT("6nSLtgvOtKaKrSYqmFeEV1dMHT6KuZtWz-tOB8Lk2-RdKkOcVsnUxBgU") ? n?.messageId : n;
                 if (e === __xT("6nSLtgvOtKaKrSYqmFeEV1dMHT6KuZtWz-tOB8Lk2-RdKkOcVsnUxBgU") && wn(r.chat, e, n) || e === __xT("uUZI0sklBVMRRLx-E_Yp4zcP8cCCqQNhpsbcPcVD") && i === r.chat?.length && (hn(r.chat) || wn(r.chat, e, n)) || Number.isSafeInteger(i) && (pn(r.chat, i) || r.chat?.[i]?.is_user === !1 && hn(r.chat, i - 1)))
                     return;
-                let a = a4(r), o = !!V && (t4(r) !== V.chatId || a?.message !== V.message || a?.message?.mes !== V.text), s = null;
-                if (P && (t4(r) === P.chatId ? a?.message !== P.user?.message || a?.message?.mes !== P.userText ? s = __xT("10_2BGVqPuZbWDkLhNXyE_sG_-7QX0") : (e === __xT("YYJEd4l3iR-2EOVqyp85xAQom1L3zAAN4JIjer") && P.allowReselection && a && i === a.index + 1 || c4(r, P.sanitizerOptions) !== P.liveFrameKey) && (s = __xT("grp4BXOYxUSWhVNF5OSotjSksduTOBwhY2FRtJyjead")) : s = __xT("br_YBGoqsaZbWDkLhNXyE_sG_-7QX0")), !(!o && !s)) {
+                let a = o4(r), o = !!V && (n4(r) !== V.chatId || a?.message !== V.message || a?.message?.mes !== V.text), s = null;
+                if (P && (n4(r) === P.chatId ? a?.message !== P.user?.message || a?.message?.mes !== P.userText ? s = __xT("10_2BGVqPuZbWDkLhNXyE_sG_-7QX0") : (e === __xT("YYJEd4l3iR-2EOVqyp85xAQom1L3zAAN4JIjer") && P.allowReselection && a && i === a.index + 1 || l4(r, P.sanitizerOptions) !== P.liveFrameKey) && (s = __xT("grp4BXOYxUSWhVNF5OSotjSksduTOBwhY2FRtJyjead")) : s = __xT("br_YBGoqsaZbWDkLhNXyE_sG_-7QX0")), !(!o && !s)) {
                     if (j += 1, s) {
                         let t = P;
                         P = null, oe() && nt(t), je(t, s, e), t.controller.abort(s), q = null;
@@ -98761,7 +98802,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
             let e = j;
             if (!X() || P || R)
                 return Ne();
-            let n = t.snapshot(), r = a4(n), i = t4(n), a = r?.message?.extra?.[Kw];
+            let n = t.snapshot(), r = o4(n), i = n4(n), a = r?.message?.extra?.[Kw];
             if (!r || !i || !a || typeof a != __xT("oJ03jTJ0c3KaWfdG"))
                 return Ne();
             let o = r.message.mes, s = await S(o), c = a.schemaVersion === 18 ? await FT(a, {
@@ -98799,8 +98840,8 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
                 userIndex: r.index
             }), !c)
                 return Ne();
-            let l = t.snapshot(), u = a4(l);
-            return e !== j || P || R || t4(l) !== i || u?.index !== r.index || u.message !== r.message || u.message.extra?.qqj_v3_recall_receipt !== a || u.message.mes !== o ? Ne() : (R = c.legacyReadOnly ? c : RT(c, { restoredReceipt: !0 }), we(l, u), B = null, ye(), Ne());
+            let l = t.snapshot(), u = o4(l);
+            return e !== j || P || R || n4(l) !== i || u?.index !== r.index || u.message !== r.message || u.message.extra?.qqj_v3_recall_receipt !== a || u.message.mes !== o ? Ne() : (R = c.legacyReadOnly ? c : RT(c, { restoredReceipt: !0 }), we(l, u), B = null, ye(), Ne());
         }
         catch (e) {
             return A?.warn?.(__xT("7OfyQ0Gmn2s6M7XMCKvbg0I5TAg7CdLlMPDy_ep66-RaXKGRmzMzeJoh60TYhFTputtYX6XOfgqtmGWylf2-8QYXISi-jOFxLd2KOjJfbFva0Nhuub9GeGtEI4XabHr5Igr"), { code: pT(e?.code ?? e?.name ?? __xT("KCRsVkQj4U8G-g1WLMiPO9jbPlTTOFBAV0sRwiMBh8Pg4chx0aiv3MHU3CdU9zfHlyC8dZJ_d1PWuqaTq0kgq0"), 120) }), Ne();
@@ -98830,7 +98871,7 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
         clearCurrent: vt,
         restorePersistedReceipt: gt,
         waitForNormalRecall: yt,
-        ...r && { getRecallHistory: () => r.read(() => t4(t.snapshot())) },
+        ...r && { getRecallHistory: () => r.read(() => n4(t.snapshot())) },
         getActivityState: () => ({
             busy: P !== null,
             phase: P?.phase ?? null
@@ -98847,19 +98888,19 @@ function N4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
         }
     });
 }
-var P4 = 1024, F4 = 128, I4 = [
+var F4 = 1024, I4 = 128, L4 = [
     __xT("oR0_jpZ0S3KsWjWG"),
     __xT("qwYfPul36wc7UYSnYVdPm5DVt_8"),
     __xT("ZQ-YgLGIYL8e08"),
     __xT("Vll4-oasr6KcsEk1AXQvNr")
-], L4 = [
+], R4 = [
     __xT("Zf-6gLxIJL8N08"),
     __xT("8S-AgmFIzL8N08"),
     __xT("8S-JgmYIbM8C08"),
     __xT("ZQ-MgLxIbL8e08"),
     __xT("_p-YPVNsu9Q9YDWldgpoqom2"),
     __xT("7GBbGvB_LOEcwDs8jAD")
-], R4 = [
+], z4 = [
     __xT("Zf-6gLxIJL8N08"),
     __xT("bJ0ZjTC0xeKWWjdG"),
     __xT("Rol--JNsR1KosEM1aXQqNr"),
@@ -98875,39 +98916,39 @@ var P4 = 1024, F4 = 128, I4 = [
     __xT("rsBJGvq_e5ErwZs8dAD"),
     __xT("8S-JgmYIbM8C08"),
     __xT("rxB1GvK_lEErwZV8uID")
-], z4 = [
+], B4 = [
     __xT("H6ZA0aplKoMQRmG-okYf4MtPOqCFqqNh2sbqPSVD"),
     __xT("NIar2hFKD05P9cXxFM8Ac3K1qMSQCmH4"),
     __xT("ErpSBcHYEmSshVNFlESptf5kTFu-OuLhbkFytJyjead"),
     __xT("oY_bBQrqTvZeWDBL0IXAE_DG_-7QX0"),
     __xT("_p-YPVNsu9Q9YDWldgpoqom2")
-], B4 = (e) => Number.isSafeInteger(e) && e >= 0 ? e : null, V4 = (e, t, n = null) => e.includes(t) ? t : n;
-function H4(e) {
-    if (!e || !I4.includes(e.type) || !L4.includes(e.status) || !B4(e.at) || e.at > 864e13)
+], V4 = (e) => Number.isSafeInteger(e) && e >= 0 ? e : null, H4 = (e, t, n = null) => e.includes(t) ? t : n;
+function U4(e) {
+    if (!e || !L4.includes(e.type) || !R4.includes(e.status) || !V4(e.at) || e.at > 864e13)
         return null;
     let t = {
         at: e.at,
         type: e.type,
-        userIndex: B4(e.userIndex),
+        userIndex: V4(e.userIndex),
         status: e.status,
         reused: e.reused === !0,
-        sourceAt: B4(e.sourceAt),
-        vector: V4(R4, e.vector, __xT("rxB1GvK_lEErwZV8uID")),
-        candidates: B4(e.candidates),
+        sourceAt: V4(e.sourceAt),
+        vector: H4(z4, e.vector, __xT("rxB1GvK_lEErwZV8uID")),
+        candidates: V4(e.candidates),
         fallback: e.fallback === !0,
         partialMemory: e.partialMemory === !0,
         partialState: e.partialState === !0,
         partialPlace: e.partialPlace === !0,
         partialProgress: e.partialProgress === !0,
-        selectedFloors: B4(e.selectedFloors),
-        rawFloors: B4(e.rawFloors),
-        attempts: B4(e.attempts),
-        totalMs: B4(e.totalMs),
-        vectorMs: B4(e.vectorMs),
-        requests: B4(e.requests),
-        retry: V4(z4, e.retry),
+        selectedFloors: V4(e.selectedFloors),
+        rawFloors: V4(e.rawFloors),
+        attempts: V4(e.attempts),
+        totalMs: V4(e.totalMs),
+        vectorMs: V4(e.vectorMs),
+        requests: V4(e.requests),
+        retry: H4(B4, e.retry),
         firstTimeout: e.firstTimeout === !0,
-        retryMs: B4(e.retryMs)
+        retryMs: V4(e.retryMs)
     }, n = [__xT("Zf-6gLxIJL8N08"), __xT("8S-AgmFIzL8N08")].includes(t.status), r = [__xT("Zf-6gLxIJL8N08"), __xT("bJ0ZjTC0xeKWWjdG")].includes(t.vector), i = [
         __xT("Rol--JNsR1KosEM1aXQqNr"),
         __xT("vK-cPVesfdQOYDjlfgpoqom2"),
@@ -98915,16 +98956,16 @@ function H4(e) {
     ].includes(t.vector), a = t.fallback || t.partialMemory || t.partialState || t.partialPlace || t.partialProgress;
     return t.degraded = n ? a ? !0 : r ? !1 : !i || null : null, t;
 }
-function U4(e, t) {
-    let n = t?.selectorDiagnostic ?? e.diagnostics?.at(-1)?.selectorDiagnostic, r = t?.reusedReceipt === !0, i = r ? n?.semantic : e.vectorResult ?? n?.semantic, a = Array.isArray(i?.requestAttempts) ? i.requestAttempts : [], o = V4(L4, t?.status, __xT("_p-YPVNsu9Q9YDWldgpoqom2")), s = t?.selectedFloors, c = Array.isArray(t?.skipReasons) ? t.skipReasons : [], l = i?.status;
-    return H4({
+function W4(e, t) {
+    let n = t?.selectorDiagnostic ?? e.diagnostics?.at(-1)?.selectorDiagnostic, r = t?.reusedReceipt === !0, i = r ? n?.semantic : e.vectorResult ?? n?.semantic, a = Array.isArray(i?.requestAttempts) ? i.requestAttempts : [], o = H4(R4, t?.status, __xT("_p-YPVNsu9Q9YDWldgpoqom2")), s = t?.selectedFloors, c = Array.isArray(t?.skipReasons) ? t.skipReasons : [], l = i?.status;
+    return U4({
         at: e.started,
         type: e.type,
         userIndex: e.user?.index,
         status: o,
         reused: r,
         sourceAt: r ? Date.parse(t?.createdAt) : null,
-        vector: V4(R4, l, typeof l == __xT("MJ00jpZ0x3KtWjlG") && l.startsWith(__xT("WjBOGGp_IOE0wiY8mND")) ? __xT("8S-JgmYIbM8C08") : __xT("rxB1GvK_lEErwZV8uID")),
+        vector: H4(z4, l, typeof l == __xT("MJ00jpZ0x3KtWjlG") && l.startsWith(__xT("WjBOGGp_IOE0wiY8mND")) ? __xT("8S-JgmYIbM8C08") : __xT("rxB1GvK_lEErwZV8uID")),
         candidates: i?.candidateCount,
         fallback: n?.mode === __xT("RDlp-oTsT6KosEK1-vQ8Nr"),
         partialMemory: c.includes(__xT("FYJOdAx39R-9ENGqoi8Ex4OoKULgz4XN7RIzer")) || c.includes(__xT("oJsno7Oodv-qJukk8hYVjIslHoskPF9s80Toxd_NElqZSYLgW8V")),
@@ -98942,7 +98983,7 @@ function U4(e, t) {
         retryMs: r ? null : a[1]?.durationMs
     });
 }
-function W4(e, t) {
+function G4(e, t) {
     return new Promise((n, r) => {
         let i = globalThis.indexedDB.open(__xT("la3N602hboD0xYcY_y481JPZfhiZM8964vKUIG5vCzTYBWoc5Ae7UHKxnHuGQxhwCD6enviZ"), 1), a, o, s = !1, c = setTimeout(l, 3e3);
         function l() {
@@ -98969,11 +99010,11 @@ function W4(e, t) {
                         ...t
                     });
                     n.onsuccess = () => {
-                        n.result > P4 && i.delete(IDBKeyRange.upperBound(n.result - P4));
+                        n.result > F4 && i.delete(IDBKeyRange.upperBound(n.result - F4));
                     };
                 }
                 else {
-                    let t = i.index(__xT("ZQ-VgLlIYL8e08")).getAll(e, P4);
+                    let t = i.index(__xT("ZQ-VgLlIYL8e08")).getAll(e, F4);
                     t.onsuccess = () => {
                         o = t.result;
                     };
@@ -98985,7 +99026,7 @@ function W4(e, t) {
         };
     });
 }
-function G4({ account: e, store: t = W4 }) {
+function K4({ account: e, store: t = G4 }) {
     let n = [], r = 0, i;
     try {
         i = globalThis.crypto?.randomUUID?.();
@@ -99010,7 +99051,7 @@ function G4({ account: e, store: t = W4 }) {
             if (c)
                 return;
             c = !0;
-            let u = U4(o, l);
+            let u = W4(o, l);
             if (!u || o.chatId && o.chatId !== e)
                 return;
             let d = {
@@ -99021,7 +99062,7 @@ function G4({ account: e, store: t = W4 }) {
                 entry: d,
                 saved: !1
             };
-            n.push(f), n.length > F4 && n.shift(), s.user && a(s.key).then((e) => t(e, d)).then(() => {
+            n.push(f), n.length > I4 && n.shift(), s.user && a(s.key).then((e) => t(e, d)).then(() => {
                 f.saved = !0;
             }).catch(() => { });
         };
@@ -99039,13 +99080,13 @@ function G4({ account: e, store: t = W4 }) {
             return null;
         let c = n.filter((e) => e.owner === r.key && (!s || !e.saved || i.has(e))), l = new Map();
         for (let e of [...s ?? [], ...c.map((e) => e.entry)]) {
-            let t = H4(e?.row);
+            let t = U4(e?.row);
             t && typeof e.id == __xT("MJ00jpZ0x3KtWjlG") && l.set(e.id, t);
         }
         return {
-            rows: [...l.values()].sort((e, t) => t.at - e.at).slice(0, P4),
+            rows: [...l.values()].sort((e, t) => t.at - e.at).slice(0, F4),
             storage: s ? c.length ? __xT("7sBSGqt_mOETwDx8uAD") : __xT("UP-WgLoIow8B08") : __xT("7GBEGqp_L4ETwDl8uID"),
-            limit: s ? P4 : F4
+            limit: s ? F4 : I4
         };
     }
     return {
@@ -99053,7 +99094,7 @@ function G4({ account: e, store: t = W4 }) {
         read: c
     };
 }
-var K4 = (e, t) => Object.assign(Error(t), { code: e }), q4 = () => ({
+var q4 = (e, t) => Object.assign(Error(t), { code: e }), J4 = () => ({
     floor: [],
     entity: [],
     event: [],
@@ -99064,22 +99105,22 @@ var K4 = (e, t) => Object.assign(Error(t), { code: e }), q4 = () => ({
     state: [],
     anchor: [],
     reverseRef: []
-}), J4 = (e) => {
+}), Y4 = (e) => {
     let t = e()?.toISOString?.() ?? String(e());
     if (!Number.isFinite(Date.parse(t)))
-        throw K4(__xT("_FQlKRXOtMEnp709tVgK-QBNR3B0M-6GPF6sgeLNc5HbEB_D-EBUl8oSz1G"), __xT("m3EKoOPl5yNOe5YaCfvs_NRHgW8"));
+        throw q4(__xT("_FQlKRXOtMEnp709tVgK-QBNR3B0M-6GPF6sgeLNc5HbEB_D-EBUl8oSz1G"), __xT("m3EKoOPl5yNOe5YaCfvs_NRHgW8"));
     return t;
-}, Y4 = (e, t) => Object.freeze({
+}, X4 = (e, t) => Object.freeze({
     hostChatId: String(e.hostChatId ?? ""),
     chatId: t,
     characterLocator: String(e.characterAvatar ?? ""),
     personaLocator: String(e.personaAvatar ?? "")
-}), X4 = (e, t, n) => e ? {
+}), Z4 = (e, t, n) => e ? {
     ...structuredClone(e),
     chatId: t,
     narrativeGeneration: n
 } : null;
-function Z4(e, t, n, r) {
+function Q4(e, t, n, r) {
     let i = lm(e), a = new Map(e.floors.map((e) => [e.id, e])), o = new Map((i.descriptor?.carriedAliases ?? []).map((e) => [e.aliasId, e])), s = new Map((e.checkpoint?.inputFingerprints ?? []).map((e) => [e.floorId, e.memoryExcluded === !0])), c = (e) => ({
         rawFingerprint: e?.content.rawFingerprint,
         canonicalFingerprint: e?.content.canonicalFingerprint,
@@ -99101,7 +99142,7 @@ function Z4(e, t, n, r) {
         let t = o.get(i?.extra?.[fm]);
         if (t) {
             if (f.has(t.aliasId))
-                throw K4(__xT("lOJ6aBzvxKBTgKzY1KsppYHLbtRu3y2WjylRpeDZ6itVhVD_1Tfd8xtjvBzQd6ymNDVYx1X4fS4THY"), __xT("6hxwCc71IYDaVFz0cHYATk02li1U6fKBF7MIIr"));
+                throw q4(__xT("lOJ6aBzvxKBTgKzY1KsppYHLbtRu3y2WjylRpeDZ6itVhVD_1Tfd8xtjvBzQd6ymNDVYx1X4fS4THY"), __xT("6hxwCc71IYDaVFz0cHYATk02li1U6fKBF7MIIr"));
             f.add(t.aliasId), d.push({
                 aliasId: t.aliasId,
                 messageIndex: e,
@@ -99136,7 +99177,7 @@ function Z4(e, t, n, r) {
         aliasWitnesses: d
     };
 }
-function Q4(e, t, { requireComplete: n = !1 } = {}) {
+function $4(e, t, { requireComplete: n = !1 } = {}) {
     let r = new Map(e.floors.map((e, t) => [e.id, {
             floor: e,
             index: t
@@ -99151,7 +99192,7 @@ function Q4(e, t, { requireComplete: n = !1 } = {}) {
         sourceFloorCount: e.floors.length,
         candidateCount: t.length
     }), l = (e, t = __xT("lOJ6aBzvxKBTgKzY1KsppYHLbtRu3y2WjylRpeDZ6itVhVD_1Tfd8xtjvBzQd6ymNDVYx1X4fS4THY")) => {
-        throw Object.assign(K4(t, __xT("wDPYST07TlCixicec2Epu2fvm1Y7mMXzCJZ6qG5lQZV17zkbR2WgdeDTlLdWXoY99LNEDzWkAImjiK2JsOvxw0")), { branchMatch: c(e) });
+        throw Object.assign(q4(t, __xT("wDPYST07TlCixicec2Epu2fvm1Y7mMXzCJZ6qG5lQZV17zkbR2WgdeDTlLdWXoY99LNEDzWkAImjiK2JsOvxw0")), { branchMatch: c(e) });
     };
     for (; o < t.length;) {
         let e = t[o];
@@ -99165,14 +99206,14 @@ function Q4(e, t, { requireComplete: n = !1 } = {}) {
     }
     let u = new Set(i.map((e) => e.id)), d = n && (e.floorMemories ?? []).filter((e) => e.recordStatus === __xT("bZ0ijpf0x3KkWjjG")).some((e) => Yi(e).some((e) => !u.has(e)));
     if (n && (o !== t.length || d))
-        throw Object.assign(K4(__xT("D5vuR7vBiRmEr9MuoPpvBrAznA9LSry3Qps7pgc_LOPH5Y6eiJY-S1CYKyNZSLpP4Zl"), __xT("4RCRgoK4alkcYv533JXLQgMH06j4rZPFGicK9RyKNYyWHhCizQkludtpklblv2SF_iV0qyRo5wJiMprJS5aEkyb09OP2p8")), { branchMatch: s ?? c(__xT("ebzKnjKYSlxrqSZ0dx6fY6hxQ1FSai757VcCmKmiKa20TpXO")) });
+        throw Object.assign(q4(__xT("D5vuR7vBiRmEr9MuoPpvBrAznA9LSry3Qps7pgc_LOPH5Y6eiJY-S1CYKyNZSLpP4Zl"), __xT("4RCRgoK4alkcYv533JXLQgMH06j4rZPFGicK9RyKNYyWHhCizQkludtpklblv2SF_iV0qyRo5wJiMprJS5aEkyb09OP2p8")), { branchMatch: s ?? c(__xT("ebzKnjKYSlxrqSZ0dx6fY6hxQ1FSai757VcCmKmiKa20TpXO")) });
     return Object.freeze({
         count: o,
         candidates: t.slice(0, o),
         floors: i
     });
 }
-function $4({ source: e, targetChatId: t, descriptorId: n, retainedFloors: r, projected: i, indexKeys: a, timeBatchIds: o, peopleCopy: s, partitioned: c, createdAt: l }) {
+function e3({ source: e, targetChatId: t, descriptorId: n, retainedFloors: r, projected: i, indexKeys: a, timeBatchIds: o, peopleCopy: s, partitioned: c, createdAt: l }) {
     let u = e.migrationDescriptor;
     if (!u)
         return null;
@@ -99202,7 +99243,7 @@ function $4({ source: e, targetChatId: t, descriptorId: n, retainedFloors: r, pr
         }
     }, { expectedChatId: t });
 }
-async function e3(e, t, n, r) {
+async function t3(e, t, n, r) {
     if (!n?.descriptorId)
         return Nn(e, t);
     let i = e.filter((e) => e?.archiveCandidate !== !0), o = e.slice(0, t).filter((e) => e?.archiveCandidate !== !0).length, s = await Nn(i, o), c = {
@@ -99220,7 +99261,7 @@ async function e3(e, t, n, r) {
         }))}`
     });
 }
-function t3(e, t, n, r, i, a, { recovered: o = !1 } = {}) {
+function n3(e, t, n, r, i, a, { recovered: o = !1 } = {}) {
     let s;
     try {
         s = t.snapshot();
@@ -99268,7 +99309,7 @@ function t3(e, t, n, r, i, a, { recovered: o = !1 } = {}) {
     let l = i.header?.chat_metadata;
     l && Object.hasOwn(l, __xT("OK-cPR1sBFQNYZ8l5ApRqJy2")) ? e.chatMetadata.integrity = l.integrity : delete e.chatMetadata.integrity;
 }
-async function n3({ peopleStore: e, sourceIdentity: t, targetIdentity: n, entities: r, now: i, signal: a, snapshotSourceIds: o = null }) {
+async function r3({ peopleStore: e, sourceIdentity: t, targetIdentity: n, entities: r, now: i, signal: a, snapshotSourceIds: o = null }) {
     let s = await e.read(t), c = Array.isArray(o) ? await e.copySnapshots(t, n, o, s.data ? s : null) : null, l = await e.read(n);
     if (l.data)
         return c ? Object.freeze({
@@ -99321,7 +99362,7 @@ async function n3({ peopleStore: e, sourceIdentity: t, targetIdentity: n, entiti
         }) : r.data;
     }
 }
-async function r3(e, t, n, r) {
+async function i3(e, t, n, r) {
     for (let i = 0; i < t.length; i += 64)
         if ((await e.putRecords(t.slice(i, i + 64), {
             signal: n,
@@ -99331,9 +99372,9 @@ async function r3(e, t, n, r) {
                 total: t.length
             })
         })).some((e) => ![__xT("ZQ-TgmrIJw8K08"), __xT("MR0Cjp50gyKWWjdG")].includes(e.status)))
-            throw K4(__xT("D5vuR7vBiRmEr9MuoPpvBrAznA9hSrT3Obs4pkt_KOPH5YNe3ZY1S1SYlTNdSLpPaZl"), __xT("q6F5UCSkZ7LESu8qVE-TPc9PsJC5CtWaf1Y0Cab7_9IGx7T4"));
+            throw q4(__xT("D5vuR7vBiRmEr9MuoPpvBrAznA9hSrT3Obs4pkt_KOPH5YNe3ZY1S1SYlTNdSLpPaZl"), __xT("q6F5UCSkZ7LESu8qVE-TPc9PsJC5CtWaf1Y0Cab7_9IGx7T4"));
 }
-function i3({ client: e, hostAdapter: t, vectorRuntimeProvider: n = () => null, coreRecordCacheProvider: r = () => null, captureCalendar: i = () => null, persistCalendar: o = async () => { }, now: s = () => new Date(), fetchImpl: c = globalThis.fetch } = {}) {
+function a3({ client: e, hostAdapter: t, vectorRuntimeProvider: n = () => null, coreRecordCacheProvider: r = () => null, captureCalendar: i = () => null, persistCalendar: o = async () => { }, now: s = () => new Date(), fetchImpl: c = globalThis.fetch } = {}) {
     if (!e?.get || !e?.put || !t?.snapshot)
         throw TypeError(__xT("SFNzOI4fg904xXyN9-zhAWACgEJzp8"));
     return async function ({ raw: l, host: u, sourceChatId: d, targetChatId: f, createdAt: p, signal: m, taskInputs: h = null, onProgress: g = null, checkCheckpoint: _ } = {}) {
@@ -99346,7 +99387,7 @@ function i3({ client: e, hostAdapter: t, vectorRuntimeProvider: n = () => null, 
             catch { }
         };
         v({ phase: __xT("4raZuxCAqDF__xdTgVYrlmNaQ04m0sbPDO0") });
-        let y = Y4(u, d), b = Y4(u, f), x = $a(i(d)), S = h ? null : t.snapshot(), C = h ?? {
+        let y = X4(u, d), b = X4(u, f), x = $a(i(d)), S = h ? null : t.snapshot(), C = h ?? {
             chat: structuredClone(Array.isArray(S.chat) ? S.chat : []),
             chatMetadata: ze(S.context?.chatMetadata ?? {}),
             target: oJ(S, {
@@ -99355,7 +99396,7 @@ function i3({ client: e, hostAdapter: t, vectorRuntimeProvider: n = () => null, 
             })
         };
         if (!Array.isArray(C.chat) || !C.target?.hostChatId || C.target.hostChatId !== y.hostChatId)
-            throw K4(__xT("0h1DV8g5ZXKwgARdn1YbA6PU2GytxXvdnr04IsCHpfHj9Ok7sDUoIIJj5osL4Msp"), __xT("m1TXox_Nivc3pVhJ2xMOe6N_"));
+            throw q4(__xT("0h1DV8g5ZXKwgARdn1YbA6PU2GytxXvdnr04IsCHpfHj9Ok7sDUoIIJj5osL4Msp"), __xT("m1TXox_Nivc3pVhJ2xMOe6N_"));
         let w = {
             ...C.target,
             chatId: f
@@ -99374,9 +99415,9 @@ function i3({ client: e, hostAdapter: t, vectorRuntimeProvider: n = () => null, 
             client: e,
             contextProvider: () => b,
             coreRecordCache: E
-        }), k = KU({ client: e }), A = jQ({ client: e }), j = qu({ client: e }), M = await O.readReachable(), N = null, P = [], F = [];
+        }), k = KU({ client: e }), A = MQ({ client: e }), j = qu({ client: e }), M = await O.readReachable(), N = null, P = [], F = [];
         if ([__xT("Zf-6gLxIJL8N08"), __xT("oY_SBGVqWaZKWiwLlNX2E_VGN-7ZX0")].includes(M.status)) {
-            let e = Z4(M, T.chat, d, f).all, t = Q4(M, e, { requireComplete: !0 });
+            let e = Q4(M, T.chat, d, f).all, t = $4(M, e, { requireComplete: !0 });
             if (P = t.floors.flatMap((e, n) => t.candidates[n]?.archiveCandidate ? [] : [{
                     messageIndex: t.candidates[n].hostLocator.messageIndex,
                     floorId: e.id
@@ -99384,35 +99425,35 @@ function i3({ client: e, hostAdapter: t, vectorRuntimeProvider: n = () => null, 
                 await k.read(b);
                 for (let e of M.migrationDescriptor.recordRefs.peopleSnapshotIds)
                     if (!await k.readSnapshot(b, e))
-                        throw K4(__xT("ja3g6m2h2DDxx1iY8y471bPZihiFMw066uK1IqEvvHpZBAWcegefUmtxm7uSQXPwdD6XnOBZ"), __xT("YXo4gr_lLz76MCS4SjXBFUfsjr0ROTXOa9vbOlrlYOgdCujQ4IINA_66"));
+                        throw q4(__xT("ja3g6m2h2DDxx1iY8y471bPZihiFMw066uK1IqEvvHpZBAWcegefUmtxm7uSQXPwdD6XnOBZ"), __xT("YXo4gr_lLz76MCS4SjXBFUfsjr0ROTXOa9vbOlrlYOgdCujQ4IINA_66"));
             }
             else
-                v({ phase: __xT("PYaquSZA9lF__xdTgVY1lLeavr4G0snPi50") }), await n3({
+                v({ phase: __xT("PYaquSZA9lF__xdTgVY1lLeavr4G0snPi50") }), await r3({
                     peopleStore: k,
                     sourceIdentity: y,
                     targetIdentity: b,
                     entities: M.entities,
-                    now: p ?? J4(s),
+                    now: p ?? Y4(s),
                     signal: m
                 });
         }
         else if (M.status === __xT("W8avuxzAQoF__SrTElYLlL6aq0430s-PiO0")) {
             let e = await D.readReachable();
             if (N = e, [__xT("Zf-6gLxIJL8N08"), __xT("oY_SBGVqWaZKWiwLlNX2E_VGN-7ZX0")].includes(e.status)) {
-                let t = Z4(e, T.chat, d, f), n = t.all, r = Q4(e, n);
+                let t = Q4(e, T.chat, d, f), n = t.all, r = $4(e, n);
                 if (r.count > 0) {
                     let i = r.floors.flatMap((e, t) => r.candidates[t]?.archiveCandidate ? [] : [{
                             messageIndex: r.candidates[t].hostLocator.messageIndex,
                             floorId: e.id
                         }]);
                     Qt(C, T, d, f, { expectedBindings: i }), v({ phase: __xT("HmZS0-tlKDMhR0W-1_Y34MMPCBC-qqIh4jbOPSDD") });
-                    let o = p ?? J4(s), c = e.migrationDescriptor ? await Mn([
+                    let o = p ?? Y4(s), c = e.migrationDescriptor ? await Mn([
                         __xT("1D0tg5aV_eAkRU3e21wwo9QVrVI1Hauag4ipkGVx3usP739Ji3axO3qmEQwSptpNE6hAZ293uBPp5IZ7"),
                         f,
                         e.migrationDescriptor.id,
                         r.floors.map((e) => e.id),
                         t.aliasWitnesses
-                    ]) : null, l = await e3(n, r.count, t, c), u = [
+                    ]) : null, l = await t3(n, r.count, t, c), u = [
                         __xT("NLYfPur36wcSUYPnzldRmdFV728"),
                         f,
                         r.floors.map((e) => e.content.canonicalFingerprint)
@@ -99429,7 +99470,7 @@ function i3({ client: e, hostAdapter: t, vectorRuntimeProvider: n = () => null, 
                         d,
                         l.fingerprint
                     ]), x = r.floors.map((e, t) => Rr({
-                        ...X4(e, f, h),
+                        ...Z4(e, f, h),
                         assistantSeq: t + 1,
                         predecessorFloorId: r.floors[t - 1]?.id ?? null,
                         hostLocator: { ...r.candidates[t].hostLocator },
@@ -99442,10 +99483,10 @@ function i3({ client: e, hostAdapter: t, vectorRuntimeProvider: n = () => null, 
                     }, { expectedChatId: f })), S = await ZZ({
                         source: {
                             ...e,
-                            floorMemories: e.floorMemories.map((e) => X4(e, f, h)),
-                            stateDeltas: e.stateDeltas.map((e) => X4(e, f, h)),
-                            entities: e.entities.map((e) => X4(e, f, h)),
-                            baseline: X4(e.baseline, f, h)
+                            floorMemories: e.floorMemories.map((e) => Z4(e, f, h)),
+                            stateDeltas: e.stateDeltas.map((e) => Z4(e, f, h)),
+                            entities: e.entities.map((e) => Z4(e, f, h)),
+                            baseline: Z4(e.baseline, f, h)
                         },
                         floors: x,
                         chatId: f,
@@ -99463,7 +99504,7 @@ function i3({ client: e, hostAdapter: t, vectorRuntimeProvider: n = () => null, 
                     e.migrationDescriptor && v({ phase: __xT("br_bBQYq-XZQWDtLlgXjE_DGO-7GX0") });
                     let D = e.migrationDescriptor ? await A.copyPrefix(d, f, x, m) : [];
                     e.migrationDescriptor && v({ phase: __xT("PYaquSZA9lF__xdTgVY1lLeavr4G0snPi50") });
-                    let N = e.migrationDescriptor ? await n3({
+                    let N = e.migrationDescriptor ? await r3({
                         peopleStore: k,
                         sourceIdentity: y,
                         targetIdentity: b,
@@ -99568,7 +99609,7 @@ function i3({ client: e, hostAdapter: t, vectorRuntimeProvider: n = () => null, 
                         activeRunId: null,
                         ...c ? { migrationDescriptorId: c } : {},
                         indexManifest: {
-                            ...q4(),
+                            ...J4(),
                             floor: E
                         },
                         activeStateRefs: S.currentState ? [S.currentState.id] : [],
@@ -99577,7 +99618,7 @@ function i3({ client: e, hostAdapter: t, vectorRuntimeProvider: n = () => null, 
                         updatedAt: o,
                         recordStatus: __xT("bZ0ijpf0x3KkWjjG"),
                         supersedes: null
-                    }, { expectedChatId: f }), H = c ? $4({
+                    }, { expectedChatId: f }), H = c ? e3({
                         source: e,
                         targetChatId: f,
                         descriptorId: c,
@@ -99601,7 +99642,7 @@ function i3({ client: e, hostAdapter: t, vectorRuntimeProvider: n = () => null, 
                         baseline: S.baseline,
                         stateDeltas: S.stateDeltas,
                         currentStates: S.currentState ? [S.currentState] : []
-                    }), await r3(O, [
+                    }), await i3(O, [
                         R,
                         ...x,
                         ...S.floorMemories,
@@ -99614,7 +99655,7 @@ function i3({ client: e, hostAdapter: t, vectorRuntimeProvider: n = () => null, 
                     ], m, v), v({ phase: __xT("EYppBcRYk6SrhVNFu5S2tjCkRdujOuqhM_FstJajhad") });
                     let U = await O.putRecord(z, { signal: m });
                     if (![__xT("ZQ-TgmrIJw8K08"), __xT("MR0Cjp50gyKWWjdG")].includes(U.status))
-                        throw K4(__xT("D5vuR7vBiRmEr9MuoPpvBrAznA9hSrT3Obs4pkt_KOPH5YNe3ZY1S1SYlTNdSLpPaZl"), __xT("q6F5UCSkZ7LESu8qVE-TPc9PsJC5CtWaf1Y0Cab7_9IGx7T4"));
+                        throw q4(__xT("D5vuR7vBiRmEr9MuoPpvBrAznA9hSrT3Obs4pkt_KOPH5YNe3ZY1S1SYlTNdSLpPaZl"), __xT("q6F5UCSkZ7LESu8qVE-TPc9PsJC5CtWaf1Y0Cab7_9IGx7T4"));
                     await j.copy(y, b, {
                         sourceEntities: e.entities,
                         targetFloors: x,
@@ -99627,8 +99668,8 @@ function i3({ client: e, hostAdapter: t, vectorRuntimeProvider: n = () => null, 
                     if ([__xT("ZQ-TgmrIJw8K08")].includes(W.status))
                         M = W.reachable;
                     else if (M = await O.readReachable(), ![__xT("Zf-6gLxIJL8N08"), __xT("oY_SBGVqWaZKWiwLlNX2E_VGN-7ZX0")].includes(M.status) || M.root.headCheckpointId !== _)
-                        throw K4(__xT("qnYSHFk-cip_SH1TvrBy_naOmpGYEFITLdctK47NsBipv1-GnQ70wxy5MHl7Y8"), __xT("q6F5UDeeR1QYhy0wi_JnVxDeBPh-b4_0jwR3Z82YeWcnXCT4"));
-                    P = i, F = I, v({ phase: __xT("PYaquSZA9lF__xdTgVY1lLeavr4G0snPi50") }), await n3({
+                        throw q4(__xT("qnYSHFk-cip_SH1TvrBy_naOmpGYEFITLdctK47NsBipv1-GnQ70wxy5MHl7Y8"), __xT("q6F5UDeeR1QYhy0wi_JnVxDeBPh-b4_0jwR3Z82YeWcnXCT4"));
+                    P = i, F = I, v({ phase: __xT("PYaquSZA9lF__xdTgVY1lLeavr4G0snPi50") }), await r3({
                         peopleStore: k,
                         sourceIdentity: y,
                         targetIdentity: b,
@@ -99639,10 +99680,10 @@ function i3({ client: e, hostAdapter: t, vectorRuntimeProvider: n = () => null, 
                 }
             }
             else if (e.status !== __xT("W8avuxzAQoF__SrTElYLlL6aq0430s-PiO0"))
-                throw K4(__xT("mOljdNInvyv1BD0casNCGsK6Jq3lu3fIU2IcMr_5et5ixdhlxa6Xlf8uaT945gjUvDqg_1kIy2l"), __xT("ZQhjLSb0_c00bHREau8eSACqAaj9Nr8iAOxjiJJaHK5i8ujQ-ntoTn66"));
+                throw q4(__xT("mOljdNInvyv1BD0casNCGsK6Jq3lu3fIU2IcMr_5et5ixdhlxa6Xlf8uaT945gjUvDqg_1kIy2l"), __xT("ZQhjLSb0_c00bHREau8eSACqAaj9Nr8iAOxjiJJaHK5i8ujQ-ntoTn66"));
         }
         else
-            throw K4(__xT("mOljdNInvyv1BD0casNCGsK6Jq3Lu3JIw_IAMrL5mM5ixdhlxa6Xlf8uaT945gjUvDqg_1kIy2l"), __xT("oRpqiVsGK6_mEe4EL1ADQ_wnYe_i6i6Xug0"));
+            throw q4(__xT("mOljdNInvyv1BD0casNCGsK6Jq3Lu3JIw_IAMrL5mM5ixdhlxa6Xlf8uaT945gjUvDqg_1kIy2l"), __xT("oRpqiVsGK6_mEe4EL1ADQ_wnYe_i6i6Xug0"));
         if (await j.copy(y, b, {
             sourceEntities: N?.entities ?? M.entities ?? [],
             targetFloors: M.floors ?? [],
@@ -99662,7 +99703,7 @@ function i3({ client: e, hostAdapter: t, vectorRuntimeProvider: n = () => null, 
             fetchImpl: c,
             checkCheckpoint: _
         });
-        if (t3(l, t, u.hostChatId, C.chat, I, f), F.length && M.status === __xT("Zf-6gLxIJL8N08"))
+        if (n3(l, t, u.hostChatId, C.chat, I, f), F.length && M.status === __xT("Zf-6gLxIJL8N08"))
             try {
                 if (!N) {
                     let e = await D.readRoot();
@@ -99689,7 +99730,7 @@ function i3({ client: e, hostAdapter: t, vectorRuntimeProvider: n = () => null, 
         });
     };
 }
-function a3({ context: e, session: t, coordinator: n, enabled: r, blocked: i, documentRef: a = globalThis.document, Observer: o = globalThis.MutationObserver, readFile: s = nn, notify: c = (e) => globalThis.toastr?.info?.(e, __xT("nKEckaGn")) }) {
+function o3({ context: e, session: t, coordinator: n, enabled: r, blocked: i, documentRef: a = globalThis.document, Observer: o = globalThis.MutationObserver, readFile: s = nn, notify: c = (e) => globalThis.toastr?.info?.(e, __xT("nKEckaGn")) }) {
     let l = new Map(), u, d, f, p = !1, m = ua(() => ({
         busy: !!f,
         background: !0,
@@ -99807,7 +99848,7 @@ function a3({ context: e, session: t, coordinator: n, enabled: r, blocked: i, do
         }
     };
 }
-var o3 = () => ({
+var s3 = () => ({
     floor: [],
     entity: [],
     event: [],
@@ -99818,25 +99859,25 @@ var o3 = () => ({
     state: [],
     anchor: [],
     reverseRef: []
-}), s3 = async (e) => `${__xT("7GBoGv-_wEFgwCr8_ID")}${await a(JSON.stringify(e))}`, c3 = (e, t, n) => e ? {
+}), c3 = async (e) => `${__xT("7GBoGv-_wEFgwCr8_ID")}${await a(JSON.stringify(e))}`, l3 = (e, t, n) => e ? {
     ...structuredClone(e),
     chatId: t,
     narrativeGeneration: n
-} : null, l3 = (e) => {
+} : null, u3 = (e) => {
     let t = typeof e == __xT("MJ00jpZ0x3KtWjlG") ? e : e?.toISOString?.();
     if (!t || !Number.isFinite(Date.parse(t)))
         throw Object.assign(TypeError(__xT("D5vuR7vBDZm6r92uMPpGB7NzuI99SrI3vbs1pgB_h5P_5zAeiJY1SMSYKyNfSLBPAZl")), { code: __xT("D5vuR7vBDZm6r92uMPpGB7NzuI99SrI3vbs1pgB_h5P_5zAeiJY1SMSYKyNfSLBPAZl") });
     return t;
-}, u3 = (e) => {
+}, d3 = (e) => {
     throw Object.assign(Error(e), { code: e });
 };
-async function d3(e, t) {
+async function f3(e, t) {
     for (let n = 0; n < t.length; n += 64) {
         let r = t.slice(n, n + 64), i = await e.putRecords(r);
-        (!Array.isArray(i) || i.length !== r.length || i.some((e) => ![__xT("ZQ-TgmrIJw8K08"), __xT("MR0Cjp50gyKWWjdG")].includes(e.status))) && u3(__xT("KCRsVkQja688-g6WKLirOOsbWVTkOFtAt0s1wiLBHrP74czxhuil3MCUizdD9zZHlyC8dZJ_d1PWuqaTq0kgq0"));
+        (!Array.isArray(i) || i.length !== r.length || i.some((e) => ![__xT("ZQ-TgmrIJw8K08"), __xT("MR0Cjp50gyKWWjdG")].includes(e.status))) && d3(__xT("KCRsVkQja688-g6WKLirOOsbWVTkOFtAt0s1wiLBHrP74czxhuil3MCUizdD9zZHlyC8dZJ_d1PWuqaTq0kgq0"));
     }
 }
-function f3({ reachable: e, carried: t = [], sourceCandidates: n = [], newUuid: r }) {
+function p3({ reachable: e, carried: t = [], sourceCandidates: n = [], newUuid: r }) {
     let i = new Map((e?.floorMemories ?? []).filter((e) => e.recordStatus === __xT("bZ0ijpf0x3KkWjjG")).map((e) => [e.floorId, e])), a = new Set((e?.stateDeltas ?? []).filter((e) => e.recordStatus === __xT("bZ0ijpf0x3KkWjjG")).map((e) => e.floorId)), o = new Map(n.map((e) => [e.hostLocator.messageIndex, e])), s = new Map((e?.migrationDescriptor?.carriedAliases ?? []).map((e) => [e.aliasId, e])), c = [];
     for (let n of t) {
         if (!n || !Number.isSafeInteger(n.sourceMessageIndex) || !Number.isSafeInteger(n.targetMessageIndex))
@@ -99852,9 +99893,9 @@ function f3({ reachable: e, carried: t = [], sourceCandidates: n = [], newUuid: 
     }
     return Object.freeze(c.map((e) => Object.freeze(e)));
 }
-async function p3({ store: e, sourceIdentity: t, targetIdentity: n, sourceReachable: r, carriedAliases: i = [], targetChat: a = [], carriedSummary: o = null, summarySources: s = [], sourcePrequelSnapshots: c = [], sourceCalendarSnapshots: l = [], sourceTimeHeadSnapshots: u = [], timeBatchIds: d = [], vectorShardIds: f = [], peopleWorkspaceId: p = null, peopleSnapshotIds: m = [], sanitizerOptions: h = {}, now: g = () => new Date(), newUuid: _ }) {
-    (!e?.readReachable || !e?.putRecords || !e?.commitRoot || !r?.root || r.status !== __xT("Zf-6gLxIJL8N08") || r.root.chatId !== t?.chatId || n?.chatId === t.chatId) && u3(__xT("lOJ6aBzvcbBSgK4YJKsRpzzL1LRK3ytWdylEpKrZrbtkhVG_yyfD8xkjNBz0dt1m_DVox1I4uP4kHY")), (await e.readReachable({ mode: __xT("-TZRkiuiOmo") })).status !== __xT("W8avuxzAQoF__SrTElYLlL6aq0430s-PiO0") && u3(__xT("lOJ6aBzvcbBSgK4YJKsRpzzL1LRK3ytWdylXpK9Z7KtahVl_1TfD8xkjNBz0dt1mvVVxxMu4IP4kHY"));
-    let v = l3(g()), y = n.chatId, b = await Mn([
+async function m3({ store: e, sourceIdentity: t, targetIdentity: n, sourceReachable: r, carriedAliases: i = [], targetChat: a = [], carriedSummary: o = null, summarySources: s = [], sourcePrequelSnapshots: c = [], sourceCalendarSnapshots: l = [], sourceTimeHeadSnapshots: u = [], timeBatchIds: d = [], vectorShardIds: f = [], peopleWorkspaceId: p = null, peopleSnapshotIds: m = [], sanitizerOptions: h = {}, now: g = () => new Date(), newUuid: _ }) {
+    (!e?.readReachable || !e?.putRecords || !e?.commitRoot || !r?.root || r.status !== __xT("Zf-6gLxIJL8N08") || r.root.chatId !== t?.chatId || n?.chatId === t.chatId) && d3(__xT("lOJ6aBzvcbBSgK4YJKsRpzzL1LRK3ytWdylEpKrZrbtkhVG_yyfD8xkjNBz0dt1m_DVox1I4uP4kHY")), (await e.readReachable({ mode: __xT("-TZRkiuiOmo") })).status !== __xT("W8avuxzAQoF__SrTElYLlL6aq0430s-PiO0") && d3(__xT("lOJ6aBzvcbBSgK4YJKsRpzzL1LRK3ytWdylXpK9Z7KtahVl_1TfD8xkjNBz0dt1mvVVxxMu4IP4kHY"));
+    let v = u3(g()), y = n.chatId, b = await Mn([
         __xT("la3N602hboDHxYpYNy4L1JOZ_ZiuM8Y6AuevIGRvw7pMBW0cBNeMUHKxI7uHQSOwCD6enviZ"),
         y,
         r.root.narrativeGeneration,
@@ -99868,14 +99909,14 @@ async function p3({ store: e, sourceIdentity: t, targetIdentity: n, sourceReacha
         y,
         b
     ]), C = r.floors.map((e) => Rr({
-        ...c3(e, y, b),
+        ...l3(e, y, b),
         processing: {
             ...e.processing,
             runId: x,
             checkpointId: S
         },
         updatedAt: v
-    }, { expectedChatId: y })), w = r.floorMemories.map((e) => Ji(c3(e, y, b), { expectedChatId: y })), T = r.entities.map((e) => Xi(c3(e, y, b), { expectedChatId: y })), E = r.baseline ? rl(c3(r.baseline, y, b), { expectedChatId: y }) : null, D = r.stateDeltas.map((e) => il(c3(e, y, b), { expectedChatId: y })), O = E ? await qp({
+    }, { expectedChatId: y })), w = r.floorMemories.map((e) => Ji(l3(e, y, b), { expectedChatId: y })), T = r.entities.map((e) => Xi(l3(e, y, b), { expectedChatId: y })), E = r.baseline ? rl(l3(r.baseline, y, b), { expectedChatId: y }) : null, D = r.stateDeltas.map((e) => il(l3(e, y, b), { expectedChatId: y })), O = E ? await qp({
         chatId: y,
         narrativeGeneration: b,
         baselineId: E.id,
@@ -99914,7 +99955,7 @@ async function p3({ store: e, sourceIdentity: t, targetIdentity: n, sourceReacha
     let L = j.all.slice(0, I).filter((e) => e.archiveCandidate !== !0).length, R = await Nn(j.live, L), z = {
         descriptorId: A.id,
         aliasWitnesses: j.aliasWitnesses
-    }, B = await s3({
+    }, B = await c3({
         fingerprint: R.fingerprint,
         ...z
     }), V = null, H = null, U = [...r.migrationDescriptor?.summarySources ?? [], ...s];
@@ -100037,7 +100078,7 @@ async function p3({ store: e, sourceIdentity: t, targetIdentity: n, sourceReacha
         updatedAt: v,
         recordStatus: __xT("MJ00jTO0cyKWWjdG"),
         supersedes: null
-    }, { expectedChatId: y }), X = await s3([
+    }, { expectedChatId: y }), X = await c3([
         b,
         q,
         W.map((e) => e.content.canonicalFingerprint)
@@ -100102,7 +100143,7 @@ async function p3({ store: e, sourceIdentity: t, targetIdentity: n, sourceReacha
         activeRunId: null,
         migrationDescriptorId: K.id,
         indexManifest: {
-            ...o3(),
+            ...s3(),
             floor: G.filter((e) => e.includes(__xT("fgat2l9Kw85k9SIx1t8Ec3M1QtSICeR4")) || e.includes(__xT("X8a3uxzAQoFZ_xVTcoYUlmNaq04m0P2Ph50"))),
             entity: G.filter((e) => e.includes(__xT("bVlt-oasr6KcsFw14XG3Nr"))),
             reverseRef: G.filter((e) => e.includes(__xT("fgab2lxKZ05z9SIxSt8acZ21QtSvCeR4")))
@@ -100149,11 +100190,11 @@ async function p3({ store: e, sourceIdentity: t, targetIdentity: n, sourceReacha
         K,
         ne
     ];
-    await d3(e, ae);
+    await f3(e, ae);
     let oe = await e.commitRoot(ie, 0, { awaitCoreCachePublish: !0 });
-    oe.status !== __xT("ZQ-TgmrIJw8K08") && u3(__xT("pHbqBb4c3PKBMi6jY8hWU_vBXnYCXuw0cQVoMEOyj8TKNllwoLq9wANoHsZTeymhuWGgkr"));
+    oe.status !== __xT("ZQ-TgmrIJw8K08") && d3(__xT("pHbqBb4c3PKBMi6jY8hWU_vBXnYCXuw0cQVoMEOyj8TKNllwoLq9wANoHsZTeymhuWGgkr"));
     let se = oe.reachable;
-    return (se?.status !== __xT("Zf-6gLxIJL8N08") || se.root.headCheckpointId !== S || se.migrationDescriptor?.id !== K.id) && u3(__xT("pHbqBb4c3PKBMi6jY8hWU_vBXnYCXuw0cQVYMEzyn0TNNhrw1tqdwAgo0GZtey3hBdGAkr")), Object.freeze({
+    return (se?.status !== __xT("Zf-6gLxIJL8N08") || se.root.headCheckpointId !== S || se.migrationDescriptor?.id !== K.id) && d3(__xT("pHbqBb4c3PKBMi6jY8hWU_vBXnYCXuw0cQVYMEzyn0TNNhrw1tqdwAgo0GZtey3hBdGAkr")), Object.freeze({
         status: __xT("Zf-6gLxIJL8N08"),
         reachable: se,
         descriptor: K,
@@ -100161,18 +100202,18 @@ async function p3({ store: e, sourceIdentity: t, targetIdentity: n, sourceReacha
         recordCount: ae.length
     });
 }
-var m3 = __xT("PnSbtEgOrKaYrgrql9eDVz8MjT6-u3wWkctOBw_kt-RpKEOc2xnpxjgU"), h3 = __xT("PZQS_0Ts5G-PwvDcaE8OfVslCGvBX6PnO8iNTHwKTyN0vY"), g3 = __xT("YZsforhoIa-GJu_kCRY-j58l0lsSPgrs3YTTxdLNbVqCSYKgW0V"), _3 = (e, t) => Object.assign(Error(t), { code: e }), v3 = (e) => structuredClone(e), y3 = async (e) => `${__xT("7GBoGv-_wEFgwCr8_ID")}${await a(e)}`;
-function b3(e, { ai: t = !1, aliasId: n = null, sourceChatId: r = null } = {}) {
-    let { swipes: i, swipe_info: a, ...o } = e, s = v3(o), c = (e) => {
+var h3 = __xT("PnSbtEgOrKaYrgrql9eDVz8MjT6-u3wWkctOBw_kt-RpKEOc2xnpxjgU"), g3 = __xT("PZQS_0Ts5G-PwvDcaE8OfVslCGvBX6PnO8iNTHwKTyN0vY"), _3 = __xT("YZsforhoIa-GJu_kCRY-j58l0lsSPgrs3YTTxdLNbVqCSYKgW0V"), v3 = (e, t) => Object.assign(Error(t), { code: e }), y3 = (e) => structuredClone(e), b3 = async (e) => `${__xT("7GBoGv-_wEFgwCr8_ID")}${await a(e)}`;
+function x3(e, { ai: t = !1, aliasId: n = null, sourceChatId: r = null } = {}) {
+    let { swipes: i, swipe_info: a, ...o } = e, s = y3(o), c = (e) => {
         if (!e || typeof e != __xT("oJ03jTJ0c3KaWfdG") || Array.isArray(e))
             return n && !e ? { [fm]: n } : e;
         let t = { ...e };
-        return delete t[m3], delete t[h3], delete t[g3], delete t[fm], n && (t[fm] = n), t;
+        return delete t[h3], delete t[g3], delete t[_3], delete t[fm], n && (t[fm] = n), t;
     };
-    if (t && n ? s.extra = c(s.extra) ?? {} : s.extra &&= c(s.extra), s.is_system === !0 && e?.extra?.[g3]?.schemaVersion === 1 && e.extra[g3].chatId === r && (s.is_system = !1), t) {
+    if (t && n ? s.extra = c(s.extra) ?? {} : s.extra &&= c(s.extra), s.is_system === !0 && e?.extra?.[_3]?.schemaVersion === 1 && e.extra[_3].chatId === r && (s.is_system = !1), t) {
         let t = zn(e);
         if (!t)
-            throw _3(__xT("ja3g6m2h2DD7x1pYUy4t1bOZwZiaMUY66uKsIvJvN7pBB2GchAefUmMxLCuFQcRw5l6EnOLZ"), __xT("bBaRFu4v7BaaAYKKjBq0tY_jpjKaEXyEhLFscCorgxU1unoHqkeG88"));
+            throw v3(__xT("ja3g6m2h2DD7x1pYUy4t1bOZwZiaMUY66uKsIvJvN7pBB2GchAefUmMxLCuFQcRw5l6EnOLZ"), __xT("bBaRFu4v7BaaAYKKjBq0tY_jpjKaEXyEhLFscCorgxU1unoHqkeG88"));
         let n = Number.isSafeInteger(e.swipe_id) && Array.isArray(e.swipe_info) ? e.swipe_info[e.swipe_id] : e.swipe_info?.[0];
         s.mes = t.rawContent, s.swipes = [t.rawContent], s.swipe_id = 0, s.swipe_info = n ? [{
                 ...n,
@@ -100188,10 +100229,10 @@ function b3(e, { ai: t = !1, aliasId: n = null, sourceChatId: r = null } = {}) {
     }
     return s;
 }
-function x3(e, t, n) {
+function S3(e, t, n) {
     let r = e.chat, i = -1;
     for (let e = r.length - 1; e >= 0; --e) {
-        let t = r[e], a = t?.extra?.[g3]?.schemaVersion === 1 && t.extra[g3].chatId === n;
+        let t = r[e], a = t?.extra?.[_3]?.schemaVersion === 1 && t.extra[_3].chatId === n;
         if (!(t?.is_system === !0 && !a) && zn(t)) {
             i = e;
             break;
@@ -100199,22 +100240,22 @@ function x3(e, t, n) {
     }
     let a = r.length - 1;
     for (; a >= 0;) {
-        let e = r[a], t = e?.extra?.[g3]?.schemaVersion === 1 && e.extra[g3].chatId === n;
+        let e = r[a], t = e?.extra?.[_3]?.schemaVersion === 1 && e.extra[_3].chatId === n;
         if (e?.extra?.type === __xT("pDlp-Jvs7mKbsFw1svQ5Nr") || e?.is_system === !0 && !t)
             --a;
         else
             break;
     }
-    let o = r[a], s = o?.extra?.[g3]?.schemaVersion === 1 && o.extra[g3].chatId === n, c = a >= 0 && o?.is_user === !0 && (!o.is_system || s) ? a : -1, l = -1, u = i >= 0 ? t() : null;
+    let o = r[a], s = o?.extra?.[_3]?.schemaVersion === 1 && o.extra[_3].chatId === n, c = a >= 0 && o?.is_user === !0 && (!o.is_system || s) ? a : -1, l = -1, u = i >= 0 ? t() : null;
     l = c >= 0 ? c : i >= 0 ? (() => {
         for (let e = i - 1; e >= 0; --e) {
-            let t = r[e], i = t?.extra?.[g3]?.schemaVersion === 1 && t.extra[g3].chatId === n;
+            let t = r[e], i = t?.extra?.[_3]?.schemaVersion === 1 && t.extra[_3].chatId === n;
             if (t?.is_user === !0 && (!t.is_system || i) && t.extra?.type !== __xT("pDlp-Jvs7mKbsFw1svQ5Nr"))
                 return e;
         }
         return -1;
     })() : -1;
-    let d = [l, i].filter((e) => e >= 0).sort((e, t) => e - t), f = i >= 0 ? r[i] : null, p = f ? zn(f) : null, m = f?.extra?.[h3], h = d.map((e) => b3(r[e], {
+    let d = [l, i].filter((e) => e >= 0).sort((e, t) => e - t), f = i >= 0 ? r[i] : null, p = f ? zn(f) : null, m = f?.extra?.[g3], h = d.map((e) => x3(r[e], {
         ai: e === i,
         aliasId: e === i ? u : null,
         sourceChatId: n
@@ -100232,34 +100273,34 @@ function x3(e, t, n) {
         sourceAliasId: f?.extra?.qianqianjie_migration_alias ?? null
     });
 }
-function S3(e, t, n) {
+function C3(e, t, n) {
     let r = new Set((e ?? []).map((e) => String(e).replace(__xR("2ohW-oXs7UKEsEk1saGqNr", "i"), ""))), i = `${t}${__xT("qiI17uY0_9b2A1bKh-vUtcv7oghza6iZvRRiTtChRRwyQRQ8AuAXG8")}${n.replace(__xR("ryDAkweiZUo", "g"), __xT("F2F"))}`, a = i, o = 2;
     for (; r.has(a);)
         a = `${i}${__xT("ciG6Zr")}${o++}${__xT("E2F")}`;
     return a;
 }
-function C3(e, { priorAliasId: t = null, sourceFloorId: n = null, sourceMessageIndex: r = -1 } = {}) {
+function w3(e, { priorAliasId: t = null, sourceFloorId: n = null, sourceMessageIndex: r = -1 } = {}) {
     let i = t && e?.migrationDescriptor?.carriedAliases?.find((e) => e.aliasId === t);
     if (i)
         return e.floors.find((e) => e.id === i.floorId) ?? null;
     let a = lm(e).liveFloors;
     return n ? a.find((e) => e.id === n) ?? null : a.find((e) => e.hostLocator.messageIndex === r) ?? null;
 }
-function w3({ client: e, session: t, hostAdapter: n, sourceStoreForIdentity: r, sanitizerOptions: i = () => ({}), listHostChats: a, freshUuid: o = () => globalThis.crypto?.randomUUID?.(), now: s = () => new Date(), fetchImpl: c = globalThis.fetch, copyPeople: l = null, copyTime: u = null, copyVector: d = null, captureStoryCalendar: f = () => null, persistStoryCalendar: p = async () => { }, placeWorkspaceStore: m = qu({ client: e }) } = {}) {
+function T3({ client: e, session: t, hostAdapter: n, sourceStoreForIdentity: r, sanitizerOptions: i = () => ({}), listHostChats: a, freshUuid: o = () => globalThis.crypto?.randomUUID?.(), now: s = () => new Date(), fetchImpl: c = globalThis.fetch, copyPeople: l = null, copyTime: u = null, copyVector: d = null, captureStoryCalendar: f = () => null, persistStoryCalendar: p = async () => { }, placeWorkspaceStore: m = qu({ client: e }) } = {}) {
     if (!e?.get || !e?.put || !t?.identity || !n?.snapshot || typeof r != __xT("RDlM-oasRUK6sEp1svQZNr") || typeof a != __xT("RDlM-oasRUK6sEp1svQZNr") || typeof c != __xT("RDlM-oasRUK6sEp1svQZNr"))
         throw TypeError(__xT("8xA0F0pd8KWncIOcBW5MLY"));
     let h = null;
     async function g() {
         if (h)
-            throw _3(__xT("IizbnuiYMoxlqc70HG62YrZxO6FjaZS5ADckmleiBX2yTVIO"), __xT("kRpZ_z1D0nW9zOm9avKYs2PXCb0k10"));
+            throw v3(__xT("IizbnuiYMoxlqc70HG62YrZxO6FjaZS5ADckmleiBX2yTVIO"), __xT("kRpZ_z1D0nW9zOm9avKYs2PXCb0k10"));
         let { identity: g, host: _, capturedUserName: v, capturedPrequel: y, capturedCalendar: b, carried: x } = (() => {
             let e = n.snapshot(), r = t.identity();
             if (e.chatId !== r.hostChatId || e.context?.chatMetadata?.qianqianjie?.chatId !== r.chatId || !Array.isArray(e.chat))
-                throw _3(__xT("L4had_vnOTvPBDrcsxN0Gst6b-3vu3fID_I1M7_5lL5QxdOlcX6glfousT9a5kVUvDqo_1-Iykl"), __xT("I1f2qaZYaC_6xDYu35ww49dPfiq5Fr02gkHl_Q_kCWFwYCT4"));
+                throw v3(__xT("L4had_vnOTvPBDrcsxN0Gst6b-3vu3fID_I1M7_5lL5QxdOlcX6glfousT9a5kVUvDqo_1-Iykl"), __xT("I1f2qaZYaC_6xDYu35ww49dPfiq5Fr02gkHl_Q_kCWFwYCT4"));
             let i = oJ(e, r), a = Object.freeze({
                 ...i,
                 requestHeaders: Object.freeze({ ...i.requestHeaders ?? {} })
-            }), s = String(e.context.name1 ?? e.context.userName ?? ""), c = typeof e.context.chatMetadata?.qianqianjiePrequel == __xT("MJ00jpZ0x3KtWjlG") ? e.context.chatMetadata.qianqianjiePrequel : null, l = f(r.chatId), u = l ? structuredClone(l) : null, d = x3(e, o, r.chatId);
+            }), s = String(e.context.name1 ?? e.context.userName ?? ""), c = typeof e.context.chatMetadata?.qianqianjiePrequel == __xT("MJ00jpZ0x3KtWjlG") ? e.context.chatMetadata.qianqianjiePrequel : null, l = f(r.chatId), u = l ? structuredClone(l) : null, d = S3(e, o, r.chatId);
             return Object.freeze({
                 identity: r,
                 host: a,
@@ -100277,10 +100318,10 @@ function w3({ client: e, session: t, hostAdapter: n, sourceStoreForIdentity: r, 
         try {
             let t = await r(g).readReachable({ mode: __xT("7jB4Gvw_mOETwDj8jgD") });
             if (t.status !== __xT("Zf-6gLxIJL8N08") || t.root.chatId !== g.chatId)
-                throw _3(__xT("XV00gnmVi3AZR8UezUwsoNSVsDI5Hsyao5iCkqDxvvPZ7Z0JvyaIOZ-myQw_p7bNMUhiZWl3ZBPZ5jJ7"), __xT("NPrgwdMmaZa4hOQKy7nayWhILvz-C3qByXHRGtjRpcG6PRAIw-_DV3JVrCG"));
-            let f = await a(_.avatarUrl), h = s(), S = S3(f, _.characterName, h.toISOString()), C = o();
+                throw v3(__xT("XV00gnmVi3AZR8UezUwsoNSVsDI5Hsyao5iCkqDxvvPZ7Z0JvyaIOZ-myQw_p7bNMUhiZWl3ZBPZ5jJ7"), __xT("NPrgwdMmaZa4hOQKy7nayWhILvz-C3qByXHRGtjRpcG6PRAIw-_DV3JVrCG"));
+            let f = await a(_.avatarUrl), h = s(), S = C3(f, _.characterName, h.toISOString()), C = o();
             if (!Ue(C))
-                throw _3(__xT("HJMyVCa5UaKjgAhd56YTA65U4syXxXTdjr0zIs7HtfHj9Ok7sDUoIIJj5osL4Msp"), __xT("818jBYMJFhE7FHmiRWdE3r"));
+                throw v3(__xT("HJMyVCa5UaKjgAhd56YTA65U4syXxXTdjr0zIs7HtfHj9Ok7sDUoIIJj5osL4Msp"), __xT("818jBYMJFhE7FHmiRWdE3r"));
             let w = Object.freeze({
                 ...g,
                 hostChatId: S,
@@ -100296,7 +100337,7 @@ function w3({ client: e, session: t, hostAdapter: n, sourceStoreForIdentity: r, 
                 t.root.headCheckpointId
             ]), D = x.messages, O = [];
             if (x.aiIndex >= 0) {
-                let e = Oe(x.selectedRawContent, i()), [n, r] = await Promise.all([y3(x.selectedRawContent), y3(e)]), a = x.sourceAliasId, o = a && t.migrationDescriptor?.carriedAliases?.find((e) => e.aliasId === a), s = C3(t, {
+                let e = Oe(x.selectedRawContent, i()), [n, r] = await Promise.all([b3(x.selectedRawContent), b3(e)]), a = x.sourceAliasId, o = a && t.migrationDescriptor?.carriedAliases?.find((e) => e.aliasId === a), s = w3(t, {
                     priorAliasId: a,
                     sourceFloorId: x.sourceFloorId,
                     sourceMessageIndex: x.aiIndex
@@ -100311,7 +100352,7 @@ function w3({ client: e, session: t, hostAdapter: n, sourceStoreForIdentity: r, 
                     priorAliasId: o?.aliasId ?? null
                 });
             }
-            let k = f3({
+            let k = p3({
                 reachable: t,
                 carried: O.filter((e) => e.targetMessageIndex >= 0),
                 sourceCandidates: O.map((e) => ({
@@ -100357,7 +100398,7 @@ function w3({ client: e, session: t, hostAdapter: n, sourceStoreForIdentity: r, 
                 floorIds: new Set(t.floors.map((e) => e.id)),
                 narrativeGeneration: E
             });
-            let R = await p3({
+            let R = await m3({
                 store: r(w),
                 sourceIdentity: g,
                 targetIdentity: w,
@@ -100409,7 +100450,7 @@ function w3({ client: e, session: t, hostAdapter: n, sourceStoreForIdentity: r, 
                     force: !1
                 })
             }))?.ok)
-                throw _3(__xT("XV00gnmVi3AZR8UezUwsoNSVsDI5Hsyao5iCkvFxvvPw7Z9JOyaGODimYQwCp7_NJmhlZWo33qPD5fH7"), __xT("-JV6fISBwZuennGlgHRGNpEygW8"));
+                throw v3(__xT("XV00gnmVi3AZR8UezUwsoNSVsDI5Hsyao5iCkvFxvvPw7Z9JOyaGODimYQwCp7_NJmhlZWo33qPD5fH7"), __xT("-JV6fISBwZuennGlgHRGNpEygW8"));
             let V = await rn(Object.freeze({
                 ...T,
                 chatId: C
@@ -100418,7 +100459,7 @@ function w3({ client: e, session: t, hostAdapter: n, sourceStoreForIdentity: r, 
                 includePrequel: !0,
                 includeFile: !0
             }))
-                throw _3(__xT("e7VuVg5jAm8D-gNWmwiMO9Fb-oTSOFpAp8scwibBmrPS4c4xLXif31OUizdD9YQHLyC8dZJ_d1PWuqaTq0kgq0"), __xT("1HRs2dN4NxUiI9VWMRndTyKzBPKafXoKftlXD1pYakTTzHT4"));
+                throw v3(__xT("e7VuVg5jAm8D-gNWmwiMO9Fb-oTSOFpAp8scwibBmrPS4c4xLXif31OUizdD9YQHLyC8dZJ_d1PWuqaTq0kgq0"), __xT("1HRs2dN4NxUiI9VWMRndTyKzBPKafXoKftlXD1pYakTTzHT4"));
             let H = s()?.toISOString?.() ?? (new Date()).toISOString(), U = {
                 schemaVersion: 1,
                 kind: __xT("QEqjR6IBjZmdrNiucQp4BTXzeI9MS6T3UpsUpFB_nOPp5y6eQhYZSYQYuTNWSHwP6Rl"),
@@ -100465,30 +100506,30 @@ function w3({ client: e, session: t, hostAdapter: n, sourceStoreForIdentity: r, 
         })
     });
 }
-var T3 = (e, t = 12e3) => String(e ?? "").replace(__xR("p2SNtFeOkb-yrgsqqWKnV1oM5etXuwtWs-trBCtkp-VoKxfcxGnzxuvU", "g"), __xT("kkF")).replace(__xR("j1JB-CSJ", "g"), __xT("kkF")).trim().slice(0, t), E3 = (e) => Yi(e), D3 = (e, t) => Math.max(0, ...E3(e).map((e) => t.get(e)?.assistantSeq ?? 0)), O3 = (e, t) => E3(e).map((e) => t.get(e)?.assistantSeq).filter(Number.isSafeInteger).map((e) => `${__xT("T3ZOkwXiI1o")}${e}`).join(__xT("MWF")) || `${__xT("bg_gF7CJ")}${e.id}`, k3 = {
+var E3 = (e, t = 12e3) => String(e ?? "").replace(__xR("p2SNtFeOkb-yrgsqqWKnV1oM5etXuwtWs-trBCtkp-VoKxfcxGnzxuvU", "g"), __xT("kkF")).replace(__xR("j1JB-CSJ", "g"), __xT("kkF")).trim().slice(0, t), D3 = (e) => Yi(e), O3 = (e, t) => Math.max(0, ...D3(e).map((e) => t.get(e)?.assistantSeq ?? 0)), k3 = (e, t) => D3(e).map((e) => t.get(e)?.assistantSeq).filter(Number.isSafeInteger).map((e) => `${__xT("T3ZOkwXiI1o")}${e}`).join(__xT("MWF")) || `${__xT("bg_gF7CJ")}${e.id}`, A3 = {
     told: [__xT("S0IAWXsGMgd"), __xT("CtEZvMBLuKx")],
     shown: [__xT("m2YS4rP36VyVtr"), __xT("ozni9V2njR8")],
     written: [__xT("S0IAWF_eMgd"), __xT("drsz4LlRALjIzqhK")],
     overheard: [__xT("S0IAWXsGMgd"), __xT("_CWLI8pFfg6vwLeix2j1R8")]
 };
-function A3(e, t, n, r, i, a, o) {
-    let s = [], c = new Set(E3(e)), l = a && c.size > 1, u = (e) => jd(e, r), d = (e.participants ?? []).filter((e) => u(e.entityId) === t), f = d.length > 0 && d.every((e) => e.presence === __xT("9K-oPVNsnWQDYDVldNpoqom2")), p = e.exactAnchors ?? [], m = (e, n, r) => Hx(p, e, n, r, {
+function j3(e, t, n, r, i, a, o) {
+    let s = [], c = new Set(D3(e)), l = a && c.size > 1, u = (e) => jd(e, r), d = (e.participants ?? []).filter((e) => u(e.entityId) === t), f = d.length > 0 && d.every((e) => e.presence === __xT("9K-oPVNsnWQDYDVldNpoqom2")), p = e.exactAnchors ?? [], m = (e, n, r) => Hx(p, e, n, r, {
         resolve: u,
         actorId: t
     }), h = (n, r, a, o = null) => {
-        let l = T3(r);
+        let l = E3(r);
         if (!l)
             return;
         let u = [...new Set((a.evidenceRefs ?? []).flatMap((e) => {
                 let t = c.has(e.floorId) ? i.get(e.floorId)?.assistantSeq : null;
                 return Number.isSafeInteger(t) ? [t] : [];
-            }))].sort((e, t) => e - t), d = u.length ? u.map((e) => `${__xT("T3ZOkwXiI1o")}${e}`).join(__xT("MWF")) : `${__xT("QdwVrhy5Ce5L08")}${O3(e, i)}`;
+            }))].sort((e, t) => e - t), d = u.length ? u.map((e) => `${__xT("T3ZOkwXiI1o")}${e}`).join(__xT("MWF")) : `${__xT("QdwVrhy5Ce5L08")}${k3(e, i)}`;
         s.push({
             id: `${e.id}${__xT("S_F")}${t}${__xT("S_F")}${s.length}`,
             text: `${n}${__xT("zol")}${d}${__xT("YEArOPpdImo")}${e.id}${__xT("Jdr8A8")}${l}`,
             memory: e,
-            seq: u.at(-1) ?? D3(e, i),
-            ...o && u.length === 1 && a.evidenceRefs?.some((e) => c.has(e.floorId) && i.get(e.floorId)?.assistantSeq === u[0] && T3(e.quotedText)) ? { dialogue: {
+            seq: u.at(-1) ?? O3(e, i),
+            ...o && u.length === 1 && a.evidenceRefs?.some((e) => c.has(e.floorId) && i.get(e.floorId)?.assistantSeq === u[0] && E3(e.quotedText)) ? { dialogue: {
                     ...o,
                     claim: l
                 } } : {}
@@ -100525,7 +100566,7 @@ function A3(e, t, n, r, i, a, o) {
             c && h(__xT("yA8TBM6Z-HGOncSLEP9"), r.claimText, r);
             continue;
         }
-        let [d, f] = k3[r.channel] ?? [__xT("m2YS4tNmL2aVtr"), __xT("XIi1m_1XwG1nuxSquGD")], p = l && r.channel !== __xT("9p-pPVysIdQZYDjlnAptqom2");
+        let [d, f] = A3[r.channel] ?? [__xT("m2YS4tNmL2aVtr"), __xT("XIi1m_1XwG1nuxSquGD")], p = l && r.channel !== __xT("9p-pPVysIdQZYDjlnAptqom2");
         if (a === t) {
             let e = p ? [...new Set(s.map(u).filter((e) => e !== t && n(e)))] : [];
             h(d, r.claimText, r, e.length ? {
@@ -100567,7 +100608,7 @@ function A3(e, t, n, r, i, a, o) {
             refused: __xT("piLabXVn"),
             pending: __xT("3m68L8"),
             uncertain: __xT("VMOUO7G6DzapzMzK")
-        }[r.status] ?? T3(r.status, 80);
+        }[r.status] ?? E3(r.status, 80);
         h(e === t ? __xT("dJ-UXP4OhTFnBCD4UsRNNVm-Xa9") : __xT("0ZWeMmfJyRWnBCD4UsRNNVm-Xa9"), `${r.kind === __xT("AeZxkigiO6o") ? __xT("qBY9H0") : __xT("W7iYb8")}${__xT("YFF")}${r.content}${__xT("olGmA8")}${a}${__xT("zVl")}`, r);
     }
     for (let n of e.openLoops ?? []) {
@@ -100578,7 +100619,7 @@ function A3(e, t, n, r, i, a, o) {
     }
     return s;
 }
-function j3(e, t, n, r) {
+function M3(e, t, n, r) {
     let i = new Map();
     for (let e of t) {
         if (!e.dialogue?.peers.length)
@@ -100600,7 +100641,7 @@ function j3(e, t, n, r) {
     }
     return a;
 }
-function M3(e, t, n = Infinity) {
+function N3(e, t, n = Infinity) {
     let r = [], i = [], a = 0, o = !1;
     for (let [s, c] of e.entries()) {
         if (r.length >= n) {
@@ -100621,7 +100662,7 @@ function M3(e, t, n = Infinity) {
         indices: i
     };
 }
-function N3(e, t, n) {
+function P3(e, t, n) {
     let r = new Set(), i = new Map();
     for (let t of [__xT("23ZtkiAiv6o"), __xT("ayZFkigiv6o")]) {
         let n = e.filter((e) => e.specialRole === t);
@@ -100642,21 +100683,21 @@ function N3(e, t, n) {
     }
     return [...r];
 }
-function P3(e, t, n) {
+function F3(e, t, n) {
     let r = e?.profile, i = r ? structuredClone({
         ...Object.fromEntries(hO.map((e) => [e, r[e]])),
         manualFields: r.manualFields
     }) : null, a = new Set(i?.manualFields ?? []), o = [...hO].sort((e, t) => Number(a.has(t)) - Number(a.has(e))), s = {
         ...i,
         aliases: t.aliases.join(__xT("MWF"))
-    }, c = i ? o.map((e) => a.has(e) ? `${__xT("xKGAZr")}${e}${__xT("ctYTByXeMsXZh6q-whW")}${T3(s[e]) || __xT("c1Nqol_DiXRKa12k8aqoSocM")}` : T3(s[e]) ? `${__xT("xKGAZr")}${e}${__xT("JDl")}${T3(s[e])}` : "").filter(Boolean) : [];
+    }, c = i ? o.map((e) => a.has(e) ? `${__xT("xKGAZr")}${e}${__xT("ctYTByXeMsXZh6q-whW")}${E3(s[e]) || __xT("c1Nqol_DiXRKa12k8aqoSocM")}` : E3(s[e]) ? `${__xT("xKGAZr")}${e}${__xT("JDl")}${E3(s[e])}` : "").filter(Boolean) : [];
     if (!(vO(i) || [...a].some((e) => e !== __xT("PTZzkiIi_Uo") && e !== __xT("RxBYGvB_K5ExwDs85ND"))) && t.identityBrief) {
         let e = t.identityBriefSource, r = e?.legacy ? __xT("63XNEYOP5beLPl0s0jVOZcCk_Sl") : __xT("PwGNDNMuOUxfyyJU"), i = n.get(e?.sourceFloorId)?.assistantSeq;
-        c.push(`${__xT("xKGAZr")}${r}${i ? `${__xT("n6wegHGIVLC008")}${i}${__xT("zVl")}` : ""}${__xT("JDl")}${T3(t.identityBrief, 400)}${__xT("tB_DG5KY5emEpqwp8e0BYVVJTY-TjgXUaP1pXBbsQzo")}`);
+        c.push(`${__xT("xKGAZr")}${r}${i ? `${__xT("n6wegHGIVLC008")}${i}${__xT("zVl")}` : ""}${__xT("JDl")}${E3(t.identityBrief, 400)}${__xT("tB_DG5KY5emEpqwp8e0BYVVJTY-TjgXUaP1pXBbsQzo")}`);
     }
     return c;
 }
-function F3(e, t) {
+function I3(e, t) {
     let n = structuredClone(Object.fromEntries([
         __xT("ayZck3yi_Uo"),
         __xT("VVl6-oUs76K6sEp1AuQvNr"),
@@ -100676,7 +100717,7 @@ function F3(e, t) {
         [__xT("JdON4YOCQZwr38"), __xT("Mr_zBQrqsXZZWZnLKNXbE_dGN-7ZX0")]
     ])
         for (let a of n?.[t] ?? []) {
-            let n = T3(a.text), o = `${__xT("xKGAZr")}${e}${__xT("w1ow-CCJ")}${a.visibility === __xT("_K-VPR1sjWQUYZ8l5ApYqo62") ? __xT("oVdEW4funGPWPPyqVFP_-0lg5grR65qWH1Dfvr") : a.visibility === __xT("7sBaGvB_mEEawZW8jgD") ? __xT("VLquqj9EitWkoAQx") : a.visibility === __xT("MJ0GjTO0gTKWWjdG") ? __xT("piHfk5xk") : a.visibility === __xT("NK-4PR6sIdQ9YZDlBIpoqom2") ? __xT("piHDf92g") : __xT("rKkXfusa")}${__xT("zol")}${a.sourceAssistantSeq ? `${__xT("T3ZOkwXiI1o")}${a.sourceAssistantSeq}` : a.sourceFloorId ?? __xT("-8I0rMiYkZW")}${__xT("Jdr8A8")}${n}${a.towardEntityId ? `${__xT("4gSJDAlv9w2snnMt")}${a.towardEntityId}` : ""}${a.reason ? `${__xT("YEAfWpKolPd")}${T3(a.reason)}` : ""}`;
+            let n = E3(a.text), o = `${__xT("xKGAZr")}${e}${__xT("w1ow-CCJ")}${a.visibility === __xT("_K-VPR1sjWQUYZ8l5ApYqo62") ? __xT("oVdEW4funGPWPPyqVFP_-0lg5grR65qWH1Dfvr") : a.visibility === __xT("7sBaGvB_mEEawZW8jgD") ? __xT("VLquqj9EitWkoAQx") : a.visibility === __xT("MJ0GjTO0gTKWWjdG") ? __xT("piHfk5xk") : a.visibility === __xT("NK-4PR6sIdQ9YZDlBIpoqom2") ? __xT("piHDf92g") : __xT("rKkXfusa")}${__xT("zol")}${a.sourceAssistantSeq ? `${__xT("T3ZOkwXiI1o")}${a.sourceAssistantSeq}` : a.sourceFloorId ?? __xT("-8I0rMiYkZW")}${__xT("Jdr8A8")}${n}${a.towardEntityId ? `${__xT("4gSJDAlv9w2snnMt")}${a.towardEntityId}` : ""}${a.reason ? `${__xT("YEAfWpKolPd")}${E3(a.reason)}` : ""}`;
             i.push(o), r.push(`${o}${Jd(a, t)}`);
         }
     return {
@@ -100684,7 +100725,7 @@ function F3(e, t) {
         plainLines: i
     };
 }
-function I3({ reachable: e, peopleState: t, placeProjection: n = null, currentStates: r, currentStateProvider: i, identity: a, query: o = "", focusQuery: s = "", entityIds: c = [], participantNames: l = [], maxCharacters: u = 12e3, maxSummaries: d = null, summaryCharacters: f = null, recentSummaries: p = 0 } = {}) {
+function L3({ reachable: e, peopleState: t, placeProjection: n = null, currentStates: r, currentStateProvider: i, identity: a, query: o = "", focusQuery: s = "", entityIds: c = [], participantNames: l = [], maxCharacters: u = 12e3, maxSummaries: d = null, summaryCharacters: f = null, recentSummaries: p = 0 } = {}) {
     if (!e?.root || !Array.isArray(e.floors) || !Array.isArray(e.floorMemories))
         return {
             status: __xT("9b-XPR1sQFQBYDjlnApJqJy2"),
@@ -100731,12 +100772,12 @@ function I3({ reachable: e, peopleState: t, placeProjection: n = null, currentSt
         deletedIds: new Set(w?.deletedEntityIds ?? [])
     }), E = C.map((e) => ({
         memory: e,
-        text: T3(T.projectSummary(e)),
+        text: E3(T.projectSummary(e)),
         manual: e.summary?.effectiveSource === __xT("23ZtkiAiv6o"),
-        seq: D3(e, h)
-    })).filter((e) => e.text), D = d !== null && Number.isFinite(Number(d)) ? Math.max(0, Math.floor(Number(d))) : Infinity, O = Number.isFinite(Number(p)) ? Math.max(0, Math.floor(Number(p))) : 0, k = O > 0 ? E.slice().sort((e, t) => t.seq - e.seq).slice(0, Math.min(D, O)) : [], A = T3(o, 8e3), j = Array.isArray(l) ? l.filter((e) => typeof e == __xT("MJ00jpZ0x3KtWjlG")).slice(0, 100).map((e) => T3(e, 500)).filter(Boolean) : [], M = [...new Set([...(c ?? []).map((e) => jd(e, _)).filter((e) => S.has(e)), ...j.length ? N3([...S.values()], j, [A, ...k.map((e) => e.text)].join(__xT("z_F"))) : []])].slice(0, 100);
+        seq: O3(e, h)
+    })).filter((e) => e.text), D = d !== null && Number.isFinite(Number(d)) ? Math.max(0, Math.floor(Number(d))) : Infinity, O = Number.isFinite(Number(p)) ? Math.max(0, Math.floor(Number(p))) : 0, k = O > 0 ? E.slice().sort((e, t) => t.seq - e.seq).slice(0, Math.min(D, O)) : [], A = E3(o, 8e3), j = Array.isArray(l) ? l.filter((e) => typeof e == __xT("MJ00jpZ0x3KtWjlG")).slice(0, 100).map((e) => E3(e, 500)).filter(Boolean) : [], M = [...new Set([...(c ?? []).map((e) => jd(e, _)).filter((e) => S.has(e)), ...j.length ? P3([...S.values()], j, [A, ...k.map((e) => e.text)].join(__xT("z_F"))) : []])].slice(0, 100);
     try {
-        b = new Map(M.map((e) => [e, P3(y.get(e), S.get(e), h)]));
+        b = new Map(M.map((e) => [e, F3(y.get(e), S.get(e), h)]));
         for (let e of M) {
             let t = y.get(e);
             t && y.set(e, { displayName: structuredClone(t.displayName) });
@@ -100750,7 +100791,7 @@ function I3({ reachable: e, peopleState: t, placeProjection: n = null, currentSt
         let e = typeof i == __xT("RDlM-oasRUK6sEp1svQZNr") ? i(M) : r;
         N = { status: e?.status };
         let t = new Set(M);
-        P = new Map((e?.subjects ?? []).filter((e) => t.has(jd(e.subjectEntityId, _))).map((e) => [jd(e.subjectEntityId, _), F3(e, h)]));
+        P = new Map((e?.subjects ?? []).filter((e) => t.has(jd(e.subjectEntityId, _))).map((e) => [jd(e.subjectEntityId, _), I3(e, h)]));
     }
     catch {
         N = { status: __xT("8S-JgmYIbM8C08") };
@@ -100759,7 +100800,7 @@ function I3({ reachable: e, peopleState: t, placeProjection: n = null, currentSt
             key: __xT("DP-WgmFIyw8008"),
             text: A,
             weight: 1
-        }] : [], I = T3(s, 2e3);
+        }] : [], I = E3(s, 2e3);
     I && F.push({
         key: __xT("8f-WgLoIzw8808"),
         text: I,
@@ -100783,19 +100824,19 @@ function I3({ reachable: e, peopleState: t, placeProjection: n = null, currentSt
         identityProjection: w
     }).filter((e) => e.entityType === __xT("ZP-2gLxIoM8e08")).map((e) => [e.entityId, T.projectPlaceLabel(e.entityId, e.displayName)])), ee = H.map((e) => {
         let t = V_(T, e.memory, (e) => W.get(e));
-        return `${__xT("xKGAZr")}${e.manual ? __xT("96-JslqM6N8") : __xT("40zUsDqM6N8")}${__xT("zol")}${O3(e.memory, h)}${__xT("YEArOPpdImo")}${e.memory.id}${__xT("Jdr8A8")}${e.text}${t.length ? `${__xT("gnFZFetXzp9-YkCcCFd7R8")}${t.join(__xT("Jll"))}` : ""}`;
-    }), te = M3(ee, Math.max(0, U - 31 - 1), D);
+        return `${__xT("xKGAZr")}${e.manual ? __xT("96-JslqM6N8") : __xT("40zUsDqM6N8")}${__xT("zol")}${k3(e.memory, h)}${__xT("YEArOPpdImo")}${e.memory.id}${__xT("Jdr8A8")}${e.text}${t.length ? `${__xT("gnFZFetXzp9-YkCcCFd7R8")}${t.join(__xT("Jll"))}` : ""}`;
+    }), te = N3(ee, Math.max(0, U - 31 - 1), D);
     d !== null && te.indices.sort((e, t) => H[e].seq - H[t].seq);
     let G = te.text ? `${__xT("lHVLbubjDea2FtkkDDHPENHCE8vs0oQt1BUR0gg0CWvdX3Y-Dy3i4eFGkRYJgbFtW-eJ_bd45iMwOhnCO0goq0")}${te.indices.map((e) => ee[e]).join(__xT("z_F"))}` : "", K = te.omitted || x || n?.unavailableSources?.includes(__xT("Mh09jTO0XyKWWfDG")) || N?.status === __xT("8S-JgmYIbM8C08"), q = Math.max(0, m - G.length), J = [], Y = [], X;
     for (let e = 0; e < M.length; e++) {
-        let t = M[e], n = Math.floor(q / (M.length - e)), r = y.get(t), i = M3(b.get(t) ?? [], Math.floor(n * .4)), a = P.get(t) ?? {
+        let t = M[e], n = Math.floor(q / (M.length - e)), r = y.get(t), i = N3(b.get(t) ?? [], Math.floor(n * .4)), a = P.get(t) ?? {
             lines: [],
             plainLines: []
-        }, o = Math.floor(n * .3), s = M3(a.lines, o);
-        s.omitted && (s = M3(a.plainLines, o));
+        }, o = Math.floor(n * .3), s = N3(a.lines, o);
+        s.omitted && (s = N3(a.plainLines, o));
         let c = [];
         for (let e of C)
-            c.push(...A3(e, t, (e) => S.get(e)?.displayName ?? null, _, h, L, g));
+            c.push(...j3(e, t, (e) => S.get(e)?.displayName ?? null, _, h, L, g));
         let l = $m({
             documents: c.map((e) => ({
                 id: e.id,
@@ -100806,10 +100847,10 @@ function I3({ reachable: e, peopleState: t, placeProjection: n = null, currentSt
                 ].join(__xT("kkF"))
             })),
             queries: F
-        }), u = new Map(l.map((e) => [e.id, e.score])), d = c.filter((e) => !L || (u.get(e.id) ?? 0) > 0).sort((e, t) => L && (u.get(t.id) ?? 0) - (u.get(e.id) ?? 0) || t.seq - e.seq), f = Math.max(0, n - i.used - s.used), p = M3(d.map((e) => `${__xT("xKGAZr")}${e.text}`), f), m = p.indices.map((e) => d[e]), v = i.used + s.used + p.used;
+        }), u = new Map(l.map((e) => [e.id, e.score])), d = c.filter((e) => !L || (u.get(e.id) ?? 0) > 0).sort((e, t) => L && (u.get(t.id) ?? 0) - (u.get(e.id) ?? 0) || t.seq - e.seq), f = Math.max(0, n - i.used - s.used), p = N3(d.map((e) => `${__xT("xKGAZr")}${e.text}`), f), m = p.indices.map((e) => d[e]), v = i.used + s.used + p.used;
         if (q -= v, L && p.used < f && m.some((e) => e.dialogue)) {
             X ??= new Set([...S.values()].flatMap((e) => [e.displayName, ...e.aliases].flatMap(Zm)));
-            let t = j3(c, m, u, X);
+            let t = M3(c, m, u, X);
             if (t) {
                 let n = `${__xT("OUoC-CCJ")}${t.text}`;
                 n.length <= f - p.used && Y.push({
@@ -100825,7 +100866,7 @@ function I3({ reachable: e, peopleState: t, placeProjection: n = null, currentSt
             stateText: s.text,
             memoryText: p.text,
             refs: [...new Map(m.map((e) => [e.memory.id, {
-                        floorIds: E3(e.memory),
+                        floorIds: D3(e.memory),
                         memoryId: e.memory.id
                     }])).values()]
         });
@@ -100854,30 +100895,30 @@ function I3({ reachable: e, peopleState: t, placeProjection: n = null, currentSt
         }
     });
 }
-var L3 = __xT("3kzcHk--FKpcSegTNYBh_dNOfbGuEgUTddcWKAZNrqiHvYKGLf74wSa5XChlY8"), R3 = (e, t = 4e3) => String(e ?? "").replace(__xR("p2SNtFeOkb-yrgsqqWKnV1oM5etXuwtWs-trBCtkp-VoKxfcxGnzxuvU", "g"), __xT("kkF")).replace(__xR("j1JB-CSJ", "g"), __xT("kkF")).trim().slice(0, t), z3 = (e) => Object.freeze(e), B3 = (e, t) => t.get(e)?.displayName || __xT("xrnJTAiO9Zx"), V3 = (e, t) => [...new Set((e ?? []).filter(Boolean).map((e) => B3(e, t)))].join(__xT("MWF"));
-function H3(e, t) {
+var R3 = __xT("3kzcHk--FKpcSegTNYBh_dNOfbGuEgUTddcWKAZNrqiHvYKGLf74wSa5XChlY8"), z3 = (e, t = 4e3) => String(e ?? "").replace(__xR("p2SNtFeOkb-yrgsqqWKnV1oM5etXuwtWs-trBCtkp-VoKxfcxGnzxuvU", "g"), __xT("kkF")).replace(__xR("j1JB-CSJ", "g"), __xT("kkF")).trim().slice(0, t), B3 = (e) => Object.freeze(e), V3 = (e, t) => t.get(e)?.displayName || __xT("xrnJTAiO9Zx"), H3 = (e, t) => [...new Set((e ?? []).filter(Boolean).map((e) => V3(e, t)))].join(__xT("MWF"));
+function U3(e, t) {
     let n = {
         intended: __xT("t73Qn8"),
         attempted: __xT("Ym-qb8"),
         completed: __xT("DUYNf0"),
         interrupted: __xT("xLTpjY"),
         uncertain: __xT("mzaj6tiYVp9")
-    }[e.completion] ?? __xT("VqX6H0"), r = B3(e.actorEntityId, t), i = V3(e.targetEntityIds, t);
+    }[e.completion] ?? __xT("VqX6H0"), r = V3(e.actorEntityId, t), i = H3(e.targetEntityIds, t);
     return `${r}${i ? `${__xT("w1yapHCJ")}${i}` : ""}${__xT("JDl")}${n}${__xT("YFF")}${e.action}${__xT("YWF")}${e.result ? `${__xT("J52LVFBYlPd")}${e.result}` : ""}`;
 }
-function U3(e, t) {
-    let n = Ci(e), r = V3(n, t), i = V3(e.coSpeakerEntityIds ? e.targetEntityIds.filter((e) => !n.includes(e)) : e.targetEntityIds, t), a = {
+function W3(e, t) {
+    let n = Ci(e), r = H3(n, t), i = H3(e.coSpeakerEntityIds ? e.targetEntityIds.filter((e) => !n.includes(e)) : e.targetEntityIds, t), a = {
         accepted: __xT("pimObajT"),
         refused: __xT("piLabXVn"),
         pending: __xT("3m68L8"),
         uncertain: __xT("VMOUO7G6DzapzMzK")
-    }[e.status] ?? R3(e.status, 100), o = e.coSpeakerEntityIds ? __xT("Aw8Ga_p4Vp9") : e.kind === __xT("AeZxkigiO6o") ? __xT("qBY9H0") : __xT("W7iYb8");
+    }[e.status] ?? z3(e.status, 100), o = e.coSpeakerEntityIds ? __xT("Aw8Ga_p4Vp9") : e.kind === __xT("AeZxkigiO6o") ? __xT("qBY9H0") : __xT("W7iYb8");
     return `${r}${i ? `${__xT("w1yapHCJ")}${i}` : ""}${__xT("JDl")}${o}${__xT("YFF")}${e.content}${__xT("YWF")}${a ? `${__xT("zol")}${a}${__xT("gnEnxG_6pARVk43aVTx1R8")}` : __xT("XkEnxG_6pARVk43aVTx1R8")}`;
 }
-function W3(e, t) {
+function G3(e, t) {
     return e.visibility === __xT("7sBaGvB_mEEawZW8jgD") ? `${__xT("eLVAZr")}${t}${__xT("HPa2tXClZDuT98")}` : e.visibility === __xT("_K-VPR1sjWQUYZ8l5ApYqo62") ? __xT("ylNf-xDWWkcnCwlF8e0BYVVJTYsJIsmIh-02cQbkaFd") : e.visibility === __xT("MJ0GjTO0gTKWWjdG") ? __xT("piHfk5xk") : e.visibility === __xT("NK-4PR6sIdQ9YZDlBIpoqom2") ? __xT("piHDf92g") : __xT("rKkXfusa");
 }
-function G3(e) {
+function K3(e) {
     if (!e || e.status !== __xT("Zf-6gLxIJL8N08"))
         return "";
     let t = Array.isArray(e.entities) ? e.entities : [], n = Array.isArray(e.floorMemories) ? e.floorMemories : [], r = Array.isArray(e.currentState) ? e.currentState : [];
@@ -100887,7 +100928,7 @@ function G3(e) {
     if (o.length) {
         a.push("", __xT("EJLuqeF1a719ccsG"));
         for (let e of o) {
-            let t = [...new Set((e.aliases ?? []).map((e) => R3(e, 500)).filter((t) => t && t !== e.displayName))];
+            let t = [...new Set((e.aliases ?? []).map((e) => z3(e, 500)).filter((t) => t && t !== e.displayName))];
             a.push(`${__xT("xKGAZr")}${e.displayName}${t.length ? `${__xT("o5Wk-znLlPd")}${t.join(__xT("MWF"))}${__xT("zVl")}` : ""}`);
         }
     }
@@ -100898,14 +100939,14 @@ function G3(e) {
             for (let n of e.events ?? [])
                 t.push(`${__xT("EeBIx1gI")}${n.title}${n.description ? `${__xT("1ZGvQr")}${n.description}` : ""}`);
             for (let n of e.actions ?? [])
-                t.push(`${__xT("dg3Dk1gI")}${H3(n, i)}`);
+                t.push(`${__xT("dg3Dk1gI")}${U3(n, i)}`);
             for (let n of e.commitments ?? [])
-                Hx(e.exactAnchors, n.content, n.speakerEntityId, n) || t.push(`${__xT("YMIuaU70uvAqx2Mt")}${U3(n, i)}`);
+                Hx(e.exactAnchors, n.content, n.speakerEntityId, n) || t.push(`${__xT("YMIuaU70uvAqx2Mt")}${W3(n, i)}`);
             for (let n of e.openLoops ?? []) {
-                let e = V3(n.ownerEntityIds, i);
+                let e = H3(n.ownerEntityIds, i);
                 t.push(`${__xT("xrnLVEwOG_D")}${e ? `${__xT("PIXjCK8Cd6cVo2Mt")}${e}${__xT("zVl")}` : ""}${__xT("JDl")}${n.description}`);
             }
-            let n = R3(e.summary);
+            let n = z3(e.summary);
             if (!n && !t.length)
                 continue;
             let r = oS(e.chronology);
@@ -100918,15 +100959,15 @@ function G3(e) {
         let t = e.coverage ?? {}, n = t.cseThroughAssistantSeq || 0;
         a.push("", t.cseCurrent && n >= (t.stableThroughAssistantSeq ?? 0) ? `${__xT("bYRg9VVcybUM3h-IXaoLkIIlyvlSE_ihk_Fntz6jivd")}${n}${__xT("Jd7iZr")}` : `${__xT("dbMDGiIc1HwMjQr1Sn2FWV1LSym_f-obJzylmlIidXAhTt6O")}${n}${__xT("hRwdFsR5UW4KBubam3xcTng0lRxzazR4")}`);
         for (let e of r) {
-            let t = B3(e.subjectEntityId, i);
+            let t = V3(e.subjectEntityId, i);
             for (let [n, r] of [
                 [__xT("TyZck3yi_Uo"), e.core],
                 [__xT("sVl6-oUs76K6sEp1AuQvNr"), e.adaptive],
                 [__xT("kr_zBQrqsXZZWZnLKNXbE_dGN-7ZX0"), e.situational]
             ])
                 for (let e of r ?? []) {
-                    let r = e.towardEntityId ? `${__xT("YE24PpF_lPd")}${B3(e.towardEntityId, i)}` : "", o = e.sourceAssistantSeq ? `${__xT("gnFtynimJ6Kiskp1caG9Nr")}${e.sourceAssistantSeq}` : "", s = e.reason ? `${__xT("YEAfWpKolPd")}${e.reason}` : "";
-                    a.push(`${__xT("xKGAZr")}${t}${__xT("w1ow-CCJ")}${n}${__xT("w1ow-CCJ")}${W3(e, t)}${r}${o}${__xT("JDl")}${e.text}${s}`);
+                    let r = e.towardEntityId ? `${__xT("YE24PpF_lPd")}${V3(e.towardEntityId, i)}` : "", o = e.sourceAssistantSeq ? `${__xT("gnFtynimJ6Kiskp1caG9Nr")}${e.sourceAssistantSeq}` : "", s = e.reason ? `${__xT("YEAfWpKolPd")}${e.reason}` : "";
+                    a.push(`${__xT("xKGAZr")}${t}${__xT("w1ow-CCJ")}${n}${__xT("w1ow-CCJ")}${G3(e, t)}${r}${o}${__xT("JDl")}${e.text}${s}`);
                 }
         }
     }
@@ -100937,12 +100978,12 @@ function G3(e) {
     }
     return a.push(__xT("X_x4tF3O2pasrx8qdFeLVzYMBT6xuiKWbBtRBU-k7qRYKEOc-sntxdUU")), a.join(__xT("z_F"));
 }
-var K3 = (e) => z3({
+var q3 = (e) => B3({
     hostChatId: e.hostChatId,
     qqjChatId: e.chatId,
     characterLocator: e.characterLocator,
     personaLocator: e.personaLocator
-}), q3 = (e, t) => e?.hostChatId === t?.hostChatId && e?.chatId === t?.chatId && e?.characterLocator === t?.characterLocator && e?.personaLocator === t?.personaLocator, J3 = (e) => {
+}), J3 = (e, t) => e?.hostChatId === t?.hostChatId && e?.chatId === t?.chatId && e?.characterLocator === t?.characterLocator && e?.personaLocator === t?.personaLocator, Y3 = (e) => {
     if (!e || typeof e.getState != __xT("RDlM-oasRUK6sEp1svQZNr") || typeof e.getReachable != __xT("RDlM-oasRUK6sEp1svQZNr"))
         return null;
     try {
@@ -100954,7 +100995,7 @@ var K3 = (e) => z3({
     catch {
         return null;
     }
-}, Y3 = (e, t) => t?.status === __xT("Zf-6gLxIJL8N08") && t.revision === e?.rootRevision && t.data?.chatId === e?.root?.chatId && t.data?.headCheckpointId === e?.root?.headCheckpointId && t.data?.narrativeGeneration === e?.root?.narrativeGeneration && t.data?.sourceSnapshotFingerprint === e?.root?.sourceSnapshotFingerprint, X3 = (e, t) => ({
+}, X3 = (e, t) => t?.status === __xT("Zf-6gLxIJL8N08") && t.revision === e?.rootRevision && t.data?.chatId === e?.root?.chatId && t.data?.headCheckpointId === e?.root?.headCheckpointId && t.data?.narrativeGeneration === e?.root?.narrativeGeneration && t.data?.sourceSnapshotFingerprint === e?.root?.sourceSnapshotFingerprint, Z3 = (e, t) => ({
     id: e?.id ?? null,
     text: e?.text ?? "",
     visibility: e?.visibility ?? null,
@@ -100965,29 +101006,29 @@ var K3 = (e) => z3({
     sourceFloorId: e?.sourceFloorId ?? null,
     sourceAssistantSeq: e?.sourceAssistantSeq ?? null,
     ...Kd(e, t)
-}), Z3 = (e) => ({
+}), Q3 = (e) => ({
     subjectEntityId: e?.subjectEntityId ?? null,
     displayName: e?.displayName ?? __xT("xrnJTAiO9Zx"),
-    core: (e?.core ?? []).map((e) => X3(e, __xT("ayZck3yi_Uo"))),
-    adaptive: (e?.adaptive ?? []).map((e) => X3(e, __xT("VVl6-oUs76K6sEp1AuQvNr"))),
-    situational: (e?.situational ?? []).map((e) => X3(e, __xT("Mr_zBQrqsXZZWZnLKNXbE_dGN-7ZX0")))
-}), Q3 = (e = __xT("9b-XPR1sQFQBYDjlnApJqJy2"), t = __xT("s3Zokiui_Uo")) => ({
+    core: (e?.core ?? []).map((e) => Z3(e, __xT("ayZck3yi_Uo"))),
+    adaptive: (e?.adaptive ?? []).map((e) => Z3(e, __xT("VVl6-oUs76K6sEp1AuQvNr"))),
+    situational: (e?.situational ?? []).map((e) => Z3(e, __xT("Mr_zBQrqsXZZWZnLKNXbE_dGN-7ZX0")))
+}), $3 = (e = __xT("9b-XPR1sQFQBYDjlnApJqJy2"), t = __xT("s3Zokiui_Uo")) => ({
     status: e,
     syncStatus: t,
     headCheckpointId: null,
     floors: []
-}), $3 = () => ({
+}), e6 = () => ({
     ready: !1,
     currentSubjects: [],
     floors: []
-}), e6 = (e = __xT("9b-XPR1sQFQBYDjlnApJqJy2")) => ({
+}), t6 = (e = __xT("9b-XPR1sQFQBYDjlnApJqJy2")) => ({
     status: e,
     revision: null,
     items: []
-}), t6 = (e) => [...new Set((Array.isArray(e) ? e : []).filter((e) => typeof e == __xT("MJ00jpZ0x3KtWjlG") && e.length > 0))], n6 = (e) => z3(Object.fromEntries(e.map((e) => [e, null])));
-function r6(e, t) {
+}), n6 = (e) => [...new Set((Array.isArray(e) ? e : []).filter((e) => typeof e == __xT("MJ00jpZ0x3KtWjlG") && e.length > 0))], r6 = (e) => B3(Object.fromEntries(e.map((e) => [e, null])));
+function i6(e, t) {
     if (!e || e.chatId !== t)
-        return Q3();
+        return $3();
     let n = e.memorySnapshotStatus ?? __xT("9b-XPR1sQFQBYDjlnApJqJy2"), r = e.memorySyncStatus ?? __xT("s3Zokiui_Uo");
     return n === __xT("Zf-6gLxIJL8N08") ? {
         status: n,
@@ -101000,12 +101041,12 @@ function r6(e, t) {
             summary: e.summary,
             summarySource: e.summarySource
         }))
-    } : Q3(n, r);
+    } : $3(n, r);
 }
-function i6(e, t) {
-    return !e || e.chatId !== t || e.memorySnapshotStatus !== __xT("Zf-6gLxIJL8N08") ? $3() : {
+function a6(e, t) {
+    return !e || e.chatId !== t || e.memorySnapshotStatus !== __xT("Zf-6gLxIJL8N08") ? e6() : {
         ready: e.cseReady === !0,
-        currentSubjects: (e.cseSubjects ?? []).map(Z3),
+        currentSubjects: (e.cseSubjects ?? []).map(Q3),
         floors: (e.floors ?? []).filter((e) => e?.cse).map((e) => {
             let t = e.cse, n = t.record?.fixedChangesAvailable === !0;
             return {
@@ -101021,17 +101062,17 @@ function i6(e, t) {
                     changes: (e.changes ?? []).map((e) => ({
                         category: e.category,
                         action: e.action,
-                        before: e.before ? X3(e.before, e.category) : null,
-                        after: e.after ? X3(e.after, e.category) : null
+                        before: e.before ? Z3(e.before, e.category) : null,
+                        after: e.after ? Z3(e.after, e.category) : null
                     }))
                 })) : null,
-                savedSubjects: (t.record?.endStateSubjects ?? []).map(Z3)
+                savedSubjects: (t.record?.endStateSubjects ?? []).map(Q3)
             };
         })
     };
 }
-function a6(e, t) {
-    return !e || e.chatId !== t ? e6() : {
+function o6(e, t) {
+    return !e || e.chatId !== t ? t6() : {
         status: e.status ?? __xT("9b-XPR1sQFQBYDjlnApJqJy2"),
         revision: e.revision ?? null,
         items: (e.people ?? []).map((e) => ({
@@ -101059,7 +101100,7 @@ function a6(e, t) {
         }))
     };
 }
-function o6({ session: e, store: t, hostAdapter: n, foundationRuntime: r = null, memoryRuntime: i = null, peopleRuntime: a = null, recallRuntime: o = null, isEnabled: c = !0, sanitizerOptions: l = () => ({}), identityProjectionProvider: u = null, readWorldInfoProvider: d = null, readSource: f = _S, studioRewriteBlocker: p = null, beginRewriteSave: m = null } = {}) {
+function s6({ session: e, store: t, hostAdapter: n, foundationRuntime: r = null, memoryRuntime: i = null, peopleRuntime: a = null, recallRuntime: o = null, isEnabled: c = !0, sanitizerOptions: l = () => ({}), identityProjectionProvider: u = null, readWorldInfoProvider: d = null, readSource: f = _S, studioRewriteBlocker: p = null, beginRewriteSave: m = null } = {}) {
     if (!e || typeof e.identity != __xT("RDlM-oasRUK6sEp1svQZNr") || typeof e.getState != __xT("RDlM-oasRUK6sEp1svQZNr"))
         throw TypeError(__xT("ghtE_6wkCiHsq7IFBESptfRkrdupOB2hY2E6tSt4fWG"));
     if (!t || typeof t.readReachable != __xT("RDlM-oasRUK6sEp1svQZNr"))
@@ -101092,24 +101133,24 @@ function o6({ session: e, store: t, hostAdapter: n, foundationRuntime: r = null,
     }
     let v = () => {
         if (!h())
-            return z3({
+            return B3({
                 status: __xT("Rol--JNsR1KosEM1aXQqNr"),
                 message: __xT("w6tUEq-UmQ7YVSCOBB7xg6N_")
             });
         let t = e.getState();
-        return t?.status !== __xT("Zf-6gLxIJL8N08") || !t.identity ? z3({
+        return t?.status !== __xT("Zf-6gLxIJL8N08") || !t.identity ? B3({
             status: __xT("9b-XPR1sQFQBYDjlnApJqJy2"),
             message: __xT("fbOjDDggQzmuxkEX4XDhcr61UgOic_2G9DfKX_xV")
-        }) : z3({
+        }) : B3({
             status: __xT("Zf-6gLxIJL8N08"),
-            identity: K3(t.identity)
+            identity: q3(t.identity)
         });
     }, y = new Set(), b = null, x = null;
     function S(e, { afterMessageIndex: t = -1 } = {}) {
         let r = v();
         if (r.status !== __xT("Zf-6gLxIJL8N08"))
             return r;
-        let i = (e = __xT("9b-XPR1sQFQBYDjlnApJqJy2")) => z3({
+        let i = (e = __xT("9b-XPR1sQFQBYDjlnApJqJy2")) => B3({
             status: e,
             identity: r.identity,
             readyThroughMessageIndex: null
@@ -101137,7 +101178,7 @@ function o6({ session: e, store: t, hostAdapter: n, foundationRuntime: r = null,
             }
             s = e;
         }
-        return z3({
+        return B3({
             status: __xT("Zf-6gLxIJL8N08"),
             identity: r.identity,
             readyThroughMessageIndex: s,
@@ -101149,7 +101190,7 @@ function o6({ session: e, store: t, hostAdapter: n, foundationRuntime: r = null,
             return S(x ? b : i?.getState?.(), e);
         }
         catch {
-            return z3({
+            return B3({
                 status: __xT("8S-JgmYIbM8C08"),
                 readyThroughMessageIndex: null
             });
@@ -101172,7 +101213,7 @@ function o6({ session: e, store: t, hostAdapter: n, foundationRuntime: r = null,
                     t = S(e);
                 }
                 catch {
-                    t = z3({
+                    t = B3({
                         status: __xT("8S-JgmYIbM8C08"),
                         readyThroughMessageIndex: null
                     });
@@ -101197,14 +101238,14 @@ function o6({ session: e, store: t, hostAdapter: n, foundationRuntime: r = null,
             a = e.identity();
         }
         catch {
-            return z3({
+            return B3({
                 status: __xT("9b-XPR1sQFQBYDjlnApJqJy2"),
                 message: __xT("fbOjDDggQzmuxkEX4XDhcr61UgOic_2G9DfKX_xV")
             });
         }
         try {
-            let i = n.snapshot(), o = typeof l == __xT("RDlM-oasRUK6sEp1svQZNr") ? l() : l, s = typeof u == __xT("RDlM-oasRUK6sEp1svQZNr") ? await u(a, { allowUnavailable: !0 }) : null, c = s?.data ?? s, d = J3(r), p = null;
-            d && typeof t.readRoot == __xT("RDlM-oasRUK6sEp1svQZNr") && Y3(d, await t.readRoot()) && (p = await gS(d, () => new Date(), z3({
+            let i = n.snapshot(), o = typeof l == __xT("RDlM-oasRUK6sEp1svQZNr") ? l() : l, s = typeof u == __xT("RDlM-oasRUK6sEp1svQZNr") ? await u(a, { allowUnavailable: !0 }) : null, c = s?.data ?? s, d = Y3(r), p = null;
+            d && typeof t.readRoot == __xT("RDlM-oasRUK6sEp1svQZNr") && X3(d, await t.readRoot()) && (p = await gS(d, () => new Date(), B3({
                 reachableReads: 0,
                 exitPoint: __xT("l6Zr0atl0oM0RHV-JnYC4MwPNBCvqqIhAGbUPSrD")
             }), i, o, !1, c)), p ??= await f({
@@ -101218,34 +101259,34 @@ function o6({ session: e, store: t, hostAdapter: n, foundationRuntime: r = null,
                 m = e.identity();
             }
             catch {
-                return z3({
+                return B3({
                     status: __xT("ZQ-MgLxIbL8e08"),
                     message: __xT("FU0wcMZrJ4QKBubaMkC64BA-1yYahoOO")
                 });
             }
-            if (!q3(a, m) || n.snapshot()?.chatId !== a.hostChatId)
-                return z3({
+            if (!J3(a, m) || n.snapshot()?.chatId !== a.hostChatId)
+                return B3({
                     status: __xT("ZQ-MgLxIbL8e08"),
                     message: __xT("FU0wcMZrJ4QKBubaMkC64BA-1yYahoOO")
                 });
             if (p.status !== __xT("Zf-6gLxIJL8N08"))
-                return z3({
+                return B3({
                     status: p.status,
                     message: __xT("I1f2qaZYaC_neZlR2OsmUOd-PRregRjNfLKK9YMdyThtzCT4"),
-                    identity: K3(a)
+                    identity: q3(a)
                 });
             if (p.chatId !== a.chatId)
-                return z3({
+                return B3({
                     status: __xT("ZQ-MgLxIbL8e08"),
                     message: __xT("cRi__pS7QTk1cWJf6vlAa0CBKNsk10")
                 });
-            let h = G3(p);
-            return z3({
+            let h = K3(p);
+            return B3({
                 status: h ? __xT("Zf-6gLxIJL8N08") : __xT("8S-AgmFIzL8N08"),
                 text: h,
                 message: h ? "" : __xT("5b4mDfQlCHZxeSRLAQskSH6XJ94Xh4MNvVOxgnxV"),
-                identity: K3(a),
-                anchor: z3({
+                identity: q3(a),
+                anchor: B3({
                     narrativeGeneration: p.narrativeGeneration,
                     headCheckpointId: p.headCheckpointId,
                     rootRevision: p.rootRevision
@@ -101254,10 +101295,10 @@ function o6({ session: e, store: t, hostAdapter: n, foundationRuntime: r = null,
             });
         }
         catch (e) {
-            return z3({
+            return B3({
                 status: __xT("8S-JgmYIbM8C08"),
                 message: s(e, { fallback: __xT("wex2EJZWinC5h5K0O7hSDGU4gW8") }),
-                identity: K3(a)
+                identity: q3(a)
             });
         }
     }
@@ -101280,25 +101321,25 @@ function o6({ session: e, store: t, hostAdapter: n, foundationRuntime: r = null,
                 return t();
             }
         };
-        return z3({
+        return B3({
             status: __xT("Zf-6gLxIJL8N08"),
             identity: e.identity,
-            memory: r(() => n ? Q3(__xT("8S-JgmYIbM8C08")) : r6(t, e.identity.qqjChatId), () => Q3(__xT("8S-JgmYIbM8C08"))),
-            cse: r(() => i6(t, e.identity.qqjChatId), $3),
-            people: r(() => a6(typeof a?.getState == __xT("RDlM-oasRUK6sEp1svQZNr") ? a.getState() : null, e.identity.qqjChatId), () => e6(__xT("8S-JgmYIbM8C08")))
+            memory: r(() => n ? $3(__xT("8S-JgmYIbM8C08")) : i6(t, e.identity.qqjChatId), () => $3(__xT("8S-JgmYIbM8C08"))),
+            cse: r(() => a6(t, e.identity.qqjChatId), e6),
+            people: r(() => o6(typeof a?.getState == __xT("RDlM-oasRUK6sEp1svQZNr") ? a.getState() : null, e.identity.qqjChatId), () => t6(__xT("8S-JgmYIbM8C08")))
         });
     }
     function D() {
         let e = v();
         if (e.status !== __xT("Zf-6gLxIJL8N08"))
             return e;
-        let t = (t) => z3({
+        let t = (t) => B3({
             status: __xT("8S-AgmFIzL8N08"),
             scope: __xT("emZa0aplmlMiR0Y-t_Yd41pP9cCPqqIhajbqPSVD"),
             message: t,
             identity: e.identity,
-            recall: z3({ text: "" }),
-            prequel: z3({ text: "" })
+            recall: B3({ text: "" }),
+            prequel: B3({ text: "" })
         });
         try {
             let n = typeof o?.getPromptSnapshot == __xT("RDlM-oasRUK6sEp1svQZNr") ? o.getPromptSnapshot() : null;
@@ -101316,68 +101357,68 @@ function o6({ session: e, store: t, hostAdapter: n, foundationRuntime: r = null,
             });
         }
         catch (t) {
-            return z3({
+            return B3({
                 status: __xT("8S-JgmYIbM8C08"),
                 scope: __xT("emZa0aplmlMiR0Y-t_Yd41pP9cCPqqIhajbqPSVD"),
                 message: s(t, { fallback: __xT("MZEcGChWirwpPygD3UseRisCPIP5RGcLzScIIr") }),
                 identity: e.identity,
-                recall: z3({ text: "" }),
-                prequel: z3({ text: "" })
+                recall: B3({ text: "" }),
+                prequel: B3({ text: "" })
             });
         }
     }
     function O() {
         let e = v();
         if (e.status !== __xT("Zf-6gLxIJL8N08"))
-            return z3({
+            return B3({
                 ...e,
-                people: e6(e.status)
+                people: t6(e.status)
             });
         try {
             let t = typeof a?.getState == __xT("RDlM-oasRUK6sEp1svQZNr") ? a.getState() : null;
             return structuredClone({
                 status: __xT("Zf-6gLxIJL8N08"),
                 identity: e.identity,
-                people: a6(t, e.identity.qqjChatId)
+                people: o6(t, e.identity.qqjChatId)
             });
         }
         catch (t) {
-            return z3({
+            return B3({
                 status: __xT("8S-JgmYIbM8C08"),
                 message: s(t, { fallback: __xT("3q6eccRETlzSlv8zKheYQPg7dT9Q1DOO") }),
                 identity: e.identity,
-                people: e6(__xT("8S-JgmYIbM8C08"))
+                people: t6(__xT("8S-JgmYIbM8C08"))
             });
         }
     }
     function k(e = []) {
-        let t = t6(e), n = n6(t), r = v();
+        let t = n6(e), n = r6(t), r = v();
         if (r.status !== __xT("Zf-6gLxIJL8N08"))
-            return z3({
+            return B3({
                 ...r,
                 avatarsByEntityId: n
             });
         try {
             let e = typeof a?.getPeopleAvatars == __xT("RDlM-oasRUK6sEp1svQZNr") ? a.getPeopleAvatars(t) : null;
             if (e?.status !== __xT("Zf-6gLxIJL8N08") || e.chatId !== r.identity.qqjChatId)
-                return z3({
+                return B3({
                     status: [__xT("Rol--JNsR1KosEM1aXQqNr"), __xT("9b-XPR1sQFQBYDjlnApJqJy2")].includes(e?.status) ? e.status : __xT("9b-XPR1sQFQBYDjlnApJqJy2"),
                     message: __xT("kRpZ_zOC2EG0XuTw_-B1rpzuQpGk10"),
                     identity: r.identity,
                     avatarsByEntityId: n
                 });
-            let i = z3(Object.fromEntries(t.map((t) => {
+            let i = B3(Object.fromEntries(t.map((t) => {
                 let n = e.avatarsByEntityId?.[t];
                 return [t, typeof n == __xT("MJ00jpZ0x3KtWjlG") ? n : null];
             })));
-            return z3({
+            return B3({
                 status: __xT("Zf-6gLxIJL8N08"),
                 identity: r.identity,
                 avatarsByEntityId: i
             });
         }
         catch (e) {
-            return z3({
+            return B3({
                 status: __xT("8S-JgmYIbM8C08"),
                 message: s(e, { fallback: __xT("3q6eccRETlzSlOwRUTUYQPg7dT9Q1DOO") }),
                 identity: r.identity,
@@ -101390,7 +101431,7 @@ function o6({ session: e, store: t, hostAdapter: n, foundationRuntime: r = null,
         if (t.status !== __xT("Zf-6gLxIJL8N08"))
             return t;
         if (typeof d != __xT("RDlM-oasRUK6sEp1svQZNr"))
-            return z3({
+            return B3({
                 status: __xT("10_yBGoqsuZZWDcLeIXEE_FGOc7GX0"),
                 message: __xT("NPrgwlt2FZT_Xhz3k1-hbTHCKLLipqnBIqNWa9QC1PxCVUU6gfbUOm5MrCG"),
                 identity: t.identity,
@@ -101399,19 +101440,19 @@ function o6({ session: e, store: t, hostAdapter: n, foundationRuntime: r = null,
         try {
             let n = e.identity(), r = await d(), i = v();
             if (i.status !== __xT("Zf-6gLxIJL8N08"))
-                return z3({
+                return B3({
                     ...i,
                     worldbook: []
                 });
-            if (!q3(n, e.identity()))
-                return z3({
+            if (!J3(n, e.identity()))
+                return B3({
                     status: __xT("ZQ-MgLxIbL8e08"),
                     message: __xT("FU0wcMZrJ4QKBubaMkC64BA-1yYahoOO"),
                     identity: i.identity,
                     worldbook: []
                 });
             if (r?.status && r.status !== __xT("Zf-6gLxIJL8N08"))
-                return z3({
+                return B3({
                     status: r.status,
                     message: r.message ?? __xT("3q6eccREflz9hs_1py77TsgtheOhKDOO"),
                     identity: t.identity,
@@ -101432,7 +101473,7 @@ function o6({ session: e, store: t, hostAdapter: n, foundationRuntime: r = null,
             });
         }
         catch (e) {
-            return z3({
+            return B3({
                 status: __xT("8S-JgmYIbM8C08"),
                 message: s(e, { fallback: __xT("cRi__pS7oIPFJlmft18uPaJhnpDk10") }),
                 identity: t.identity,
@@ -101455,19 +101496,19 @@ function o6({ session: e, store: t, hostAdapter: n, foundationRuntime: r = null,
         if (h.status !== __xT("Zf-6gLxIJL8N08"))
             return m(h);
         try {
-            let s = e.identity(), g = J3(r), _;
+            let s = e.identity(), g = Y3(r), _;
             if (!g && typeof r?.inspect == __xT("RDlM-oasRUK6sEp1svQZNr")) {
                 _ = await r.inspect(__xT("40ahuxQAQDF__xxTMVYflLAa98450P_PwO0"), { allowCached: !0 });
                 let t = v();
                 if (t.status !== __xT("Zf-6gLxIJL8N08"))
                     return m(t);
-                if (!q3(s, e.identity()))
+                if (!J3(s, e.identity()))
                     return m({
                         status: __xT("ZQ-MgLxIbL8e08"),
                         message: __xT("Q9_AGQJzXGkEa4ffJqCcAopgsTEPT1_5S0KIIr"),
                         identity: t.identity
                     });
-                g = J3(r);
+                g = Y3(r);
             }
             if (!g)
                 return m(_?.status === __xT("8S-JgmYIbM8C08") ? {
@@ -101506,7 +101547,7 @@ function o6({ session: e, store: t, hostAdapter: n, foundationRuntime: r = null,
                 let t = v();
                 if (t.status !== __xT("Zf-6gLxIJL8N08"))
                     return m(t);
-                if (!q3(s, e.identity()))
+                if (!J3(s, e.identity()))
                     return m({
                         status: __xT("ZQ-MgLxIbL8e08"),
                         message: __xT("Q9_AGQJzXGkEa4ffJqCcAopgsTEPT1_5S0KIIr"),
@@ -101514,7 +101555,7 @@ function o6({ session: e, store: t, hostAdapter: n, foundationRuntime: r = null,
                     });
             }
             let x = Array.isArray(o) ? o.filter((e) => typeof e == __xT("MJ00jpZ0x3KtWjlG")).slice(0, 100) : [];
-            return I3({
+            return L3({
                 reachable: g,
                 peopleState: y,
                 placeProjection: b,
@@ -101534,7 +101575,7 @@ function o6({ session: e, store: t, hostAdapter: n, foundationRuntime: r = null,
             });
         }
         catch (e) {
-            return z3({
+            return B3({
                 status: __xT("8S-JgmYIbM8C08"),
                 message: s(e, { fallback: __xT("3q6eccRETlzSlC0b8yaYQPg7dT9Q1DOO") }),
                 identity: h.identity,
@@ -101549,7 +101590,7 @@ function o6({ session: e, store: t, hostAdapter: n, foundationRuntime: r = null,
             });
         }
     }
-    return z3({
+    return B3({
         schemaVersion: 1,
         kind: __xT("5JM3Vwa5uuKzg4Jd01Y9Ar4UVGbNxxade80LIaEHaPHA9q27pDU8IdZjLosP4zWp"),
         getStatus: v,
@@ -101570,17 +101611,17 @@ function o6({ session: e, store: t, hostAdapter: n, foundationRuntime: r = null,
         readContext: j
     });
 }
-function s6({ globalRef: e = globalThis, ...t } = {}) {
-    let n = o6(t);
-    return e[L3] = n, z3({
+function c6({ globalRef: e = globalThis, ...t } = {}) {
+    let n = s6(t);
+    return e[R3] = n, B3({
         bridge: n,
         cleanup() {
-            e.qqj_v3_public_bridge_v1 === n && delete e[L3];
+            e.qqj_v3_public_bridge_v1 === n && delete e[R3];
         }
     });
 }
-var c6 = __xT("UdGeKTAOVtEWptr9WDgA-vtNWTBSMagGTd6dghMNb4HGEjkDT4BHlwdSs6G"), l6 = (e) => structuredClone(e), u6 = (e) => Object.freeze(e);
-function d6({ memoryRuntime: e } = {}) {
+var l6 = __xT("UdGeKTAOVtEWptr9WDgA-vtNWTBSMagGTd6dghMNb4HGEjkDT4BHlwdSs6G"), u6 = (e) => structuredClone(e), d6 = (e) => Object.freeze(e);
+function f6({ memoryRuntime: e } = {}) {
     if (!e || typeof e.getQianshiSnapshot != __xT("RDlM-oasRUK6sEp1svQZNr"))
         throw TypeError(__xT("vPwxDeMd-eSxSpl92Dg7-q_N43BTMs6GAd6GghKNYOH8EjbDTEuXlNC91od"));
     let t = (e, t) => {
@@ -101594,12 +101635,12 @@ function d6({ memoryRuntime: e } = {}) {
             };
         }
     }, n = () => t(() => e.getQianshiSnapshot(), __xT("w6rNXjBMBq_eU-Hiq-mox6N_"));
-    return u6({
+    return d6({
         schemaVersion: 1,
         kind: __xT("azyQBoScuPKbMZNjxrhKUOmBy_YbXdq0YfVKMk4yh8TyNK0wSMvgwWAojsZLeoyhKWGnkr"),
         getStatus: () => t(() => {
             let t = typeof e.getQianshiStatus == __xT("RDlM-oasRUK6sEp1svQZNr") ? e.getQianshiStatus() : n();
-            return l6({
+            return u6({
                 status: t.status,
                 message: t.message ?? "",
                 anchor: t.anchor ?? null,
@@ -101609,39 +101650,39 @@ function d6({ memoryRuntime: e } = {}) {
         }, __xT("w6rNX5kv3XqeU-Hiq-mox6N_")),
         getSnapshot: n,
         read: async () => n(),
-        prepareHistory: (t) => Promise.resolve(e.prepareQianshiHistory(l6(t ?? {}))).then(l6),
-        startHistory: (t) => Promise.resolve(e.startQianshiHistory(t)).then(l6),
-        stopHistory: () => Promise.resolve(e.stopQianshiHistory()).then(l6)
+        prepareHistory: (t) => Promise.resolve(e.prepareQianshiHistory(u6(t ?? {}))).then(u6),
+        startHistory: (t) => Promise.resolve(e.startQianshiHistory(t)).then(u6),
+        stopHistory: () => Promise.resolve(e.stopQianshiHistory()).then(u6)
     });
 }
-function f6({ globalRef: e = globalThis, memoryRuntime: t } = {}) {
-    let n = d6({ memoryRuntime: t });
-    return e[c6] = n, u6({
+function p6({ globalRef: e = globalThis, memoryRuntime: t } = {}) {
+    let n = f6({ memoryRuntime: t });
+    return e[l6] = n, d6({
         bridge: n,
         cleanup() {
-            e.qqj_qianshi_backend_v1 === n && delete e[c6];
+            e.qqj_qianshi_backend_v1 === n && delete e[l6];
         }
     });
 }
-var p6 = __xT("Hpnk7Io0Qdb-AybKmBvCtXU7bAhEa6cZQZRITp7hRZwYQV48Wa2LG8"), m6 = __xT("lZrZ5PdgvaSQsAX51dRVOoIRW3EgMhPXqhpN60Xo7EzJ4qnKgFqK-p0ttkB_xU_uZyWBU3ZoHqz0kQs-qL3AxNTFbq11RsjGRim4satF1RkOk7p-AzEkKUYnFf0lWh6rYbJsrKZsLXAQFXKa-TjNK24MBB9_lSST7-QuUezNhZZrWjwdf7nflMR-eqb2PljFuEcjyAX_l4a3JELxhsEznU-SfocweB2zUEJkXhP-NwblTny1ig92sQ_oZq4zZfemD-FQiIxtSq9CO9h_OMPJ9bTTnHGaonlgt2kxQ0wD2aKrCDsE3HuvLBbpAAGyeg-S8XSM5AA_GXiaiFXWx842iJq0tzcJ_qOSvVOOk6Y-R79GHTWJprGRBMrin6gn28"), h6 = __xT("4e5GRK8NRKwxazlx67d09XCA4ZLRcOh8i-1VQFBdFN5m4_jvxdVk6vzRuKA4ry8djqoFtO7c-s2EU0BFd7ihF1WIsdKlrtCpTNLh15MqzPiCaMbquMoTVqHX1CHoplzKwDe7JA4zid_L4NEYYVoPiEdcmGY4ZANx1X5VRpZWbsTtd34HnTgdpiuAvDhmGGdL-Ihvv1s7aOY0zVE24h7f1EfECVFTV4pXlyXkKrUWM3T6mF-0bdnuwVBXdr_IXI7-NBsS9mZ2KRvOpnwQnpBy3VKLbO1XUBxA45zpk-x-q0PYpEhXbTBeOlFSklbleJBNA6NXOazjKnXrHG5MY2hm_zhFN4AAsPvG0vhxUdNx4faSPIZSMcwcRySB22iXeZ-uTLe0YBWnJDDMMpdRFnR9zh2B5VwnbEF8fHScWaRH2JEhL1WixNuJujSxSpw2DTBOdt_H7HKFp2cqLEmtqTjABK83wRP-GcHvdiDRSw1QFIZRv_6qf0_rET4cwYTalKNdbemIIm-0iV2_599NYhn_vvEX9Wlc3TMKSAHik_kuHhg1h_IypvWiuHCc5q5ZUT0KEma61t1ddu7HFRcaFwECzqvnZVih5tNQ0rFyQLnTBD4GgvrIfEVWfeHmoEN7L7SPKcAJZnwPHhzlpZrrMYjDXKiuGuo8XWDx8ZNPzzUQfhIL3lZBAhSCFjo5u2ba_v2bEXdnGTrcy-YVDAfROz07qu-vYm4rY-Egsn673GR3xAOeHdE80eDbPsLnVgF89lMfhD7VnrAqVUy1lrswr5B9mkaBFN6VP8NNCyxYOIjMOwp_ku0f__nR8PFs_g2tZpKTIDgFR8kSXeAdFyiSkVWTBY4LviZoeFQskvnkC6UWusLAeUd5FSKjcyjqtkh9p9TdyXYfhCJH55S79wisPxHEVzMC7T3IrRdMMQJBGdlW5CAqPiKU8JDR59Y3FIchdeWWtgPVsa-klR_qdaZH_Qx2gHW72h5sZm2k9lyuIrStChXM3XLE67RKMEcu78ebC3S8wO4MOSVg5AjGsbR3G2Oz-zXkMl9CVrAWSpjCLP4boz2csQHZbTIrYrY-ExOGO5nCB3laWcdVbKEXex5R1iAxASPN7QzLZybQNmFnjbWXCLl72y3C3X5l40_XlSo4ZHtHlcMfceOJ9ZYyFa1tb4L79DQSgvHi6JBoc3lDuhB-_yiKxnAn3AHbxRNyYF2Nzo-7r1HbSeeEQan4TtmDefIbDJT6xM4oNYNf7T-vsMNKfXK5T2V651mv2iwG_zvspbbQdR9CpYmdTBp3hhptH7daLpXnvbE0LrD-fVfggeXbKoE63BAR_5Gz004Tg5-x21XKwyI61g5eQoMvqREmoCAzF7ffNR1w0KV0iyXzbsuKsVvoUd0-l3GkkeA-SFMDpOi8KtRWXvN92jmHKYdtSMRTR4V6orfzgtG7NwWZRys9eqnqjZu5JmvQZerYoYw5-IhEQ-OdAQg9MFZjKaRNrOLSWQCT7IbFrr0CUESgvINcSxCMrakCGtmQ--bRGWYygl5jLPYp9KCwYsdwfDpe2vb4-4-KSSBp1JjeIXFAFHTmmtGHApFKTbmYQvE1EVZ97ak5ehVax2MepcdK8qS6Wad-xU9tB61Mf6iWWgWn9JjD_qTjk5yYkeoaDe-8LEWaBaUC6X9ybvCO80C5bPyIqKv1Us2xoiRBFL_2_wQJJkSf4p5NX0"), g6 = `${WW}${__xT("hSdc5Pwj1sL5XcAg7i29enDK3xLWxlBnGYxfFyz48ylx2jsM4OXD2PUl0AZ2WlYmLKd-7AZpoJNvz450GRCFRQ8mVNBKP7DwNLW0HoeM_Vli1Wnsr0GTbhZRw_P7ceBQBy0vkVIKiXgSo9sGVT5vNf_qDxq4Q1kgSA6gQDXIatV0j-_qm7qZkJarQ3o4BFT9iJinbESlACcvim5PfIU9DeqQav0RMA0bwi-MwAFy2Xmrpn129u2O0PfslcKflgFy272bGhkJq6b1yYk8SUpiEyz9FoPU5gjTgO4c-BRpk7VBYT4Stjnak5wocoBrRVGkwVJwVMKzoDxGjZ0n44KGHINtiiUAz6CZrVk8LzjKG8bqcII181v2z_1PVUMqJpBeHXwyYGZdJRaNo7NV7JjApWG1RriKeZ2DICBQUj-6W-pP4tDnAU2NwsZ5aeN9v2INpAZ1FmOggwMzQPoXEaK2qpuWWM7A77zKst8Uw2OuXrpCoNHKVocHQcP4QIXpD4qHDwHMMuW9rO4GZk8iM_SLMS-L6bzE5U8GRhN_3sBV613OuKaM639jUp2BNZzUgYU-Qe_MCz_IFJmMUEePQRw9zFhcapXGJUUZA6ydYO9IrBWok1vqIluyFX15g2_JFU-ITx8_Mhm9l0cc2U56unhhgypxl6krWFRBcp4fEx6WdOzwDUCr0ZsjaTpVER2PZMRvmPGiHbiSraQfvCG6TyNBISVCVZerlgzHZ4aGXxrxJcBkqYFeUKVCjPxBx4WAQKNQVMSnxSelKVO4dImBz2U3Voey3rTBp4S85b3Qz145hpSr30q7HlzlHvks5GodEFoWG22emgxAIkWm72kBGuAmjWQxRlOmfm3mU5f3nkci04lPHE-NelTERvVdIQS4qP5MpLL8QBfBgzvoLy8qc3XD_at00-F38A5iZsGHHDFC_27tCfgkF-8e--Vxf2Kxc8utBwZw66lPxeo-eP2DCGmHfO9J2FFww-BerDIVlEu0yONNfu82WolxqC8Ox6hb84D9hWefNIBiCWoUDoUCvUNykyWLE0ZoyaE4kcRYRtMeNWl9jIWcTKtxCzRp-cvZKGNjvCE5hT4ny4KCfWz2JtHH6OsowDgoxjOW6hE01hpCrhQoc2N9zG03adJh2l7aKXbu7Q5XpTeok1quxooHj3o0RZ7Io_zZlZN3_2Bi0T5VefwaZz6dIjGKyksnpnCQU0W687b_NkVZILg7K-KuEjxSnM-Or3Iq-3waCDUqnt3nDyxk3I_RkcZ672FcsVvWiPmCKScPc1ZX4_GBxL0m3gnlOCBkL9PBA-o7Qo_S7yNRTDTha0ZahPlmqYpnL2Ybw3a2guXjqcIrw1yrGGXqyma0cOKsOoDaTl_gxgVUFeYPoSQNMtJvFq7q6FWK1HEqei3f41dnQTI19GekeLWgTNzESCDunTHR5u15e2UcspIpKBPRIfPEV1BHhphYmA6ePcHnPUfOV6nphsfzTOG7kiJT-ISpoMkIDA95WlkDbu6VaTzy5A7YmYKGkg-toEjZp7s7y6P9Og1d1zbiAJmBnsCxIA8KF1O1XzfpTFpYcoN30UVTbrRPyz0i-KRd3tX4oDqASubAtlLEWqT5tyBEhlc1VF1Hhh-j21r-lp_gn8nOHz-GuN4rRkPsedY9WJJbtSjr4GxjN2l4kcP3vryzRyG6rnwxRXslXfH2RvREIeJzRD6zF0D2Su1eYjzmcmBbI4CM7O52j7PIj7B7M3sGR0s8RU4QYjbm6q-ZUlYfp4fs2eDP8QCsEw8m_IWs8FsrMjD-vtDoB0U1jBlDS-_MyNLEp8UBjmV5YSkgUBfUaD17Ugl5YHD7BbC9AhXOvbhX_KARrs9hfiIpBQ_Wmm9KMehxgc_WRoajAkL9P0-E0hhxSyug69qHa7PwaQLWJLKT2OqAUtm7dBRIFcr3e_j9g7JBj0GdVJR5ceutmpQFgFiOoRZ97UreCVcvaMNyc3Z0C_RqXAj3CgHY_ALOHvFHzm4zLia98lFyhu3oQKhpEZBehRcf3Vs0XnZCTM8xYo3KUzMX8G2IUpS6bv8bC9YQkX5gADHdBJvJZvCPJ_4M7zplFuSdv1LP4kd2ckFBvFiFJTMMEZIUa5vX8uPjCQcN0ngQueWcdUBo7iqAbFLXj_FYivzqjsTvzfVAAXcO-YSsgdbaUKEdw9bC7a-I8ZhUet7rhK4Wm9q0aLLrYIpfVt1689CnSxn3ousx9PIxfkBcsgIWcDxleHjq3enMVEdFy22HSjtyH_vVmTp6k0J-T8tOUftlM8D69vyxTVMgSIq5C0FqYxV0YtAz07YO0u-eO7ma8mjIfFylqhXOQ50n7rBIYqigX1EaHjzxoCygjumbbK-wqiZSX1RuQysX85ahwKSmADdLpKsgfxim8O9Zfqd3Jc4F-pnjWnmMkKbM3mTwCtc0wMQrKiPTTjQ3IotB8Z5m2ku3QqeMUNB8Ed-MrHkLiBy_0Y18ndh9LQTga_HLRjCf6e-2H6TLgl8igR3IHwskvYbSuYGyNU7ZZpAI3dAdhhrcaqRygJg24Poj3i8zkUSApPtaUT61gf8LMn2rhJtRJiFYD9tha_PbEJIMipIXO6-jrLKrhWen8pv6tOQIO_F4esR8j1JhjC7nBbwWs3HvigBIjrkpApXvESVuB2M_NpeUp1R40eKBODSnEzchUGmZ36wyh99ex66riNkDgiKRDM7JrmhSLrVAvVJG_IRiVq2Zlp8F7-5BQCzA18SMAYawwSDy6tMv6dMTD-rZIUebMhCmdqpQi15Kas0lmy7xosOPailNs0LnYnMr0K3orsoylvwpDKzpjSBp2ECSHlsAfLmEcglkpUo2FNjQ_q_hCtN0WWeHoczzT7JNUQcEEV9PGPbWqJhFSdMwSNrdH2Cu83BvmitOH4HXq4xsCAZ7TiKSCuQp-5fl5DhaHmbJJdTdX0QmtEnSuquudgLpfbcrdyiUut1BzUtedvAxGZS3zrXlzGb7fECeUMjkHY0X6DyhF-QcIwnjVTqlqSjRTA-hi4zOdSgbPZ-CiF40Kvs8IYCgPinunloTmXkLEi1qmoHvvNbIUHT8gJLdYdMoq7OYLsprk4hEyT6yMlysmdur9pwlN2tKT9IcMuypamFa240TtoOd9Y6p61f6--zkCYq-W-Tcic-bWABBtjSM7MSrVXjkI3l0e02j1NTXlN8ONcLKysM0eApTv_AkBEc25XuGZCv7SY-S7G8TSEO-ukjSPy98ECrMtJ1FUamnPmRTRqSQfqanFt5KleK4W4-QeC4mz0vEGp7cV139xbc5WMXUf_2uyK6ZSuuO5yzev2-zpVIKzcu1hNrAlPJUyhQ1N0YCY1fGoTm3keheo0djOMcJLVu4gFJhZU5vUwY8XH0gA04O0UujTUoReDEGMxOZmKOFgpHeKolBdr4nkbuhxAmlsBT-GZUSnI19gk-D0IgR4WoB9cSnc31XuuKnwASjg3EeObaWuZnfyhW03DoiPK1ZdTnEG4a36V0iz--8w6PuKKXVnV0DGoxKOkkWi84X1e93qegvU6ufGF4A2CCGCb_ZOZljcAd4_sr5VwDK6DV9K6nrFKEkwu2cc9lgWlZibIeP3X_XCx2V08npUgic9em03TgDiiJfW_5P05FM7wNkU5TTjgSVfLIu1Q0woglTIq1RBd70kxANe8oDB6mlcjEfBCkHCRl56w5tDA4USy64iEqn5a4trCuQbuonGsZHzZ43mdb9yJze__VlUPeAeC54mx7JZruqT-4Xk2tGnG3XHpMgdUQ-8zUQI_x2V4tOParR51gvaThw7SIebRxBKyTpqlL9cHzMN4Wc7ySVKps-yOtkkaYSWbkSs45GgtcF6wl0SJ4EsOUQPLMF0zlctSQ1kkz8ssN7dvDaO7fL02N_vHb-H7_BiELrnzYpvXSdh3NzDhGCsqH9_JzTV6Wu_i41VQW5A3nGwmmyPZ7rgRExDDIzgro4Jgte8daLZRFx2LFEnDlvgBpVtwNWc473GG2BbDWYAYcaql-LAnu8VMyCdPX8GzRzpx-lgEQ7mPYCDLXCKJTadXWT76ldnh0gRbHhOmGeiV5KA_CkKLA5BEwdH9a_LW3D0FSPSn2JdXHLAi_IYqYQpfcXFeaO_mcEaHKvG63brPMpQtcVOrw804IvUv23rjEf3ObSwqoHcejubpp2UMHAZGvjjbk0XI7x8MDXQRaLhIjihkFA4jhUnU2duoIEhyxuMJ3aDnoxxZwpclG8rld7-mq9LVc-e9FMtsgE4JxpLFMbtRcRlIOdCVcKWng3JcKccG06dD2m_21zp_nzsJ8i_uTk-GWS7JszSQY6kBCchxdlGEVx82tEuD7JGvNea9C0kJsvXgrn_Jwju-cToR5wP7abecBT5LV5Vk1yYGWWuhxP3kDwgmcD53XQpv2eIcrsXHAjQt1HI07Qjq8a4eU3w2cls7RnMEEaG160PYjRAVYALx5MbmdyamVZWqKkb2Nvzwlxhvh86mk13KKeDrZNzqQYwmCKOvvK_wO61jfU0BaVvzxDA8uZZ2iazydqBW--0VdZOzeHpSSmfwLkbyB6BRVHodEF7aPwAYuTPDXYTMoiOJXoPi0vO7RmcidyRFsFy96aAESHWLExMBgqMVmYsSTQqriPrEgyHj6KtfrFAuTTKxSAi7wFlu-V96SggVSevchnTC9CLtbDxRkSe7N3uaT02mTo8OYVoYpE05MLGwQtS68etEh5IgvU47RjeZsYsUsy8m3qb1eOm8M_EpMgCfj-SL0gSyJX_i4lidScHt5vfmKFUY9irUqP-XlXCdly61KL_z-Po-FAXtIE51sIOfxzDheZrOm7SxCMUYDmM6vCERDRyn09aPHd46kYkDAZ3FT2XRIJFq8yDaW9ZfyBDx8N8vxhGKxkEeYyqplTMz1YcbzPLAZaj4FjlSH1CFNRcnAvhv8ZewjilvCMc5f8siKDzC4MOIfnELrpLBsTEn2sy7t4Xz6dga6uUSp-1grSd263swHTODbLb2eBV9i7G8Iwtai-J0bNtjzvb09MeNDR0q_4YngoTh1jx_dKpZx8ic9DBvLkDHE9k1nJ48pEgzb3q6isrvPDFLiraCyU1zlJn66ZCJF4NYLTjsetZg8YhYpy69Kvt_cM2EuBeaA-qwNVHHS365uog--_kui-4EtohUvUwCY3GEo6Yit0JyAEdZcldCcTcGpG-CHCE_O22iPLpYJ3qxki2kQcKi9lis2J_iFXgsUIUvgvheNdsKl429WSlhfdM-IiyahDhRhjodGdCBp4jvQIk0XbNW5UFEFQ27A4iYpNegUMDuOql1KPLF9HaFv026bmBvEF_iShYXDownrRF__INB4jkq-PmKoVegkqtrCcy2ZxcsoZqib_RhlCk6OI7MVAWI2P6g9UtSVjEPRLlrbHw82tzYSpM5m405px9NG_MNZ4NRTCXeXnaY18pQ5TdC8TxtHv0NfjZY9dHiA4RlgLUE48H35y39Thbes-4K5-ofPXtZxgjEBgel6zgF9oWnhVlUgfTe2DYenym-aR9hQjpq4-ZlRdYOjgGEQ4UdqsahEGCn4-Y3y1wnc0IlpLDQIIH8dkP5c-6L-GkWT2JIYOzLFljwqJsmu-x5OJvv1X3ziwhV3uFpp7Fc-3CpsULkb4ezFErhpf9Sj8J3Ks04BWjP_ITu-IGIREkgg6BTvAr547GDPOuWmNkBmpFifP44idzh2oO_ofGXMzbBDJ7_N3-jcyl1GwHLMaox3qnLlV7_43B7uGZsywc4FwKdsc2k1Bg9YpSGWcD6ci93e1fCC87OFt2ob5S3rA7YDwGd2yz55siuLhSjHEMVIqC6V_3ona7Y5Vo7CgR9SW15itoU-6Rmaf2261O4Y63n9y5KNcH6Nw2GfKhkzTzq0zXhFNwQ2b27CR5QV8ykMGl9viWMHH-ZV9EuH1IgpgLL9Hh__ctOdOzhINr46lQVh_HDxI_yeZDo23LKFOHI06Cq_ojBLlqNedPemojIafqmnbKsu2AX_B7MejuZB4pWUd6AMa20NROQP8MqGpBdpjZywVMZaqh6mMTK3kWeeIYri6XmPjb7aFGs6s0Zr9I2hQvsVo1MXejCT3fHTT37TOhLR7Z_G4sgA4VmSrfyUjQjC8Rculy8tLE5aZDgbBfq35Ckh7NfTRPRgQcRpjULpKwb0XyGECu8SEWW8-f-rrVv0XGdt1_Hjtm1fgKXTv3ZC9UOH1LoZQL5qZMuVp_Z1v6DTXgoMkcQAylFEcdJIm1wmVzM_51yCx5ykJyq39b_uDgDRWWuFuSke7oleL_fMgbH-EJ0nqjZAEgH8iNzf7UPBoShXoUYOD6pNO9ensezBJ0JcqEj7U6lyv_wm04NlfPiIpQ7_IRDDvh6KSUb_YxuBzonJ-CR0svKxnPc42NoNZ0qtHhfXL_MVIdcdjnGyAxidjXJDD5S2Mayjm6Ij8sQWN8XqCpX-4S-8OMCH1uDmB_XVu2Ez_yoxm7uzs5HQopJla139uWyj66ehM2zc7HQimnhgW7uaG7NQ7WqSwBfTzhyUzKr3GGPFRPnYCLsu3LnmJp29u8vGSJqgR5fKJaoB-hzpWkQwysA32BvemF1HG7sewNJOmHnusXvpSa4wDx7F6UPrqA02qdhf5Vk51k9xrtvIGDFcLlX8NqH-MqZaZrF9qEMqcxcL4ehZWDLA2xqVYDxfdDhlhKPzqISkMAuM4amnBk01MMA-O3TbubPOkZgoT9WTTrwxlpk9Pa64Mq8v9gAWYOanC4_9889tUY8tEEngJWmj42RFPV9rYKzCOnApu9voCGU91Igky5YxKAdx2LkIwS11XJmBRfrp3lWa4f2-ZFg7R_eXtZUCCH1Q6oxjrxh6mtGSELXR21wD9EeavdQQukDIABlYor94SZvW2VjzPNBUKRGE8-q6tpqFzCRom-ePGJiu2FpnpUoq2WxQw8xG8brLZ5IQP_BghugzosIU5v9-kY3uEvN94d8m3Conys99Fg4LwTlQVaStqWWO4OnTBtT1gourTPknqVm-YmwqEHJAM7cNP4nmTh0yEoE6Piu_O83b0OTut_ZIiQzv-pia7Ieonp23KpYTu8nEo11unkhTCdBXRwuO_6RMzeYNEYVo2SmSuKg4OPkrfBufzZQ_edZ8uDveFj1ZAHdmYZ_L85-ApvJYJCzGLnl6iNtMitJArciQzWLhIfXS9P_eYLOZBf1-3nWBabcZ59nDlzAUDz3agYHg-0aaLZk0d4O86lRatdWL-Uz7vuMRoA3e0mf_LUJQ8jsK_zhOzKXE0l6IOMNdui9_E1HEOeYfrEssUqvy6GEzUpqYonwWFgRoVvzxWBiXgO-6YshS9nbS0cZBQ-ovVP6kQAlZ-lS0YAe8xHWCNrHJA312ko54ZVLxxtVd6hwJc8q3hWPRz45coO1SB_kjAQl5MFmd6Ri6qrdo4DgiKhpnHQ7Zxxuxb-LMIFetsepLHajbNE_xDDacFFh4PfaBj8LrQynzSZ-Q3wKTfr-3S70LK75CpbN91koLq8ngq4LL0cKbSPPrScFedNkc1LcaEcz97dvaQD2iUGizFd5jfpR0pfmoFM-A3b9UrZIS_6-XS__DyVD0mxNFlEOv0wYvos8Z7Ysb_dbd9a55NCZvs_2f5qgteMqd6_EZvtziUZxT5KI73loKGCvHZcrmOUWkh1g0zOhkjB5IEyKE2aK067ILLTGsEHh4G3fmk8eZVuOLjcKu1LuO4O6oR0hghekNv42Cv1m7Xrx6gvdGmH-WF6EbnhrjPF62oVOApkYl-BqWjFw1DF0XPoSJvxadyzzu7m7dE9E5oPhP-5jn0Qvi2ij8vIpz5ej77piYOC4BtI_7yVMz3BfM3KYGkyteph4H-P2ZhThOmJmvV5_WzaJ5E1qCVDI14pox2MXI_CuoJIuplHUkUhtA5Kt37oXEruPT-s054RLwYpxpF77M3Qy14fSS5OHm8Q9zp-7vz08lbeY-461cgpB3P0GttEe1Af6p395kTPYajhBrPxRTXJTcDCE-rli_6X1RNLO6keJFDL1AX6rvKfLoAW76vFZf08lMJMYlrK_M_1fRLIxEGUO_Y2YOZYWXvM7eV_hWmVv2825H3b8V_9wMOX0xt-D7SQ5hk8nznKSFM_kmcKpDzoabhc7KKzSr13rmeu3T_0r0wOGzF03q82BYB_gixr9nvgLst5IOLAlSz9cVyJqSEvhdylGHNchCqZIx3sASwgs2S0uJoQOzRY7KdWI30f4bs0UVi8phcKVunrVwZNbvMyCT_KKSdngGi-pGYXr8fQ51GEaVuPcc-ahfopcnndUlu48L4eDO9gk60bDYyexuW67oXGMFALTZUzsUxNvgs06nlWUm_JenYPjIVWZlbw4Pmno6pPDSb2fkwpbUdGYDFt1uIX3BQC1EnbP1p3puKpF_hmpyuE_ii-dqoNXOajJwuC1RAWRu84mvqtl4srxjRFnkk2spHONnQo0stk6iXZg4ZtzZ6O9EpByllNz4rjFVTitzB_03VTHm_F1u6fJ1nhUqkxdkwNoRc4-VtV3ccinxbkyoqZdbx7hBo-h_fkqv28bsO6__H0FIljYas_BspedP_YH89PK92_udrdY-tTV5HLHGIyzMkcg9rtoh8xkyyUwIstclz9a567sVGa_L2iiqx6rWpNfoJ9XgkQp6tYpbwf_fykpxcjBoAl1rZKwNOKlI9wsrdO-QG-XP2LQeTWZdsunnJm3IIrevEhfYIRpQrMBRWB1nDW1gmkXCSqKI3IVw0RdeCjI7j0b7OZMIP9kXUCPO7dvc7YvbsO_XO1HsmZ1jRlYinXd1ZvoC14FIDSBsNUMrrudgjegne-Cm--zZAcrhTtRq2i3JpggkvLNvFdDghBPdn5PSHu-3Hxd78Vv_Bq9Cu2vV85nsUXTnye5sieRzpjkre-JC2EQPLoK6CvQOYkNvn8baB-uINTM1-FCkTZkz_VBjlXgnFCc7_R3P_KRD1UjjYd4R0aixs3qQpghWrdxyszeCtF0kO7g8AUs32u72u0cKMXWLqN-fgBk5PHe9OXlA3AVx1yER8nyvCb2WWmOBpHkGxlQFyK6zkgCDwujmefcGS042ewsfAUChFvMMXCMNYFssNghEqskw-X9qnHNZcLajgOAFnnwe8A94sNg8jMTvw-VvsCoPMJwTomiVMiomjUu8NU3HMkcxvCFClFAWYeWWZdYFIIhcjXtO7BX74iFPm6JTuu2vQlueNtj21JsTGcvaOblYPZdJIabcKQMIHPc1NnoW2WNEuQR0gBkWfCWkB-HiAHXHCwpGFj1PHpMzzhQkLTYK63fYtGiFqoPfEfYoezGAoee2c-CaN-XNo45ALi5Q5ohmq_i2wcyBfj7neSsZjaxVNi2H5W2iAaQSFpLRsUfypdcKDE7Isqr3z5XuFDaQc3qzI41b_Awf8foGGSs0sUxocABNloU9d1XDS5VG9M1eJkoyXH6QMNeKOptQeJWAA3IeX0VgpOjMyENiMvxnuW3UPn5CC8XLnqpGrY8c5IRkupWjh_RzJhVJyu26UN3DH0Xnrwfb9VqGmMh1DmksFigArNSoVktOMRluI6XBVOKnCfp_FSwk-fInY4unJiwn5-sQ-RsP96fJUGnbt85wmN2NMyu11GXA-948IiTblJvVh2nzGu7yG_cWO_9oqWXfyiXpoOPf1lz_mljrCFq_Dphz4-Ocsp-Df5Xtko2e7HZyIXGQZbRnvXn6swF9SZJyTbmZUWwmvILvI_bpnaJkyoF_WF0Qqp_-OwHDfH4UtstUNzjFHoHiqL2SSpj2uGEgDpjIx4saMI-Ynk_8RV0nq7MVKmPmojhL6Kk_PSRxyYKEb6Kgo6Ed3cRNM4C7sHm_4bsOjHVRiWwDR-JBK6TGCV9RAfL8QJ-zSA3dhYa72JvtyGjo-QmozZI4Y8urgQ5k3phjwRZlrevNvVaiRGJwA-J6OpJYGQiR5NlgvPUq6gwoZ2nw8pZF8RVw2kPbqXK9DjclYbRZzOaIbTg270w-q4Vi2TStEzdj8k4Co7iwFXk88Qu55rpZwJq788Qrqd2pE9HAgYvC1pq_AiMwhYaJ-A4HXsy9CfUeNEkdCXWCoz2ov3pQdcWDCKOOTXgeEoaDNlDlsrq-_uPjN_i-oi_tV5f8uD6CxVVbrPkKz7XUyssMNpaQPxpCyF33QEnXsg3uEuviSZw282F3vjOopvzvdnasxq6PaDvX5ygIPgAMg9gxdRSkZnaGvr2hpqJ8t9iaIJnLMvBM3oy3YUo3bum9xSa7uptZjv9Yi8W6g8myOol_F11PzwSiQxSpcsuZrLKjeLSyemardDLl3UCQEAPk7MwPYUZ2oo6tYRKMxEI4_a1B4Az_2PE8hMly0EM1tVOLsz1FU5zJmhyBHQBQ2mwPwnn7-GBtPY3qe-px82H3FJTBbWe42oxq_pNCqJqxJVIcB5L9a_ALHAzEhhshnXqtff72TkbjBCPK0lIaghGguQGkCmkyv-LT4njB52g8lZ02rusPTHz8hXtDQRYBqQRmdPLfN8vqErbs1n41wTiIPpNB8u_LeH6CcO12H7YDLDb2cCBxP6lWm6qWtMs_kMKbJIIH1seg2T9Jgo00ZuE1NrCuMbKNC01mWAGvyaJRwQ_h7xzeH5kuoqN7NdHSQyVVCWqBwkBiEl9XufFksR4In_qTfnJhlZBQ9tH3bVIL4nLoEr0wwBVGN-7cgUk9iDz3ID9Ay7ChAm0jpOlB7D2JaQqL1NAwnnEx-xzE4z5RE7ILZjVOjJhN60H3vcfx-8r4FHfTd9cilqd3cGtvYWw_pSkJRSTKm2QsfW-b-HQu7-ckmNdCR7VUL8btLklBgO8WCV4dRs0y6C7EIdaw5YAnekMWD-YOMLxY4u5kB_sEU_T1_UemvblBvhq_J_ee1vq3LgrIFbJzLgmBkf0aqlPa_FIGxUcEm3J486wqeK8bNZUha8hw9x8973VnLVS8wpOM30mpaHTxDgNJGCxNR5R4kbgEzwngRzjln3v7YMqa7r1wmBhVx1qkRm0Unik_J-vp81YUhkb27kvPQSqgPnq3ffm1GSMSFZBHV2nfo7Fv-FMqr_6o6579f2xolJzWAnmaKsGLSOT7dgP6Dph1Qcje6KpTR_LYxu8QmEBDPFdyMa64zn8EYWCx29f6miV4V4BXqxEen-dhy-SqTAQP_p4cmN880zLjviwfEP79eyFb49LgWzqNXzuic3bIM-qKEZ7VlpyKpzJfr_vC_z4JfxiLSWJNIRA4EwZXpEff6")}`, _6 = (e) => String(e ?? "").replace(__xR("LZMkVUI5BXKvgW7d86YIARSUMjy2xcydd00MI-4HPQ0B8G2HEywkmjEjObPKR1dp", "gu"), "");
-function v6(e, t, n) {
-    let r = _6(e.beforeText), i = _6(e.afterText), a = _6(t), o = _6(n), s = 0, c = 0;
+var m6 = __xT("Hpnk7Io0Qdb-AybKmBvCtXU7bAhEa6cZQZRITp7hRZwYQV48Wa2LG8"), h6 = __xT("lZrZ5PdgvaSQsAX51dRVOoIRW3EgMhPXqhpN60Xo7EzJ4qnKgFqK-p0ttkB_xU_uZyWBU3ZoHqz0kQs-qL3AxNTFbq11RsjGRim4satF1RkOk7p-AzEkKUYnFf0lWh6rYbJsrKZsLXAQFXKa-TjNK24MBB9_lSST7-QuUezNhZZrWjwdf7nflMR-eqb2PljFuEcjyAX_l4a3JELxhsEznU-SfocweB2zUEJkXhP-NwblTny1ig92sQ_oZq4zZfemD-FQiIxtSq9CO9h_OMPJ9bTTnHGaonlgt2kxQ0wD2aKrCDsE3HuvLBbpAAGyeg-S8XSM5AA_GXiaiFXWx842iJq0tzcJ_qOSvVOOk6Y-R79GHTWJprGRBMrin6gn28"), g6 = __xT("4e5GRK8NRKwxazlx67d09XCA4ZLRcOh8i-1VQFBdFN5m4_jvxdVk6vzRuKA4ry8djqoFtO7c-s2EU0BFd7ihF1WIsdKlrtCpTNLh15MqzPiCaMbquMoTVqHX1CHoplzKwDe7JA4zid_L4NEYYVoPiEdcmGY4ZANx1X5VRpZWbsTtd34HnTgdpiuAvDhmGGdL-Ihvv1s7aOY0zVE24h7f1EfECVFTV4pXlyXkKrUWM3T6mF-0bdnuwVBXdr_IXI7-NBsS9mZ2KRvOpnwQnpBy3VKLbO1XUBxA45zpk-x-q0PYpEhXbTBeOlFSklbleJBNA6NXOazjKnXrHG5MY2hm_zhFN4AAsPvG0vhxUdNx4faSPIZSMcwcRySB22iXeZ-uTLe0YBWnJDDMMpdRFnR9zh2B5VwnbEF8fHScWaRH2JEhL1WixNuJujSxSpw2DTBOdt_H7HKFp2cqLEmtqTjABK83wRP-GcHvdiDRSw1QFIZRv_6qf0_rET4cwYTalKNdbemIIm-0iV2_599NYhn_vvEX9Wlc3TMKSAHik_kuHhg1h_IypvWiuHCc5q5ZUT0KEma61t1ddu7HFRcaFwECzqvnZVih5tNQ0rFyQLnTBD4GgvrIfEVWfeHmoEN7L7SPKcAJZnwPHhzlpZrrMYjDXKiuGuo8XWDx8ZNPzzUQfhIL3lZBAhSCFjo5u2ba_v2bEXdnGTrcy-YVDAfROz07qu-vYm4rY-Egsn673GR3xAOeHdE80eDbPsLnVgF89lMfhD7VnrAqVUy1lrswr5B9mkaBFN6VP8NNCyxYOIjMOwp_ku0f__nR8PFs_g2tZpKTIDgFR8kSXeAdFyiSkVWTBY4LviZoeFQskvnkC6UWusLAeUd5FSKjcyjqtkh9p9TdyXYfhCJH55S79wisPxHEVzMC7T3IrRdMMQJBGdlW5CAqPiKU8JDR59Y3FIchdeWWtgPVsa-klR_qdaZH_Qx2gHW72h5sZm2k9lyuIrStChXM3XLE67RKMEcu78ebC3S8wO4MOSVg5AjGsbR3G2Oz-zXkMl9CVrAWSpjCLP4boz2csQHZbTIrYrY-ExOGO5nCB3laWcdVbKEXex5R1iAxASPN7QzLZybQNmFnjbWXCLl72y3C3X5l40_XlSo4ZHtHlcMfceOJ9ZYyFa1tb4L79DQSgvHi6JBoc3lDuhB-_yiKxnAn3AHbxRNyYF2Nzo-7r1HbSeeEQan4TtmDefIbDJT6xM4oNYNf7T-vsMNKfXK5T2V651mv2iwG_zvspbbQdR9CpYmdTBp3hhptH7daLpXnvbE0LrD-fVfggeXbKoE63BAR_5Gz004Tg5-x21XKwyI61g5eQoMvqREmoCAzF7ffNR1w0KV0iyXzbsuKsVvoUd0-l3GkkeA-SFMDpOi8KtRWXvN92jmHKYdtSMRTR4V6orfzgtG7NwWZRys9eqnqjZu5JmvQZerYoYw5-IhEQ-OdAQg9MFZjKaRNrOLSWQCT7IbFrr0CUESgvINcSxCMrakCGtmQ--bRGWYygl5jLPYp9KCwYsdwfDpe2vb4-4-KSSBp1JjeIXFAFHTmmtGHApFKTbmYQvE1EVZ97ak5ehVax2MepcdK8qS6Wad-xU9tB61Mf6iWWgWn9JjD_qTjk5yYkeoaDe-8LEWaBaUC6X9ybvCO80C5bPyIqKv1Us2xoiRBFL_2_wQJJkSf4p5NX0"), _6 = `${WW}${__xT("hSdc5Pwj1sL5XcAg7i29enDK3xLWxlBnGYxfFyz48ylx2jsM4OXD2PUl0AZ2WlYmLKd-7AZpoJNvz450GRCFRQ8mVNBKP7DwNLW0HoeM_Vli1Wnsr0GTbhZRw_P7ceBQBy0vkVIKiXgSo9sGVT5vNf_qDxq4Q1kgSA6gQDXIatV0j-_qm7qZkJarQ3o4BFT9iJinbESlACcvim5PfIU9DeqQav0RMA0bwi-MwAFy2Xmrpn129u2O0PfslcKflgFy272bGhkJq6b1yYk8SUpiEyz9FoPU5gjTgO4c-BRpk7VBYT4Stjnak5wocoBrRVGkwVJwVMKzoDxGjZ0n44KGHINtiiUAz6CZrVk8LzjKG8bqcII181v2z_1PVUMqJpBeHXwyYGZdJRaNo7NV7JjApWG1RriKeZ2DICBQUj-6W-pP4tDnAU2NwsZ5aeN9v2INpAZ1FmOggwMzQPoXEaK2qpuWWM7A77zKst8Uw2OuXrpCoNHKVocHQcP4QIXpD4qHDwHMMuW9rO4GZk8iM_SLMS-L6bzE5U8GRhN_3sBV613OuKaM639jUp2BNZzUgYU-Qe_MCz_IFJmMUEePQRw9zFhcapXGJUUZA6ydYO9IrBWok1vqIluyFX15g2_JFU-ITx8_Mhm9l0cc2U56unhhgypxl6krWFRBcp4fEx6WdOzwDUCr0ZsjaTpVER2PZMRvmPGiHbiSraQfvCG6TyNBISVCVZerlgzHZ4aGXxrxJcBkqYFeUKVCjPxBx4WAQKNQVMSnxSelKVO4dImBz2U3Voey3rTBp4S85b3Qz145hpSr30q7HlzlHvks5GodEFoWG22emgxAIkWm72kBGuAmjWQxRlOmfm3mU5f3nkci04lPHE-NelTERvVdIQS4qP5MpLL8QBfBgzvoLy8qc3XD_at00-F38A5iZsGHHDFC_27tCfgkF-8e--Vxf2Kxc8utBwZw66lPxeo-eP2DCGmHfO9J2FFww-BerDIVlEu0yONNfu82WolxqC8Ox6hb84D9hWefNIBiCWoUDoUCvUNykyWLE0ZoyaE4kcRYRtMeNWl9jIWcTKtxCzRp-cvZKGNjvCE5hT4ny4KCfWz2JtHH6OsowDgoxjOW6hE01hpCrhQoc2N9zG03adJh2l7aKXbu7Q5XpTeok1quxooHj3o0RZ7Io_zZlZN3_2Bi0T5VefwaZz6dIjGKyksnpnCQU0W687b_NkVZILg7K-KuEjxSnM-Or3Iq-3waCDUqnt3nDyxk3I_RkcZ672FcsVvWiPmCKScPc1ZX4_GBxL0m3gnlOCBkL9PBA-o7Qo_S7yNRTDTha0ZahPlmqYpnL2Ybw3a2guXjqcIrw1yrGGXqyma0cOKsOoDaTl_gxgVUFeYPoSQNMtJvFq7q6FWK1HEqei3f41dnQTI19GekeLWgTNzESCDunTHR5u15e2UcspIpKBPRIfPEV1BHhphYmA6ePcHnPUfOV6nphsfzTOG7kiJT-ISpoMkIDA95WlkDbu6VaTzy5A7YmYKGkg-toEjZp7s7y6P9Og1d1zbiAJmBnsCxIA8KF1O1XzfpTFpYcoN30UVTbrRPyz0i-KRd3tX4oDqASubAtlLEWqT5tyBEhlc1VF1Hhh-j21r-lp_gn8nOHz-GuN4rRkPsedY9WJJbtSjr4GxjN2l4kcP3vryzRyG6rnwxRXslXfH2RvREIeJzRD6zF0D2Su1eYjzmcmBbI4CM7O52j7PIj7B7M3sGR0s8RU4QYjbm6q-ZUlYfp4fs2eDP8QCsEw8m_IWs8FsrMjD-vtDoB0U1jBlDS-_MyNLEp8UBjmV5YSkgUBfUaD17Ugl5YHD7BbC9AhXOvbhX_KARrs9hfiIpBQ_Wmm9KMehxgc_WRoajAkL9P0-E0hhxSyug69qHa7PwaQLWJLKT2OqAUtm7dBRIFcr3e_j9g7JBj0GdVJR5ceutmpQFgFiOoRZ97UreCVcvaMNyc3Z0C_RqXAj3CgHY_ALOHvFHzm4zLia98lFyhu3oQKhpEZBehRcf3Vs0XnZCTM8xYo3KUzMX8G2IUpS6bv8bC9YQkX5gADHdBJvJZvCPJ_4M7zplFuSdv1LP4kd2ckFBvFiFJTMMEZIUa5vX8uPjCQcN0ngQueWcdUBo7iqAbFLXj_FYivzqjsTvzfVAAXcO-YSsgdbaUKEdw9bC7a-I8ZhUet7rhK4Wm9q0aLLrYIpfVt1689CnSxn3ousx9PIxfkBcsgIWcDxleHjq3enMVEdFy22HSjtyH_vVmTp6k0J-T8tOUftlM8D69vyxTVMgSIq5C0FqYxV0YtAz07YO0u-eO7ma8mjIfFylqhXOQ50n7rBIYqigX1EaHjzxoCygjumbbK-wqiZSX1RuQysX85ahwKSmADdLpKsgfxim8O9Zfqd3Jc4F-pnjWnmMkKbM3mTwCtc0wMQrKiPTTjQ3IotB8Z5m2ku3QqeMUNB8Ed-MrHkLiBy_0Y18ndh9LQTga_HLRjCf6e-2H6TLgl8igR3IHwskvYbSuYGyNU7ZZpAI3dAdhhrcaqRygJg24Poj3i8zkUSApPtaUT61gf8LMn2rhJtRJiFYD9tha_PbEJIMipIXO6-jrLKrhWen8pv6tOQIO_F4esR8j1JhjC7nBbwWs3HvigBIjrkpApXvESVuB2M_NpeUp1R40eKBODSnEzchUGmZ36wyh99ex66riNkDgiKRDM7JrmhSLrVAvVJG_IRiVq2Zlp8F7-5BQCzA18SMAYawwSDy6tMv6dMTD-rZIUebMhCmdqpQi15Kas0lmy7xosOPailNs0LnYnMr0K3orsoylvwpDKzpjSBp2ECSHlsAfLmEcglkpUo2FNjQ_q_hCtN0WWeHoczzT7JNUQcEEV9PGPbWqJhFSdMwSNrdH2Cu83BvmitOH4HXq4xsCAZ7TiKSCuQp-5fl5DhaHmbJJdTdX0QmtEnSuquudgLpfbcrdyiUut1BzUtedvAxGZS3zrXlzGb7fECeUMjkHY0X6DyhF-QcIwnjVTqlqSjRTA-hi4zOdSgbPZ-CiF40Kvs8IYCgPinunloTmXkLEi1qmoHvvNbIUHT8gJLdYdMoq7OYLsprk4hEyT6yMlysmdur9pwlN2tKT9IcMuypamFa240TtoOd9Y6p61f6--zkCYq-W-Tcic-bWABBtjSM7MSrVXjkI3l0e02j1NTXlN8ONcLKysM0eApTv_AkBEc25XuGZCv7SY-S7G8TSEO-ukjSPy98ECrMtJ1FUamnPmRTRqSQfqanFt5KleK4W4-QeC4mz0vEGp7cV139xbc5WMXUf_2uyK6ZSuuO5yzev2-zpVIKzcu1hNrAlPJUyhQ1N0YCY1fGoTm3keheo0djOMcJLVu4gFJhZU5vUwY8XH0gA04O0UujTUoReDEGMxOZmKOFgpHeKolBdr4nkbuhxAmlsBT-GZUSnI19gk-D0IgR4WoB9cSnc31XuuKnwASjg3EeObaWuZnfyhW03DoiPK1ZdTnEG4a36V0iz--8w6PuKKXVnV0DGoxKOkkWi84X1e93qegvU6ufGF4A2CCGCb_ZOZljcAd4_sr5VwDK6DV9K6nrFKEkwu2cc9lgWlZibIeP3X_XCx2V08npUgic9em03TgDiiJfW_5P05FM7wNkU5TTjgSVfLIu1Q0woglTIq1RBd70kxANe8oDB6mlcjEfBCkHCRl56w5tDA4USy64iEqn5a4trCuQbuonGsZHzZ43mdb9yJze__VlUPeAeC54mx7JZruqT-4Xk2tGnG3XHpMgdUQ-8zUQI_x2V4tOParR51gvaThw7SIebRxBKyTpqlL9cHzMN4Wc7ySVKps-yOtkkaYSWbkSs45GgtcF6wl0SJ4EsOUQPLMF0zlctSQ1kkz8ssN7dvDaO7fL02N_vHb-H7_BiELrnzYpvXSdh3NzDhGCsqH9_JzTV6Wu_i41VQW5A3nGwmmyPZ7rgRExDDIzgro4Jgte8daLZRFx2LFEnDlvgBpVtwNWc473GG2BbDWYAYcaql-LAnu8VMyCdPX8GzRzpx-lgEQ7mPYCDLXCKJTadXWT76ldnh0gRbHhOmGeiV5KA_CkKLA5BEwdH9a_LW3D0FSPSn2JdXHLAi_IYqYQpfcXFeaO_mcEaHKvG63brPMpQtcVOrw804IvUv23rjEf3ObSwqoHcejubpp2UMHAZGvjjbk0XI7x8MDXQRaLhIjihkFA4jhUnU2duoIEhyxuMJ3aDnoxxZwpclG8rld7-mq9LVc-e9FMtsgE4JxpLFMbtRcRlIOdCVcKWng3JcKccG06dD2m_21zp_nzsJ8i_uTk-GWS7JszSQY6kBCchxdlGEVx82tEuD7JGvNea9C0kJsvXgrn_Jwju-cToR5wP7abecBT5LV5Vk1yYGWWuhxP3kDwgmcD53XQpv2eIcrsXHAjQt1HI07Qjq8a4eU3w2cls7RnMEEaG160PYjRAVYALx5MbmdyamVZWqKkb2Nvzwlxhvh86mk13KKeDrZNzqQYwmCKOvvK_wO61jfU0BaVvzxDA8uZZ2iazydqBW--0VdZOzeHpSSmfwLkbyB6BRVHodEF7aPwAYuTPDXYTMoiOJXoPi0vO7RmcidyRFsFy96aAESHWLExMBgqMVmYsSTQqriPrEgyHj6KtfrFAuTTKxSAi7wFlu-V96SggVSevchnTC9CLtbDxRkSe7N3uaT02mTo8OYVoYpE05MLGwQtS68etEh5IgvU47RjeZsYsUsy8m3qb1eOm8M_EpMgCfj-SL0gSyJX_i4lidScHt5vfmKFUY9irUqP-XlXCdly61KL_z-Po-FAXtIE51sIOfxzDheZrOm7SxCMUYDmM6vCERDRyn09aPHd46kYkDAZ3FT2XRIJFq8yDaW9ZfyBDx8N8vxhGKxkEeYyqplTMz1YcbzPLAZaj4FjlSH1CFNRcnAvhv8ZewjilvCMc5f8siKDzC4MOIfnELrpLBsTEn2sy7t4Xz6dga6uUSp-1grSd263swHTODbLb2eBV9i7G8Iwtai-J0bNtjzvb09MeNDR0q_4YngoTh1jx_dKpZx8ic9DBvLkDHE9k1nJ48pEgzb3q6isrvPDFLiraCyU1zlJn66ZCJF4NYLTjsetZg8YhYpy69Kvt_cM2EuBeaA-qwNVHHS365uog--_kui-4EtohUvUwCY3GEo6Yit0JyAEdZcldCcTcGpG-CHCE_O22iPLpYJ3qxki2kQcKi9lis2J_iFXgsUIUvgvheNdsKl429WSlhfdM-IiyahDhRhjodGdCBp4jvQIk0XbNW5UFEFQ27A4iYpNegUMDuOql1KPLF9HaFv026bmBvEF_iShYXDownrRF__INB4jkq-PmKoVegkqtrCcy2ZxcsoZqib_RhlCk6OI7MVAWI2P6g9UtSVjEPRLlrbHw82tzYSpM5m405px9NG_MNZ4NRTCXeXnaY18pQ5TdC8TxtHv0NfjZY9dHiA4RlgLUE48H35y39Thbes-4K5-ofPXtZxgjEBgel6zgF9oWnhVlUgfTe2DYenym-aR9hQjpq4-ZlRdYOjgGEQ4UdqsahEGCn4-Y3y1wnc0IlpLDQIIH8dkP5c-6L-GkWT2JIYOzLFljwqJsmu-x5OJvv1X3ziwhV3uFpp7Fc-3CpsULkb4ezFErhpf9Sj8J3Ks04BWjP_ITu-IGIREkgg6BTvAr547GDPOuWmNkBmpFifP44idzh2oO_ofGXMzbBDJ7_N3-jcyl1GwHLMaox3qnLlV7_43B7uGZsywc4FwKdsc2k1Bg9YpSGWcD6ci93e1fCC87OFt2ob5S3rA7YDwGd2yz55siuLhSjHEMVIqC6V_3ona7Y5Vo7CgR9SW15itoU-6Rmaf2261O4Y63n9y5KNcH6Nw2GfKhkzTzq0zXhFNwQ2b27CR5QV8ykMGl9viWMHH-ZV9EuH1IgpgLL9Hh__ctOdOzhINr46lQVh_HDxI_yeZDo23LKFOHI06Cq_ojBLlqNedPemojIafqmnbKsu2AX_B7MejuZB4pWUd6AMa20NROQP8MqGpBdpjZywVMZaqh6mMTK3kWeeIYri6XmPjb7aFGs6s0Zr9I2hQvsVo1MXejCT3fHTT37TOhLR7Z_G4sgA4VmSrfyUjQjC8Rculy8tLE5aZDgbBfq35Ckh7NfTRPRgQcRpjULpKwb0XyGECu8SEWW8-f-rrVv0XGdt1_Hjtm1fgKXTv3ZC9UOH1LoZQL5qZMuVp_Z1v6DTXgoMkcQAylFEcdJIm1wmVzM_51yCx5ykJyq39b_uDgDRWWuFuSke7oleL_fMgbH-EJ0nqjZAEgH8iNzf7UPBoShXoUYOD6pNO9ensezBJ0JcqEj7U6lyv_wm04NlfPiIpQ7_IRDDvh6KSUb_YxuBzonJ-CR0svKxnPc42NoNZ0qtHhfXL_MVIdcdjnGyAxidjXJDD5S2Mayjm6Ij8sQWN8XqCpX-4S-8OMCH1uDmB_XVu2Ez_yoxm7uzs5HQopJla139uWyj66ehM2zc7HQimnhgW7uaG7NQ7WqSwBfTzhyUzKr3GGPFRPnYCLsu3LnmJp29u8vGSJqgR5fKJaoB-hzpWkQwysA32BvemF1HG7sewNJOmHnusXvpSa4wDx7F6UPrqA02qdhf5Vk51k9xrtvIGDFcLlX8NqH-MqZaZrF9qEMqcxcL4ehZWDLA2xqVYDxfdDhlhKPzqISkMAuM4amnBk01MMA-O3TbubPOkZgoT9WTTrwxlpk9Pa64Mq8v9gAWYOanC4_9889tUY8tEEngJWmj42RFPV9rYKzCOnApu9voCGU91Igky5YxKAdx2LkIwS11XJmBRfrp3lWa4f2-ZFg7R_eXtZUCCH1Q6oxjrxh6mtGSELXR21wD9EeavdQQukDIABlYor94SZvW2VjzPNBUKRGE8-q6tpqFzCRom-ePGJiu2FpnpUoq2WxQw8xG8brLZ5IQP_BghugzosIU5v9-kY3uEvN94d8m3Conys99Fg4LwTlQVaStqWWO4OnTBtT1gourTPknqVm-YmwqEHJAM7cNP4nmTh0yEoE6Piu_O83b0OTut_ZIiQzv-pia7Ieonp23KpYTu8nEo11unkhTCdBXRwuO_6RMzeYNEYVo2SmSuKg4OPkrfBufzZQ_edZ8uDveFj1ZAHdmYZ_L85-ApvJYJCzGLnl6iNtMitJArciQzWLhIfXS9P_eYLOZBf1-3nWBabcZ59nDlzAUDz3agYHg-0aaLZk0d4O86lRatdWL-Uz7vuMRoA3e0mf_LUJQ8jsK_zhOzKXE0l6IOMNdui9_E1HEOeYfrEssUqvy6GEzUpqYonwWFgRoVvzxWBiXgO-6YshS9nbS0cZBQ-ovVP6kQAlZ-lS0YAe8xHWCNrHJA312ko54ZVLxxtVd6hwJc8q3hWPRz45coO1SB_kjAQl5MFmd6Ri6qrdo4DgiKhpnHQ7Zxxuxb-LMIFetsepLHajbNE_xDDacFFh4PfaBj8LrQynzSZ-Q3wKTfr-3S70LK75CpbN91koLq8ngq4LL0cKbSPPrScFedNkc1LcaEcz97dvaQD2iUGizFd5jfpR0pfmoFM-A3b9UrZIS_6-XS__DyVD0mxNFlEOv0wYvos8Z7Ysb_dbd9a55NCZvs_2f5qgteMqd6_EZvtziUZxT5KI73loKGCvHZcrmOUWkh1g0zOhkjB5IEyKE2aK067ILLTGsEHh4G3fmk8eZVuOLjcKu1LuO4O6oR0hghekNv42Cv1m7Xrx6gvdGmH-WF6EbnhrjPF62oVOApkYl-BqWjFw1DF0XPoSJvxadyzzu7m7dE9E5oPhP-5jn0Qvi2ij8vIpz5ej77piYOC4BtI_7yVMz3BfM3KYGkyteph4H-P2ZhThOmJmvV5_WzaJ5E1qCVDI14pox2MXI_CuoJIuplHUkUhtA5Kt37oXEruPT-s054RLwYpxpF77M3Qy14fSS5OHm8Q9zp-7vz08lbeY-461cgpB3P0GttEe1Af6p395kTPYajhBrPxRTXJTcDCE-rli_6X1RNLO6keJFDL1AX6rvKfLoAW76vFZf08lMJMYlrK_M_1fRLIxEGUO_Y2YOZYWXvM7eV_hWmVv2825H3b8V_9wMOX0xt-D7SQ5hk8nznKSFM_kmcKpDzoabhc7KKzSr13rmeu3T_0r0wOGzF03q82BYB_gixr9nvgLst5IOLAlSz9cVyJqSEvhdylGHNchCqZIx3sASwgs2S0uJoQOzRY7KdWI30f4bs0UVi8phcKVunrVwZNbvMyCT_KKSdngGi-pGYXr8fQ51GEaVuPcc-ahfopcnndUlu48L4eDO9gk60bDYyexuW67oXGMFALTZUzsUxNvgs06nlWUm_JenYPjIVWZlbw4Pmno6pPDSb2fkwpbUdGYDFt1uIX3BQC1EnbP1p3puKpF_hmpyuE_ii-dqoNXOajJwuC1RAWRu84mvqtl4srxjRFnkk2spHONnQo0stk6iXZg4ZtzZ6O9EpByllNz4rjFVTitzB_03VTHm_F1u6fJ1nhUqkxdkwNoRc4-VtV3ccinxbkyoqZdbx7hBo-h_fkqv28bsO6__H0FIljYas_BspedP_YH89PK92_udrdY-tTV5HLHGIyzMkcg9rtoh8xkyyUwIstclz9a567sVGa_L2iiqx6rWpNfoJ9XgkQp6tYpbwf_fykpxcjBoAl1rZKwNOKlI9wsrdO-QG-XP2LQeTWZdsunnJm3IIrevEhfYIRpQrMBRWB1nDW1gmkXCSqKI3IVw0RdeCjI7j0b7OZMIP9kXUCPO7dvc7YvbsO_XO1HsmZ1jRlYinXd1ZvoC14FIDSBsNUMrrudgjegne-Cm--zZAcrhTtRq2i3JpggkvLNvFdDghBPdn5PSHu-3Hxd78Vv_Bq9Cu2vV85nsUXTnye5sieRzpjkre-JC2EQPLoK6CvQOYkNvn8baB-uINTM1-FCkTZkz_VBjlXgnFCc7_R3P_KRD1UjjYd4R0aixs3qQpghWrdxyszeCtF0kO7g8AUs32u72u0cKMXWLqN-fgBk5PHe9OXlA3AVx1yER8nyvCb2WWmOBpHkGxlQFyK6zkgCDwujmefcGS042ewsfAUChFvMMXCMNYFssNghEqskw-X9qnHNZcLajgOAFnnwe8A94sNg8jMTvw-VvsCoPMJwTomiVMiomjUu8NU3HMkcxvCFClFAWYeWWZdYFIIhcjXtO7BX74iFPm6JTuu2vQlueNtj21JsTGcvaOblYPZdJIabcKQMIHPc1NnoW2WNEuQR0gBkWfCWkB-HiAHXHCwpGFj1PHpMzzhQkLTYK63fYtGiFqoPfEfYoezGAoee2c-CaN-XNo45ALi5Q5ohmq_i2wcyBfj7neSsZjaxVNi2H5W2iAaQSFpLRsUfypdcKDE7Isqr3z5XuFDaQc3qzI41b_Awf8foGGSs0sUxocABNloU9d1XDS5VG9M1eJkoyXH6QMNeKOptQeJWAA3IeX0VgpOjMyENiMvxnuW3UPn5CC8XLnqpGrY8c5IRkupWjh_RzJhVJyu26UN3DH0Xnrwfb9VqGmMh1DmksFigArNSoVktOMRluI6XBVOKnCfp_FSwk-fInY4unJiwn5-sQ-RsP96fJUGnbt85wmN2NMyu11GXA-948IiTblJvVh2nzGu7yG_cWO_9oqWXfyiXpoOPf1lz_mljrCFq_Dphz4-Ocsp-Df5Xtko2e7HZyIXGQZbRnvXn6swF9SZJyTbmZUWwmvILvI_bpnaJkyoF_WF0Qqp_-OwHDfH4UtstUNzjFHoHiqL2SSpj2uGEgDpjIx4saMI-Ynk_8RV0nq7MVKmPmojhL6Kk_PSRxyYKEb6Kgo6Ed3cRNM4C7sHm_4bsOjHVRiWwDR-JBK6TGCV9RAfL8QJ-zSA3dhYa72JvtyGjo-QmozZI4Y8urgQ5k3phjwRZlrevNvVaiRGJwA-J6OpJYGQiR5NlgvPUq6gwoZ2nw8pZF8RVw2kPbqXK9DjclYbRZzOaIbTg270w-q4Vi2TStEzdj8k4Co7iwFXk88Qu55rpZwJq788Qrqd2pE9HAgYvC1pq_AiMwhYaJ-A4HXsy9CfUeNEkdCXWCoz2ov3pQdcWDCKOOTXgeEoaDNlDlsrq-_uPjN_i-oi_tV5f8uD6CxVVbrPkKz7XUyssMNpaQPxpCyF33QEnXsg3uEuviSZw282F3vjOopvzvdnasxq6PaDvX5ygIPgAMg9gxdRSkZnaGvr2hpqJ8t9iaIJnLMvBM3oy3YUo3bum9xSa7uptZjv9Yi8W6g8myOol_F11PzwSiQxSpcsuZrLKjeLSyemardDLl3UCQEAPk7MwPYUZ2oo6tYRKMxEI4_a1B4Az_2PE8hMly0EM1tVOLsz1FU5zJmhyBHQBQ2mwPwnn7-GBtPY3qe-px82H3FJTBbWe42oxq_pNCqJqxJVIcB5L9a_ALHAzEhhshnXqtff72TkbjBCPK0lIaghGguQGkCmkyv-LT4njB52g8lZ02rusPTHz8hXtDQRYBqQRmdPLfN8vqErbs1n41wTiIPpNB8u_LeH6CcO12H7YDLDb2cCBxP6lWm6qWtMs_kMKbJIIH1seg2T9Jgo00ZuE1NrCuMbKNC01mWAGvyaJRwQ_h7xzeH5kuoqN7NdHSQyVVCWqBwkBiEl9XufFksR4In_qTfnJhlZBQ9tH3bVIL4nLoEr0wwBVGN-7cgUk9iDz3ID9Ay7ChAm0jpOlB7D2JaQqL1NAwnnEx-xzE4z5RE7ILZjVOjJhN60H3vcfx-8r4FHfTd9cilqd3cGtvYWw_pSkJRSTKm2QsfW-b-HQu7-ckmNdCR7VUL8btLklBgO8WCV4dRs0y6C7EIdaw5YAnekMWD-YOMLxY4u5kB_sEU_T1_UemvblBvhq_J_ee1vq3LgrIFbJzLgmBkf0aqlPa_FIGxUcEm3J486wqeK8bNZUha8hw9x8973VnLVS8wpOM30mpaHTxDgNJGCxNR5R4kbgEzwngRzjln3v7YMqa7r1wmBhVx1qkRm0Unik_J-vp81YUhkb27kvPQSqgPnq3ffm1GSMSFZBHV2nfo7Fv-FMqr_6o6579f2xolJzWAnmaKsGLSOT7dgP6Dph1Qcje6KpTR_LYxu8QmEBDPFdyMa64zn8EYWCx29f6miV4V4BXqxEen-dhy-SqTAQP_p4cmN880zLjviwfEP79eyFb49LgWzqNXzuic3bIM-qKEZ7VlpyKpzJfr_vC_z4JfxiLSWJNIRA4EwZXpEff6")}`, v6 = (e) => String(e ?? "").replace(__xR("LZMkVUI5BXKvgW7d86YIARSUMjy2xcydd00MI-4HPQ0B8G2HEywkmjEjObPKR1dp", "gu"), "");
+function y6(e, t, n) {
+    let r = v6(e.beforeText), i = v6(e.afterText), a = v6(t), o = v6(n), s = 0, c = 0;
     for (; s < Math.min(r.length, a.length) && r[r.length - 1 - s] === a[a.length - 1 - s];)
         s++;
     for (; c < Math.min(i.length, o.length) && i[c] === o[c];)
         c++;
     return s + c;
 }
-function y6(e, t) {
+function b6(e, t) {
     let n = e.ownerDocument, r = n.createTreeWalker(e, 4), i = [], a = "";
     for (let e = r.nextNode(); e; e = r.nextNode())
-        !e.nodeValue || e.parentElement?.closest(m6) || (i.push({
+        !e.nodeValue || e.parentElement?.closest(h6) || (i.push({
             node: e,
             start: a.length
         }), a += e.nodeValue);
     let o = [];
     for (let { node: e, start: n } of i) {
-        if (e.parentElement?.closest(p6))
+        if (e.parentElement?.closest(m6))
             continue;
         let r = e.nodeValue;
         for (let i = r.indexOf(t.term); i >= 0; i = r.indexOf(t.term, i + t.term.length)) {
@@ -101649,7 +101690,7 @@ function y6(e, t) {
             o.push({
                 node: e,
                 offset: i,
-                score: v6(t, a.slice(Math.max(0, r - 90), r), a.slice(r + t.term.length, r + t.term.length + 90))
+                score: y6(t, a.slice(Math.max(0, r - 90), r), a.slice(r + t.term.length, r + t.term.length + 90))
             });
         }
     }
@@ -101658,11 +101699,11 @@ function y6(e, t) {
     let s = o[0], c = n.createRange();
     return c.setStart(s.node, s.offset), c.setEnd(s.node, s.offset + t.term.length), c.getClientRects().length ? c : null;
 }
-function b6(e, t, n, r = "") {
+function x6(e, t, n, r = "") {
     let i = e.createElement(t);
     return i.className = n, r && (i.textContent = r), i;
 }
-function x6({ memoryRuntime: e, echoStore: t, resolveInlineMessageIndex: n, documentRef: r, windowRef: i, accountHandleProvider: a, applyPalette: o }) {
+function S6({ memoryRuntime: e, echoStore: t, resolveInlineMessageIndex: n, documentRef: r, windowRef: i, accountHandleProvider: a, applyPalette: o }) {
     let s = null, c = null, l = null, d = null, f = null, p = null, m = null, h = null, g = null, _ = null, v = {}, y = new Set(), b = null, x = 0, S = new Map(), C = new Set(), w = r, T = i, E = () => {
         try {
             return T.localStorage;
@@ -101787,7 +101828,7 @@ function x6({ memoryRuntime: e, echoStore: t, resolveInlineMessageIndex: n, docu
         t && c?.snapshot.reachable.root.chatId !== t || Number.isSafeInteger(e) && c && !c.history.has(e) || B();
     }
     function H() {
-        h || (h = b6(w, __xT("ZQ-MgmGIbL8e08"), ""), h.textContent = h6, (w.head ?? w.documentElement).append(h));
+        h || (h = x6(w, __xT("ZQ-MgmGIbL8e08"), ""), h.textContent = g6, (w.head ?? w.documentElement).append(h));
     }
     function U(e) {
         v = e ?? {};
@@ -101797,14 +101838,14 @@ function x6({ memoryRuntime: e, echoStore: t, resolveInlineMessageIndex: n, docu
         _ && (o(_.host), _.host.style.color = v.ink ?? T.getComputedStyle(_.entry.body).color, I());
     }
     function W(e, t) {
-        let n = b6(w, __xT("bR0Hjpf0keK6WjrG"), t === __xT("CQ-2gLlIYM8e08") ? __xT("CQ-2gLlIYM8e08") : __xT("bZ0ijpf0x3K6WjrG"), e);
+        let n = x6(w, __xT("bR0Hjpf0keK6WjrG"), t === __xT("CQ-2gLlIYM8e08") ? __xT("CQ-2gLlIYM8e08") : __xT("bZ0ijpf0x3K6WjrG"), e);
         return n.type = __xT("bR0Hjpf0keK6WjrG"), n.dataset.action = t, n;
     }
     function ee(e, t) {
         let { before: n, quote: r, after: i, term: a } = t;
-        _.context && n && e.append(b6(w, __xT("m1JZ-D5J"), __xT("RGBMGvw_mOEAwZ98dAD"), n));
-        let o = b6(w, __xT("m1JZ-D5J"), __xT("ZS-1gLlIzL8e08")), s = a ? r.indexOf(a) : -1;
-        s < 0 || s !== r.lastIndexOf(a) ? o.textContent = r : o.append(r.slice(0, s), b6(w, __xT("AyZrkigiO6o"), __xT("US-TgmWIoM8n08"), a), r.slice(s + a.length)), e.append(o), _.context && i && e.append(b6(w, __xT("m1JZ-D5J"), __xT("RGBMGvw_mOEAwZ98dAD"), i));
+        _.context && n && e.append(x6(w, __xT("m1JZ-D5J"), __xT("RGBMGvw_mOEAwZ98dAD"), n));
+        let o = x6(w, __xT("m1JZ-D5J"), __xT("ZS-1gLlIzL8e08")), s = a ? r.indexOf(a) : -1;
+        s < 0 || s !== r.lastIndexOf(a) ? o.textContent = r : o.append(r.slice(0, s), x6(w, __xT("AyZrkigiO6o"), __xT("US-TgmWIoM8n08"), a), r.slice(s + a.length)), e.append(o), _.context && i && e.append(x6(w, __xT("m1JZ-D5J"), __xT("RGBMGvw_mOEAwZ98dAD"), i));
     }
     function te(e) {
         if (!e.scrollTop)
@@ -101816,16 +101857,16 @@ function x6({ memoryRuntime: e, echoStore: t, resolveInlineMessageIndex: n, docu
         };
     }
     function G(e = !1) {
-        let { link: t, index: n, root: r, mark: i, context: a } = _, o = t.sources[n], s = r.querySelector(__xT("mf--gLsIow8K08")), c = r.querySelector(__xT("bDlR-oAsTmK6sEi1suQBNr")), l = r.querySelector(__xT("bDlp-oNsr6KcsEc1suQdNr")), u = e && te(c), d = b6(w, __xT("m1JZ-D5J"), __xT("psBEGv-_eOETwD08jND"));
-        d.append(b6(w, __xT("AyZrkigiO6o"), __xT("2eZJk3yiOUo"), t.term)), s.replaceChildren(d), c.replaceChildren(), l.replaceChildren();
+        let { link: t, index: n, root: r, mark: i, context: a } = _, o = t.sources[n], s = r.querySelector(__xT("mf--gLsIow8K08")), c = r.querySelector(__xT("bDlR-oAsTmK6sEi1suQBNr")), l = r.querySelector(__xT("bDlp-oNsr6KcsEc1suQdNr")), u = e && te(c), d = x6(w, __xT("m1JZ-D5J"), __xT("psBEGv-_eOETwD08jND"));
+        d.append(x6(w, __xT("AyZrkigiO6o"), __xT("2eZJk3yiOUo"), t.term)), s.replaceChildren(d), c.replaceChildren(), l.replaceChildren();
         let f = t.kind === __xT("_p-XPVNsBdQDYZ8ldApoqom2"), p = !f && y.has(o.id), m = (e) => `${e.archived ? __xT("xKEqJCCJ") : __xT("x8YAZr")}${e.floor}${__xT("ciQyBY")}`;
         if (f)
             for (let e of t.sources) {
-                let n = b6(w, __xT("m1JZ-D5J"), __xT("PTZckiai_Uo"));
-                n.append(b6(w, __xT("m1JZ-D5J"), __xT("8f-2gLlIbM8C08"), m(e) + (e === t.sources.at(-1) ? __xT("HPsYgKFIphjqN0") : ""))), ee(n, e), c.append(n);
+                let n = x6(w, __xT("m1JZ-D5J"), __xT("PTZckiai_Uo"));
+                n.append(x6(w, __xT("m1JZ-D5J"), __xT("8f-2gLlIbM8C08"), m(e) + (e === t.sources.at(-1) ? __xT("HPsYgKFIphjqN0") : ""))), ee(n, e), c.append(n);
             }
         else
-            d.append(b6(w, __xT("AyZrkigiO6o"), __xT("8f-2gLlIbM8C08"), m(o))), p ? c.append(b6(w, __xT("m1JZ-D5J"), __xT("ZS-1gLlIzL8e08"), __xT("R1WpyB-gHpRVk7fkaplE3r"))) : ee(c, o), n + 1 < t.sources.length && l.append(W(`${__xT("n0BE6LXiI1o")}${t.sources[n + 1].floor}`, __xT("UQ-2gLWIJw8C08"))), n > 0 && l.append(W(`${__xT("Htjr-MXiI1o")}${t.sources[n - 1].floor}`, __xT("VjBMGqt_m4EawZY8jAD")));
+            d.append(x6(w, __xT("AyZrkigiO6o"), __xT("8f-2gLlIbM8C08"), m(o))), p ? c.append(x6(w, __xT("m1JZ-D5J"), __xT("ZS-1gLlIzL8e08"), __xT("R1WpyB-gHpRVk7fkaplE3r"))) : ee(c, o), n + 1 < t.sources.length && l.append(W(`${__xT("n0BE6LXiI1o")}${t.sources[n + 1].floor}`, __xT("UQ-2gLWIJw8C08"))), n > 0 && l.append(W(`${__xT("Htjr-MXiI1o")}${t.sources[n - 1].floor}`, __xT("VjBMGqt_m4EawZY8jAD")));
         let h = l.childElementCount ? l : s;
         if (p)
             h.append(W(__xT("-zGKLY"), __xT("7jBEGqp_mOErwZY8jgD")));
@@ -101842,12 +101883,12 @@ function x6({ memoryRuntime: e, echoStore: t, resolveInlineMessageIndex: n, docu
             return;
         }
         L();
-        let a = b6(w, __xT("m1JZ-D5J"), __xT("48aHuxSAflFi_xxTEDYflKTaq84L0PbPwO0"));
+        let a = x6(w, __xT("m1JZ-D5J"), __xT("48aHuxSAflFi_xxTEDYflKTaq84L0PbPwO0"));
         a.setAttribute(__xT("KKzKnf-YxDSVqxH0jx6wYTRxZ1FTai756lX5meaiHv23TTXO"), __xT("2eZ6k3Ai_Uo"));
-        let s = a.attachShadow({ mode: __xT("PyZrkiAiO6o") }), c = b6(w, __xT("ZQ-MgmGIbL8e08"), "");
-        c.textContent = g6;
-        let l = b6(w, __xT("m1JZ-D5J"), __xT("7sBMGvB_lEEkwDs85ID")), u = b6(w, __xT("7GBEGvp_mOETwDl8uID"), __xT("ayZzk3yi_mo"));
-        u.setAttribute(__xT("_tYNPux3twX6UYOnoDdamd8V7n8"), __xT("HtBrP9Lltor")), u.setAttribute(__xT("ATZckiui_Uo"), __xT("yh0QjTO0SeK6WjlG")), u.setAttribute(__xT("_tYNPux3twX6UYQnbodWmd0V7n8"), __xT("8f-TgLdIYM8e08")), u.append(b6(w, __xT("m1JZ-D5J"), __xT("seZJkigi_mo")), b6(w, __xT("m1JZ-D5J"), __xT("RGBMGvw_mOEAwD08dAD")), b6(w, __xT("m1JZ-D5J"), __xT("RxBcGqk_h5ErwD085ND"))), s.append(c, l, u), Object.assign(a.style, {
+        let s = a.attachShadow({ mode: __xT("PyZrkiAiO6o") }), c = x6(w, __xT("ZQ-MgmGIbL8e08"), "");
+        c.textContent = _6;
+        let l = x6(w, __xT("m1JZ-D5J"), __xT("7sBMGvB_lEEkwDs85ID")), u = x6(w, __xT("7GBEGvp_mOETwDl8uID"), __xT("ayZzk3yi_mo"));
+        u.setAttribute(__xT("_tYNPux3twX6UYOnoDdamd8V7n8"), __xT("HtBrP9Lltor")), u.setAttribute(__xT("ATZckiui_Uo"), __xT("yh0QjTO0SeK6WjlG")), u.setAttribute(__xT("_tYNPux3twX6UYQnbodWmd0V7n8"), __xT("8f-TgLdIYM8e08")), u.append(x6(w, __xT("m1JZ-D5J"), __xT("seZJkigi_mo")), x6(w, __xT("m1JZ-D5J"), __xT("RGBMGvw_mOEAwD08dAD")), x6(w, __xT("m1JZ-D5J"), __xT("RxBcGqk_h5ErwD085ND"))), s.append(c, l, u), Object.assign(a.style, {
             position: __xT("8f-agm9IJw8K08"),
             zIndex: __xT("gyD4kUNiumo")
         }), (w.documentElement ?? w.body).append(a), o(a), a.style.color = v.ink ?? T.getComputedStyle(e.body).color;
@@ -101877,10 +101918,10 @@ function x6({ memoryRuntime: e, echoStore: t, resolveInlineMessageIndex: n, docu
         }), _.resizeObserver.observe(e.body)), i && _ && (s.querySelector(__xT("yjBSGvp_mOETwDl8uID")) ?? s.querySelector(__xT("VR0ijTP0SyKXWjjG"))).focus({ preventScroll: !0 });
     }
     function q(e, t) {
-        let n = y6(e.body, t);
+        let n = b6(e.body, t);
         if (!n)
             return;
-        let r = b6(w, __xT("AyZrkigiO6o"), "");
+        let r = x6(w, __xT("AyZrkigiO6o"), "");
         r.setAttribute(__xT("KKzKnf-YxDSVqxH0jx6wYTRxZ1FTai756lX5mKUiHv2iTpXO"), __xT("2eZ6k3Ai_Uo")), r.setAttribute(__xT("ATZckiui_Uo"), __xT("bR0Hjpf0keK6WjrG")), r.tabIndex = 0, r.setAttribute(__xT("_tYNPux3twX6UYOnoDdamd8V7n8"), `${__xT("si-jEUgI")}${t.term}`), r.setAttribute(__xT("P8amuxzAvlEq_xVTSDYUlL3avY4d0s-PiO0"), __xT("8f-TgLdIYM8e08")), r.dataset.removed = String(t.sources.every((e) => y.has(e.id))), r.style.setProperty(__xT("3UD60aMlKlMuRhD-z_Y_4MBPNq8Yqq6h4jbZPxVD"), v.knot ?? __xT("vNaY2hrKD05z9xgxxw8dc3q1qMSiCLO4")), n.surroundContents(r), e.markers.push(r);
         let i;
         r.addEventListener(__xT("M8_bBGDqAuZ0WDBLHAXxE_jGqB7iX0"), (e) => {
@@ -102068,7 +102109,7 @@ function x6({ memoryRuntime: e, echoStore: t, resolveInlineMessageIndex: n, docu
         setPalette: U
     };
 }
-function S6(e, t, n, r, i) {
+function C6(e, t, n, r, i) {
     let a = [...new Set([
             ...(t.selectedFloors ?? []).map((e) => e.floorId),
             ...(t.personHistoryItems ?? []).map((e) => (t.selectedFloors ?? []).find((t) => t.assistantSeq === e.assistantSeq)?.floorId),
@@ -102357,7 +102398,7 @@ function S6(e, t, n, r, i) {
         objectEntries: D
     };
 }
-var C6 = Object.freeze([
+var w6 = Object.freeze([
     0,
     80,
     180,
@@ -102368,31 +102409,31 @@ var C6 = Object.freeze([
     2e3,
     3e3,
     4200
-]), w6 = __xT("K5oJaj5vzpBZgHHYSbsZp15L2LR73otWlelLphVZsb6lhTY_x3fF8cwje-Yyd7vmwDVlxYN4if4cHY"), T6 = Object.freeze([
+]), T6 = __xT("K5oJaj5vzpBZgHHYSbsZp15L2LR73otWlelLphVZsb6lhTY_x3fF8cwje-Yyd7vmwDVlxYN4if4cHY"), E6 = Object.freeze([
     __xT("US-6gmoIyw8K08"),
     __xT("NMY5PBd3twX6UYQnJDdcmdrVtn8"),
     __xT("lmZa0aplLl15RHD-z_Yn41tPOcCgqqNhExbwPSVD"),
     __xT("CQ-2gLxIYM8808"),
     __xT("pxB-GQi_m5ExwDs85ID")
-]), E6 = `${WW}${__xT("TIeO6LXZPR0LQgTkf5Jxfl_XQ7QxS5Gkiv5BtjmZIWAOiZFIRJOZmiVAafo1OzK6KrmuOJV9vqEK2QRKYsTQpUqi5VmRv5_Ibpxv1HDrceBk6SUPrEvIm97IA72CmJKmahz3T1z0FO8F_6qs2mPx_5bWC2XBPgHc8dGc4fxZwAn33ad3vp1jb1X_f9Gab_TkyC6kDwU6B6WuQ_6_ebvfHkyi6s4ZuRcRc39_UoY4reY0-W1UbSxfLeoLG-Eg34Cog9gR8diqbGyQ3bUa68epn_DQOP2w5J_inQp39kJ4BxKRWvoVODnuISCC_RqNP_jGtr7Xn6_qqDVT1doUHIPcQh2bPv0Dlm4uX2EjB7B17TDWpxq2RQv54CwHunwpzoTCus-4wlFj3gDvez0YNcAkSTPE3TLjVITmwXlalX2kqduVGWsz7wcCqW08dpqhGfOk6dtlEAt4Ju2fYX-fmVRT5szcHEb2WRyB2Pa32yTWKUkMZSGAiTRFP-N2w8-SGEuPuhXmLy1LAPKIUUCwGibdYEiuX0veALuB_WwvcWn1I-yi9fZGKKOEkITuDtyIpqEcFSXmW-3ZkRWORZ1WGGtDlLdvehJUCc3bRwqO8psklGWZJPfi_cNvRGO1Nd1yTOegkVcC0Pnms9BYQC2WwJ3a50xYYBbqx9hmNrhkNXYxlq606g4Gdt_m6aYOduifjh6I_Y6ry-zNxfaURkHSZ1l88bOXAjwK2x8Nssg5jJ-dVjZFiFIgkTK7QiUbn-AlL_t535xWf3nonzjsZHoLQMy7jBhmjur3dFQQM5-axEg6ufeSUDigJKOB1r7iJ5r10Ua8SW8nC3E0zOoHm9pRiGSM7Q_zhQY81hRbhaLPQDQJNz9xXYkV3V2E46S2JzBtTT-DdNhkH9umbdxV8LdA9vJ5enthAqP2w_bO9klbCWPSrKsUUm8XHthFdN9DqzLEhrFEYHVSQw8MmqYcONGONM6iQ7kNcpK9E26ElztBMcMFQs9dNz5_kE9b3vc6qq-HArnXmFMcknRafw814uvsKB-nJB36W6w5Gmp9YR1_-Q5goYyARzUkC2q50JE20T3mlALZ6iXd6WAp0h8nNpVQX2FwYlHVcT4_S4UbP5WmSo8y7BDu2TZBmhMhw07C488QuKdrEUQXGkpIA3c28D6QOjll1wxtmF4LVmvGcUjL0XlDAYiEmJxSHuatFyDNgFMrx1zfsh-BGxSCQDElI6N9Yn-1AGUqtZTetjl6NQ0BnMZIHkj4_RsRNNkaW4J3aMxIfhDdQFe6mKZQ5zqyEu-3W3-Eu7ZHKG4uZjcOKCxFgm9kdf8oaH1qbIypdpCe0Sw7K6bWUNjXwAxM1TmcQK67qpey4AdjMzpSWmQy_Yt2quDRbiWlbMhuDJKPQJ8iOnIZdOtEY58H_94pblixPdCRH3ZNa0G9ShXFJ4beoYJsofKhsaVV5CgdwI6nfiCb4FvmxN4K4GYQqnNzkvj4DjdzgwViopVTblf-9g_xS_E6REaZFORVAhMvnrSEiIAuVh21a0I-FN_b29hgzgUPrGG2FB9rc9u6HfBH7s_2lghKgIpz7oaR4M9quFVVqnYRm_AIX17l-RK_73lRGTh8iI3d5O-wDgWf9nP9oYPY7Q-NdA03w6cHF4HuNvC2OjZ7TvX0HsdxwumvNIBXbcxrTLp_B7go-uf5QSmIdlXXATmcWcjZNisL8vgz3QfkOChYu6zEPJ2Ly_BofGlY647AFx_GrjMPIr4NJ9uWsh_b93jQWSpJO764BSxUXQfbc9eZ54iyI_PdVLKbCeugrWdi-lTXQ_Z9rqCszExDIh1W9lcIKLpMjusW4WkcTgjooKlR_k_Abd2IpM4DICWzWDXkUBLT3O_2qpQQY9zhQABYJR6SdBPVRywa6glrcRCvQv3gfl7UpFSOmfplaQ-uTg68XJZE6yzg0GgU1EnrG4ELFjKboNze-vXL7rbJxnSzO5Obz4O7jQJCeyucCxuvy-75joYAfUIMcao0En6JtQxUXVlWsQpzN50HqCpso5R2yweHB_OO4BFJEas9iaZvpfTKeCFbgZoz_cSmlC4iOtQF9jyikgTmzCs_qbKNTlp853tJ3CHmCsJPOFuuldSz3LO_dqUMzM59hDYpcXzQn2aCllUpoum32DYRxLs0NMzcW5-fUlTwk_ZFTfpTwUe4UirRQt63OfN3estvnpnIral2z7PnQiqmwk50imT_xNg5w7fireKoylbL8LR0hK4hRwTqpGmB73Whxz9Hy6iFcefzy1NflqgNPJNsFW_C5CSmuIw_szO8epKHUF9u1gzHW7vzXr-laQf1LQ20klxKnKrRqjQhZuCj3qbBfrqCP9z2JGAP9_BSjOMCJ6rDw6fKUeFfDZX2tmyM1ARxOVGi_BfZsqg0lLxWcvfm5dPF3GWTfD2pZUSlH4JQp6F1mPL0YBLzXSfKKC8fqpeKUrEkVLUOS5d1-SiY0UtkS9tlhyXcZ3wuWD-KJlb6VptwMKXYmDA1uSWK14o0lxi35o51LDJfUMQorbieCsFH61B5cez7tXs8plr4dEWtfGZFOZOEXxA7SB6HtwQtYceGKzx3apJefgk1M25fA9qqq6myQcIlV8oiUG1iuHhRdg4ZeD7f6pSNb0KsXVtYHZHWjKDDvHfUQPhPAxHr8jWh5qyaV-CbW4Zqd-ziu8-681GWzziECkz4l4tsD4Y32IFpzZQndT1qgWFbEi_yVXpQHwKW1bJPGhOzOX1eC6StOb2JeWeJN3jsEhxLDcD52gMIKeuz9hPMrTlaGKM15g8qjy7qL-pmyphFafQul6YwMb5-2cUFtvRKTscAFXG4eMDW0GznljHN5jMD8nSHNUSRkut9q6KhFYAPXSfn3f0-gerhCICcJ1JVqTPJWSNXtM8U9EfQlfWYM4mnpb7AS11abSHn2JM9Dfy0bK0WFWRKFr3eZK_QpPzHM-PKUrI5WU3QM19R1LYW2eR5oapjbPBuwpQArm70Y_uttccByR4-rIqpq2nM6fk2hgASzt7Bgv1r_fSh9HMvskkP3toXruadGEq2X1acsJwHpSks7aYYfNEgbx10qVi88hPvVw-6ogTFcbFKmXrEgn1O_h1bHiY1YYWrrK5fFUacwJS2x4tbBVFN9CRRoOex__xX9QVyzPG1e6R3Ft8cnPl6zDfyHpvSgHKyEjPryurvQpDQAH_G8nxScqkQ9ssUEEQsx1Gti1EYXz2iPvmJBY2Fi7LQHOiGWTWfWnrBGfEe7mgCLabij4P-ZC9S8GBDlrVFyANMOaFTCEkuGR9heubxKlRyX2K6cBhdJEH0i2CtMasl1MtQLwe0DY9Asrl-iYlHihLy-602MEeH_RTe9tJgnmgpigHOnuDbgCfi1jT4RcJLq7jDP-IKG5_nP9qzRlPBXD-ElOdudvkM_sslPxjROV8mobv0jW7Ot7FMIul28VoKi-ut5oTjBaVwLhgsuE1bJeUh8J4AgRUEK87XrKbRJFOH1lvSDku52uNKpWl16yK-KH-Hmq7Hw0aVxFaMFxoBrKTVqnaGGhu11qo-REKDk8Y3bfdkSn0bwCNSiHOC-UFpLbRC5fXe75NjI-q7VqPSOkUxQNZZsciM2Cbi0_NdPpCJ0XDHSlEkUqHlBOXBt88BD8tKX6hzYGg93eZUQXm6VhY2GcE1gD4e484m41Zr7ocbb76FdddM3YaVSpEnwe4G8duh6hUrVEKmHzVlni2sV7Kbzthy7Aj22G2LUf02_Wg9jQXLcpwmHg-OLkoY8k4ZrOnzHlG260iWTZltetwrFVnQCZWjR3Oea-ichRX0yJPUXHelVyD7yUxb4h1oreYzMvAzZoGpHNyaoriID1632T52K98wzKPX2q2lKnIT1ikfz894_hLt8yLa_5Jb0lk16RjxRJbygF9Y9X74_no9Zey0YBxmKKHYlviG333KsKqxoygs1j_x7L21Zlqmyii06N2koPt6MNfSazZVrnA-vQqBSpvyBfMjwbOpLNhisud3rNVYc-i3cOjwkTtpIvzw3s0ObR7el9oZXsW6eYooWYnxxW1fzzXl5-PxUqwJMIrNfOBeo50DYHuYHfo3nFeuXOS3CUtByw8qAIMQeNeM0Qa9PYWOSaXLenhbx1TxHQgp6PbbgmE6wbTe9xaSQH_syAvtA60plYVHUOJV5KJrO6NoQxnoCM7fw2wmxZ5Fx4K5tryaNt5b6w7niSJTVx9uMABXkbCkWtq-6L1qq1NQDlEBhlsniZCkFUGQHGc2iXztu9bBk3aE5wTBIZgTjP8k0IHHLiU3GWdfDn8Sm8XV_v1ssA9N9liysz07cZnld4_HNS8UxrQsup8AVIZcayT0DPakIp9Tv7ate6jojHCHRbiQK9rieXDcYXfM6X0WgD9IhBZ9oDkPrcQOFGZZy2WWnEFGgBgI1NoitssW0ktOv2VBQDJjHl_tY6hqpN5aTgxEmDr4mh_kLYpuUYl-0BPYqEaRVYTNCANv8ccneMicjWV6s94GTxvEPrv_-yNmJISf5ovWVoMTtcomJMGszVFsZnOQkleLXojeyJ1oMlNMyyxbgIv6x5TORlDaf2EM9Msyyf0J5ICArBY7xakH7qx8nrwA4JiRWT6BPXINkL-FnmyspmzINKoD1f9LLvTWduGuyC6GE3sqQan18yt-JXS-_8Bkqi_goqB7UUjVPZAZwGC7zawsQPG4kDxAWe-tt88L3C-ZXVhPtQ7imQ_n4JYjH0YeH_odm_lOp0p73RQq3_iE7QViPVpmIlJLPcEqJOc00rQNThOui9__arvBaFZlqF1NRPF8OLKGyZSh566nDYb-u6Xc_yIp1VsedJl9_W3VLwo4jRca4e3seozvIZRKZct_nLZfbW8k2fCruyK7YffepeLXNID2n_d9GfdcfdKFxlGCRWHMlZRqBH8y-uw8LUav9E5b8xiqyNpvyot35jKga2fE7zw783V_DBlmV-isskPBy75jM4R01Vu9Mw0vJjg7K4E-d5R7-rxpjs5cgTKGhApTxX9cuIU_SnmubvVwQX8OAbxIrs2DZAzcaak7IZEOdyhC4Z4dDmqIAPIWcRCYsfTWvbipLA797rhq5psiynNT8XudnQ0UUDF2T8tYm5HG2PGf9vMuG-qyr9dcZv0JhUAUMD1VUCpAOahj2q7UhjaXrUgXkHko69mJqyBNsTh2ZT1H5u58rX6qQp-PkIuphy5Gv4UUmy_9jzmpqpMefKE-40CqdfEWFsKoTycnKoL0bOWhsvWQymOeFpGx8HCSZvQNmVW8tGR1UkCjmLpKShXEUsbvxsX0KpUyB9-oVryEfJnELvPRI0rKIaxOuCkTpWl-RzIR28-jCRTnfdodj09QBYsYTmyygVPFhNNQBq2hPh-OsgOeDx2DTTORA5DEH1YF9MB58Q46uf5GKCRcJam2Ikd05mGdddKtIpas9wUYTXzveYnljSWOJqA_FkjLjQTxIfH-3T2W9FYvi8op-rqYyDrIYnPUIP3VtBqf6Gzj2KHUa_YRLZYQ4hPc_YK5LzxTeBDgX1184Ar1SSL3TGS8Uxe1x-TDn8JN_tL64bg-qMNG2BiwbUUY7TwI7dXXCy-8SsHOdwSq3jk8mXmBNQX83Uj-H2GcZkphxMOv8ahPqaBoNQhYswWthHKNxB4CO-fDV0yW4vnjkGX63GgHPN3wPPGOffyL264_GDLfageDIYYlvVVdl4_uof-6hjclaLV09pWvyDOhyOncfYIyeJATj_qBB06Q-9f6RxkE5PBzchuZPrhYzjSELnAZubvAypKmZRXxGO_89TqW65hHmH0qupUNkR-6bfrBiMF_ialcbYbyiQYT4kJJ3gFAEL6M8xQK5GSrUAWAr3yzzl3lw9rH1XeJnyH1QFDHGD352JbJmRwyM4XPBmhHoQ1-5zEzqpQCvBPx3d-HyJGRTXrktKlChm02NofkPPBrQTgFCFYfNiwzAmmEuDVFGKg_zTqV7ObAlIKfQHGDA8XXIB-3e4CI-jgf2p9ScmbESEFzRcq1VaXXOwjhgpnAcGxqHg4yznpCYzPEthIYWjGpssqZAY7ldHdrHRLk3GzAkBCnmiWrWTnCSb7FLT-wPIKSmsWgBdEJkWsItVHIt5dY6UjG3Fpb4d-86IwZakwlvAsbJ5h0J3zNS6F6iUDeCx150T6kRV7itQzdQkB8rzTeclF6dIC0h2RAx0EBg9Wp659Tgnp_Qc9Ghb3D8GUh1rXNTxx4X0dtf8aDP4UzqiS5S15B_TTPBFnZvQARit0Z0DANiw10-D4cuTSI60tFlQYlUlZT4OO_qOp0fudyVqr5M5HJAzw0LDj7XoAeASbIuX-m2tZCtrGo44RFoOH2bjUBs7wxOZJiVGz1vTvNmNoDHeKC2ICIgNOcnOldGtyZB0i94Epozvlm42PHronBB7z2lKSCafLpRtHMRtCxaVmJGrzxlVHeiPUlye9XEVr0JMPyOd4WQSQ6fUn3ZYMOz8ph3zp6Ifnsehp6J9OzkEcXsvHZomO3XeF2mXlYYP_Kop7FIOXcaqbz5NRRumXKWWt0x3e-R6oU62BsQcUZPNw11YRMzzLoLNLD1EJMi2y_vX_wp2gVnmy4tM5II4LySwJ7m3trDnSpCaTH5sPN1kfufCsJ3_isU-_8bAAhoh1wGvgYq-wUzUqKzRyMW_qjEkxe_qrHJQ6gV3Xmgl9Kn6SGPEQR1gJ7mwPqnL9IKthjtGPTqAq3kfq51nBEaMS_E5OrMHGc62-5I4gK_q0pf-Y1qjeMyqBU47q7nQN8x8wc3nP-glQTHy96wps-Rkv6FIAWbzjEISkQbue4_S6KqfS1QxMnaDB1txWExj3txGwVylTVTQiqFWV0oitQo3k-bUqShR48MOBS5SNPbNE33Fs9fAQi31iFnkAEnWL9elprffbnaiZuLAHS_rBCWYOfTZuhYYSqZKjAQjGxfP87qhWUgBnqk6m9Cij9Pbi3yZHMBOr0wzWMhSeW57kTvYO2k9VE7rGRDjT55KeXM3izya7NajtkGjwF7YxmEj6-7mv0BaGRyY9gopO47oehUJO7Ra1MQkS7tUnY-H6aKqqVwLj04-8Zjqv1EIjEkTgAVVWx2qmccIsgB9b3-vbUazfpoAK5jOjvokEkhPtWolLsgxGbMfsSQc0_vU0X5rfQArxKT1A-8uK5aH2ZQxxFXZ4F383wmBroR0KYquummhKu3_pc_Nlulo2-Ipi4w95Q1H87PVn6qfTe_GBqsbQBVsiA7KmkWWWdO9clxskgVmSYwgE7vY4ZWdfFkMG8K4xDg4Ks_cokKQKceaKuECexaRoW9b8VXZexPiEVDVuXeiHEC7efztbPQdGZ5n4gyiSuhA6nui7aSFMSXzQpblIHF_xcF7gww2MUnLYFs4qWhKmRAp1uN9zSwPXm_pctUIgSmK_hxVedbKqVP2MQMXr2Len2NRQ67x6cAnsv0nsvdwH9-UfPF-FlXBNeh5Oy8zsZhC9xaohT5j8yu8gUdW-cS8LbrF4NbhZrI6hEEufjGU1b3srEoVBl6p-Dq2ZGn2WPhnhFZfws4NStZoItxInGzvbQhHFfCimExcl9YGPjNZuVltElg_n2lbLWXMsNbsk9uNTn3njTnSbzRTRMcCS-AcDqxzFTOuBXkGMyLChs3rjmkFAEo83FCE0WrvG0y0KDt7SiwZAWlsr_O63edlIh7EgOErLl5u8hhUHYePaNR08BB_lR1leYDCy43Td6NYymZx9ZOva_Sc9BoeaA2iAnrEVdRl9KN2Q_E0PYeAiKJFnb1UZv6uVsrxsuj-B9KzOEA46h9mC_nKaxmeabR1i3QpCwuLOfNNGsmEjNZVN3vDBjf6xqwwh_X1LLDfUvn0gJnL75nPPR7aM4uNUTIykHZTuxZFpamIhaijevPkuMe1AZKr3uTs3cTmhg7eBvL_yCnkxpSYrza_nbP_d0b2DzOeyEsTTz8v-tZJVIDPb1ys9VxigFybjs-eeqfhXqRHEdj44bJpnyhrLixGpsf-jF2Ftq9l4PW8XYwSsXq6VEC6rLBGjWctVWKXBfSFzBIcOkPwLO7COZTj5WJz3GZC-xAH4lkALzk01qQlgT5mSRjEIYSmyr9tJ-mOHO0G2JV6pFXvAlk-DdcHhkb2lE2-rzxkfmu2bXhupnR-KG5jkmhObmt75TcWfpwgR_ZXg1zjM_BZg70WO90XOZZjVh2_U9GPuDwGiOgChMG_fSHz9yr-qW9F8ONQ5ubst8IDyFz1MCN8I09xQOGoqA3zrt-a5cxzPUxK5U-Qg77aXMiQgEnF5UFY-IoTZMbIGU_2ZO4Oi_iKxPCEnxhhpHAQ_v1xzG7gDeENPsT53zqGX6GAznTbkcc9EIV4e4JNymxFCqOf8tQt8XykvMHCecp4oRM4Jun_FnCSLaL1BV0l2vKoJ1khBtx0LMowC6IRW0qZkjnyRkw-WmhRU0eNAig5tl1nl-eSAwM8ZW0lcl2HDbpbJQDI7iWsqXJt7GcEpl9R8-UYB--z7dSp7MPyQgzL81WZItys04eKI_5HhgcSIffvwgCepl2GqMNS2s0UTSMlWO9IDaJ6AmPQZWcblYZlnF8L51N7fUtcQv2ef91X7FyMw3QQ-lCoYWiIvg_9Eo8Jedo19_NmlPcJx2-q7M3ZE0SbWOG1SNaueJs20HifwDuId5JCQTBj07KxhXa0h9wnRka1RV-AQPlDhnQKnucLaEqHeTdgYt98RerLvha7N1WX1jsmpMFDpodqAqwr98B70VhKNPP6fyHT-H3Crq77ExA1Ttl6HVNBpDQ0-3nd-H6QWvheZqs_rS-2Df5QphbxbWM6_DSkJX_2gCj-Dh0TYBjQuqoIOilFDtFMCY5O3tQINdLaC3_PqNcaXIcIOknXDYFBOcFQ5-BjUVu-nid84jmSMktoqZDc844OjIVr9qTriIJp8GRsMZ9rKhSBwWB8scxvbfTCGASvM0LpNB83Ewf0StFStRdV7qisGjKrJ7V1Avdm0oc2UjcFCmf-1XVW3SsVwGpFBgsIy33nCllkP1PZ18uBnnNdLpl3KUH4Rf4ILW1QDuUdTN1TuzFEdmb2grD1VySSYwlchB3yUuX11mlzbBhdi2yC3jLZQrdV1lIVhBNDVd22k2pZj6AYC7rZaYiyACYU5T9-jKXgBBAcL9doY5zdeN-JN4g0ogYQ_wbrrah2NYLddvgygP1sdjTzim5klGXNH8SF6i5UsQwlIQ0r9bFsEgaCgn_mcKP6N510tAn-I_fuWTZ7CYNrzTUOmH7lhXjU18c3_sZIrM9Mw8A4uToqoR-SXsDwdyhZEqn7b6UGWd_tkkTaedO-KGX8QEDzecg9jv4VJ6op6xYi6gfFOv-VUK-doywGuFsLcznEQTWiA1Nu78WmdeOC039k02V_almA8NX-bH9QiPb2j_rJwTrKRBpYdooTXZu6legKn8jKV1SJoLMukqExxCFc7FpySAet5RS11ClT4-mUDLZuwbqmNL63j75T8H8JgkG4aZ9gVCi6NP3OjgRznhS9_lI0ep-H6WxHxrNevyu8CQIkfnlWoL7CW01mTNPsSSsuh--Z41bqHeW5-EwawhSElCSFdxqpaxCmsi8LKmMDGNVH7ARX8kGgoH6vi7jfkAsrr6MNYGfr4ZG6hYhkmuqz5N8_Lp_earYvjTxR0DMDf1-RDTjFc5R8rWP15wQ-pa8QXEQKe2M-r9TIFQSBJt6hFWrhZqq_ixacvKEUhf37GVZsrpd-UX2UH5iH8V5SlDjCxSeNVr2RSZJD313JanhrCBwqjr1OaEbe683OQspn8lQm1cVXDz16fA_xbmAU98jdGr9JVOrf_EEi5yM4ZlZs9O3LqcMiZegv2f7SQNcdhhKA1SW8Ze3kHZowVaGAlwk21m8qF2qYkJQNovMHPmLsDYXLqIPYELjVCwJxo90MVqRKdd0HDXt6AXIy0jt7KbHb7rYdx0bfpgX4cmM28UwMaSC9FOg_wXdtc6sBP-J6rnqmX0zHxuwoattjZ-HAjfWUGtc4iYubGeO0r45U0Jiu21sC5hTGcxOB8VTDqi0e2qNv9FyZ3khna3pBXiDDBMmq5PmnBmOBQp_2S65wp-e2KEvZe4Ql6lLOnkKA3AfnB366zP3QNqUT-LVI2qX0abs6k5uL3W4ZttdsPurilR9IRN8l52jjpe4ps9jmO7F86SoqrHrOqyTvx9aBXPufbGDnUOVLrQNseZiaQCCLqYjlcQ5pLYvpWHVYu_svA0FqmnTvs8q9iKrSQJsjEHUugzAfqo9d_fTCO49bVyRFstpbP-mhO5tZMMvYjAWOctwWl0itxpT4mkFc_58kc9MDHCctS64xGBxfiEwsf4dFyA_3Vn2pZo5q7r35Qp0xdPS8FGNwG9KN2NqwR0K_cGLtod3yH6EFUUr4C7-Y64VsIxccyZU2ECRGHQ6ElcLPVtIE7O1c0A_7TuSkzgBx7hNgm5rDCOTdffWqhMFJjpkJNXNfT8Acp0el-Q71M4nOwCm84UTaIQFyk5PAifSQX0JKIVqmaXHXyLLMoId0hPim8iJBFTWpNXJypqM4J_6oFZBb9qifmlad6DRrU-_tiSqOVMSxeyCycLT0RYKzpy7EO8KHR_rxQUEBmuyFXEV9S2lrrYTZNuBvKUwB5n64wztaKNMVxcI0HaiHTLlGOcvsIUVvCuEGd-YRT28bm3wi4hWzXVbXF7T3dcvRSsMROLEjmgDuW9xnyyIQoTbWjw_f2o_8Sis3bz_X9pxdUiG3VQp0gF5tbUYs4h6DnYw15TCq_Q6kYOsz_-D9_blJNvK8-fovzjPzFRSNA_-mOFnHSFPM7uDYHTrrF2CPJU1VZvZ0CvYyLIOqV1njsgsVDWAQrxGlICTXGjDtnA4PtwDnk7FvKP3tisXr1GiYYtfPsfZKmgkrJdBWkYPuOMlWvqm021RuEOY7Bas75u3qZ6Q7BK2Qd0oc5Pmdlu4i0wMfREoJmrGQdSJyroG9qkNv2pyYTQ8IcLKtCT88weqobQEteYk-8x_AHKAEl0ocxe50h8Ma7nxO9YFAPnV-xY1fH7KSEOaEbWCfGhw_QSJyMNX-7SsHSBUaFu1IaDL-WwYj-LEebXRo9u1F0BvxJgzjbSijiFsobBKjriDR8Vf5OXFKmhgnS8PNXVh7OnderLDm4w_1DjKj-z0WGuDpnd3jDfqyom6NUnCo0HTE-7sSL7bFWSmRkoWrgtsSJIsONJU6hXFkFvu7TvgdgWfpS_Yckga4nLPBTqfaGAa8vP6oyGQ9ruZxjqg-nEpYVejSxv3xOwGyhalJwve5qN9xP3id3gEZOVjkLkwDofvMnJ-knsXxNyCWSAp6cbXpwoSLUkW74VRy4yCKFnxfcVZkXziYPE86j7fu27UuGvLN2d5LVvuDdW5ohvo4X7drKEvOeaui8R2adIRfMb3QfwjCAez5DPtg9giA1CvDNz-CF6ThNhuBDeZzyejUdyuttrUCHez_5mQJoS6KWQzfDe8oaH_okOz6e7-5MZ6pU8hu6H0e_axnm307FvomycR0asNaDJI728CSxXMp6HSUCy0Z1-KS1UPwdeN5oi_2-HHZymbC8nhF6awyTWoSKMo26JwKfFtiyMZYN6kCqb4selXMVUWrLxJOF0A2ZJa483vMrvhSLCwPgRpw6hc4-tYytfjholl6p60nSoeTprDHr2JoWy2y3SbA1Z7U5ivQUkpMAKh_-pl_WyJfUo9LzKmvoeg7ITJ2EebGxdg-l4ksQeR_ML3A3NVTCLuoLA81MXcJi1bVdO1nfbQw7DdJ9nJMVb-S48S_N02fyPikq_nhs8NbsMbep5W_mBBC-GyvbWIW-zyQG_qRpVRqOWYG3FIYPjJw3UR-AawllxONK9zO_BWunZ8zHgpIDslSabUu9ltOrIigrbCBifa6Fk5ZJS6UqokCki7tM6sWHfqeu_wNSQd0553XMmPZYxuw9GKfBhJE20XnbUL1yJlGNvQMVNidiKZI-he6cPIcpn6PRIiKb5IRVzUs-hcY7CZdMcLHIXPaC7qrt5taZUD8AchhKDQua7Wte1jbCoi6Xu8YxSPfl37M1_Lm9Rn6LMl6eHtyhe51dV-wU3pgXUx3The-r80dYZuJlnKNQNsTL67H3pFUdfer9XgHHloUS5RwtcTVa7vWOQ_HLkL61fkFimliyg9BnTBPlqh4zwJU41xEhx5G97LzUpM0LwK6fD47pfZCHNes_7vxchrS1naOEFOdUiVpSw2caHoyXDvFp8FQf0aAhwXBmXQxJQWJguYsfq4M_ylftokL6002-KYB7OwNHVeukVxxeZpUDta1bZUxhcRhuhVzMOvzXoqUrhs2sjeSafXmdA4bNKs6fyWnwnZlYndAIaUC_Uu96gXgy1Y13xkPX5rKyUi_YMCI9Q1bsn23wAWPz-IsHVquJxZhZFUIopDoHtTnk9RO0RhDu-56pXXNoaI-htTY6k4muCF8rFu0csknoVGkl-dLgNXqEaguEANgKRTDM0s4nWji7koULLamxca7COCFMClA4WgjWrANRcfwcSOtcgPZubvTgTrMQQlP3zXQL17tigep9djQtthxiMpt2nDfSSvO73tIxfNeRBhjOebHjJasHMd_vEnSccIEjU7AONGV6ibWjmSz6MAx9Ed4K57nDlJ0JMIsODOSFJ5uAkWSMizRCy9Ym7yt9MBm677AUdCeg9Ve4TpLNpwGdeRcZz4ifhjtbYI8mKSkqO23--mMPdUnu9Fqi_-9M5nznjB5J5YzRv5FoWdWDnDfJ2-xvOb5YFuSmF9z9p5stwqCoEwnbMx6aM8ZvkzNFVSiRwdj6EEipjoUL3BN40G6fsPiaS2Nybw16NGYThSFC7QzwLD_Mspuy6SdgQMmiXDy2avT0elatEH5zwSMJF37spGPYQDdfrY4ueXVQ2VSFubXoUUOFlaGzgpzf_e1Fi0tuiGlVFqio58DxBDQSbtFFtQt8HZ0sxIjDmg0H5aU0Gnq9P")}`, D6 = (e) => Number.isSafeInteger(e) && e >= 0, O6 = (e) => __xR("vf-_gLWITMCK08", "u").test(String(e ?? "").trim()) ? Number(String(e).trim()) : null, k6 = (e, t) => {
+]), D6 = `${WW}${__xT("TIeO6LXZPR0LQgTkf5Jxfl_XQ7QxS5Gkiv5BtjmZIWAOiZFIRJOZmiVAafo1OzK6KrmuOJV9vqEK2QRKYsTQpUqi5VmRv5_Ibpxv1HDrceBk6SUPrEvIm97IA72CmJKmahz3T1z0FO8F_6qs2mPx_5bWC2XBPgHc8dGc4fxZwAn33ad3vp1jb1X_f9Gab_TkyC6kDwU6B6WuQ_6_ebvfHkyi6s4ZuRcRc39_UoY4reY0-W1UbSxfLeoLG-Eg34Cog9gR8diqbGyQ3bUa68epn_DQOP2w5J_inQp39kJ4BxKRWvoVODnuISCC_RqNP_jGtr7Xn6_qqDVT1doUHIPcQh2bPv0Dlm4uX2EjB7B17TDWpxq2RQv54CwHunwpzoTCus-4wlFj3gDvez0YNcAkSTPE3TLjVITmwXlalX2kqduVGWsz7wcCqW08dpqhGfOk6dtlEAt4Ju2fYX-fmVRT5szcHEb2WRyB2Pa32yTWKUkMZSGAiTRFP-N2w8-SGEuPuhXmLy1LAPKIUUCwGibdYEiuX0veALuB_WwvcWn1I-yi9fZGKKOEkITuDtyIpqEcFSXmW-3ZkRWORZ1WGGtDlLdvehJUCc3bRwqO8psklGWZJPfi_cNvRGO1Nd1yTOegkVcC0Pnms9BYQC2WwJ3a50xYYBbqx9hmNrhkNXYxlq606g4Gdt_m6aYOduifjh6I_Y6ry-zNxfaURkHSZ1l88bOXAjwK2x8Nssg5jJ-dVjZFiFIgkTK7QiUbn-AlL_t535xWf3nonzjsZHoLQMy7jBhmjur3dFQQM5-axEg6ufeSUDigJKOB1r7iJ5r10Ua8SW8nC3E0zOoHm9pRiGSM7Q_zhQY81hRbhaLPQDQJNz9xXYkV3V2E46S2JzBtTT-DdNhkH9umbdxV8LdA9vJ5enthAqP2w_bO9klbCWPSrKsUUm8XHthFdN9DqzLEhrFEYHVSQw8MmqYcONGONM6iQ7kNcpK9E26ElztBMcMFQs9dNz5_kE9b3vc6qq-HArnXmFMcknRafw814uvsKB-nJB36W6w5Gmp9YR1_-Q5goYyARzUkC2q50JE20T3mlALZ6iXd6WAp0h8nNpVQX2FwYlHVcT4_S4UbP5WmSo8y7BDu2TZBmhMhw07C488QuKdrEUQXGkpIA3c28D6QOjll1wxtmF4LVmvGcUjL0XlDAYiEmJxSHuatFyDNgFMrx1zfsh-BGxSCQDElI6N9Yn-1AGUqtZTetjl6NQ0BnMZIHkj4_RsRNNkaW4J3aMxIfhDdQFe6mKZQ5zqyEu-3W3-Eu7ZHKG4uZjcOKCxFgm9kdf8oaH1qbIypdpCe0Sw7K6bWUNjXwAxM1TmcQK67qpey4AdjMzpSWmQy_Yt2quDRbiWlbMhuDJKPQJ8iOnIZdOtEY58H_94pblixPdCRH3ZNa0G9ShXFJ4beoYJsofKhsaVV5CgdwI6nfiCb4FvmxN4K4GYQqnNzkvj4DjdzgwViopVTblf-9g_xS_E6REaZFORVAhMvnrSEiIAuVh21a0I-FN_b29hgzgUPrGG2FB9rc9u6HfBH7s_2lghKgIpz7oaR4M9quFVVqnYRm_AIX17l-RK_73lRGTh8iI3d5O-wDgWf9nP9oYPY7Q-NdA03w6cHF4HuNvC2OjZ7TvX0HsdxwumvNIBXbcxrTLp_B7go-uf5QSmIdlXXATmcWcjZNisL8vgz3QfkOChYu6zEPJ2Ly_BofGlY647AFx_GrjMPIr4NJ9uWsh_b93jQWSpJO764BSxUXQfbc9eZ54iyI_PdVLKbCeugrWdi-lTXQ_Z9rqCszExDIh1W9lcIKLpMjusW4WkcTgjooKlR_k_Abd2IpM4DICWzWDXkUBLT3O_2qpQQY9zhQABYJR6SdBPVRywa6glrcRCvQv3gfl7UpFSOmfplaQ-uTg68XJZE6yzg0GgU1EnrG4ELFjKboNze-vXL7rbJxnSzO5Obz4O7jQJCeyucCxuvy-75joYAfUIMcao0En6JtQxUXVlWsQpzN50HqCpso5R2yweHB_OO4BFJEas9iaZvpfTKeCFbgZoz_cSmlC4iOtQF9jyikgTmzCs_qbKNTlp853tJ3CHmCsJPOFuuldSz3LO_dqUMzM59hDYpcXzQn2aCllUpoum32DYRxLs0NMzcW5-fUlTwk_ZFTfpTwUe4UirRQt63OfN3estvnpnIral2z7PnQiqmwk50imT_xNg5w7fireKoylbL8LR0hK4hRwTqpGmB73Whxz9Hy6iFcefzy1NflqgNPJNsFW_C5CSmuIw_szO8epKHUF9u1gzHW7vzXr-laQf1LQ20klxKnKrRqjQhZuCj3qbBfrqCP9z2JGAP9_BSjOMCJ6rDw6fKUeFfDZX2tmyM1ARxOVGi_BfZsqg0lLxWcvfm5dPF3GWTfD2pZUSlH4JQp6F1mPL0YBLzXSfKKC8fqpeKUrEkVLUOS5d1-SiY0UtkS9tlhyXcZ3wuWD-KJlb6VptwMKXYmDA1uSWK14o0lxi35o51LDJfUMQorbieCsFH61B5cez7tXs8plr4dEWtfGZFOZOEXxA7SB6HtwQtYceGKzx3apJefgk1M25fA9qqq6myQcIlV8oiUG1iuHhRdg4ZeD7f6pSNb0KsXVtYHZHWjKDDvHfUQPhPAxHr8jWh5qyaV-CbW4Zqd-ziu8-681GWzziECkz4l4tsD4Y32IFpzZQndT1qgWFbEi_yVXpQHwKW1bJPGhOzOX1eC6StOb2JeWeJN3jsEhxLDcD52gMIKeuz9hPMrTlaGKM15g8qjy7qL-pmyphFafQul6YwMb5-2cUFtvRKTscAFXG4eMDW0GznljHN5jMD8nSHNUSRkut9q6KhFYAPXSfn3f0-gerhCICcJ1JVqTPJWSNXtM8U9EfQlfWYM4mnpb7AS11abSHn2JM9Dfy0bK0WFWRKFr3eZK_QpPzHM-PKUrI5WU3QM19R1LYW2eR5oapjbPBuwpQArm70Y_uttccByR4-rIqpq2nM6fk2hgASzt7Bgv1r_fSh9HMvskkP3toXruadGEq2X1acsJwHpSks7aYYfNEgbx10qVi88hPvVw-6ogTFcbFKmXrEgn1O_h1bHiY1YYWrrK5fFUacwJS2x4tbBVFN9CRRoOex__xX9QVyzPG1e6R3Ft8cnPl6zDfyHpvSgHKyEjPryurvQpDQAH_G8nxScqkQ9ssUEEQsx1Gti1EYXz2iPvmJBY2Fi7LQHOiGWTWfWnrBGfEe7mgCLabij4P-ZC9S8GBDlrVFyANMOaFTCEkuGR9heubxKlRyX2K6cBhdJEH0i2CtMasl1MtQLwe0DY9Asrl-iYlHihLy-602MEeH_RTe9tJgnmgpigHOnuDbgCfi1jT4RcJLq7jDP-IKG5_nP9qzRlPBXD-ElOdudvkM_sslPxjROV8mobv0jW7Ot7FMIul28VoKi-ut5oTjBaVwLhgsuE1bJeUh8J4AgRUEK87XrKbRJFOH1lvSDku52uNKpWl16yK-KH-Hmq7Hw0aVxFaMFxoBrKTVqnaGGhu11qo-REKDk8Y3bfdkSn0bwCNSiHOC-UFpLbRC5fXe75NjI-q7VqPSOkUxQNZZsciM2Cbi0_NdPpCJ0XDHSlEkUqHlBOXBt88BD8tKX6hzYGg93eZUQXm6VhY2GcE1gD4e484m41Zr7ocbb76FdddM3YaVSpEnwe4G8duh6hUrVEKmHzVlni2sV7Kbzthy7Aj22G2LUf02_Wg9jQXLcpwmHg-OLkoY8k4ZrOnzHlG260iWTZltetwrFVnQCZWjR3Oea-ichRX0yJPUXHelVyD7yUxb4h1oreYzMvAzZoGpHNyaoriID1632T52K98wzKPX2q2lKnIT1ikfz894_hLt8yLa_5Jb0lk16RjxRJbygF9Y9X74_no9Zey0YBxmKKHYlviG333KsKqxoygs1j_x7L21Zlqmyii06N2koPt6MNfSazZVrnA-vQqBSpvyBfMjwbOpLNhisud3rNVYc-i3cOjwkTtpIvzw3s0ObR7el9oZXsW6eYooWYnxxW1fzzXl5-PxUqwJMIrNfOBeo50DYHuYHfo3nFeuXOS3CUtByw8qAIMQeNeM0Qa9PYWOSaXLenhbx1TxHQgp6PbbgmE6wbTe9xaSQH_syAvtA60plYVHUOJV5KJrO6NoQxnoCM7fw2wmxZ5Fx4K5tryaNt5b6w7niSJTVx9uMABXkbCkWtq-6L1qq1NQDlEBhlsniZCkFUGQHGc2iXztu9bBk3aE5wTBIZgTjP8k0IHHLiU3GWdfDn8Sm8XV_v1ssA9N9liysz07cZnld4_HNS8UxrQsup8AVIZcayT0DPakIp9Tv7ate6jojHCHRbiQK9rieXDcYXfM6X0WgD9IhBZ9oDkPrcQOFGZZy2WWnEFGgBgI1NoitssW0ktOv2VBQDJjHl_tY6hqpN5aTgxEmDr4mh_kLYpuUYl-0BPYqEaRVYTNCANv8ccneMicjWV6s94GTxvEPrv_-yNmJISf5ovWVoMTtcomJMGszVFsZnOQkleLXojeyJ1oMlNMyyxbgIv6x5TORlDaf2EM9Msyyf0J5ICArBY7xakH7qx8nrwA4JiRWT6BPXINkL-FnmyspmzINKoD1f9LLvTWduGuyC6GE3sqQan18yt-JXS-_8Bkqi_goqB7UUjVPZAZwGC7zawsQPG4kDxAWe-tt88L3C-ZXVhPtQ7imQ_n4JYjH0YeH_odm_lOp0p73RQq3_iE7QViPVpmIlJLPcEqJOc00rQNThOui9__arvBaFZlqF1NRPF8OLKGyZSh566nDYb-u6Xc_yIp1VsedJl9_W3VLwo4jRca4e3seozvIZRKZct_nLZfbW8k2fCruyK7YffepeLXNID2n_d9GfdcfdKFxlGCRWHMlZRqBH8y-uw8LUav9E5b8xiqyNpvyot35jKga2fE7zw783V_DBlmV-isskPBy75jM4R01Vu9Mw0vJjg7K4E-d5R7-rxpjs5cgTKGhApTxX9cuIU_SnmubvVwQX8OAbxIrs2DZAzcaak7IZEOdyhC4Z4dDmqIAPIWcRCYsfTWvbipLA797rhq5psiynNT8XudnQ0UUDF2T8tYm5HG2PGf9vMuG-qyr9dcZv0JhUAUMD1VUCpAOahj2q7UhjaXrUgXkHko69mJqyBNsTh2ZT1H5u58rX6qQp-PkIuphy5Gv4UUmy_9jzmpqpMefKE-40CqdfEWFsKoTycnKoL0bOWhsvWQymOeFpGx8HCSZvQNmVW8tGR1UkCjmLpKShXEUsbvxsX0KpUyB9-oVryEfJnELvPRI0rKIaxOuCkTpWl-RzIR28-jCRTnfdodj09QBYsYTmyygVPFhNNQBq2hPh-OsgOeDx2DTTORA5DEH1YF9MB58Q46uf5GKCRcJam2Ikd05mGdddKtIpas9wUYTXzveYnljSWOJqA_FkjLjQTxIfH-3T2W9FYvi8op-rqYyDrIYnPUIP3VtBqf6Gzj2KHUa_YRLZYQ4hPc_YK5LzxTeBDgX1184Ar1SSL3TGS8Uxe1x-TDn8JN_tL64bg-qMNG2BiwbUUY7TwI7dXXCy-8SsHOdwSq3jk8mXmBNQX83Uj-H2GcZkphxMOv8ahPqaBoNQhYswWthHKNxB4CO-fDV0yW4vnjkGX63GgHPN3wPPGOffyL264_GDLfageDIYYlvVVdl4_uof-6hjclaLV09pWvyDOhyOncfYIyeJATj_qBB06Q-9f6RxkE5PBzchuZPrhYzjSELnAZubvAypKmZRXxGO_89TqW65hHmH0qupUNkR-6bfrBiMF_ialcbYbyiQYT4kJJ3gFAEL6M8xQK5GSrUAWAr3yzzl3lw9rH1XeJnyH1QFDHGD352JbJmRwyM4XPBmhHoQ1-5zEzqpQCvBPx3d-HyJGRTXrktKlChm02NofkPPBrQTgFCFYfNiwzAmmEuDVFGKg_zTqV7ObAlIKfQHGDA8XXIB-3e4CI-jgf2p9ScmbESEFzRcq1VaXXOwjhgpnAcGxqHg4yznpCYzPEthIYWjGpssqZAY7ldHdrHRLk3GzAkBCnmiWrWTnCSb7FLT-wPIKSmsWgBdEJkWsItVHIt5dY6UjG3Fpb4d-86IwZakwlvAsbJ5h0J3zNS6F6iUDeCx150T6kRV7itQzdQkB8rzTeclF6dIC0h2RAx0EBg9Wp659Tgnp_Qc9Ghb3D8GUh1rXNTxx4X0dtf8aDP4UzqiS5S15B_TTPBFnZvQARit0Z0DANiw10-D4cuTSI60tFlQYlUlZT4OO_qOp0fudyVqr5M5HJAzw0LDj7XoAeASbIuX-m2tZCtrGo44RFoOH2bjUBs7wxOZJiVGz1vTvNmNoDHeKC2ICIgNOcnOldGtyZB0i94Epozvlm42PHronBB7z2lKSCafLpRtHMRtCxaVmJGrzxlVHeiPUlye9XEVr0JMPyOd4WQSQ6fUn3ZYMOz8ph3zp6Ifnsehp6J9OzkEcXsvHZomO3XeF2mXlYYP_Kop7FIOXcaqbz5NRRumXKWWt0x3e-R6oU62BsQcUZPNw11YRMzzLoLNLD1EJMi2y_vX_wp2gVnmy4tM5II4LySwJ7m3trDnSpCaTH5sPN1kfufCsJ3_isU-_8bAAhoh1wGvgYq-wUzUqKzRyMW_qjEkxe_qrHJQ6gV3Xmgl9Kn6SGPEQR1gJ7mwPqnL9IKthjtGPTqAq3kfq51nBEaMS_E5OrMHGc62-5I4gK_q0pf-Y1qjeMyqBU47q7nQN8x8wc3nP-glQTHy96wps-Rkv6FIAWbzjEISkQbue4_S6KqfS1QxMnaDB1txWExj3txGwVylTVTQiqFWV0oitQo3k-bUqShR48MOBS5SNPbNE33Fs9fAQi31iFnkAEnWL9elprffbnaiZuLAHS_rBCWYOfTZuhYYSqZKjAQjGxfP87qhWUgBnqk6m9Cij9Pbi3yZHMBOr0wzWMhSeW57kTvYO2k9VE7rGRDjT55KeXM3izya7NajtkGjwF7YxmEj6-7mv0BaGRyY9gopO47oehUJO7Ra1MQkS7tUnY-H6aKqqVwLj04-8Zjqv1EIjEkTgAVVWx2qmccIsgB9b3-vbUazfpoAK5jOjvokEkhPtWolLsgxGbMfsSQc0_vU0X5rfQArxKT1A-8uK5aH2ZQxxFXZ4F383wmBroR0KYquummhKu3_pc_Nlulo2-Ipi4w95Q1H87PVn6qfTe_GBqsbQBVsiA7KmkWWWdO9clxskgVmSYwgE7vY4ZWdfFkMG8K4xDg4Ks_cokKQKceaKuECexaRoW9b8VXZexPiEVDVuXeiHEC7efztbPQdGZ5n4gyiSuhA6nui7aSFMSXzQpblIHF_xcF7gww2MUnLYFs4qWhKmRAp1uN9zSwPXm_pctUIgSmK_hxVedbKqVP2MQMXr2Len2NRQ67x6cAnsv0nsvdwH9-UfPF-FlXBNeh5Oy8zsZhC9xaohT5j8yu8gUdW-cS8LbrF4NbhZrI6hEEufjGU1b3srEoVBl6p-Dq2ZGn2WPhnhFZfws4NStZoItxInGzvbQhHFfCimExcl9YGPjNZuVltElg_n2lbLWXMsNbsk9uNTn3njTnSbzRTRMcCS-AcDqxzFTOuBXkGMyLChs3rjmkFAEo83FCE0WrvG0y0KDt7SiwZAWlsr_O63edlIh7EgOErLl5u8hhUHYePaNR08BB_lR1leYDCy43Td6NYymZx9ZOva_Sc9BoeaA2iAnrEVdRl9KN2Q_E0PYeAiKJFnb1UZv6uVsrxsuj-B9KzOEA46h9mC_nKaxmeabR1i3QpCwuLOfNNGsmEjNZVN3vDBjf6xqwwh_X1LLDfUvn0gJnL75nPPR7aM4uNUTIykHZTuxZFpamIhaijevPkuMe1AZKr3uTs3cTmhg7eBvL_yCnkxpSYrza_nbP_d0b2DzOeyEsTTz8v-tZJVIDPb1ys9VxigFybjs-eeqfhXqRHEdj44bJpnyhrLixGpsf-jF2Ftq9l4PW8XYwSsXq6VEC6rLBGjWctVWKXBfSFzBIcOkPwLO7COZTj5WJz3GZC-xAH4lkALzk01qQlgT5mSRjEIYSmyr9tJ-mOHO0G2JV6pFXvAlk-DdcHhkb2lE2-rzxkfmu2bXhupnR-KG5jkmhObmt75TcWfpwgR_ZXg1zjM_BZg70WO90XOZZjVh2_U9GPuDwGiOgChMG_fSHz9yr-qW9F8ONQ5ubst8IDyFz1MCN8I09xQOGoqA3zrt-a5cxzPUxK5U-Qg77aXMiQgEnF5UFY-IoTZMbIGU_2ZO4Oi_iKxPCEnxhhpHAQ_v1xzG7gDeENPsT53zqGX6GAznTbkcc9EIV4e4JNymxFCqOf8tQt8XykvMHCecp4oRM4Jun_FnCSLaL1BV0l2vKoJ1khBtx0LMowC6IRW0qZkjnyRkw-WmhRU0eNAig5tl1nl-eSAwM8ZW0lcl2HDbpbJQDI7iWsqXJt7GcEpl9R8-UYB--z7dSp7MPyQgzL81WZItys04eKI_5HhgcSIffvwgCepl2GqMNS2s0UTSMlWO9IDaJ6AmPQZWcblYZlnF8L51N7fUtcQv2ef91X7FyMw3QQ-lCoYWiIvg_9Eo8Jedo19_NmlPcJx2-q7M3ZE0SbWOG1SNaueJs20HifwDuId5JCQTBj07KxhXa0h9wnRka1RV-AQPlDhnQKnucLaEqHeTdgYt98RerLvha7N1WX1jsmpMFDpodqAqwr98B70VhKNPP6fyHT-H3Crq77ExA1Ttl6HVNBpDQ0-3nd-H6QWvheZqs_rS-2Df5QphbxbWM6_DSkJX_2gCj-Dh0TYBjQuqoIOilFDtFMCY5O3tQINdLaC3_PqNcaXIcIOknXDYFBOcFQ5-BjUVu-nid84jmSMktoqZDc844OjIVr9qTriIJp8GRsMZ9rKhSBwWB8scxvbfTCGASvM0LpNB83Ewf0StFStRdV7qisGjKrJ7V1Avdm0oc2UjcFCmf-1XVW3SsVwGpFBgsIy33nCllkP1PZ18uBnnNdLpl3KUH4Rf4ILW1QDuUdTN1TuzFEdmb2grD1VySSYwlchB3yUuX11mlzbBhdi2yC3jLZQrdV1lIVhBNDVd22k2pZj6AYC7rZaYiyACYU5T9-jKXgBBAcL9doY5zdeN-JN4g0ogYQ_wbrrah2NYLddvgygP1sdjTzim5klGXNH8SF6i5UsQwlIQ0r9bFsEgaCgn_mcKP6N510tAn-I_fuWTZ7CYNrzTUOmH7lhXjU18c3_sZIrM9Mw8A4uToqoR-SXsDwdyhZEqn7b6UGWd_tkkTaedO-KGX8QEDzecg9jv4VJ6op6xYi6gfFOv-VUK-doywGuFsLcznEQTWiA1Nu78WmdeOC039k02V_almA8NX-bH9QiPb2j_rJwTrKRBpYdooTXZu6legKn8jKV1SJoLMukqExxCFc7FpySAet5RS11ClT4-mUDLZuwbqmNL63j75T8H8JgkG4aZ9gVCi6NP3OjgRznhS9_lI0ep-H6WxHxrNevyu8CQIkfnlWoL7CW01mTNPsSSsuh--Z41bqHeW5-EwawhSElCSFdxqpaxCmsi8LKmMDGNVH7ARX8kGgoH6vi7jfkAsrr6MNYGfr4ZG6hYhkmuqz5N8_Lp_earYvjTxR0DMDf1-RDTjFc5R8rWP15wQ-pa8QXEQKe2M-r9TIFQSBJt6hFWrhZqq_ixacvKEUhf37GVZsrpd-UX2UH5iH8V5SlDjCxSeNVr2RSZJD313JanhrCBwqjr1OaEbe683OQspn8lQm1cVXDz16fA_xbmAU98jdGr9JVOrf_EEi5yM4ZlZs9O3LqcMiZegv2f7SQNcdhhKA1SW8Ze3kHZowVaGAlwk21m8qF2qYkJQNovMHPmLsDYXLqIPYELjVCwJxo90MVqRKdd0HDXt6AXIy0jt7KbHb7rYdx0bfpgX4cmM28UwMaSC9FOg_wXdtc6sBP-J6rnqmX0zHxuwoattjZ-HAjfWUGtc4iYubGeO0r45U0Jiu21sC5hTGcxOB8VTDqi0e2qNv9FyZ3khna3pBXiDDBMmq5PmnBmOBQp_2S65wp-e2KEvZe4Ql6lLOnkKA3AfnB366zP3QNqUT-LVI2qX0abs6k5uL3W4ZttdsPurilR9IRN8l52jjpe4ps9jmO7F86SoqrHrOqyTvx9aBXPufbGDnUOVLrQNseZiaQCCLqYjlcQ5pLYvpWHVYu_svA0FqmnTvs8q9iKrSQJsjEHUugzAfqo9d_fTCO49bVyRFstpbP-mhO5tZMMvYjAWOctwWl0itxpT4mkFc_58kc9MDHCctS64xGBxfiEwsf4dFyA_3Vn2pZo5q7r35Qp0xdPS8FGNwG9KN2NqwR0K_cGLtod3yH6EFUUr4C7-Y64VsIxccyZU2ECRGHQ6ElcLPVtIE7O1c0A_7TuSkzgBx7hNgm5rDCOTdffWqhMFJjpkJNXNfT8Acp0el-Q71M4nOwCm84UTaIQFyk5PAifSQX0JKIVqmaXHXyLLMoId0hPim8iJBFTWpNXJypqM4J_6oFZBb9qifmlad6DRrU-_tiSqOVMSxeyCycLT0RYKzpy7EO8KHR_rxQUEBmuyFXEV9S2lrrYTZNuBvKUwB5n64wztaKNMVxcI0HaiHTLlGOcvsIUVvCuEGd-YRT28bm3wi4hWzXVbXF7T3dcvRSsMROLEjmgDuW9xnyyIQoTbWjw_f2o_8Sis3bz_X9pxdUiG3VQp0gF5tbUYs4h6DnYw15TCq_Q6kYOsz_-D9_blJNvK8-fovzjPzFRSNA_-mOFnHSFPM7uDYHTrrF2CPJU1VZvZ0CvYyLIOqV1njsgsVDWAQrxGlICTXGjDtnA4PtwDnk7FvKP3tisXr1GiYYtfPsfZKmgkrJdBWkYPuOMlWvqm021RuEOY7Bas75u3qZ6Q7BK2Qd0oc5Pmdlu4i0wMfREoJmrGQdSJyroG9qkNv2pyYTQ8IcLKtCT88weqobQEteYk-8x_AHKAEl0ocxe50h8Ma7nxO9YFAPnV-xY1fH7KSEOaEbWCfGhw_QSJyMNX-7SsHSBUaFu1IaDL-WwYj-LEebXRo9u1F0BvxJgzjbSijiFsobBKjriDR8Vf5OXFKmhgnS8PNXVh7OnderLDm4w_1DjKj-z0WGuDpnd3jDfqyom6NUnCo0HTE-7sSL7bFWSmRkoWrgtsSJIsONJU6hXFkFvu7TvgdgWfpS_Yckga4nLPBTqfaGAa8vP6oyGQ9ruZxjqg-nEpYVejSxv3xOwGyhalJwve5qN9xP3id3gEZOVjkLkwDofvMnJ-knsXxNyCWSAp6cbXpwoSLUkW74VRy4yCKFnxfcVZkXziYPE86j7fu27UuGvLN2d5LVvuDdW5ohvo4X7drKEvOeaui8R2adIRfMb3QfwjCAez5DPtg9giA1CvDNz-CF6ThNhuBDeZzyejUdyuttrUCHez_5mQJoS6KWQzfDe8oaH_okOz6e7-5MZ6pU8hu6H0e_axnm307FvomycR0asNaDJI728CSxXMp6HSUCy0Z1-KS1UPwdeN5oi_2-HHZymbC8nhF6awyTWoSKMo26JwKfFtiyMZYN6kCqb4selXMVUWrLxJOF0A2ZJa483vMrvhSLCwPgRpw6hc4-tYytfjholl6p60nSoeTprDHr2JoWy2y3SbA1Z7U5ivQUkpMAKh_-pl_WyJfUo9LzKmvoeg7ITJ2EebGxdg-l4ksQeR_ML3A3NVTCLuoLA81MXcJi1bVdO1nfbQw7DdJ9nJMVb-S48S_N02fyPikq_nhs8NbsMbep5W_mBBC-GyvbWIW-zyQG_qRpVRqOWYG3FIYPjJw3UR-AawllxONK9zO_BWunZ8zHgpIDslSabUu9ltOrIigrbCBifa6Fk5ZJS6UqokCki7tM6sWHfqeu_wNSQd0553XMmPZYxuw9GKfBhJE20XnbUL1yJlGNvQMVNidiKZI-he6cPIcpn6PRIiKb5IRVzUs-hcY7CZdMcLHIXPaC7qrt5taZUD8AchhKDQua7Wte1jbCoi6Xu8YxSPfl37M1_Lm9Rn6LMl6eHtyhe51dV-wU3pgXUx3The-r80dYZuJlnKNQNsTL67H3pFUdfer9XgHHloUS5RwtcTVa7vWOQ_HLkL61fkFimliyg9BnTBPlqh4zwJU41xEhx5G97LzUpM0LwK6fD47pfZCHNes_7vxchrS1naOEFOdUiVpSw2caHoyXDvFp8FQf0aAhwXBmXQxJQWJguYsfq4M_ylftokL6002-KYB7OwNHVeukVxxeZpUDta1bZUxhcRhuhVzMOvzXoqUrhs2sjeSafXmdA4bNKs6fyWnwnZlYndAIaUC_Uu96gXgy1Y13xkPX5rKyUi_YMCI9Q1bsn23wAWPz-IsHVquJxZhZFUIopDoHtTnk9RO0RhDu-56pXXNoaI-htTY6k4muCF8rFu0csknoVGkl-dLgNXqEaguEANgKRTDM0s4nWji7koULLamxca7COCFMClA4WgjWrANRcfwcSOtcgPZubvTgTrMQQlP3zXQL17tigep9djQtthxiMpt2nDfSSvO73tIxfNeRBhjOebHjJasHMd_vEnSccIEjU7AONGV6ibWjmSz6MAx9Ed4K57nDlJ0JMIsODOSFJ5uAkWSMizRCy9Ym7yt9MBm677AUdCeg9Ve4TpLNpwGdeRcZz4ifhjtbYI8mKSkqO23--mMPdUnu9Fqi_-9M5nznjB5J5YzRv5FoWdWDnDfJ2-xvOb5YFuSmF9z9p5stwqCoEwnbMx6aM8ZvkzNFVSiRwdj6EEipjoUL3BN40G6fsPiaS2Nybw16NGYThSFC7QzwLD_Mspuy6SdgQMmiXDy2avT0elatEH5zwSMJF37spGPYQDdfrY4ueXVQ2VSFubXoUUOFlaGzgpzf_e1Fi0tuiGlVFqio58DxBDQSbtFFtQt8HZ0sxIjDmg0H5aU0Gnq9P")}`, O6 = (e) => Number.isSafeInteger(e) && e >= 0, k6 = (e) => __xR("vf-_gLWITMCK08", "u").test(String(e ?? "").trim()) ? Number(String(e).trim()) : null, A6 = (e, t) => {
     let n = String(t ?? "");
     e.textContent !== n && (e.textContent = n);
-}, A6 = (e) => {
+}, j6 = (e) => {
     try {
         e?.remove?.();
     }
     catch { }
-}, j6 = (e) => {
+}, M6 = (e) => {
     try {
         return JSON.stringify(e);
     }
     catch {
         return "";
     }
-}, M6 = (e, t) => typeof e == __xT("MJ00jpZ0x3KtWjlG") && e.trim() ? e.trim() : t, N6 = (e, t, n) => {
+}, N6 = (e, t) => typeof e == __xT("MJ00jpZ0x3KtWjlG") && e.trim() ? e.trim() : t, P6 = (e, t, n) => {
     typeof e?.setProperty == __xT("RDlM-oasRUK6sEp1svQZNr") ? e.setProperty(t, n) : e && (e[t] = n);
 };
-function P6(e) {
+function F6(e) {
     for (let t of [
         e?.getAttribute?.(__xT("US-6gmoIyw8K08")),
         e?.getAttribute?.(__xT("NMY5PBd3twX6UYQnJDdcmdrVtn8")),
@@ -102400,25 +102441,25 @@ function P6(e) {
         e?.dataset?.mesid,
         e?.dataset?.messageId
     ]) {
-        let e = O6(t);
+        let e = k6(t);
         if (e !== null && Number.isSafeInteger(e))
             return e;
     }
     return null;
 }
-function F6(e) {
+function I6(e) {
     return e?.querySelector?.(__xT("db-xPVysI9Q6YZdlIAp4qJm2")) ?? null;
 }
-function I6(e, t) {
-    let n = F6(e), r = n && n !== e ? 3 : 0;
+function L6(e, t) {
+    let n = I6(e), r = n && n !== e ? 3 : 0;
     e?.querySelector?.(__xT("db-xPVysI9Q6YZdlIAp4qJm2")) && (r += 1), (e?.classList?.contains?.(__xT("polp-JNsr6K5sEb1aXQdNr")) || String(e?.className ?? "").split(__xR("j1JB-CSJ", "u")).includes(__xT("polp-JNsr6K5sEb1aXQdNr"))) && (r += 2);
     let i = e?.getAttribute?.(__xT("pxB-GQi_m5ExwDs85ID")) === __xT("2eZ6k3Ai_Uo") || e?.classList?.contains?.(__xT("pxB-GQi_m5ExwDs85ID")) || e?.classList?.contains?.(__xT("7VlJ-oms7mK5sEb1aXQdNr"));
     return t === __xT("23ZtkiAiv6o") === i && (r += 1), r;
 }
-function L6(e, ...t) {
+function R6(e, ...t) {
     return e?.append?.(...t), e;
 }
-function R6(e, t) {
+function z6(e, t) {
     let n = e.createElementNS?.(__xT("W7y9BJhcOSexMCmj-0hvUOUBz2zYXfb0VQRdMkOyL0ToNLlwWwvpwP6oGjDheJAhLFG5kr"), __xT("KmJI-ZfJ")) ?? e.createElement(__xT("KmJI-ZfJ"));
     n.setAttribute?.(__xT("rjBJGvc_m4EfwDl8nAD"), __xT("BiazP76svWGBYCdl_gTtqzm2")), n.setAttribute?.(__xT("DQ-agLWIzL8n08"), __xT("kKGxZr")), n.setAttribute?.(__xT("Jh0CjTE0cyKRWfdG"), __xT("kKGxZr")), n.setAttribute?.(__xT("CQ-2gLxIYM8808"), __xT("s3ZMkimiO6o")), n.setAttribute?.(__xT("b0_ABGDq4XDOWDkLKNXxE_rG_-7iX0"), __xT("2eZ6k3Ai_Uo"));
     let r = e.createElementNS?.(__xT("W7y9BJhcOSexMCmj-0hvUOUBz2zYXfb0VQRdMkOyL0ToNLlwWwvpwP6oGjDheJAhLFG5kr"), __xT("AnF")) ?? e.createElement(__xT("AnF"));
@@ -102446,10 +102487,10 @@ function R6(e, t) {
     }
     return n.append?.(r), n;
 }
-var z6;
-function B6(e, t, n, r, i, a, o) {
+var B6;
+function V6(e, t, n, r, i, a, o) {
     let s = t.attachShadow({ mode: __xT("PyZrkiAiO6o") }), c = e.createElement(__xT("ZQ-MgmGIbL8e08"));
-    c.textContent = z6 ??= EB(TB(E6, __xT("vJ1IVUm5OuK2gsZdmmYNArSUTxyOxxudD80dIa7HsfHy9_B7oVUCIdSjmVsT4zWp")));
+    c.textContent = B6 ??= EB(TB(D6, __xT("vJ1IVUm5OuK2gsZdmmYNArSUTxyOxxudD80dIa7HsfHy9_B7oVUCIdSjmVsT4zWp")));
     let l = e.createElement(__xT("RxBaGqk_h5EswDd8jgD"));
     l.className = `${__xT("CQ-TgmYIJLCL08")}${n}`;
     let u = e.createElement(__xT("m1JZ-D5J"));
@@ -102463,21 +102504,21 @@ function B6(e, t, n, r, i, a, o) {
     let m = e.createElement(__xT("AyZrkigiO6o"));
     m.className = __xT("DP-agmWIbL8e08");
     let h = e.createElement(__xT("AyZrkigiO6o"));
-    h.className = __xT("MJ00jTO0keKFWfDG"), L6(p, m, h);
+    h.className = __xT("MJ00jTO0keKFWfDG"), R6(p, m, h);
     let g = n === __xT("_K-6PRasjFQuYZdlnApcqJm2") ? e.createElement(__xT("AyZrkigiO6o")) : null;
     g && (g.className = __xT("J8_SBGoqWaZCWZwL3NXsE_DGO-7GX0"), g.hidden = !0, p.append(g));
     let _ = e.createElement(__xT("m1JZ-D5J"));
     _.className = __xT("RxBcGqk_h5ErwD085ND");
     let v = e.createElement(__xT("bR0Hjpf0keK6WjrG"));
-    v.type = __xT("bR0Hjpf0keK6WjrG"), v.className = __xT("VxBVGqk_LEEawDo8dAD"), v.title = __xT("mmgyg6wgmUtAEuQyhaZpeT2jWMZoQXyJ7ge0UGmfAIABDDBoVEJI-XBp"), v.setAttribute?.(__xT("_tYNPux3twX6UYOnoDdamd8V7n8"), __xT("mmgyg6wgmUtAEuQyhaZpeT2jWMZoQXyJ7ge0UGmfAIABDDBoVEJI-XBp")), L6(v, R6(e, __xT("VxBVGqk_LEEawDo8dAD")));
+    v.type = __xT("bR0Hjpf0keK6WjrG"), v.className = __xT("VxBVGqk_LEEawDo8dAD"), v.title = __xT("mmgyg6wgmUtAEuQyhaZpeT2jWMZoQXyJ7ge0UGmfAIABDDBoVEJI-XBp"), v.setAttribute?.(__xT("_tYNPux3twX6UYOnoDdamd8V7n8"), __xT("mmgyg6wgmUtAEuQyhaZpeT2jWMZoQXyJ7ge0UGmfAIABDDBoVEJI-XBp")), R6(v, z6(e, __xT("VxBVGqk_LEEawDo8dAD")));
     let y = e.createElement(__xT("bR0Hjpf0keK6WjrG"));
-    y.type = __xT("bR0Hjpf0keK6WjrG"), y.className = __xT("VxBVGvp_lOEgwDW8jgD"), L6(y, R6(e, __xT("8Q--gLlIYM8i08"))), L6(_, v, y);
+    y.type = __xT("bR0Hjpf0keK6WjrG"), y.className = __xT("VxBVGvp_lOEgwDW8jgD"), R6(y, z6(e, __xT("8Q--gLlIYM8i08"))), R6(_, v, y);
     let b = e.createElement(__xT("m1JZ-D5J"));
     b.className = __xT("aTZckiaiGUo");
     let x = e.createElement(__xT("m1JZ-D5J"));
     x.className = __xT("8f-TgLoIzL8808");
     let S = e.createElement(__xT("m1JZ-D5J")), C = e.createElement(__xT("m1JZ-D5J")), w = e.createElement(__xT("m1JZ-D5J"));
-    S.className = __xT("a8aZuShAvlEq_SFTFVYZlKUa984h0sBPi50"), C.className = __xT("hizLnf-YxDSVqxf0nG6uYTCxi6FAaif57Vc8meAiHv2nTT6O"), w.className = __xT("eUZA0aplLl15R0W-MkYB4b-PQ-CFqq1hasb3PSrD"), L6(x, S, C, w);
+    S.className = __xT("a8aZuShAvlEq_SFTFVYZlKUa984h0sBPi50"), C.className = __xT("hizLnf-YxDSVqxf0nG6uYTCxi6FAaif57Vc8meAiHv2nTT6O"), w.className = __xT("eUZA0aplLl15R0W-MkYB4b-PQ-CFqq1hasb3PSrD"), R6(x, S, C, w);
     let T = {
         time: S,
         locations: C,
@@ -102485,7 +102526,7 @@ function B6(e, t, n, r, i, a, o) {
     }, E = e.createElement(__xT("-kF"));
     E.className = __xT("7GB4Gvq_l5EawZY8ngD");
     let D = e.createElement(__xT("-kF"));
-    D.className = __xT("8S-JgmYIbM8C08"), L6(b, x, E, D), L6(u, p, _), L6(l, d, u, b), L6(s, c, l);
+    D.className = __xT("8S-JgmYIbM8C08"), R6(b, x, E, D), R6(u, p, _), R6(l, d, u, b), R6(s, c, l);
     let O = {
         host: t,
         root: s,
@@ -102513,15 +102554,15 @@ function B6(e, t, n, r, i, a, o) {
     };
     return p.addEventListener(__xT("CQ-2gLGIoM8d08"), () => i(O)), v.addEventListener(__xT("CQ-2gLGIoM8d08"), () => a(O)), y.addEventListener(__xT("CQ-2gLGIoM8d08"), () => o(O)), t.__qqjInlineCard = O, O;
 }
-function V6(e) {
+function H6(e) {
     e.body.hidden = !e.expanded, e.host.setAttribute?.(__xT("Ni-YPR1suFG8YDVlBgpoqoA2"), String(e.expanded)), e.toggle.setAttribute?.(__xT("P8amuxzAvlEq_xVTSDYUlL3avY4d0s-PiO0"), String(e.expanded)), e.toggle.setAttribute?.(__xT("_tYNPux3twX6UYOnoDdamd8V7n8"), `${e.expanded ? __xT("CCiAH8") : __xT("6msIm8")}${e.labelTitle ?? (e.kind === __xT("23ZtkiAiv6o") ? __xT("S05X9-BlJps") : __xT("S05s7IxGMpd"))}`);
 }
-function H6(e, t, n) {
+function U6(e, t, n) {
     let { markerIndices: r, duplicateMarkerFloorIds: i } = Nm(e, t, (e) => mj(e) === __xT("_K-6PRasjFQuYZdlnApcqJm2")), a = String(n?.chatId ?? "").trim(), o = !a || !!(t && a === t), s = new Map(), c = new Set(), l = new Map();
     if (o)
         for (let e of n?.floors ?? []) {
             let t = typeof e?.floorId == __xT("MJ00jpZ0x3KtWjlG") ? e.floorId.trim() : "";
-            !t || !D6(e.messageIndex) || (s.has(t) ? (s.delete(t), c.add(t)) : c.has(t) || s.set(t, e.messageIndex), e.frozen === !0 && D6(e.sourceOrigin?.sourceMessageIndex) && l.set(t, Object.freeze({
+            !t || !O6(e.messageIndex) || (s.has(t) ? (s.delete(t), c.add(t)) : c.has(t) || s.set(t, e.messageIndex), e.frozen === !0 && O6(e.sourceOrigin?.sourceMessageIndex) && l.set(t, Object.freeze({
                 sourceMessageIndex: e.sourceOrigin.sourceMessageIndex,
                 ...typeof e.sourceOrigin.sourceChatId == __xT("MJ00jpZ0x3KtWjlG") ? { sourceChatId: e.sourceOrigin.sourceChatId } : {},
                 ...typeof e.sourceOrigin.sourceHostChatId == __xT("MJ00jpZ0x3KtWjlG") ? { sourceHostChatId: e.sourceOrigin.sourceHostChatId } : {}
@@ -102540,33 +102581,33 @@ function H6(e, t, n) {
         }
     });
 }
-function U6(e) {
+function W6(e) {
     return e.kind === __xT("23ZtkiAiv6o") ? "" : [__xT("8S-JgmYIbM8C08"), __xT("yR0ZjTE0SeKWWjdG")].includes(e.status) ? __xT("8S-JgmYIbM8C08") : e.status === __xT("7jB4Gvw_lEETwD08jND") ? __xT("7jB4Gvw_lEETwD08jND") : e.status === __xT("Zf-6gLxIJL8N08") ? __xT("Zf-6gLxIJL8N08") : "";
 }
-function W6(e, t, n, r, i) {
+function G6(e, t, n, r, i) {
     if (e.host.hidden = t.hideCard === !0, t.kind === __xT("23ZtkiAiv6o")) {
-        e.projection = t, e.labelTitle = __xT("wex2EJZWMLxFUo4npmD67YJbfad"), k6(e.title, e.labelTitle), e.title.title = e.labelTitle, k6(e.status, t.statusText), e.status.className = __xT("MJ00jTO0keKFWfDG"), e.status.title = t.statusDetail ?? "", e.status.setAttribute?.(__xT("_tYNPux3twX6UYOnoDdamd8V7n8"), t.statusDetail ? `${t.statusText}${__xT("JDl")}${t.statusDetail}` : t.statusText), e.extract.hidden = !0, e.extract.disabled = !0, e.exclude.hidden = !0, e.exclude.disabled = !0, e.recallSourceProvider = t.stateCheckFailed ? () => null : r, e.expanded && S6(e, t, n, e.recallSourceProvider(), i), V6(e);
+        e.projection = t, e.labelTitle = __xT("wex2EJZWMLxFUo4npmD67YJbfad"), A6(e.title, e.labelTitle), e.title.title = e.labelTitle, A6(e.status, t.statusText), e.status.className = __xT("MJ00jTO0keKFWfDG"), e.status.title = t.statusDetail ?? "", e.status.setAttribute?.(__xT("_tYNPux3twX6UYOnoDdamd8V7n8"), t.statusDetail ? `${t.statusText}${__xT("JDl")}${t.statusDetail}` : t.statusText), e.extract.hidden = !0, e.extract.disabled = !0, e.exclude.hidden = !0, e.exclude.disabled = !0, e.recallSourceProvider = t.stateCheckFailed ? () => null : r, e.expanded && C6(e, t, n, e.recallSourceProvider(), i), H6(e);
         return;
     }
     let a = JSON.stringify(t);
     if (e.signature === a) {
-        e.extract.hidden = t.readOnly === !0, e.extract.disabled = e.extracting || !t.canExtract, e.facts.hidden = t.memoryExcluded === !0, e.summary.hidden = t.memoryExcluded === !0, e.exclude.hidden = t.readOnly === !0, e.exclude.disabled = e.excluding || t.busy === !0, e.exclude.setAttribute?.(__xT("vgab2ljK8YdE9SmxSM8aci-19LSQCmH4"), String(t.memoryExcluded === !0)), e.exclude.title = t.memoryExcluded === !0 ? __xT("_ZzRkwNQa3mLPe2GJG2xrxJLRfo") : __xT("yAwredvZbHZAK5g_VBW"), e.exclude.setAttribute?.(__xT("_tYNPux3twX6UYOnoDdamd8V7n8"), e.exclude.title), V6(e);
+        e.extract.hidden = t.readOnly === !0, e.extract.disabled = e.extracting || !t.canExtract, e.facts.hidden = t.memoryExcluded === !0, e.summary.hidden = t.memoryExcluded === !0, e.exclude.hidden = t.readOnly === !0, e.exclude.disabled = e.excluding || t.busy === !0, e.exclude.setAttribute?.(__xT("vgab2ljK8YdE9SmxSM8aci-19LSQCmH4"), String(t.memoryExcluded === !0)), e.exclude.title = t.memoryExcluded === !0 ? __xT("_ZzRkwNQa3mLPe2GJG2xrxJLRfo") : __xT("yAwredvZbHZAK5g_VBW"), e.exclude.setAttribute?.(__xT("_tYNPux3twX6UYOnoDdamd8V7n8"), e.exclude.title), H6(e);
         return;
     }
     e.signature = a, e.projection = t;
-    let o = t.kind === __xT("23ZtkiAiv6o") ? __xT("wex2EJZWMLxFUo4npmD67YJbfad") : D6(t.messageIndex) ? `${__xT("x8YAZr")}${t.messageIndex}${__xT("w1o3xXGn")}` : __xT("S05s7IxGMpd");
-    if (e.labelTitle = o, k6(e.title, o), e.title.title = o, k6(e.status, t.statusText), e.status.className = `${__xT("MJ00jTO0keKFWfDG")}${U6(t) ? `${__xT("kkF")}${U6(t)}` : ""}`, t.kind === __xT("_K-6PRasjFQuYZdlnApcqJm2")) {
+    let o = t.kind === __xT("23ZtkiAiv6o") ? __xT("wex2EJZWMLxFUo4npmD67YJbfad") : O6(t.messageIndex) ? `${__xT("x8YAZr")}${t.messageIndex}${__xT("w1o3xXGn")}` : __xT("S05s7IxGMpd");
+    if (e.labelTitle = o, A6(e.title, o), e.title.title = o, A6(e.status, t.statusText), e.status.className = `${__xT("MJ00jTO0keKFWfDG")}${W6(t) ? `${__xT("kkF")}${W6(t)}` : ""}`, t.kind === __xT("_K-6PRasjFQuYZdlnApcqJm2")) {
         e.facts.hidden = t.memoryExcluded === !0, e.summary.hidden = t.memoryExcluded === !0;
         let n = String(t.headerTime ?? "");
-        k6(e.timestamp, n), e.timestamp.hidden = !n, k6(e.fields.time, `${__xT("TDtdIHCJ")}${t.time}`), k6(e.fields.locations, `${__xT("ibAhMCCJ")}${t.locations}`), k6(e.fields.people, `${__xT("J3fZMzCJ")}${t.people}`), k6(e.summary, t.summary);
+        A6(e.timestamp, n), e.timestamp.hidden = !n, A6(e.fields.time, `${__xT("TDtdIHCJ")}${t.time}`), A6(e.fields.locations, `${__xT("ibAhMCCJ")}${t.locations}`), A6(e.fields.people, `${__xT("J3fZMzCJ")}${t.people}`), A6(e.summary, t.summary);
         let r = t.error || e.exclusionFeedback || "";
-        k6(e.error, r), e.error.hidden = !r;
+        A6(e.error, r), e.error.hidden = !r;
         let i = `${__xT("hqUr6jcobpF")}${o}${__xT("nleu6F9kpzlvy4J14uZXoSX_CNv3j1jupE5pXuC7")}`;
         e.extract.title = i, e.extract.setAttribute?.(__xT("_tYNPux3twX6UYOnoDdamd8V7n8"), i), e.extract.hidden = t.readOnly === !0, e.extract.disabled = e.extracting || !t.canExtract, e.exclude.hidden = t.readOnly === !0, e.exclude.disabled = e.excluding || t.busy === !0, e.exclude.setAttribute?.(__xT("vgab2ljK8YdE9SmxSM8aci-19LSQCmH4"), String(t.memoryExcluded === !0)), e.exclude.title = t.memoryExcluded === !0 ? __xT("_ZzRkwNQa3mLPe2GJG2xrxJLRfo") : __xT("yAwredvZbHZAK5g_VBW"), e.exclude.setAttribute?.(__xT("_tYNPux3twX6UYOnoDdamd8V7n8"), e.exclude.title);
     }
-    V6(e);
+    H6(e);
 }
-function G6({ memoryRuntime: e, recallRuntime: t, hostAdapter: n, echoStore: r, chatSurface: i, documentRef: a = globalThis.document, windowRef: o = a?.defaultView ?? globalThis, projectReceipt: c = BT, logger: l = console, accountHandleProvider: u = () => "" } = {}) {
+function K6({ memoryRuntime: e, recallRuntime: t, hostAdapter: n, echoStore: r, chatSurface: i, documentRef: a = globalThis.document, windowRef: o = a?.defaultView ?? globalThis, projectReceipt: c = BT, logger: l = console, accountHandleProvider: u = () => "" } = {}) {
     if (!e || typeof e.getState != __xT("RDlM-oasRUK6sEp1svQZNr") || typeof e.extractFloor != __xT("RDlM-oasRUK6sEp1svQZNr"))
         throw TypeError(__xT("Cvk1wMnbKRVEptY94Dg4-qwNaeBPM4eG6d6GghKNYOH8EjbDTEuXlNC91od"));
     if (!t || typeof t.getState != __xT("RDlM-oasRUK6sEp1svQZNr"))
@@ -102580,10 +102621,10 @@ function G6({ memoryRuntime: e, recallRuntime: t, hostAdapter: n, echoStore: r, 
         error: __xT("JGBXG_M_w4FFwCW89gD"),
         knot: __xT("JGBSG_n_w4FSwCY8jID"),
         line: __xT("82FKe8CX8Q8exb_Cb06xZSiU2vgTnbGMJmK5b-i3bCKmW5V3W5-gEgiLEgOzDV6hUf3vxBTcmu_oKXVjEmkdf_-CDFP_v0eYqw2F3q_RsNgMvglCn2uAQKJ5l_s8d0")
-    }), I = 1, L = 1, R = "", z = "", B = new WeakMap(), V = {}, H = x6({
+    }), I = 1, L = 1, R = "", z = "", B = new WeakMap(), V = {}, H = S6({
         memoryRuntime: e,
         echoStore: r,
-        resolveInlineMessageIndex: P6,
+        resolveInlineMessageIndex: F6,
         documentRef: a,
         windowRef: o,
         accountHandleProvider: u,
@@ -102592,7 +102633,7 @@ function G6({ memoryRuntime: e, recallRuntime: t, hostAdapter: n, echoStore: r, 
         for (let t of e)
             t.view.receiptPending === t.pendingReceipt && (t.view.receiptPending = null);
     }, ee = (e) => {
-        N6(e?.style, __xT("gZGE_HTsus-ywNlcsE8OfVolCGvlX7hnnriQTHiKTyNevY"), F.knot), N6(e?.style, __xT("gZGE_HTsus-ywNlcsE8OfVolCGvlX7hnnriNTHnKTTNivY"), F.line), N6(e?.style, __xT("vJ1IVUm5OuK2gsZdmmYNArSUTxyOxxudD80dIa7HsfHy9_B7oVUCIdSjmVsT4zWp"), String(I)), N6(e?.style, __xT("WYoCd2j3qh-0Eqjqgp8cxsSoBmLxz4XNtRIPer"), String(L)), N6(e?.style, __xT("gZGE_HTsus-ywNlcsE8OfVolCGvlX7hnnrihTHwKVTNevY"), F.soft), N6(e?.style, __xT("yxuzGq2_K5E7wDs8uAD"), F.panel), N6(e?.style, __xT("GKI17no0G9bVAybKlBvutXI7TAh1a6pZjhR3T6HhrZwxQRJ8Pv2PG8"), F.success), N6(e?.style, __xT("ZiYnnfkYFDxtqEz0Ix6iY67x31F2aiZ51VcHmKeieu2ITTTO"), F.error);
+        P6(e?.style, __xT("gZGE_HTsus-ywNlcsE8OfVolCGvlX7hnnriQTHiKTyNevY"), F.knot), P6(e?.style, __xT("gZGE_HTsus-ywNlcsE8OfVolCGvlX7hnnriNTHnKTTNivY"), F.line), P6(e?.style, __xT("vJ1IVUm5OuK2gsZdmmYNArSUTxyOxxudD80dIa7HsfHy9_B7oVUCIdSjmVsT4zWp"), String(I)), P6(e?.style, __xT("WYoCd2j3qh-0Eqjqgp8cxsSoBmLxz4XNtRIPer"), String(L)), P6(e?.style, __xT("gZGE_HTsus-ywNlcsE8OfVolCGvlX7hnnrihTHwKVTNevY"), F.soft), P6(e?.style, __xT("yxuzGq2_K5E7wDs8uAD"), F.panel), P6(e?.style, __xT("GKI17no0G9bVAybKlBvutXI7TAh1a6pZjhR3T6HhrZwxQRJ8Pv2PG8"), F.success), P6(e?.style, __xT("ZiYnnfkYFDxtqEz0Ix6iY67x31F2aiZ51VcHmKeieu2ITTTO"), F.error);
         for (let [t, n] of Object.entries({
             text: __xT("vNaY2hrKD05z9xgxxw8dc3q1qMSiCLO4"),
             muted: F.soft,
@@ -102602,8 +102643,8 @@ function G6({ memoryRuntime: e, recallRuntime: t, hostAdapter: n, echoStore: r, 
             surface: F.panel,
             line: F.line
         }))
-            N6(e?.style, `${__xT("fg-W2hsKDY5X9FyxEt8Vc3w1qLSICeR4")}${t}`, n);
-        N6(e?.style, __xT("gZGE_HTsus-ywNlcaO8mfRdl3jvhX7Rnnri8THwKTTNevY"), R ? `${__xT("k_F")}${R}${__xT("k_F")}` : __xT("pxB1Gvn_e5ESwDG8dAD"));
+            P6(e?.style, `${__xT("fg-W2hsKDY5X9FyxEt8Vc3w1qLSICeR4")}${t}`, n);
+        P6(e?.style, __xT("gZGE_HTsus-ywNlcaO8mfRdl3jvhX7Rnnri8THwKTTNevY"), R ? `${__xT("k_F")}${R}${__xT("k_F")}` : __xT("pxB1Gvn_e5ESwDG8dAD"));
         let t = e?.shadowRoot;
         if (t) {
             let e = t.querySelector?.(__xT("47yhBoPcqfKQMZajxrhQU9IBpnY-Xf-01fRnMkHyl0TcNKGwcwq1ws3o5sZheovhL9GMkr"));
@@ -102619,16 +102660,16 @@ function G6({ memoryRuntime: e, recallRuntime: t, hostAdapter: n, echoStore: r, 
         v !== null && (o?.clearTimeout?.(v), v = null), _?.disconnect?.(), _ = null, m += 1;
     }, G = () => {
         for (let e of b.values())
-            A6(e.host);
+            j6(e.host);
         b.clear();
-        for (let e of a?.querySelectorAll?.(w6) ?? [])
-            A6(e);
+        for (let e of a?.querySelectorAll?.(T6) ?? [])
+            j6(e);
     }, K = () => {
         H.clear(), p += 1, te(), C.clear(), g = null, G();
     };
     function q(e, t, n = null) {
         let r = b.get(e);
-        r?.messageElement === t && (A6(r.host), b.delete(e)), n && H.release(e, n);
+        r?.messageElement === t && (j6(r.host), b.delete(e)), n && H.release(e, n);
     }
     function J() {
         let e = D;
@@ -102643,8 +102684,8 @@ function G6({ memoryRuntime: e, recallRuntime: t, hostAdapter: n, echoStore: r, 
                 id: __xT("j4hed9XnDevHB3DcyGNEGaq6Eq3tuZSIjnIlM6-5jM57xn4lyvtUlB0upT9u5FsUiDqI_YqIk_l"),
                 protocolVersion: 1,
                 didMount({ mesid: e, element: t }) {
-                    let r = O6(e);
-                    if (!D6(r))
+                    let r = k6(e);
+                    if (!O6(r))
                         return;
                     let i = {
                         element: t,
@@ -102657,8 +102698,8 @@ function G6({ memoryRuntime: e, recallRuntime: t, hostAdapter: n, echoStore: r, 
                     };
                 },
                 didCommitContent({ mesid: e, element: t, content: n }) {
-                    let r = O6(e), i = E.get(t);
-                    if (!D6(r) || !i)
+                    let r = k6(e), i = E.get(t);
+                    if (!O6(r) || !i)
                         return;
                     r !== i.index && q(i.index, t, i.content), i.index = r;
                     let a = { content: n };
@@ -102669,7 +102710,7 @@ function G6({ memoryRuntime: e, recallRuntime: t, hostAdapter: n, echoStore: r, 
             }) ?? !0, J;
     }
     let X = (e, t, n) => `${e}${__xT("S_F")}${t}${__xT("S_F")}${n}`, ne = (e) => {
-        e.expanded = !e.expanded, x.set(e.stateKey, e.expanded), e.expanded && e.kind === __xT("23ZtkiAiv6o") && e.recallSourceProvider && S6(e, e.projection, a, e.recallSourceProvider(), S), V6(e);
+        e.expanded = !e.expanded, x.set(e.stateKey, e.expanded), e.expanded && e.kind === __xT("23ZtkiAiv6o") && e.recallSourceProvider && C6(e, e.projection, a, e.recallSourceProvider(), S), H6(e);
     }, re = (t) => {
         let n = t.projection;
         if (!d || t.extracting || n?.kind !== __xT("_K-6PRasjFQuYZdlnApcqJm2") || !n.canExtract || !n.floorId)
@@ -102692,25 +102733,25 @@ function G6({ memoryRuntime: e, recallRuntime: t, hostAdapter: n, echoStore: r, 
         let n = t.projection;
         !d || t.excluding || n?.kind !== __xT("_K-6PRasjFQuYZdlnApcqJm2") || n.readOnly === !0 || n.busy === !0 || (t.excluding = !0, t.exclude.disabled = !0, t.exclusionFeedback = "", Promise.resolve(e.setMemoryExcluded?.(t.messageIndex, n.memoryExcluded !== !0)).then((e) => {
             if (![__xT("qi-oPRAsI9QDYZDlugpoqom2"), __xT("vK-cPVasjWQGYDrlIIpoqom2")].includes(e?.status)) {
-                t.exclusionFeedback = String(e?.message ?? __xT("bZ5zGjS9xfPvrXQgC-sATy9mcgPOTDtWFMnIIr")).slice(0, 240), t.expanded = !0, x.set(t.stateKey, !0), k6(t.error, t.exclusionFeedback), t.error.hidden = !1, V6(t);
+                t.exclusionFeedback = String(e?.message ?? __xT("bZ5zGjS9xfPvrXQgC-sATy9mcgPOTDtWFMnIIr")).slice(0, 240), t.expanded = !0, x.set(t.stateKey, !0), A6(t.error, t.exclusionFeedback), t.error.hidden = !1, H6(t);
                 return;
             }
-            t.exclusionFeedback = "", k6(t.error, ""), t.error.hidden = !0, e.status === __xT("qi-oPRAsI9QDYZDlugpoqom2") && ge();
+            t.exclusionFeedback = "", A6(t.error, ""), t.error.hidden = !0, e.status === __xT("qi-oPRAsI9QDYZDlugpoqom2") && ge();
         }).catch((e) => {
-            t.exclusionFeedback = s(e, { fallback: __xT("cl7r94AsbGQEy1HoVvZQIRGUxix8HEbCHJz-BnxV") }), t.expanded = !0, x.set(t.stateKey, !0), k6(t.error, t.exclusionFeedback), t.error.hidden = !1, V6(t);
+            t.exclusionFeedback = s(e, { fallback: __xT("cl7r94AsbGQEy1HoVvZQIRGUxix8HEbCHJz-BnxV") }), t.expanded = !0, x.set(t.stateKey, !0), A6(t.error, t.exclusionFeedback), t.error.hidden = !1, H6(t);
         }).finally(() => {
             t.excluding = !1, ge();
         }));
     }, ae = (e, t, n, r) => {
-        let i = F6(e);
+        let i = I6(e);
         if (!i?.append)
             return null;
         let o = b.get(t);
-        if (o && (o.kind !== n || o.host?.parentElement !== i || o.host?.isConnected === !1) && (A6(o.host), b.delete(t), o = null), !o) {
-            let e = [...i.querySelectorAll?.(w6) ?? []].find((e) => P6(e) === t) ?? null;
-            e && e.__qqjInlineOwner !== V && (A6(e), e = null), e || (e = a.createElement(__xT("m1JZ-D5J")), e.className = __xT("HUZX0-ql8lMfRH9-MnYC4MiP9c8Yqqah4Gb5PxVD"), e.setAttribute?.(__xT("uinX7nr099ytAMKKmBvItgu7TAh1a6LZQhRnTtHhMJwbQRQ8Pv2AG8"), __xT("2eZ6k3Ai_Uo")), e.setAttribute?.(__xT("lmZa0aplLl15RHD-z_Yn41tPOcCgqqNhExbwPSVD"), String(t)), e.dataset && (e.dataset.qqjInlineHost = __xT("2eZ6k3Ai_Uo"), e.dataset.messageId = String(t)), i.append(e)), e.__qqjInlineOwner = V;
+        if (o && (o.kind !== n || o.host?.parentElement !== i || o.host?.isConnected === !1) && (j6(o.host), b.delete(t), o = null), !o) {
+            let e = [...i.querySelectorAll?.(T6) ?? []].find((e) => F6(e) === t) ?? null;
+            e && e.__qqjInlineOwner !== V && (j6(e), e = null), e || (e = a.createElement(__xT("m1JZ-D5J")), e.className = __xT("HUZX0-ql8lMfRH9-MnYC4MiP9c8Yqqah4Gb5PxVD"), e.setAttribute?.(__xT("uinX7nr099ytAMKKmBvItgu7TAh1a6LZQhRnTtHhMJwbQRQ8Pv2AG8"), __xT("2eZ6k3Ai_Uo")), e.setAttribute?.(__xT("lmZa0aplLl15RHD-z_Yn41tPOcCgqqNhExbwPSVD"), String(t)), e.dataset && (e.dataset.qqjInlineHost = __xT("2eZ6k3Ai_Uo"), e.dataset.messageId = String(t)), i.append(e)), e.__qqjInlineOwner = V;
             let s = X(r, t, n);
-            o = e.__qqjInlineCard ?? B6(a, e, n, x.get(s) === !0, ne, re, ie), ee(e), o.stateKey = s, o.kind = n, b.set(t, o);
+            o = e.__qqjInlineCard ?? V6(a, e, n, x.get(s) === !0, ne, re, ie), ee(e), o.stateKey = s, o.kind = n, b.set(t, o);
         }
         return o.messageIndex = t, o.messageElement = e, o;
     }, se = (e, t, n) => {
@@ -102756,7 +102797,7 @@ function G6({ memoryRuntime: e, recallRuntime: t, hostAdapter: n, echoStore: r, 
         let r = [];
         for (let e of n) {
             let { message: t, messageIndex: n, messageText: i, receipt: a, stamp: o, view: s, pendingReceipt: c } = e;
-            t.mes === i && t.extra?.qqj_v3_recall_receipt === a && j6(a) === o && b.get(n) === s && s.host?.isConnected !== !1 && s.receiptPending === c ? r.push(e) : s.receiptPending === c && (s.receiptPending = null);
+            t.mes === i && t.extra?.qqj_v3_recall_receipt === a && M6(a) === o && b.get(n) === s && s.host?.isConnected !== !1 && s.receiptPending === c ? r.push(e) : s.receiptPending === c && (s.receiptPending = null);
         }
         if (!r.length)
             return;
@@ -102777,7 +102818,7 @@ function G6({ memoryRuntime: e, recallRuntime: t, hostAdapter: n, echoStore: r, 
             let h = yj(n || null);
             p.receiptIdentity = l, p.receiptMessageText = c, p.receiptStamp = u, p.receiptChatId = d, p.receiptProjection = h, p.receiptSettled = !0;
             let g = se(o, d, r) ?? h, _ = s.get(f);
-            _ || (_ = new Map(), s.set(f, _)), W6(p, g, a, () => (_.has(d) || (i ??= e.getState(), _.set(d, H6(f, d, i))), _.get(d)), S);
+            _ || (_ = new Map(), s.set(f, _)), G6(p, g, a, () => (_.has(d) || (i ??= e.getState(), _.set(d, U6(f, d, i))), _.get(d)), S);
         }
     }, le = (e) => {
         if (!U) {
@@ -102788,20 +102829,20 @@ function G6({ memoryRuntime: e, recallRuntime: t, hostAdapter: n, echoStore: r, 
     }, ue = (e, t, n, r, i, o, s) => {
         let c = se(o, r, n), l = t.extra?.[Kw];
         if (!l || typeof l != __xT("oJ03jTJ0c3KaWfdG")) {
-            e.receiptIdentity = null, e.receiptMessageText = null, e.receiptStamp = null, e.receiptChatId = null, e.receiptProjection = null, e.receiptSettled = !1, W6(e, c ?? yj(null), a, i, S);
+            e.receiptIdentity = null, e.receiptMessageText = null, e.receiptStamp = null, e.receiptChatId = null, e.receiptProjection = null, e.receiptSettled = !1, G6(e, c ?? yj(null), a, i, S);
             return;
         }
-        let u = t.mes, p = j6(l);
+        let u = t.mes, p = M6(l);
         (e.receiptIdentity !== l || e.receiptMessageText !== u || e.receiptStamp !== p || e.receiptChatId !== r) && (e.receiptIdentity = null, e.receiptMessageText = null, e.receiptStamp = null, e.receiptChatId = null, e.receiptProjection = null, e.receiptSettled = !1);
         let m = e.receiptIdentity === l && e.receiptMessageText === u && e.receiptStamp === p && e.receiptChatId === r && e.receiptSettled === !0, h = e.receiptPending?.receipt === l && e.receiptPending.messageText === u && e.receiptPending.stamp === p && e.receiptPending.chatId === r;
         if (c)
-            W6(e, c, a, i, S);
+            G6(e, c, a, i, S);
         else if (m) {
-            W6(e, e.receiptProjection, a, i, S);
+            G6(e, e.receiptProjection, a, i, S);
             return;
         }
         else
-            W6(e, Object.freeze({
+            G6(e, Object.freeze({
                 status: __xT("7jB4Gvw_lEETwD08jND"),
                 statusText: __xT("Vm4agHblv2s8F0I70nhGm0"),
                 summary: __xT("hoFpZN3sFQOSeb77bf3Rg0uyrWnznVbwvV_-gnxV"),
@@ -102819,7 +102860,7 @@ function G6({ memoryRuntime: e, recallRuntime: t, hostAdapter: n, echoStore: r, 
             chatId: r
         };
         e.receiptPending = g, ce(t, r, n, p).then((i) => {
-            if (!d || f || t.mes !== u || t.extra?.qqj_v3_recall_receipt !== l || j6(l) !== p || b.get(n) !== e || e.host?.isConnected === !1) {
+            if (!d || f || t.mes !== u || t.extra?.qqj_v3_recall_receipt !== l || M6(l) !== p || b.get(n) !== e || e.host?.isConnected === !1) {
                 e.receiptPending === g && (e.receiptPending = null);
                 return;
             }
@@ -102856,24 +102897,24 @@ function G6({ memoryRuntime: e, recallRuntime: t, hostAdapter: n, echoStore: r, 
         let u = new Map(), m = T ? [...E.values()].filter((e) => e.content && e.element.isConnected && e.hostChatId === r.chatId) : null;
         if (m)
             for (let e of m) {
-                let t = P6(e.element);
-                D6(t) && t !== e.index && (q(e.index, e.element, e.content), e.index = t);
+                let t = F6(e.element);
+                O6(t) && t !== e.index && (q(e.index, e.element, e.content), e.index = t);
             }
         let h = m ? m.map((e) => e.element) : l.querySelectorAll(__xT("STZSkiAiv1o"));
         for (let e of h) {
-            let t = P6(e), n = mj(D6(t) ? i[t] : null);
+            let t = F6(e), n = mj(O6(t) ? i[t] : null);
             if (!P(n) && !(N && n === __xT("_K-6PRasjFQuYZdlnApcqJm2")))
                 continue;
             let r = u.get(t);
-            (!r || I6(e, n) >= r.priority) && u.set(t, {
+            (!r || L6(e, n) >= r.priority) && u.set(t, {
                 element: e,
                 role: n,
-                priority: I6(e, n)
+                priority: L6(e, n)
             });
         }
         if (N && H.reconcile(r, [...u].filter(([, e]) => e.role === __xT("_K-6PRasjFQuYZdlnApcqJm2"))), !j && !M)
             return G(), !0;
-        let y = M && [...u.values()].some((e) => e.role === __xT("_K-6PRasjFQuYZdlnApcqJm2")), x = j && [...u.values()].some((e) => e.role === __xT("23ZtkiAiv6o")), w = y ? e.getState() : null, D = x ? t.getState() : null, O, k = () => O ??= H6(i, s, w ??= e.getState()), A = y ? _j(w) : null, F = !0;
+        let y = M && [...u.values()].some((e) => e.role === __xT("_K-6PRasjFQuYZdlnApcqJm2")), x = j && [...u.values()].some((e) => e.role === __xT("23ZtkiAiv6o")), w = y ? e.getState() : null, D = x ? t.getState() : null, O, k = () => O ??= U6(i, s, w ??= e.getState()), A = y ? _j(w) : null, F = !0;
         for (let [e, t] of u) {
             if (!P(t.role))
                 continue;
@@ -102882,16 +102923,16 @@ function G6({ memoryRuntime: e, recallRuntime: t, hostAdapter: n, echoStore: r, 
                 F = !1;
                 continue;
             }
-            t.role === __xT("_K-6PRasjFQuYZdlnApcqJm2") ? W6(n, vj(w, e, null, {
+            t.role === __xT("_K-6PRasjFQuYZdlnApcqJm2") ? G6(n, vj(w, e, null, {
                 migrationAliasId: i[e]?.extra?.qianqianjie_migration_alias ?? null,
                 memoryExcluded: wt(i[e])
             }, A), a, null, S) : ue(n, i[e], e, s, k, D, i);
         }
         for (let [e, t] of [...b])
-            (!u.has(e) || !P(u.get(e).role)) && (A6(t.host), b.delete(e));
-        for (let e of T ? [] : a.querySelectorAll(w6)) {
-            let t = P6(e);
-            (!D6(t) || b.get(t)?.host !== e) && A6(e);
+            (!u.has(e) || !P(u.get(e).role)) && (j6(t.host), b.delete(e));
+        for (let e of T ? [] : a.querySelectorAll(T6)) {
+            let t = F6(e);
+            (!O6(t) || b.get(t)?.host !== e) && j6(e);
         }
         if (!T) {
             !u.size && i.some((e) => P(mj(e))) && (F = !1);
@@ -102900,7 +102941,7 @@ function G6({ memoryRuntime: e, recallRuntime: t, hostAdapter: n, echoStore: r, 
         }
         return F && C.clear(), F;
     }, fe = (e) => {
-        if (!d || f || e !== m || (_?.disconnect?.(), _ = null, de()) || T || h >= C6.length)
+        if (!d || f || e !== m || (_?.disconnect?.(), _ = null, de()) || T || h >= w6.length)
             return;
         let t = o?.MutationObserver ?? globalThis.MutationObserver, n = a?.querySelector?.(__xT("HQ-VgL9Iow8i08")) ?? a?.body;
         typeof t == __xT("RDlM-oasRUK6sEp1svQZNr") && n && (_ = new t(() => {
@@ -102909,12 +102950,12 @@ function G6({ memoryRuntime: e, recallRuntime: t, hostAdapter: n, echoStore: r, 
             childList: !0,
             subtree: !0,
             attributes: !0,
-            attributeFilter: [...T6]
+            attributeFilter: [...E6]
         }));
         let r = h;
         h += 1, v = o?.setTimeout?.(() => {
             v = null, fe(e);
-        }, C6[r]) ?? null;
+        }, w6[r]) ?? null;
     }, pe = null;
     function me() {
         pe !== null && (o.cancelAnimationFrame(pe), pe = null);
@@ -102931,8 +102972,8 @@ function G6({ memoryRuntime: e, recallRuntime: t, hostAdapter: n, echoStore: r, 
     function ge(...e) {
         if (me(), !(!d || f)) {
             for (let t of e) {
-                let e = O6(t);
-                if (e !== null && D6(e))
+                let e = k6(t);
+                if (e !== null && O6(e))
                     C.add(e);
                 else if (t && typeof t == __xT("oJ03jTJ0c3KaWfdG"))
                     for (let e of [
@@ -102942,8 +102983,8 @@ function G6({ memoryRuntime: e, recallRuntime: t, hostAdapter: n, echoStore: r, 
                     ]) {
                         if (!Object.hasOwn(t, e))
                             continue;
-                        let n = O6(t[e]);
-                        n !== null && D6(n) && C.add(n);
+                        let n = k6(t[e]);
+                        n !== null && O6(n) && C.add(n);
                     }
             }
             y || (y = !0, Promise.resolve().then(() => {
@@ -102994,7 +103035,7 @@ function G6({ memoryRuntime: e, recallRuntime: t, hostAdapter: n, echoStore: r, 
                         __xT("YYJEd4l3iR-2EOVqyp85x2hoemL3zAgN4JIjer"),
                         __xT("6nSLtgvOtKaKrSYqmFeEV1dMHT6KuZtWz-tOB8Lk2-RdKkOcVsnUxBgU")
                     ].includes(e)) {
-                        let n = e === __xT("uUZI0sklBVMRRLx-E_Yp4YkPZ-COqQIhpsbcPcVD") ? O6(t[0]?.messageIndex ?? t[0]?.messageId ?? t[0]) : null;
+                        let n = e === __xT("uUZI0sklBVMRRLx-E_Yp4YkPZ-COqQIhpsbcPcVD") ? k6(t[0]?.messageIndex ?? t[0]?.messageId ?? t[0]) : null;
                         N && H.invalidate(n);
                     }
                     ge(...t);
@@ -103025,19 +103066,19 @@ function G6({ memoryRuntime: e, recallRuntime: t, hostAdapter: n, echoStore: r, 
         if (r !== j || i !== M || N !== (n === !0)) {
             j = r, M = i, N = n === !0, N || H.clear();
             for (let [e, t] of b)
-                P(t.kind) || (A6(t.host), b.delete(e));
+                P(t.kind) || (j6(t.host), b.delete(e));
             ge();
         }
     }
     function Se(e) {
         z = typeof e?.fontCssUrl == __xT("MJ00jpZ0x3KtWjlG") ? e.fontCssUrl : "", R = z && typeof e?.family == __xT("MJ00jpZ0x3KtWjlG") ? e.family.replace(__xR("ZpaMPpUsHWQ7YZ8llgpcqbT2", "gu"), __xT("kkF")).replace(__xR("j1JB-CSJ", "gu"), __xT("kkF")).trim() : "", I = Number.isFinite(Number(e?.fixedScale)) ? Number(e.fixedScale) : 1, L = Number.isFinite(Number(e?.scale)) ? Number(e.scale) : Number.isFinite(Number(e?.fixedScale)) ? Number(e.fixedScale) * .85 : 1, F = Object.freeze({
-            knot: M6(e?.palette?.knot, __xT("JGBSG_n_w4FSwCY8jID")),
-            ink: M6(e?.palette?.ink, __xT("vNaY2hrKD05z9xgxxw8dc3q1qMSiCLO4")),
-            soft: M6(e?.palette?.soft, __xT("vNaY2hrKD05z9xgxxw8dc3q1qMSiCLO4")),
-            panel: M6(e?.palette?.panel, __xT("18_ABGoqAuZKWZ_LhNXAE_VGOq7fX0")),
-            success: M6(e?.palette?.success, __xT("JGu-Gvk_UEE4wCs89gD")),
-            error: M6(e?.palette?.crimson, __xT("JGBXG_M_w4FFwCW89gD")),
-            line: M6(e?.palette?.line, __xT("82FKe8CX8Q8exb_Cb06xZSiU2vgTnbGMJmK5b-i3bCKmW5V3W5-gEgiLEgOzDV6hUf3vxBTcmu_oKXVjEmkdf_-CDFP_v0eYqw2F3q_RsNgMvglCn2uAQKJ5l_s8d0"))
+            knot: N6(e?.palette?.knot, __xT("JGBSG_n_w4FSwCY8jID")),
+            ink: N6(e?.palette?.ink, __xT("vNaY2hrKD05z9xgxxw8dc3q1qMSiCLO4")),
+            soft: N6(e?.palette?.soft, __xT("vNaY2hrKD05z9xgxxw8dc3q1qMSiCLO4")),
+            panel: N6(e?.palette?.panel, __xT("18_ABGoqAuZKWZ_LhNXAE_VGOq7fX0")),
+            success: N6(e?.palette?.success, __xT("JGu-Gvk_UEE4wCs89gD")),
+            error: N6(e?.palette?.crimson, __xT("JGBXG_M_w4FFwCW89gD")),
+            line: N6(e?.palette?.line, __xT("82FKe8CX8Q8exb_Cb06xZSiU2vgTnbGMJmK5b-i3bCKmW5V3W5-gEgiLEgOzDV6hUf3vxBTcmu_oKXVjEmkdf_-CDFP_v0eYqw2F3q_RsNgMvglCn2uAQKJ5l_s8d0"))
         });
         for (let e of b.values())
             ee(e.host);
@@ -103067,14 +103108,14 @@ function G6({ memoryRuntime: e, recallRuntime: t, hostAdapter: n, echoStore: r, 
         })
     });
 }
-function K6(e, t) {
+function q6(e, t) {
     return !e?.axis || !t ? e : {
         ...t,
         ...e.activeYear == null ? {} : { activeYear: e.activeYear },
         ...e.yearTables?.length ? { yearTables: e.yearTables } : {}
     };
 }
-function q6(e, t) {
+function J6(e, t) {
     return !e?.axis || !t?.axis ? !1 : io({
         ...e,
         yearTables: void 0
@@ -103083,7 +103124,7 @@ function q6(e, t) {
         yearTables: void 0
     });
 }
-function J6(e, t, n, r) {
+function Y6(e, t, n, r) {
     if (e?.is_user !== !1 || e.is_system || e.is_hidden || e.hidden || wt(e))
         return null;
     let i = t.axis ? e.extra?.gouhua_snapshot : null, a = i?.v >= 2 ? Xa(i.calendar, i.anchor) : null;
@@ -103117,15 +103158,15 @@ function J6(e, t, n, r) {
         table: a
     };
 }
-function Y6(e, t, n, { history: r = !1, referenceTags: i = "", newFloor: a = !1 } = {}) {
+function X6(e, t, n, { history: r = !1, referenceTags: i = "", newFloor: a = !1 } = {}) {
     if (!e || !Array.isArray(n) || e.axis && !t)
         return e;
     e.axis || (t = e);
-    let o = K6(e, t), s = new Map((e.yearTables ?? []).map((e) => [e.year, e])), c = e.activeYear, l = null;
+    let o = q6(e, t), s = new Map((e.yearTables ?? []).map((e) => [e.year, e])), c = e.activeYear, l = null;
     for (let a = n.length - 1; a >= 0; a--) {
         let u = n[a];
         if (!l && u?.is_user === !1 && !u.is_system && !u.is_hidden && !u.hidden && !wt(u)) {
-            if (l = J6(u, o, i, !1), l && (c == null || l.year > c) && (c != null && !s.has(c) && s.set(c, e.axis ? {
+            if (l = Y6(u, o, i, !1), l && (c == null || l.year > c) && (c != null && !s.has(c) && s.set(c, e.axis ? {
                 year: c,
                 axis: e.axis,
                 prefix: e.prefix,
@@ -103137,7 +103178,7 @@ function Y6(e, t, n, { history: r = !1, referenceTags: i = "", newFloor: a = !1 
                 break;
         }
         else if (r && u?.extra?.gouhua_snapshot?.v >= 2) {
-            let e = J6(u, t, i, !0);
+            let e = Y6(u, t, i, !0);
             e?.table && e.year < c && !s.has(e.year) && s.set(e.year, {
                 year: e.year,
                 ...e.table
@@ -103146,14 +103187,14 @@ function Y6(e, t, n, { history: r = !1, referenceTags: i = "", newFloor: a = !1 
     }
     if (c == null)
         return e;
-    let u = c !== e.activeYear, d = e.axis && a && l?.year === c && !q6(e, t);
+    let u = c !== e.activeYear, d = e.axis && a && l?.year === c && !J6(e, t);
     return !u && !d && s.size === (e.yearTables?.length ?? 0) ? e : $a({
         ...u || d ? t : e,
         activeYear: c,
         yearTables: [...s.values()]
     }) ?? e;
 }
-function X6(e, t, n = {}) {
+function Z6(e, t, n = {}) {
     let r = (e) => e?.axis ? __xT("a3ZWkiNiv1o") : String(e?.months);
     if (r(e) === r(t))
         return {
@@ -103175,17 +103216,17 @@ function X6(e, t, n = {}) {
         archives: i
     };
 }
-var Z6 = null, Q6 = () => !!(T || D), $6 = () => Q6() || Z6?.getState().active === !0, e8 = () => {
+var Q6 = null, $6 = () => !!(T || D), e8 = () => $6() || Q6?.getState().active === !0, t8 = () => {
     try {
         if (typeof C.isGenerationInFlight != __xT("RDlM-oasRUK6sEp1svQZNr"))
             return null;
         let e = C.isGenerationInFlight();
-        return typeof e == __xT("RjBMGvi_lOEAwDx8uID") ? e || !!D || Z6?.getState().active === !0 : null;
+        return typeof e == __xT("RjBMGvi_lOEAwDx8uID") ? e || !!D || Q6?.getState().active === !0 : null;
     }
     catch {
         return null;
     }
-}, t8 = iJ({
+}, n8 = iJ({
     personaAvatarProvider: () => v,
     worldInfoBindings: {
         loadWorldInfo: O,
@@ -103195,33 +103236,33 @@ var Z6 = null, Q6 = () => !!(T || D), $6 = () => Q6() || Z6?.getState().active =
         getDefaultCaseSensitive: () => j,
         getDefaultMatchWholeWords: () => M
     }
-}), n8 = () => t8.getContext(), r8 = () => n8().uuidv4(), i8 = () => t8.getIdentityContext(), a8 = es({
+}), r8 = () => n8.getContext(), i8 = () => r8().uuidv4(), a8 = () => n8.getIdentityContext(), o8 = es({
     extensionSettings: S,
     save: E
 });
-a8.migrateLegacyApiSettings();
-var o8 = () => Oo({
+o8.migrateLegacyApiSettings();
+var s8 = () => Oo({
     extensionNames: b,
     disabledExtensions: S.disabledExtensions,
     extensionSuffix: __xT("AYp_BxHY26SNhRvFu4SptjCkPFu-OuMhbkFHtJTjlad"),
     peerSettings: S[__xT("SYp2BczYE6SPhVvFd5SptdQkrFu6OBwhY2FstJyjLud")]
-}), s8 = () => {
+}), c8 = () => {
     let e = b.find((e) => String(e).endsWith(__xT("AYp_BxHY26SNhRvFu4SptjCkPFu-OuMhbkFHtJTjlad")));
     return !!(e && !S.disabledExtensions?.includes(e));
-}, c8 = () => {
-    if (!s8())
+}, l8 = () => {
+    if (!c8())
         return !1;
     let e = S[__xT("SYp2BczYE6SPhVvFd5SptdQkrFu6OBwhY2FstJyjLud")];
     if (e?.pluginEnabled === !1 || e?.injectEnabled === !1 || e?.ledgerInject !== !0)
         return !1;
-    let t = n8(), n = t.characters?.[t.characterId]?.avatar;
+    let t = r8(), n = t.characters?.[t.characterId]?.avatar;
     return t.groupId != null || !(typeof n == __xT("MJ00jpZ0x3KtWjlG") && n !== "" && Array.isArray(e.characterExcludeAvatars) && e.characterExcludeAvatars.includes(n));
-}, l8 = ko({
-    context: n8,
-    settings: () => a8.get(),
-    peerState: o8
-}), u8 = __xT("Fbd9eNRPkBC1pw7yvVQoZ97AR-NrchqSFOB5pzz1Ts6cUnS7HNarQTIBj2jrcSwNRtle0SUjCn9Bnr96etUlSavFUMFIaL01"), d8 = Ao({
-    controller: l8,
+}, u8 = ko({
+    context: r8,
+    settings: () => o8.get(),
+    peerState: s8
+}), d8 = __xT("Fbd9eNRPkBC1pw7yvVQoZ97AR-NrchqSFOB5pzz1Ts6cUnS7HNarQTIBj2jrcSwNRtle0SUjCn9Bnr96etUlSavFUMFIaL01"), f8 = Ao({
+    controller: u8,
     labelFor: (e) => ({
         custom: __xT("YVTYUlNvinESkSmTrL227Yzcj9KoGY"),
         [__xT("b0_xBGoqPaZ0WDBLlIcJENxG_c7NX0")]: __xT("0CzlnyrSGVNPzrNiIpddm0"),
@@ -103231,65 +103272,65 @@ var o8 = () => Oo({
         closed: __xT("Vm2HyPB502URo8I-2__3cY"),
         unavailable: __xT("0RytG1EE1gs_zmvrrsWsGuSXFECGA8")
     })[e?.status] ?? __xT("t7pUaO1U5tJdKgsBN4c1tl81loDTo4GsXLAoNVkhi_rZczT4")
-}), f8 = () => {
+}), p8 = () => {
     try {
-        typeof globalThis.CustomEvent == __xT("RDlM-oasRUK6sEp1svQZNr") && globalThis.dispatchEvent?.(new globalThis.CustomEvent(u8, { detail: { owner: __xT("TxBRGvK_lEErwZW85ND") } }));
+        typeof globalThis.CustomEvent == __xT("RDlM-oasRUK6sEp1svQZNr") && globalThis.dispatchEvent?.(new globalThis.CustomEvent(d8, { detail: { owner: __xT("TxBRGvK_lEErwZW85ND") } }));
     }
     catch { }
-}, p8 = ({ readOnly: e = !1, announce: t = !1 } = {}) => {
+}, m8 = ({ readOnly: e = !1, announce: t = !1 } = {}) => {
     try {
-        let n = d8({ readOnly: e });
-        return t && f8(), n;
+        let n = f8({ readOnly: e });
+        return t && p8(), n;
     }
     catch (e) {
         console.warn(__xT("G_zcHkt-bpppSm1Ti8BD_5yOBbGnEg6TKWXiKtlcHym_e_3cDNKFIwws-V78w0"), e);
     }
 };
-globalThis.addEventListener?.(u8, (e) => {
-    e?.detail?.owner !== __xT("TxBRGvK_lEErwZW85ND") && p8();
+globalThis.addEventListener?.(d8, (e) => {
+    e?.detail?.owner !== __xT("TxBRGvK_lEErwZW85ND") && m8();
 });
-var m8 = () => ({ ...a8.wrappers() }), h8 = TI({ headers: () => n8()?.getRequestHeaders?.() ?? {} }), g8 = h8.maintenance ? BN() : null, _8, v8, y8 = null, b8 = 0, x8 = (e, t = __xT("NAa42hxKC85S9xgxYL8Rc3p1GwSDCmh4")) => {
-    b8 += 1, y8 = Object.freeze({
+var h8 = () => ({ ...o8.wrappers() }), g8 = TI({ headers: () => r8()?.getRequestHeaders?.() ?? {} }), _8 = g8.maintenance ? BN() : null, v8, y8, b8 = null, x8 = 0, S8 = (e, t = __xT("NAa42hxKC85S9xgxYL8Rc3p1GwSDCmh4")) => {
+    x8 += 1, b8 = Object.freeze({
         phase: t,
         failure: xt(e?.cause ?? e, __xT("4Ya5uxPAvVFN_SFTFVYjlLya_Y4h0sLPi40"))
     });
-}, S8 = () => {
-    b8 += 1, y8 = null;
-}, C8 = (e) => {
-    b8 === e && S8();
-}, w8 = () => a8.processingPrompt(), T8 = Ks({
-    headers: () => n8()?.getRequestHeaders?.() ?? {},
-    processingPrompt: w8
-}), E8 = sX({ settings: a8 }), D8 = cX({
-    resolver: E8,
-    compactClient: T8,
-    isEnabled: a8.isEnabled
-}), O8 = cX({
-    resolver: E8,
-    compactClient: T8,
-    isEnabled: a8.isEnabled
-}), k8 = lX({
-    resolver: E8,
-    compactClient: T8,
-    processingPrompt: w8,
-    isEnabled: a8.isEnabled
-}), A8 = Je({ headers: () => n8()?.getRequestHeaders?.() ?? {} }), j8 = Mq({
-    client: h8,
-    freshUuid: r8,
-    listHostChats: A8,
-    initializeBranch: i3({
-        client: h8,
-        hostAdapter: t8,
-        vectorRuntimeProvider: () => t5,
-        coreRecordCacheProvider: () => U8,
-        captureCalendar: (e) => e ? F8(e) : null,
-        persistCalendar: (e, t) => R8(e, t)
+}, C8 = () => {
+    x8 += 1, b8 = null;
+}, w8 = (e) => {
+    x8 === e && C8();
+}, T8 = () => o8.processingPrompt(), E8 = Ks({
+    headers: () => r8()?.getRequestHeaders?.() ?? {},
+    processingPrompt: T8
+}), D8 = sX({ settings: o8 }), O8 = cX({
+    resolver: D8,
+    compactClient: E8,
+    isEnabled: o8.isEnabled
+}), k8 = cX({
+    resolver: D8,
+    compactClient: E8,
+    isEnabled: o8.isEnabled
+}), A8 = lX({
+    resolver: D8,
+    compactClient: E8,
+    processingPrompt: T8,
+    isEnabled: o8.isEnabled
+}), j8 = Je({ headers: () => r8()?.getRequestHeaders?.() ?? {} }), M8 = Mq({
+    client: g8,
+    freshUuid: i8,
+    listHostChats: j8,
+    initializeBranch: a3({
+        client: g8,
+        hostAdapter: n8,
+        vectorRuntimeProvider: () => n5,
+        coreRecordCacheProvider: () => W8,
+        captureCalendar: (e) => e ? I8(e) : null,
+        persistCalendar: (e, t) => z8(e, t)
     }),
-    projectRecovered: (e, t, n, r, i) => t3(e, t8, t.hostChatId, n, r, i, { recovered: !0 }),
-    branchHooks: h8.maintenance ? {
+    projectRecovered: (e, t, n, r, i) => n3(e, n8, t.hostChatId, n, r, i, { recovered: !0 }),
+    branchHooks: g8.maintenance ? {
         inherit: $N,
         needsParent: (e) => !!KN() && !tP(e),
-        project: (e, t, n, r, i) => t3(e, t8, t.hostChatId, n, r, i)
+        project: (e, t, n, r, i) => n3(e, n8, t.hostChatId, n, r, i)
     } : null,
     readTargetFile: (e, t, { signal: n }) => {
         let r = aJ({
@@ -103316,26 +103357,26 @@ var m8 = () => ({ ...a8.wrappers() }), h8 = TI({ headers: () => n8()?.getRequest
             raw: e,
             snapshot: n,
             chatId: t,
-            listHostChats: A8,
+            listHostChats: j8,
             signal: r
         });
     }
-}), M8 = fX({
-    contextProvider: i8,
-    isEnabled: a8.isEnabled,
-    identityCoordinator: j8,
+}), N8 = fX({
+    contextProvider: a8,
+    isEnabled: o8.isEnabled,
+    identityCoordinator: M8,
     onPrepared: ({ result: e }) => {
-        let t = b8;
-        L8({
+        let t = x8;
+        R8({
             prepared: e.identity,
             history: !0
-        }), o5.start({ preparedIdentity: e.identity }).then(() => {
-            M8.getState().identity === e.identity && (y8?.phase === __xT("KUZ20-tl0oM8RHl-JnYH4Y-PQBCFqvuhAxbdPSrD") || y8?.phase === __xT("7GBWGv-_LEEkwZs85AD") && y8.failure?.code === __xT("J8pOBSEYbmSHhpyFKES3tBZk4FuKOfthg_FftyyjIad")) && C8(t);
-        }).catch((e) => x8(e, __xT("KUZ20-tl0oM8RHl-JnYH4Y-PQBCFqvuhAxbdPSrD")));
+        }), s5.start({ preparedIdentity: e.identity }).then(() => {
+            N8.getState().identity === e.identity && (b8?.phase === __xT("KUZ20-tl0oM8RHl-JnYH4Y-PQBCFqvuhAxbdPSrD") || b8?.phase === __xT("7GBWGv-_LEEkwZs85AD") && b8.failure?.code === __xT("J8pOBSEYbmSHhpyFKES3tBZk4FuKOfthg_FftyyjIad")) && w8(t);
+        }).catch((e) => S8(e, __xT("KUZ20-tl0oM8RHl-JnYH4Y-PQBCFqvuhAxbdPSrD")));
     },
     captureTaskInputs: ({ raw: e, host: t, observeOnly: n = !1 }) => {
         if (n)
-            return o5.start({ preparationSnapshot: {
+            return s5.start({ preparationSnapshot: {
                     chat: Array.isArray(e.chat) ? e.chat : [],
                     identity: {
                         hostChatId: t.hostChatId,
@@ -103360,9 +103401,9 @@ var m8 = () => ({ ...a8.wrappers() }), h8 = TI({ headers: () => n8()?.getRequest
         };
     }
 });
-function N8(e, t) {
+function P8(e, t) {
     try {
-        let n = n8(), r = String(n.chatId ?? n.getCurrentChatId?.() ?? "").trim();
+        let n = r8(), r = String(n.chatId ?? n.getCurrentChatId?.() ?? "").trim();
         return !e || n.chatMetadata?.qianqianjie?.chatId !== e || t && r !== t ? null : Ya(n.chatMetadata, {
             api: globalThis.STSevenDaysCal,
             hostChatId: r
@@ -103372,10 +103413,10 @@ function N8(e, t) {
         return null;
     }
 }
-var P8 = ({ includeAxis: e = !1 } = {}) => {
+var F8 = ({ includeAxis: e = !1 } = {}) => {
     let t;
     try {
-        t = M8.identity();
+        t = N8.identity();
     }
     catch {
         return {
@@ -103383,105 +103424,105 @@ var P8 = ({ includeAxis: e = !1 } = {}) => {
             calendar: null
         };
     }
-    let n = a8.get().storyCalendars[t.chatId] ?? null;
+    let n = o8.get().storyCalendars[t.chatId] ?? null;
     if (!e && !n?.axis)
         return {
             chatId: t.chatId,
             calendar: n
         };
-    let r = N8(t.chatId, t.hostChatId);
+    let r = P8(t.chatId, t.hostChatId);
     return {
         chatId: t.chatId,
-        calendar: K6(n, r),
+        calendar: q6(n, r),
         axisCalendar: r,
         axisApiAvailable: e && typeof globalThis.STSevenDaysCal?.getAxisCalendar == __xT("RDlM-oasRUK6sEp1svQZNr")
     };
 };
-function F8(e) {
+function I8(e) {
     if (!e)
-        return P8().calendar;
-    let t = a8.get().storyCalendars[e] ?? null;
-    return t?.axis ? K6(t, N8(e)) : t;
+        return F8().calendar;
+    let t = o8.get().storyCalendars[e] ?? null;
+    return t?.axis ? q6(t, P8(e)) : t;
 }
-var I8 = null;
-function L8({ prepared: e, history: t = !1, newFloor: n = !1, messageIndex: r } = {}) {
+var L8 = null;
+function R8({ prepared: e, history: t = !1, newFloor: n = !1, messageIndex: r } = {}) {
     try {
-        if (!a8.isEnabled())
+        if (!o8.isEnabled())
             return;
         let i = e;
         if (!i)
             try {
-                i = M8.identity();
+                i = N8.identity();
             }
             catch {
                 return;
             }
         if (!i?.chatId)
             return;
-        let a = a8.get().storyCalendars[i.chatId];
+        let a = o8.get().storyCalendars[i.chatId];
         if (!a)
             return;
-        let o = a.axis ? N8(i.chatId, i.hostChatId) : null;
+        let o = a.axis ? P8(i.chatId, i.hostChatId) : null;
         if (a.axis && !o)
             return;
-        let s = n8().chat;
+        let s = r8().chat;
         if (Number.isInteger(r) && r !== s?.length - 1)
             return;
-        let c = t && I8 !== i.chatId, l = Y6(a, o, s, {
+        let c = t && L8 !== i.chatId, l = X6(a, o, s, {
             history: c,
             newFloor: n,
-            referenceTags: a8.get().storyClockReferenceTags
+            referenceTags: o8.get().storyClockReferenceTags
         });
-        l !== a && (R8(i.chatId, l, { updateCurrent: !0 }), !e && !r5.getActivityState().active && r5.invalidate()), c && (I8 = i.chatId);
+        l !== a && (z8(i.chatId, l, { updateCurrent: !0 }), !e && !i5.getActivityState().active && i5.invalidate()), c && (L8 = i.chatId);
     }
     catch (e) {
         console.warn(__xT("uu3N60phVoDmxzKYO3481JRZGJiuM896TXewIDFkcpDPP_HrKBgqe6SxNV4A0GYfM7_FU2zQ"), e);
     }
 }
-var R8 = (e, t, { updateCurrent: n = !1 } = {}) => {
-    let r = { ...a8.get().storyCalendars ?? {} };
+var z8 = (e, t, { updateCurrent: n = !1 } = {}) => {
+    let r = { ...o8.get().storyCalendars ?? {} };
     if (!n && Object.hasOwn(r, e))
         return r[e] ?? null;
     try {
-        a8.update({ storyCalendars: {
+        o8.update({ storyCalendars: {
                 ...r,
                 [e]: t
             } }, { observeSaveFailure: !0 });
     }
     catch (e) {
         try {
-            a8.update({ storyCalendars: r });
+            o8.update({ storyCalendars: r });
         }
         catch { }
         throw e;
     }
-    return a8.get().storyCalendars?.[e] ?? null;
-}, z8 = rZ({
-    settings: a8,
-    contextProvider: i8
-}), B8 = () => a8.get().summaryPrompt, V8 = () => a8.get().csePrompt, H8 = () => a8.get().profilePrompt, U8 = a8.get().coreCacheEnabled === !1 ? null : CZ({
+    return o8.get().storyCalendars?.[e] ?? null;
+}, B8 = rZ({
+    settings: o8,
+    contextProvider: a8
+}), V8 = () => o8.get().summaryPrompt, H8 = () => o8.get().csePrompt, U8 = () => o8.get().profilePrompt, W8 = o8.get().coreCacheEnabled === !1 ? null : CZ({
     localForage: F,
     accountHandleProvider: L
-}), W8 = a8.get().coreCacheEnabled === !1 ? null : IZ({
+}), G8 = o8.get().coreCacheEnabled === !1 ? null : IZ({
     localForage: F,
     accountHandleProvider: L
-}), G8 = $q({
-    client: h8,
-    contextProvider: () => M8.identity(),
-    isEnabled: a8.isEnabled,
-    coreRecordCache: U8
-}), K8 = (e) => G8.forIdentity(e), q8 = jQ({ client: h8 }), J8 = oQ({
-    hostAdapter: t8,
-    store: G8,
-    contextProvider: i8,
-    prepareSession: () => M8.prepare({ entryPoint: __xT("4YaquSHANoFC_xVTbDY8lLeaO84f0PMPi50") }),
+}), K8 = $q({
+    client: g8,
+    contextProvider: () => N8.identity(),
+    isEnabled: o8.isEnabled,
+    coreRecordCache: W8
+}), q8 = (e) => K8.forIdentity(e), J8 = MQ({ client: g8 }), Y8 = oQ({
+    hostAdapter: n8,
+    store: K8,
+    contextProvider: a8,
+    prepareSession: () => N8.prepare({ entryPoint: __xT("4YaquSHANoFC_xVTbDY8lLeaO84f0PMPi50") }),
     deferChatChangeRefreshUntilPrepared: !0,
-    isEnabled: a8.isEnabled,
-    sanitizerOptions: m8,
-    newUuid: r8,
-    hasTimeFloorReference: (e, t) => q8.hasFloorReference(e, t)
-}), Y8 = KU({ client: h8 }), X8 = qu({ client: h8 }), Z8 = re({ client: h8 }), Q8, $8 = async (e, { includePlaces: t = !0, allowUnavailable: n = !1, allowUnavailablePlaces: r = !1, onPartial: i = null } = {}) => {
-    let a = e ?? M8.identity(), o = Q8?.getState?.(), s = {}, c = () => Ed({
+    isEnabled: o8.isEnabled,
+    sanitizerOptions: h8,
+    newUuid: i8,
+    hasTimeFloorReference: (e, t) => J8.hasFloorReference(e, t)
+}), X8 = KU({ client: g8 }), Z8 = qu({ client: g8 }), Q8 = re({ client: g8 }), $8, e5 = async (e, { includePlaces: t = !0, allowUnavailable: n = !1, allowUnavailablePlaces: r = !1, onPartial: i = null } = {}) => {
+    let a = e ?? N8.identity(), o = $8?.getState?.(), s = {}, c = () => Ed({
         ...s.people?.status === __xT("Nb-VPVUsBdQDYDWldgpoqom2") ? s.people.value : {},
         ...s.places?.status === __xT("Nb-VPVUsBdQDYDWldgpoqom2") ? s.places.value : {},
         unavailableSources: [__xT("Mh0CjT70geK7WjjG"), ...t ? [__xT("Mh09jTO0XyKWWfDG")] : []].filter((e) => s[e]?.status !== __xT("Nb-VPVUsBdQDYDWldgpoqom2"))
@@ -103496,10 +103537,10 @@ var R8 = (e, t, { updateCurrent: n = !1 } = {}) => {
         catch (t) {
             throw s[e] = { status: __xT("rDlt-oXsV1KJsFw1aXQqNr") }, t;
         }
-    }, [u, d] = await Promise.allSettled([l(__xT("Mh0CjT70geK7WjjG"), async () => o?.chatId === a.chatId && o.status === __xT("Zf-6gLxIJL8N08") && !o.lastError ? Q8.getIdentityProjection() : (await Y8.read(a)).data), t ? l(__xT("Mh09jTO0XyKWWfDG"), async () => {
-            let e = await X8.read(a);
+    }, [u, d] = await Promise.allSettled([l(__xT("Mh0CjT70geK7WjjG"), async () => o?.chatId === a.chatId && o.status === __xT("Zf-6gLxIJL8N08") && !o.lastError ? $8.getIdentityProjection() : (await X8.read(a)).data), t ? l(__xT("Mh09jTO0XyKWWfDG"), async () => {
+            let e = await Z8.read(a);
             return {
-                placeWorkspace: Ou(e.data, { filterWorldInfoSources: z8.filterWorldInfoSources }),
+                placeWorkspace: Ou(e.data, { filterWorldInfoSources: B8.filterWorldInfoSources }),
                 placeWorkspaceRevision: e.revision
             };
         }) : Promise.resolve(null)]);
@@ -103510,51 +103551,51 @@ var R8 = (e, t, { updateCurrent: n = !1 } = {}) => {
             throw d.reason;
     }
     return c();
-}, e5 = rI({ headers: () => n8()?.getRequestHeaders?.() ?? {} }), t5 = cL({
-    ttTiming: g8,
-    currentRoot: () => J8.getReachable()?.root,
-    client: h8,
-    api: e5,
-    configProvider: () => ZF(a8),
-    identityProvider: () => M8.identity(),
+}, t5 = rI({ headers: () => r8()?.getRequestHeaders?.() ?? {} }), n5 = cL({
+    ttTiming: _8,
+    currentRoot: () => Y8.getReachable()?.root,
+    client: g8,
+    api: t5,
+    configProvider: () => ZF(o8),
+    identityProvider: () => N8.identity(),
     accountHandleProvider: L,
-    vectorCache: W8,
-    isEnabled: a8.isEnabled,
-    newUuid: r8,
-    sanitizerOptions: m8,
+    vectorCache: G8,
+    isEnabled: o8.isEnabled,
+    newUuid: i8,
+    sanitizerOptions: h8,
     sourceProvider: ({ targetIdentity: e, currentBody: t, incremental: n, stage: r, trace: i }) => pL({
         trace: i,
         store: $q({
-            client: h8,
+            client: g8,
             contextProvider: () => e,
-            isEnabled: a8.isEnabled,
-            coreRecordCache: U8
+            isEnabled: o8.isEnabled,
+            coreRecordCache: W8
         }),
         targetIdentity: e,
-        getReachable: () => J8.getReachable(),
+        getReachable: () => Y8.getReachable(),
         currentBody: t,
-        getHostSnapshot: () => t8.snapshot(),
-        sanitizerOptions: t ? m8() : {},
-        getCoverage: n && r === __xT("MJ0_jp50gTKaWjjG") ? (e) => o5.getVectorCoverage(e) : null
+        getHostSnapshot: () => n8.snapshot(),
+        sanitizerOptions: t ? h8() : {},
+        getCoverage: n && r === __xT("MJ0_jp50gTKaWjjG") ? (e) => s5.getVectorCoverage(e) : null
     })
-}), n5, r5 = NQ({
-    waitForRecall: (e, t) => n5?.waitForNormalRecall(e, t),
-    storyCalendarProvider: F8,
-    newUuid: r8,
-    store: q8,
-    foundationStore: G8,
-    hostAdapter: t8,
-    session: M8,
-    getReachable: () => J8.getReachable(),
-    getNonQianshiSourceKey: (e) => o5.getNonQianshiSourceKey(e),
-    getMemoryState: () => o5.getState(),
-    getMemoryActivityState: () => o5.getActivityState(),
-    waitForCurrentSummary: (e, t) => o5.waitForCurrentSummary(e, t),
-    generateTimeTask: D8.generateRecallTask,
-    processingPrompt: w8,
+}), r5, i5 = PQ({
+    waitForRecall: (e, t) => r5?.waitForNormalRecall(e, t),
+    storyCalendarProvider: I8,
+    newUuid: i8,
+    store: J8,
+    foundationStore: K8,
+    hostAdapter: n8,
+    session: N8,
+    getReachable: () => Y8.getReachable(),
+    getNonQianshiSourceKey: (e) => s5.getNonQianshiSourceKey(e),
+    getMemoryState: () => s5.getState(),
+    getMemoryActivityState: () => s5.getActivityState(),
+    waitForCurrentSummary: (e, t) => s5.waitForCurrentSummary(e, t),
+    generateTimeTask: O8.generateRecallTask,
+    processingPrompt: T8,
     annualSettingsProvider: () => {
-        let e = J8.getReachable(), t = Q8?.getState?.();
-        return !e?.baseline?.userPersona?.entityId || t?.status !== __xT("Zf-6gLxIJL8N08") || t.chatId !== M8.identity().chatId ? { ready: !1 } : {
+        let e = Y8.getReachable(), t = $8?.getState?.();
+        return !e?.baseline?.userPersona?.entityId || t?.status !== __xT("Zf-6gLxIJL8N08") || t.chatId !== N8.identity().chatId ? { ready: !1 } : {
             ready: !0,
             people: JU(e, t),
             userPersona: {
@@ -103564,51 +103605,51 @@ var R8 = (e, t, { updateCurrent: n = !1 } = {}) => {
             }
         };
     },
-    sanitizerOptions: m8,
-    storyClockReferenceTags: () => a8.get().storyClockReferenceTags,
-    isEnabled: () => a8.isEnabled() && a8.get().timeEvolutionEnabled === !0,
+    sanitizerOptions: h8,
+    storyClockReferenceTags: () => o8.get().storyClockReferenceTags,
+    isEnabled: () => o8.isEnabled() && o8.get().timeEvolutionEnabled === !0,
     onInvalidate: (e) => {
-        [__xT("g8p4Bc4YS6SWhRgFe5S2tjQkRWunOBKhz_FytJyjead"), __xT("AZQJ_0NsBs-Swv0ct48vfVYlUGvaX7hn_YiwT0cKV3N3vY")].includes(e) && n5?.invalidate(__xT("LKzBnjnYSDxlqSH0nj6jY6Zxi6F4a3R5WVc0meAiKa20TpXO"));
+        [__xT("g8p4Bc4YS6SWhRgFe5S2tjQkRWunOBKhz_FytJyjead"), __xT("AZQJ_0NsBs-Swv0ct48vfVYlUGvaX7hn_YiwT0cKV3N3vY")].includes(e) && r5?.invalidate(__xT("LKzBnjnYSDxlqSH0nj6jY6Zxi6F4a3R5WVc0meAiKa20TpXO"));
     }
-}), i5 = WH(() => t8.snapshot()), a5 = er(() => t8.snapshot(), () => o5.getStudioRewriteWaits(), T8), o5 = R1({
-    rewriteActivity: i5,
-    getRecallRuntime: () => n5,
-    ttTiming: g8,
-    storyCalendarProvider: F8,
-    foundationRuntime: J8,
-    store: G8,
-    hostAdapter: t8,
-    generateAnalysisTask: a5.wrap(D8.generateAnalysisTask),
-    generateUtilityTask: a5.wrap(D8.generateUtilityTask),
-    isEnabled: a8.isEnabled,
+}), a5 = WH(() => n8.snapshot()), o5 = er(() => n8.snapshot(), () => s5.getStudioRewriteWaits(), E8), s5 = z1({
+    rewriteActivity: a5,
+    getRecallRuntime: () => r5,
+    ttTiming: _8,
+    storyCalendarProvider: I8,
+    foundationRuntime: Y8,
+    store: K8,
+    hostAdapter: n8,
+    generateAnalysisTask: o5.wrap(O8.generateAnalysisTask),
+    generateUtilityTask: o5.wrap(O8.generateUtilityTask),
+    isEnabled: o8.isEnabled,
     automationSettings: () => ({
-        enabled: a8.isEnabled(),
+        enabled: o8.isEnabled(),
         batchSize: 1
     }),
     notifyUser: (e) => e?.action === __xT("9LY9Puj3rtcmUYSnbDdtm5jVV_8") ? globalThis.toastr?.warning?.(e.text, void 0, {
         timeOut: 12e3,
         closeButton: !0,
-        onclick: () => _8?.openMemory?.()
+        onclick: () => v8?.openMemory?.()
     }) : globalThis.toastr?.[e?.kind]?.(e?.text),
-    isMainGenerationActive: $6,
-    readMainGenerationState: e8,
-    extractorPromptGuidance: B8,
-    csePromptGuidance: V8,
-    processingPrompt: w8,
-    storyClockReferenceTags: () => a8.get().storyClockReferenceTags,
-    filterWorldInfoSources: z8.filterWorldInfoSources,
-    sanitizerOptions: m8,
+    isMainGenerationActive: e8,
+    readMainGenerationState: t8,
+    extractorPromptGuidance: V8,
+    csePromptGuidance: H8,
+    processingPrompt: T8,
+    storyClockReferenceTags: () => o8.get().storyClockReferenceTags,
+    filterWorldInfoSources: B8.filterWorldInfoSources,
+    sanitizerOptions: h8,
     persistAnchors: on,
-    identityProjectionProvider: $8,
-    placeWorkspaceStore: X8,
-    placeWorldInfoProvider: (e) => P5(e),
+    identityProjectionProvider: e5,
+    placeWorkspaceStore: Z8,
+    placeWorldInfoProvider: (e) => F5(e),
     onPlaceChanged: (e, t) => {
-        t?.automatic !== !0 && M8.identity().chatId === e && n5?.invalidate(__xT("M8_oBGoq4vZCW3BLlIXzENrG_-7QX0"));
+        t?.automatic !== !0 && N8.identity().chatId === e && r5?.invalidate(__xT("M8_oBGoq4vZCW3BLlIXzENrG_-7QX0"));
     },
     captureBusinessIdentity: (e) => {
         if (!e?.allowUnprepared)
-            return M8.identity();
-        let t = Be(i8());
+            return N8.identity();
+        let t = Be(a8());
         return t.ok ? {
             chatId: t.chatId,
             hostChatId: t.hostChatId,
@@ -103617,366 +103658,366 @@ var R8 = (e, t, { updateCurrent: n = !1 } = {}) => {
         } : null;
     },
     recoverObservedChatIdentity: () => {
-        let e = M8.getState();
-        return e.status !== __xT("8S-JgmYIbM8C08") || e.error?.code !== __xT("_FQlKRXOTwE9prj97ogH-GcNR3BiM-TGaF6SgeLNS4HzEuKDs5BOl8lSz1G") ? !1 : (M8.prepare({ entryPoint: __xT("4YaquSHANoFC_xVTbDY8lLeaO84f0PMPi50") }).catch((e) => x8(e, __xT("KUZ20-tl0oM8RHl-JnYH4Y-PQBCFqvuhAxbdPSrD"))), !0);
+        let e = N8.getState();
+        return e.status !== __xT("8S-JgmYIbM8C08") || e.error?.code !== __xT("_FQlKRXOTwE9prj97ogH-GcNR3BiM-TGaF6SgeLNS4HzEuKDs5BOl8lSz1G") ? !1 : (N8.prepare({ entryPoint: __xT("4YaquSHANoFC_xVTbDY8lLeaO84f0PMPi50") }).catch((e) => S8(e, __xT("KUZ20-tl0oM8RHl-JnYH4Y-PQBCFqvuhAxbdPSrD"))), !0);
     },
-    storeForIdentity: K8,
-    onQianshiEventDeleted: () => n5?.invalidate(__xT("UdGvKTeOWMEAptV9ADg5-q2N4eB7MPmGRW6hgl_NxOHGEjMDTEBAlUlSE1G")),
-    historyTimeRuntime: r5,
-    onHistoryReplaced: () => n5?.invalidate(__xT("KmZT0akleDMnR0W-y_YA4MkPQ-CzqqIhAGbqPSVD")),
-    qianshiExternalReferenceProvider: (e, t) => a8.get().timeEvolutionEnabled ? e ? r5.getQianshiReferencesForChat(e, t) : r5.getQianshiReferences() : [],
-    newUuid: r8
-}), s5 = uL({
-    ttTiming: g8,
-    memoryRuntime: o5,
-    vectorRuntime: t5,
+    storeForIdentity: q8,
+    onQianshiEventDeleted: () => r5?.invalidate(__xT("UdGvKTeOWMEAptV9ADg5-q2N4eB7MPmGRW6hgl_NxOHGEjMDTEBAlUlSE1G")),
+    historyTimeRuntime: i5,
+    onHistoryReplaced: () => r5?.invalidate(__xT("KmZT0akleDMnR0W-y_YA4MkPQ-CzqqIhAGbqPSVD")),
+    qianshiExternalReferenceProvider: (e, t) => o8.get().timeEvolutionEnabled ? e ? i5.getQianshiReferencesForChat(e, t) : i5.getQianshiReferences() : [],
+    newUuid: i8
+}), c5 = uL({
+    ttTiming: _8,
+    memoryRuntime: s5,
+    vectorRuntime: n5,
     accountHandleProvider: L,
-    configProvider: () => ZF(a8),
-    isEnabled: a8.isEnabled,
-    isMainGenerationActive: $6
-}), c5 = [], l5 = n8(), u5 = null, d5 = !1;
+    configProvider: () => ZF(o8),
+    isEnabled: o8.isEnabled,
+    isMainGenerationActive: e8
+}), l5 = [], u5 = r8(), d5 = null, f5 = !1;
 for (let e of [
     __xT("BbztnuKYJDx_qcH0hs6YYrPxqmFNaDf5soc2mhuiua2rTRXO"),
     __xT("YYpfBS4Yz6S_hpuFe5SntuZk-9uCOfLhF2Fetbyjuad"),
     __xT("qWGRKVXOTLE5prF9Rog3-Q2NTTBlM-UGAd6ygKpNc5HbEupD2OB3l8lSz1G")
 ]) {
-    let t = l5?.eventTypes?.[e], n = l5?.eventSource;
+    let t = u5?.eventTypes?.[e], n = u5?.eventSource;
     if (!t || !n?.on)
         continue;
     let r = () => {
-        d5 || u5 !== null || (u5 = globalThis.setTimeout(() => {
-            u5 = null, d5 || (s5.refresh(), Q8?.wakeAutomaticMaintenance?.());
+        f5 || d5 !== null || (d5 = globalThis.setTimeout(() => {
+            d5 = null, f5 || (c5.refresh(), $8?.wakeAutomaticMaintenance?.());
         }, 0));
     };
-    n.on(t, r), c5.push({
+    n.on(t, r), l5.push({
         eventSource: n,
         eventName: t,
         handler: r
     });
 }
 globalThis.addEventListener?.(__xT("vIar2lYKw85T9x3xxL8Rc3w1qLSOCmH4"), () => {
-    d5 = !0, u5 !== null && globalThis.clearTimeout(u5), u5 = null;
-    for (let { eventSource: e, eventName: t, handler: n } of c5)
+    f5 = !0, d5 !== null && globalThis.clearTimeout(d5), d5 = null;
+    for (let { eventSource: e, eventName: t, handler: n } of l5)
         e.removeListener ? e.removeListener(t, n) : e.off?.(t, n);
-    s5.dispose();
-}, { once: !0 }), n5 = N4({
-    ttTiming: g8,
-    recallHistory: G4({ account: L }),
-    store: G8,
-    hostAdapter: t8,
-    generateUtilityTask: D8.generateRecallTask,
-    processingPrompt: w8,
-    semanticProvider: (e) => t5.query(e),
+    c5.dispose();
+}, { once: !0 }), r5 = P4({
+    ttTiming: _8,
+    recallHistory: K4({ account: L }),
+    store: K8,
+    hostAdapter: n8,
+    generateUtilityTask: O8.generateRecallTask,
+    processingPrompt: T8,
+    semanticProvider: (e) => n5.query(e),
     recallSample: (e) => {
-        let t = J8.getReachable();
+        let t = Y8.getReachable();
         return !e || t?.root?.chatId !== e ? null : {
             root: t.rootRevision,
             head: t.root.headCheckpointId,
             generation: t.root.narrativeGeneration,
-            epoch: q8.readVersion(e),
-            ...t5.recallIndexSample(e)
+            epoch: J8.readVersion(e),
+            ...n5.recallIndexSample(e)
         };
     },
-    isEnabled: a8.isEnabled,
-    memoryStatus: () => o5.getState(),
-    manualMemorySnapshot: () => J8.getReachable(),
-    prepareMemory: (e) => o5.prepareCurrent(e),
-    realtimeOrigin: () => o5.allowsRealtimeTailFromEmpty(),
-    recentBodyFloorLimit: () => a8.get().autoHideKeepAiCount,
-    recallTokenLimit: () => a8.get().recallTokenLimit,
+    isEnabled: o8.isEnabled,
+    memoryStatus: () => s5.getState(),
+    manualMemorySnapshot: () => Y8.getReachable(),
+    prepareMemory: (e) => s5.prepareCurrent(e),
+    realtimeOrigin: () => s5.allowsRealtimeTailFromEmpty(),
+    recentBodyFloorLimit: () => o8.get().autoHideKeepAiCount,
+    recallTokenLimit: () => o8.get().recallTokenLimit,
     notifyUser: (e) => globalThis.toastr?.[e?.kind]?.(e?.text),
-    sanitizerOptions: m8,
-    identityProjectionProvider: $8,
-    timeProjectionProvider: (e, t) => r5.recallProjection(e, t),
+    sanitizerOptions: h8,
+    identityProjectionProvider: e5,
+    timeProjectionProvider: (e, t) => i5.recallProjection(e, t),
     qianshiProgressProvider: async (e, t) => {
         let n = Array.isArray(t?.selectedEventIds) || Array.isArray(t?.selectedMatterIds), r = e?.timeProjection, i = n ? null : r?.currentBodyWitness ? {
             currentTime: r.currentTime,
             lastKnownTime: r.lastKnownTime
-        } : await r5.currentStoryContext(e);
-        return o5.getQianshiRecall({
+        } : await i5.currentStoryContext(e);
+        return s5.getQianshiRecall({
             ...t,
             ...i ?? {},
             recallSchedules: e?.timeProjection?.qianshiSchedules
         });
     },
-    qianshiDeletionProvider: (e) => o5.getQianshiDeletions({
+    qianshiDeletionProvider: (e) => s5.getQianshiDeletions({
         ...e,
-        timeEdits: r5.getQianshiTimeEdits(e?.matterIds)
+        timeEdits: i5.getQianshiTimeEdits(e?.matterIds)
     }),
     pluginVersion: mL
 });
-var f5 = !!(globalThis.location?.origin && !globalThis.__TAURITAVERN__ && typeof import.meta.url == __xT("MJ00jpZ0x3KtWjlG") && new URL(import.meta.url).pathname.includes(__xT("AYp_BxHY26S9hRaFnOSstBPkTWu-OB-hE2F2tJyjDvd"))), p5 = eB({
+var p5 = !!(globalThis.location?.origin && !globalThis.__TAURITAVERN__ && typeof import.meta.url == __xT("MJ00jpZ0x3KtWjlG") && new URL(import.meta.url).pathname.includes(__xT("AYp_BxHY26S9hRaFnOSstBPkTWu-OB-hE2F2tJyjDvd"))), m5 = eB({
     client: TI({
-        headers: () => n8()?.getRequestHeaders?.() ?? {},
+        headers: () => r8()?.getRequestHeaders?.() ?? {},
         timeoutMs: 5e3
     }),
-    recallRuntime: n5,
-    vectorRuntime: t5,
-    session: M8,
-    isEnabled: a8.isEnabled,
-    memoryRuntime: o5,
+    recallRuntime: r5,
+    vectorRuntime: n5,
+    session: N8,
+    isEnabled: o8.isEnabled,
+    memoryRuntime: s5,
     backendDiagnosticProvider: () => ({
-        ...h8.getDiagnosticSnapshot(),
+        ...g8.getDiagnosticSnapshot(),
         coreCache: {
-            ...U8?.getStats?.() ?? { available: !1 },
-            enabled: !!U8
+            ...W8?.getStats?.() ?? { available: !1 },
+            enabled: !!W8
         }
     })
 });
-f5 && p5.start(), globalThis.addEventListener?.(__xT("vIar2lYKw85T9x3xxL8Rc3w1qLSOCmH4"), p5.dispose, { once: !0 }), Q8 = gW({
-    store: Y8,
-    sanitizerOptions: m8,
-    session: M8,
-    foundationRuntime: J8,
-    foundationStore: G8,
-    hostAdapter: t8,
-    memoryRuntime: o5,
-    generateUtilityTask: O8.generateUtilityTask,
-    sourcePermissions: z8,
-    contextProvider: i8,
-    profilePromptGuidance: H8,
+p5 && m5.start(), globalThis.addEventListener?.(__xT("vIar2lYKw85T9x3xxL8Rc3w1qLSOCmH4"), m5.dispose, { once: !0 }), $8 = gW({
+    store: X8,
+    sanitizerOptions: h8,
+    session: N8,
+    foundationRuntime: Y8,
+    foundationStore: K8,
+    hostAdapter: n8,
+    memoryRuntime: s5,
+    generateUtilityTask: k8.generateUtilityTask,
+    sourcePermissions: B8,
+    contextProvider: a8,
+    profilePromptGuidance: U8,
     avatarGenerator: vW(),
     avatarImageStore: cU({
         headers: w,
-        uuid: r8
+        uuid: i8
     }),
-    avatarPrompt: () => a8.get().avatarPrompt,
-    processingPrompt: w8,
-    isEnabled: a8.isEnabled,
-    isMainGenerationActive: $6
+    avatarPrompt: () => o8.get().avatarPrompt,
+    processingPrompt: T8,
+    isEnabled: o8.isEnabled,
+    isMainGenerationActive: e8
 });
-var m5, h5 = () => m5 ??= F.createInstance({
+var h5, g5 = () => h5 ??= F.createInstance({
     name: __xT("qtYOPuY3YwcXUYfnoDd6m5rVp_8"),
     storeName: __xT("PYaquxPA_oFi_SFTcVYLlmmaq04L0sLPU40")
-}), g5 = jM({
-    identity: () => M8.identity(),
-    prepareSession: () => M8.prepare({ entryPoint: __xT("g8pPBcRYkmSkhVaF0OSttjCkVWu4OBLhY_FptJNjmad") }),
-    isEnabled: a8.isEnabled,
-    store: G8,
-    memoryRuntime: o5,
-    peopleRuntime: Q8,
-    peopleStore: Y8,
-    placeStore: X8,
-    timeRuntime: r5,
-    recallRuntime: n5,
-    settings: a8,
-    contextProvider: n8,
-    echoStore: Z8,
-    hostSnapshot: () => t8.snapshot(),
-    sanitizerOptions: m8,
-    generateQianyuTask: D8.generateQianyuTask,
+}), _5 = jM({
+    identity: () => N8.identity(),
+    prepareSession: () => N8.prepare({ entryPoint: __xT("g8pPBcRYkmSkhVaF0OSttjCkVWu4OBLhY_FptJNjmad") }),
+    isEnabled: o8.isEnabled,
+    store: K8,
+    memoryRuntime: s5,
+    peopleRuntime: $8,
+    peopleStore: X8,
+    placeStore: Z8,
+    timeRuntime: i5,
+    recallRuntime: r5,
+    settings: o8,
+    contextProvider: r8,
+    echoStore: Q8,
+    hostSnapshot: () => n8.snapshot(),
+    sanitizerOptions: h8,
+    generateQianyuTask: O8.generateQianyuTask,
     conversationStore: {
-        getItem: (e) => h5().getItem(e),
-        setItem: (e, t) => h5().setItem(e, t),
-        removeItem: (e) => h5().removeItem(e)
+        getItem: (e) => g5().getItem(e),
+        setItem: (e, t) => g5().setItem(e, t),
+        removeItem: (e) => g5().removeItem(e)
     },
     accountHandle: L,
-    tokenFactory: r8
-}), _5 = Q8.getState?.() ?? null;
-Q8.subscribe?.((e) => {
-    if (Z6?.getState().active)
+    tokenFactory: i8
+}), v5 = $8.getState?.() ?? null;
+$8.subscribe?.((e) => {
+    if (Q6?.getState().active)
         return;
-    let t = M8.identity().chatId;
+    let t = N8.identity().chatId;
     if (e?.status !== __xT("Zf-6gLxIJL8N08") || e.chatId !== t) {
-        (_5?.chatId !== e?.chatId || e?.chatId !== t) && (_5 = null);
+        (v5?.chatId !== e?.chatId || e?.chatId !== t) && (v5 = null);
         return;
     }
-    (_5?.chatId !== e.chatId || _5.revision !== e.revision || _5.people !== e.people) && (_5 = e, r5.runBatch({
+    (v5?.chatId !== e.chatId || v5.revision !== e.revision || v5.people !== e.people) && (v5 = e, i5.runBatch({
         chatId: e.chatId,
         annualOnly: !0
     }));
 });
-var v5 = xJ({
-    hostAdapter: t8,
-    memoryRuntime: o5,
-    settings: a8,
+var y5 = xJ({
+    hostAdapter: n8,
+    memoryRuntime: s5,
+    settings: o8,
     notifyUser: (e) => globalThis.toastr?.[e?.kind]?.(e?.text)
-}), y5 = (e, t = {}) => K1(e, {
+}), b5 = (e, t = {}) => q1(e, {
     ...t,
-    worldInfoBindings: t8.getWorldInfoBindings(),
+    worldInfoBindings: n8.getWorldInfoBindings(),
     getCharacterLorebooks: () => globalThis.TavernHelper?.getCharLorebooks?.(),
     getGlobalSelection: () => globalThis.TavernHelper?.getLorebookSettings?.()?.selected_global_lorebooks,
     loadWorldInfo: O,
-    calendarForChat: (e) => e ? F8(e) : null
-}), b5 = (e) => U1({
+    calendarForChat: (e) => e ? I8(e) : null
+}), x5 = (e) => W1({
     ...e,
-    client: h8,
-    coreRecordCache: U8,
-    isEnabled: a8.isEnabled,
-    newUuid: r8,
-    sanitizerOptions: m8,
-    generateAnalysisTask: D8.generateAnalysisTask,
-    generateUtilityTask: D8.generateUtilityTask,
+    client: g8,
+    coreRecordCache: W8,
+    isEnabled: o8.isEnabled,
+    newUuid: i8,
+    sanitizerOptions: h8,
+    generateAnalysisTask: O8.generateAnalysisTask,
+    generateUtilityTask: O8.generateUtilityTask,
     automationSettings: () => ({
         enabled: !1,
         batchSize: 1
     }),
-    extractorPromptGuidance: B8,
-    csePromptGuidance: V8,
-    processingPrompt: w8,
-    storyClockReferenceTags: () => a8.get().storyClockReferenceTags,
+    extractorPromptGuidance: V8,
+    csePromptGuidance: H8,
+    processingPrompt: T8,
+    storyClockReferenceTags: () => o8.get().storyClockReferenceTags,
     storyCalendarForChat: (t) => {
-        let n = a8.get().storyCalendars ?? {};
-        return Object.hasOwn(n, t) ? F8(t) : e.storyCalendar ? R8(t, e.storyCalendar) : null;
+        let n = o8.get().storyCalendars ?? {};
+        return Object.hasOwn(n, t) ? I8(t) : e.storyCalendar ? z8(t, e.storyCalendar) : null;
     },
-    generateTimeTask: D8.generateRecallTask,
-    isTimeEvolutionEnabled: () => a8.isEnabled() && a8.get().timeEvolutionEnabled === !0,
-    filterWorldInfoSources: z8.filterWorldInfoSources,
-    identityProjectionProvider: $8,
-    qianshiExternalReferenceProvider: (e, t) => a8.get().timeEvolutionEnabled ? r5.getQianshiReferencesForChat(e, t) : [],
+    generateTimeTask: O8.generateRecallTask,
+    isTimeEvolutionEnabled: () => o8.isEnabled() && o8.get().timeEvolutionEnabled === !0,
+    filterWorldInfoSources: B8.filterWorldInfoSources,
+    identityProjectionProvider: e5,
+    qianshiExternalReferenceProvider: (e, t) => o8.get().timeEvolutionEnabled ? i5.getQianshiReferencesForChat(e, t) : [],
     persistAnchors: on,
     fetchImpl: globalThis.fetch
-}), x5 = G6({
-    memoryRuntime: o5,
-    recallRuntime: n5,
-    hostAdapter: t8,
-    echoStore: Z8,
+}), S5 = K6({
+    memoryRuntime: s5,
+    recallRuntime: r5,
+    hostAdapter: n8,
+    echoStore: Q8,
     chatSurface: globalThis.__TAURITAVERN__?.api?.chatSurface,
     accountHandleProvider: L
 });
-function S5() {
-    return x5.registerChatSurface();
+function C5() {
+    return S5.registerChatSurface();
 }
-var C5 = xX({
-    contextProvider: i8,
-    client: h8,
-    session: M8,
-    hostAdapter: t8,
-    foundationRuntime: J8,
-    memoryRuntime: o5,
-    recallRuntime: n5,
-    peopleRuntime: Q8,
-    vectorRuntime: t5,
-    timeRuntime: r5,
-    memoryMigration: w3({
-        client: h8,
-        session: M8,
-        hostAdapter: t8,
-        placeWorkspaceStore: X8,
-        sourceStoreForIdentity: K8,
-        sanitizerOptions: m8,
-        listHostChats: A8,
-        freshUuid: r8,
-        copyPeople: ({ sourceIdentity: e, targetIdentity: t, entities: n, sourceReachable: r }) => n3({
-            peopleStore: Y8,
+var w5 = xX({
+    contextProvider: a8,
+    client: g8,
+    session: N8,
+    hostAdapter: n8,
+    foundationRuntime: Y8,
+    memoryRuntime: s5,
+    recallRuntime: r5,
+    peopleRuntime: $8,
+    vectorRuntime: n5,
+    timeRuntime: i5,
+    memoryMigration: T3({
+        client: g8,
+        session: N8,
+        hostAdapter: n8,
+        placeWorkspaceStore: Z8,
+        sourceStoreForIdentity: q8,
+        sanitizerOptions: h8,
+        listHostChats: j8,
+        freshUuid: i8,
+        copyPeople: ({ sourceIdentity: e, targetIdentity: t, entities: n, sourceReachable: r }) => r3({
+            peopleStore: X8,
             sourceIdentity: e,
             targetIdentity: t,
             entities: n,
             snapshotSourceIds: r?.migrationDescriptor?.recordRefs?.peopleSnapshotIds ?? [],
             now: (new Date()).toISOString()
         }),
-        copyTime: ({ sourceIdentity: e, targetIdentity: t, reachable: n }) => q8.copyPrefix(e.chatId, t.chatId, n.floors, void 0, { migration: !0 }),
-        copyVector: ({ sourceIdentity: e, targetIdentity: t, targetNarrativeGeneration: n, sourceReachable: r }) => t5.copyPrefix(e, t, n, r),
-        captureStoryCalendar: (e) => e ? F8(e) : null,
-        persistStoryCalendar: (e, t) => R8(e, t)
+        copyTime: ({ sourceIdentity: e, targetIdentity: t, reachable: n }) => J8.copyPrefix(e.chatId, t.chatId, n.floors, void 0, { migration: !0 }),
+        copyVector: ({ sourceIdentity: e, targetIdentity: t, targetNarrativeGeneration: n, sourceReachable: r }) => n5.copyPrefix(e, t, n, r),
+        captureStoryCalendar: (e) => e ? I8(e) : null,
+        persistStoryCalendar: (e, t) => z8(e, t)
     }),
-    autoHideController: v5,
-    coreRecordCache: U8,
-    captureHistoricalRebuildSources: y5,
-    freshUuid: r8,
-    createHistoricalRebuild: b5,
-    isMainGenerationActive: $6
-}), w5 = BX(), T5 = { subscribeActivity(e) {
+    autoHideController: y5,
+    coreRecordCache: W8,
+    captureHistoricalRebuildSources: b5,
+    freshUuid: i8,
+    createHistoricalRebuild: x5,
+    isMainGenerationActive: e8
+}), T5 = BX(), E5 = { subscribeActivity(e) {
         let t = __xT("xbdGe_QP2-8spUEyqlGaZ9RA6cNkclLSPOuipYP1rx6oUnZ70NabQTuBj2jtcSnNRtlG0SNje2OLnr96HtUjS-XFCwF_amo1");
         return globalThis.addEventListener?.(t, e), () => globalThis.removeEventListener?.(t, e);
-    } }, E5 = h8.maintenance ? a3({
-    context: i8,
-    session: M8,
-    coordinator: j8,
-    enabled: a8.isEnabled,
-    blocked: () => g8?.opening() || D5.getActivityState().busy || M8.getActivityState().busy || Q6() || o5.hasForegroundStorageActivity() || J8.hasStudioBlockingActivity() || globalThis[Symbol.for(__xT("yl0RgfUV9yAPRwTekUUwoOzVrlIbH-maSEigkGjxeXPM7i9Jw3a2O3bmXfUgpt-NE1h2Z203qBPx5Bh7"))]?.hasRewriteWork?.(i8().chat) || i5.probe()
-}) : null, D5 = WX({
-    isMaintenanceBusy: () => Q6() || n5.getActivityState().busy || o5.getActivityState().busy || Q8.getActivityState().busy,
-    trashGcProgressStore: w5,
-    isTrashGcForegroundBusy: () => !!(g8?.opening() || w5 && (M8.getActivityState().busy || J8.hasStudioBlockingActivity() || o5.hasForegroundStorageActivity())),
-    isStudioRewriteBusy: () => !!(globalThis.__TAURITAVERN__ && (globalThis[Symbol.for(__xT("yl0RgfUV9yAPRwTekUUwoOzVrlIbH-maSEigkGjxeXPM7i9Jw3a2O3bmXfUgpt-NE1h2Z203qBPx5Bh7"))]?.hasRewriteWork?.(i8().chat) || i5.probe())),
-    client: h8,
-    store: G8,
-    session: M8,
-    hostAdapter: t8,
-    settings: a8,
-    memoryRuntime: o5,
-    foundationRuntime: J8,
-    vectorRuntime: t5,
+    } }, D5 = g8.maintenance ? o3({
+    context: a8,
+    session: N8,
+    coordinator: M8,
+    enabled: o8.isEnabled,
+    blocked: () => _8?.opening() || O5.getActivityState().busy || N8.getActivityState().busy || $6() || s5.hasForegroundStorageActivity() || Y8.hasStudioBlockingActivity() || globalThis[Symbol.for(__xT("yl0RgfUV9yAPRwTekUUwoOzVrlIbH-maSEigkGjxeXPM7i9Jw3a2O3bmXfUgpt-NE1h2Z203qBPx5Bh7"))]?.hasRewriteWork?.(a8().chat) || a5.probe()
+}) : null, O5 = WX({
+    isMaintenanceBusy: () => $6() || r5.getActivityState().busy || s5.getActivityState().busy || $8.getActivityState().busy,
+    trashGcProgressStore: T5,
+    isTrashGcForegroundBusy: () => !!(_8?.opening() || T5 && (N8.getActivityState().busy || Y8.hasStudioBlockingActivity() || s5.hasForegroundStorageActivity())),
+    isStudioRewriteBusy: () => !!(globalThis.__TAURITAVERN__ && (globalThis[Symbol.for(__xT("yl0RgfUV9yAPRwTekUUwoOzVrlIbH-maSEigkGjxeXPM7i9Jw3a2O3bmXfUgpt-NE1h2Z203qBPx5Bh7"))]?.hasRewriteWork?.(a8().chat) || a5.probe())),
+    client: g8,
+    store: K8,
+    session: N8,
+    hostAdapter: n8,
+    settings: o8,
+    memoryRuntime: s5,
+    foundationRuntime: Y8,
+    vectorRuntime: n5,
     activitySources: [
-        E5,
-        M8,
-        t5,
-        J8,
+        D5,
+        N8,
         n5,
-        Q8,
+        Y8,
         r5,
-        C5,
-        T5,
-        i5
+        $8,
+        i5,
+        w5,
+        E5,
+        a5
     ],
-    isEnabled: () => a8.isEnabled(),
+    isEnabled: () => o8.isEnabled(),
     isBusy: () => {
-        let e = o5.getActivityState(), t = C5.getState();
-        return !!(E5?.busy() || Z6?.getState().active || t5.getState().active || t.workBusy || t.status === __xT("Rolt-oTsV1K6sEp1suQGNr") || r5.getActivityState().active || e.qianshiHistoryActive);
+        let e = s5.getActivityState(), t = w5.getState();
+        return !!(D5?.busy() || Q6?.getState().active || n5.getState().active || t.workBusy || t.status === __xT("Rolt-oTsV1K6sEp1suQGNr") || i5.getActivityState().active || e.qianshiHistoryActive);
     }
 });
-Z6 = FY({
-    client: h8,
-    sanitizerOptions: m8,
-    session: M8,
-    hostAdapter: t8,
+Q6 = FY({
+    client: g8,
+    sanitizerOptions: h8,
+    session: N8,
+    hostAdapter: n8,
     pluginVersion: mL,
-    freshUuid: r8,
-    captureCalendar: (e) => e ? F8(e) : null,
-    readStoredCalendar: (e) => a8.get().storyCalendars[e] ?? null,
-    persistCalendar: R8,
-    isBusy: () => Q6() || [
-        M8,
-        J8,
-        o5,
-        n5,
-        Q8,
-        t5,
+    freshUuid: i8,
+    captureCalendar: (e) => e ? I8(e) : null,
+    readStoredCalendar: (e) => o8.get().storyCalendars[e] ?? null,
+    persistCalendar: z8,
+    isBusy: () => $6() || [
+        N8,
+        Y8,
+        s5,
         r5,
-        C5,
-        D5
+        $8,
+        n5,
+        i5,
+        w5,
+        O5
     ].some((e) => e.getActivityState().busy),
     quiesce: async () => {
-        o5.invalidate(), J8.invalidate(), n5.invalidate(__xT("FYJOdAx39R-9ENGq1b8VxWfodULsz46N7JIger")), n5.clearCurrent(), Q8.invalidate(), t5.abortAll(), await Promise.all([r5.stop(), v5.stop()]);
+        s5.invalidate(), Y8.invalidate(), r5.invalidate(__xT("FYJOdAx39R-9ENGq1b8VxWfodULsz46N7JIger")), r5.clearCurrent(), $8.invalidate(), n5.abortAll(), await Promise.all([i5.stop(), y5.stop()]);
     },
     onSettled: async ({ streaming: e = !1 } = {}) => {
-        Z8.invalidate(), !((await M8.prepare({ entryPoint: __xT("FYJOdAx39R-9ENGq1b8VxWfodULsz46N7JIger") })).status !== __xT("Zf-6gLxIJL8N08") || e) && (await o5.refreshStatus(), await Q8.refresh({ refreshMemory: !1 }), await r5.refreshStatus({ force: !0 }));
+        Q8.invalidate(), !((await N8.prepare({ entryPoint: __xT("FYJOdAx39R-9ENGq1b8VxWfodULsz46N7JIger") })).status !== __xT("Zf-6gLxIJL8N08") || e) && (await s5.refreshStatus(), await $8.refresh({ refreshMemory: !1 }), await i5.refreshStatus({ force: !0 }));
     }
 });
-var O5 = [
-    [__xT("vNaP2lsKZrdE9SuxFL8Fci-1vtSiCm44"), M8],
-    [__xT("MR0CjTC0X3K7WjWG"), n5],
-    [__xT("NwYKPBj3rtc2UYPnzldRmdFV728"), J8],
-    [__xT("M0_zBGoqAuZfWZBL3NX2E_oGqq7GX0"), g5],
-    [__xT("qLYGPuV3ptcyUoQnzldRmdYVt_8"), r5],
-    [__xT("S0pPBcPYx1SRhRvF9OSJtjZkr9uROu_hbnFttJajeXd"), Q8],
-    [__xT("_Iar2lVKZr5k9SIxAL86c3_1QMSQCLz4"), t5],
-    [__xT("3WGqKTeOawFoptY94Dg4-qwNaeBPM41GRF6dghKNJ5HvEjiDVEBklUWSS1G"), C5],
-    [__xT("mbzUnjLYFVxWqSO05xtDY6RxD1F2aih5rlcHmegiLX2nTTXO"), D5],
-    [__xT("eUZA0-Ll0VM3R0l-t_Yj41pPOcCMqvmh2jbqPxxD"), Z6]
-], k5 = s6({
-    session: M8,
-    store: G8,
-    hostAdapter: t8,
-    foundationRuntime: J8,
-    memoryRuntime: o5,
-    peopleRuntime: Q8,
-    recallRuntime: n5,
-    beginRewriteSave: a5.begin,
+var k5 = [
+    [__xT("vNaP2lsKZrdE9SuxFL8Fci-1vtSiCm44"), N8],
+    [__xT("MR0CjTC0X3K7WjWG"), r5],
+    [__xT("NwYKPBj3rtc2UYPnzldRmdFV728"), Y8],
+    [__xT("M0_zBGoqAuZfWZBL3NX2E_oGqq7GX0"), _5],
+    [__xT("qLYGPuV3ptcyUoQnzldRmdYVt_8"), i5],
+    [__xT("S0pPBcPYx1SRhRvF9OSJtjZkr9uROu_hbnFttJajeXd"), $8],
+    [__xT("_Iar2lVKZr5k9SIxAL86c3_1QMSQCLz4"), n5],
+    [__xT("3WGqKTeOawFoptY94Dg4-qwNaeBPM41GRF6dghKNJ5HvEjiDVEBklUWSS1G"), w5],
+    [__xT("mbzUnjLYFVxWqSO05xtDY6RxD1F2aih5rlcHmegiLX2nTTXO"), O5],
+    [__xT("eUZA0-Ll0VM3R0l-t_Yj41pPOcCMqvmh2jbqPxxD"), Q6]
+], A5 = c6({
+    session: N8,
+    store: K8,
+    hostAdapter: n8,
+    foundationRuntime: Y8,
+    memoryRuntime: s5,
+    peopleRuntime: $8,
+    recallRuntime: r5,
+    beginRewriteSave: o5.begin,
     studioRewriteBlocker: (e) => {
-        let t = i5.probe(e), n, r = qH(e, {
-            currentHost: t8.snapshot(),
-            memoryRuntime: o5,
-            parkedReply: (t, n) => a5.parked(t, e, n),
-            timeRuntime: t ? r5 : void 0,
+        let t = a5.probe(e), n, r = qH(e, {
+            currentHost: n8.snapshot(),
+            memoryRuntime: s5,
+            parkedReply: (t, n) => o5.parked(t, e, n),
+            timeRuntime: t ? i5 : void 0,
             tuiqiao: t,
-            compactClient: T8,
+            compactClient: E8,
             onBlocked: (e) => {
                 n = e;
             },
-            otherActivity: (e = []) => O5.find(([, n]) => {
-                if (n === r5 && t || n === t5 && t5.isIncrementalOnly?.() === !0)
+            otherActivity: (e = []) => k5.find(([, n]) => {
+                if (n === i5 && t || n === n5 && n5.isIncrementalOnly?.() === !0)
                     return !1;
                 if (n.getStudioRewriteWaits) {
                     let t = n.getStudioRewriteWaits();
@@ -103985,19 +104026,19 @@ var O5 = [
                 return n.hasStudioBlockingActivity?.() ?? n.getActivityState?.().busy === !0;
             })?.[0]
         });
-        return g8?.rewriteProbe?.(r ? n ?? __xT("rxB1GvK_lEErwZV8uID") : null, i5.sequence(), t), r;
+        return _8?.rewriteProbe?.(r ? n ?? __xT("rxB1GvK_lEErwZV8uID") : null, a5.sequence(), t), r;
     },
-    isEnabled: a8.isEnabled,
-    sanitizerOptions: m8,
-    identityProjectionProvider: $8,
+    isEnabled: o8.isEnabled,
+    sanitizerOptions: h8,
+    identityProjectionProvider: e5,
     readWorldInfoProvider: async () => ({
         status: __xT("Zf-6gLxIJL8N08"),
-        worldbook: (await vc(i8(), {
-            bindings: t8.getWorldInfoBindings(),
+        worldbook: (await vc(a8(), {
+            bindings: n8.getWorldInfoBindings(),
             complete: !0,
             strict: !0,
             includeCatalog: !1,
-            filterBookNames: (e) => z8.filterWorldInfoSources(e.map((e) => ({ sourceName: e }))).map((e) => e.sourceName)
+            filterBookNames: (e) => B8.filterWorldInfoSources(e.map((e) => ({ sourceName: e }))).map((e) => e.sourceName)
         })).entries.map((e) => ({
             uid: e.key,
             comment: e.comment,
@@ -104007,21 +104048,21 @@ var O5 = [
             position: null
         }))
     })
-}), A5 = f6({ memoryRuntime: o5 });
-globalThis.addEventListener?.(__xT("vIar2lYKw85T9x3xxL8Rc3w1qLSOCmH4"), k5.cleanup, { once: !0 }), globalThis.addEventListener?.(__xT("vIar2lYKw85T9x3xxL8Rc3w1qLSOCmH4"), A5.cleanup, { once: !0 }), globalThis.addEventListener?.(__xT("vIar2lYKw85T9x3xxL8Rc3w1qLSOCmH4"), v5.dispose, { once: !0 }), globalThis.addEventListener?.(__xT("vIar2lYKw85T9x3xxL8Rc3w1qLSOCmH4"), x5.destroy, { once: !0 }), globalThis.addEventListener?.(__xT("vIar2lYKw85T9x3xxL8Rc3w1qLSOCmH4"), D5.dispose, { once: !0 }), globalThis.qqj_v3_recall_interceptor = (e, t, n, r) => Sn(i8().chat, __xT("MR0CjTC0X3K7WjWG"), () => n5.intercept(e, t, n, r), { generationType: r });
-var j5 = async (e) => {
-    g8?.bind(e);
-    let t = b8;
-    if (p8({ announce: !0 }), !e) {
-        E5?.dispose();
+}), j5 = p6({ memoryRuntime: s5 });
+globalThis.addEventListener?.(__xT("vIar2lYKw85T9x3xxL8Rc3w1qLSOCmH4"), A5.cleanup, { once: !0 }), globalThis.addEventListener?.(__xT("vIar2lYKw85T9x3xxL8Rc3w1qLSOCmH4"), j5.cleanup, { once: !0 }), globalThis.addEventListener?.(__xT("vIar2lYKw85T9x3xxL8Rc3w1qLSOCmH4"), y5.dispose, { once: !0 }), globalThis.addEventListener?.(__xT("vIar2lYKw85T9x3xxL8Rc3w1qLSOCmH4"), S5.destroy, { once: !0 }), globalThis.addEventListener?.(__xT("vIar2lYKw85T9x3xxL8Rc3w1qLSOCmH4"), O5.dispose, { once: !0 }), globalThis.qqj_v3_recall_interceptor = (e, t, n, r) => Sn(a8().chat, __xT("MR0CjTC0X3K7WjWG"), () => r5.intercept(e, t, n, r), { generationType: r });
+var M5 = async (e) => {
+    _8?.bind(e);
+    let t = x8;
+    if (m8({ announce: !0 }), !e) {
+        D5?.dispose();
         let e = await Promise.allSettled([
-            () => x5.setEnabled(!1),
-            () => v5.stop(),
-            () => r5.stop(),
-            () => Q8.setEnabled(!1),
-            () => n5.setEnabled(!1),
-            () => o5.setEnabled(!1),
-            () => v8?.setEnabled(!1)
+            () => S5.setEnabled(!1),
+            () => y5.stop(),
+            () => i5.stop(),
+            () => $8.setEnabled(!1),
+            () => r5.setEnabled(!1),
+            () => s5.setEnabled(!1),
+            () => y8?.setEnabled(!1)
         ].map((e) => {
             try {
                 return e();
@@ -104032,43 +104073,43 @@ var j5 = async (e) => {
         }));
         for (let t of e)
             t.status === __xT("rDlt-oXsV1KJsFw1aXQqNr") && console.warn(__xT("9WGeKTTO2LEbp609ADgR-qiNWeBSMPUG4Ft5geuIJcaxNYTeHQoc8bZV4AW"), t.reason);
-        return C8(t), e[5].value ?? e[6].value;
+        return w8(t), e[5].value ?? e[6].value;
     }
-    E5?.bind(), x5.setEnabled(!0), f5 && p5.start();
-    let n = await v8?.setEnabled(e);
-    return await n5.setEnabled(e), C8(t), n;
-}, M5 = oB({
+    D5?.bind(), S5.setEnabled(!0), p5 && m5.start();
+    let n = await y8?.setEnabled(e);
+    return await r5.setEnabled(e), w8(t), n;
+}, N5 = oB({
     moduleUrl: import.meta.url,
     extensionTypes: () => x,
     noticePath: hL,
     headers: w
-}), N5 = da([
-    M8,
-    n5,
-    J8,
-    o5,
+}), P5 = da([
+    N8,
     r5,
-    Q8,
+    Y8,
+    s5,
+    i5,
+    $8,
+    n5,
+    w5,
+    O5,
+    Q6,
+    E8,
     t5,
-    C5,
-    D5,
-    Z6,
-    T8,
-    e5,
-    M5
-]), P5 = async ({ chatId: e, organize: t = !1 }) => {
-    let n = () => e && M8.identity().chatId === e, r = () => Object.assign(Error(__xT("WHFnk3xsbb7Vk6671n8E3r")), { code: __xT("ubzanukYzlx3qX50Hx6AY7Qxv1FIaZE5alcbmhviIX24TRgO") });
+    N5
+]), F5 = async ({ chatId: e, organize: t = !1 }) => {
+    let n = () => e && N8.identity().chatId === e, r = () => Object.assign(Error(__xT("WHFnk3xsbb7Vk6671n8E3r")), { code: __xT("ubzanukYzlx3qX50Hx6AY7Qxv1FIaZE5alcbmhviIX24TRgO") });
     if (!n())
         throw r();
-    let i = i8(), a = {
+    let i = a8(), a = {
         user: i.name1 ?? "",
         char: i.name2 ?? ""
-    }, o = t ? await Ul(i, M8.identity().characterLocator) : [], s = await vc(i, {
-        bindings: t8.getWorldInfoBindings(),
+    }, o = t ? await Ul(i, N8.identity().characterLocator) : [], s = await vc(i, {
+        bindings: n8.getWorldInfoBindings(),
         complete: !0,
         strict: !0,
         includeCatalog: !1,
-        filterBookNames: (e) => z8.filterWorldInfoSources(e.map((e) => ({ sourceName: e }))).map((e) => e.sourceName)
+        filterBookNames: (e) => B8.filterWorldInfoSources(e.map((e) => ({ sourceName: e }))).map((e) => e.sourceName)
     });
     if (!n())
         throw r();
@@ -104077,7 +104118,7 @@ var j5 = async (e) => {
         throw r();
     return {
         chatId: e,
-        candidates: z8.filterCandidates({
+        candidates: B8.filterCandidates({
             chatId: e,
             candidates: c
         }),
@@ -104085,11 +104126,11 @@ var j5 = async (e) => {
         ...t ? { characterCardSources: o } : {}
     };
 };
-_8 = QY({
+v8 = QY({
     userAvatarProvider: () => v ? _(v) : null,
     moduleUrl: import.meta.url,
-    activity: N5,
-    pluginUpdates: M5,
+    activity: P5,
+    pluginUpdates: N5,
     renderUpdateMarkdown: (e) => P.sanitize(new I.Converter().makeHtml(e), {
         FORBID_TAGS: [
             __xT("H6JC-ZfJ"),
@@ -104109,43 +104150,43 @@ _8 = QY({
             svg: !0,
             svgFilters: !0
         } }),
-    settings: a8,
-    apiTools: k8,
-    vectorApi: e5,
-    vectorIndex: t5,
-    onPluginEnabledChange: j5,
-    onPluginEnableFailure: (e, t) => x8(e, e?.qqjDiagnosticPhase ?? t),
-    onStoryClockChange: (e) => p8({
+    settings: o8,
+    apiTools: A8,
+    vectorApi: t5,
+    vectorIndex: n5,
+    onPluginEnabledChange: M5,
+    onPluginEnableFailure: (e, t) => S8(e, e?.qqjDiagnosticPhase ?? t),
+    onStoryClockChange: (e) => m8({
         ...e,
         announce: e?.readOnly !== !0
     }),
-    onAutoHideChange: (e) => v5.applySettings(e),
+    onAutoHideChange: (e) => y5.applySettings(e),
     onTimeEvolutionChange: async () => {
-        await r5.stop(), await r5.runBatch();
+        await i5.stop(), await i5.runBatch();
     },
-    calendarContextProvider: P8,
+    calendarContextProvider: F8,
     onCalendarChange: async ({ chatId: e, calendar: t }) => {
         let n = $a(t);
         if (!n)
             throw Error(__xT("-jyjEdLKIBmPyY5u8xcfzYh3HtfIwgI3SgNnN_UmEYNBDKlTgONSG266"));
-        let r = M8.identity();
-        if (!e || r?.chatId !== e || r.hostChatId && r.hostChatId !== t8.snapshot().chatId)
+        let r = N8.identity();
+        if (!e || r?.chatId !== e || r.hostChatId && r.hostChatId !== n8.snapshot().chatId)
             throw Error(__xT("JJ_h_QkYAp_kUX223sYuGJbYB75X0UPuYsKlbubrqfd"));
-        let i = o5.getActivityState();
-        if (Z6.getState().active || i.memoryWorkBusy || i.activeExtraction || i.activeCse || i.qianshiHistoryActive || r5.getActivityState().active)
+        let i = s5.getActivityState();
+        if (Q6.getState().active || i.memoryWorkBusy || i.activeExtraction || i.activeCse || i.qianshiHistoryActive || i5.getActivityState().active)
             throw Error(__xT("jSzQhM-MH4VszV4rdQ23OIJqBIiV2-VN-9k9EcyDd82YUY"));
-        let a = n.axis && N8(e, r.hostChatId);
-        if (n.axis && !q6(a, n))
+        let a = n.axis && P8(e, r.hostChatId);
+        if (n.axis && !J6(a, n))
             throw Error(__xT("mTWKZoChyLQ9a0Oj6UQNLCicr2l-WEL6CPpIIr"));
-        let { storyCalendars: o, storyCalendarArchives: s = {} } = a8.get(), c = X6(o[e], n, s[e]);
-        n = c.calendar, (n.activeYear == null || !!n.axis != !!o[e]?.axis || n.months !== o[e]?.months) && (n = Y6(n, a, n8().chat, {
+        let { storyCalendars: o, storyCalendarArchives: s = {} } = o8.get(), c = Z6(o[e], n, s[e]);
+        n = c.calendar, (n.activeYear == null || !!n.axis != !!o[e]?.axis || n.months !== o[e]?.months) && (n = X6(n, a, r8().chat, {
             history: !0,
-            referenceTags: a8.get().storyClockReferenceTags
+            referenceTags: o8.get().storyClockReferenceTags
         }));
         let l = { ...s };
         Object.keys(c.archives).length ? l[e] = c.archives : delete l[e];
         try {
-            a8.update({
+            o8.update({
                 storyCalendars: {
                     ...o,
                     [e]: n
@@ -104154,124 +104195,124 @@ _8 = QY({
             }, { observeSaveFailure: !0 });
         }
         catch (e) {
-            throw a8.update({
+            throw o8.update({
                 storyCalendars: o,
                 storyCalendarArchives: s
             }), e;
         }
-        r5.invalidate(), await r5.refreshStatus({ force: !0 });
+        i5.invalidate(), await i5.refreshStatus({ force: !0 });
     },
-    timeRuntime: r5,
+    timeRuntime: i5,
     subscribeSettingsChange: (e) => {
-        let t = n8(), n = t?.eventTypes?.SETTINGS_UPDATED;
+        let t = r8(), n = t?.eventTypes?.SETTINGS_UPDATED;
         return !n || !t?.eventSource?.on ? () => { } : (t.eventSource.on(n, e), () => t.eventSource.removeListener?.(n, e));
     },
     subscribeDialogContextChange: (e) => {
-        let t = n8(), n = t?.eventTypes?.CHAT_CHANGED;
+        let t = r8(), n = t?.eventTypes?.CHAT_CHANGED;
         return !n || !t?.eventSource?.on ? () => { } : (t.eventSource.on(n, e), () => t.eventSource.removeListener?.(n, e));
     },
-    isSevenDaysLedgerInjectionEnabled: c8,
-    sourcePermissions: z8,
-    v3FoundationRuntime: o5,
-    v3RecallRuntime: n5,
-    peopleWorkspaceRuntime: Q8,
-    qianchuangWorldInfoProvider: P5,
-    qianyuRuntime: g5,
-    chatMemoryManagement: C5,
-    storageManagement: D5,
-    memoryTransfer: Z6,
+    isSevenDaysLedgerInjectionEnabled: l8,
+    sourcePermissions: B8,
+    v3FoundationRuntime: s5,
+    v3RecallRuntime: r5,
+    peopleWorkspaceRuntime: $8,
+    qianchuangWorldInfoProvider: F5,
+    qianyuRuntime: _5,
+    chatMemoryManagement: w5,
+    storageManagement: O5,
+    memoryTransfer: Q6,
     hostDownload: R,
-    sessionStateProvider: () => M8.getState(),
-    pluginDiagnosticProvider: () => y8,
-    prepareSession: () => M8.prepare({ entryPoint: __xT("g8pPBcRYkmSkhVaF0OSttjCkVWu4OBLhY_FptJNjmad") }),
-    rewriteActivity: i5,
+    sessionStateProvider: () => N8.getState(),
+    pluginDiagnosticProvider: () => b8,
+    prepareSession: () => N8.prepare({ entryPoint: __xT("g8pPBcRYkmSkhVaF0OSttjCkVWu4OBLhY_FptJNjmad") }),
+    rewriteActivity: a5,
     backendDiagnosticProvider: (e) => ({
-        ...h8.getDiagnosticSnapshot(),
-        ...g8 && { timing: {
-                ...g8.snapshot(e),
-                automaticScan: D5.getAutomaticScanDiagnostic?.()
+        ...g8.getDiagnosticSnapshot(),
+        ..._8 && { timing: {
+                ..._8.snapshot(e),
+                automaticScan: O5.getAutomaticScanDiagnostic?.()
             } },
         coreCache: {
-            ...U8?.getStats?.() ?? { available: !1 },
-            enabled: !!U8
+            ...W8?.getStats?.() ?? { available: !1 },
+            enabled: !!W8
         }
     }),
     pluginVersion: mL,
-    inlineRenderer: x5,
+    inlineRenderer: S5,
     enableFab: !0
-}), v8 = KX({
-    session: M8,
+}), y8 = KX({
+    session: N8,
     aborters: [
-        D8,
-        k8,
         O8,
-        Q8,
-        g5,
-        t5,
-        e5
+        A8,
+        k8,
+        $8,
+        _5,
+        n5,
+        t5
     ],
     contextAborters: [
-        D8,
-        k8,
-        g5,
-        t5,
-        e5
+        O8,
+        A8,
+        _5,
+        n5,
+        t5
     ],
-    isEnabled: a8.isEnabled,
-    getUi: () => _8,
+    isEnabled: o8.isEnabled,
+    getUi: () => v8,
     onPrepared: async ({ result: e, isCurrent: t, explicitEnable: n }) => {
-        !t() && !n || (await o5.start({
+        !t() && !n || (await s5.start({
             explicitEnable: n,
             targetIdentity: n ? e.identity : null,
             ...e.branchPrepared === !0 ? { reconcileFoundation: !0 } : {}
-        }), t() && await Q8.refresh({ refreshMemory: !1 }));
+        }), t() && await $8.refresh({ refreshMemory: !1 }));
     },
     onDiagnostic: (e, t) => {
-        e ? x8(e, t) : t === __xT("KUZ20-tl0oM8RHl-JnYH4Y-PQBCFqvuhAxbdPSrD") && y8?.phase === __xT("KUZ20-tl0oM8RHl-JnYH4Y-PQBCFqvuhAxbdPSrD") && S8();
+        e ? S8(e, t) : t === __xT("KUZ20-tl0oM8RHl-JnYH4Y-PQBCFqvuhAxbdPSrD") && b8?.phase === __xT("KUZ20-tl0oM8RHl-JnYH4Y-PQBCFqvuhAxbdPSrD") && C8();
     }
 }), (async () => {
-    let e = b8;
+    let e = x8;
     try {
-        let t = n8();
+        let t = r8();
         for (let e of [
             __xT("18pfBxQYomSdhp3FmOSQtB7kPWufOfLhE_FDtbyjuad"),
             __xT("YYJEd4l3iR-2EOVqyp85xAQom1L3zAAN4JIjer"),
             __xT("YYJEd4l3iR-2EOVqyp85x2hoemL3zAgN4JIjer")
         ]) {
             let n = t?.eventTypes?.[e];
-            n && t.eventSource?.on?.(n, (t) => L8({
+            n && t.eventSource?.on?.(n, (t) => R8({
                 newFloor: e === __xT("18pfBxQYomSdhp3FmOSQtB7kPWufOfLhE_FDtbyjuad"),
                 messageIndex: t
             }));
         }
-        g8?.bind(a8.isEnabled()), v8.bind({
+        _8?.bind(o8.isEnabled()), y8.bind({
             eventSource: t?.eventSource,
             eventTypes: t?.eventTypes
-        }), a8.isEnabled() && E5?.bind(), o5.bind({
-            eventSource: t?.eventSource,
-            eventTypes: t?.eventTypes
-        }), n5.bind({
+        }), o8.isEnabled() && D5?.bind(), s5.bind({
             eventSource: t?.eventSource,
             eventTypes: t?.eventTypes
         }), r5.bind({
             eventSource: t?.eventSource,
+            eventTypes: t?.eventTypes
+        }), i5.bind({
+            eventSource: t?.eventSource,
             eventTypes: t?.eventTypes,
-            foundationRuntime: J8
+            foundationRuntime: Y8
         });
         for (let e of [__xT("3Naf2esKQr5n9XuxMw8IcD_1ZLSSC0H4"), __xT("BbztnuKYJDx_qcH0hs6YYrPxqmFNaDf5socRmheiBa2rTRXO")]) {
             let n = t?.eventTypes?.[e];
             n && t?.eventSource?.on?.(n, () => {
-                e === __xT("BbztnuKYJDx_qcH0hs6YYrPxqmFNaDf5socRmheiBa2rTRXO") ? L8() : I8 = null, p8();
+                e === __xT("BbztnuKYJDx_qcH0hs6YYrPxqmFNaDf5socRmheiBa2rTRXO") ? R8() : L8 = null, m8();
             });
         }
-        p8({ announce: !0 }), x5.setEnabled(a8.isEnabled());
+        m8({ announce: !0 }), S5.setEnabled(o8.isEnabled());
         let n = async () => {
             try {
                 let t = uP();
-                t && (globalThis.addEventListener?.(__xT("vIar2lYKw85T9x3xxL8Rc3w1qLSOCmH4"), t.dispose, { once: !0 }), t.refresh()), D5.requestDuplicateCheck?.(), await v8.start(), C8(e);
+                t && (globalThis.addEventListener?.(__xT("vIar2lYKw85T9x3xxL8Rc3w1qLSOCmH4"), t.dispose, { once: !0 }), t.refresh()), O5.requestDuplicateCheck?.(), await y8.start(), w8(e);
             }
             catch (e) {
-                x8(e, __xT("7GBWGv-_LEEkwZs85AD")), console.warn(__xT("iOqjR6eBqZmhr_MuSQpxB61zeg9XS6T3viPepohZ4fDdCD-UXU9jVrGwTLqe2Dao1fY"), e);
+                S8(e, __xT("7GBWGv-_LEEkwZs85AD")), console.warn(__xT("iOqjR6eBqZmhr_MuSQpxB61zeg9XS6T3viPepohZ4fDdCD-UXU9jVrGwTLqe2Dao1fY"), e);
             }
         };
         t?.eventTypes?.APP_READY && typeof t?.eventSource?.once == __xT("RDlM-oasRUK6sEp1svQZNr") ? t.eventSource.once(t.eventTypes.APP_READY, () => {
@@ -104279,7 +104320,7 @@ _8 = QY({
         }) : n();
     }
     catch (e) {
-        x8(e, __xT("7GBWGv-_LEEkwZs85AD")), console.warn(__xT("iOqjR6eBqZmhr_MuSQpxB61zeg9XS6T3viPepohZ4fDdCD-UXU9jVrGwTLqe2Dao1fY"), e);
+        S8(e, __xT("7GBWGv-_LEEkwZs85AD")), console.warn(__xT("iOqjR6eBqZmhr_MuSQpxB61zeg9XS6T3viPepohZ4fDdCD-UXU9jVrGwTLqe2Dao1fY"), e);
     }
 })();
-export { S5 as registerChatSurface };
+export { C5 as registerChatSurface };

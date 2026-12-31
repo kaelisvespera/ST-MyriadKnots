@@ -182,24 +182,24 @@ function ie({ showdown: e, DOMPurify: t } = {}) {
 //#region src/tt-daily.js
 var ae = () => !!globalThis.__TAURITAVERN__?.api?.extension?.store;
 function oe(e, t = !1) {
-	let n = () => globalThis.performance?.now?.() ?? Date.now(), r = 0, i = n(), a = !1, o = !1, s = !1;
+	let n = () => globalThis.performance?.now?.() ?? Date.now(), r = 0, i = n(), a = !1, o = !1, s = !1, c = !1;
 	return async () => {
-		let c = n(), l = globalThis.scheduler, u = globalThis.document?.hidden === !1, d = t && u && !s && typeof l?.postTask == "function", f = r >= (d || a && u ? 2 : 1) || r > 0 && c - i >= (d ? 16 : 18);
-		if (!o && typeof l?.yield == "function" && (globalThis.document?.hidden || !f)) {
+		let l = n(), u = globalThis.scheduler, d = globalThis.document?.hidden === !1, f = t === !0, p = (f || t === "adaptive" && c) && d && !s && typeof u?.postTask == "function", m = r >= (f && p || a && d ? 2 : 1) || r > 0 && l - i >= (f && p ? 16 : 18);
+		if (!o && typeof u?.yield == "function" && (globalThis.document?.hidden || !m)) {
 			try {
-				await l.yield();
+				await u.yield();
 			} catch {
 				o = !0;
 			}
-			if (!o) return r++, e?.(n() - c), "scheduler";
+			if (!o) return r++, e?.(n() - l), "scheduler";
 		}
-		let p = "timer";
-		if (d) try {
-			await l.postTask(() => {}, { priority: "user-visible" }), p = "postTask";
+		let h = "timer";
+		if (p) try {
+			await u.postTask(() => {}, { priority: "user-visible" }), h = "postTask";
 		} catch {
 			s = !0;
 		}
-		return p === "timer" && await new Promise((e) => setTimeout(e, 0)), i = n(), r = 0, a = u && i - c >= 16, e?.(i - c), p;
+		return h === "timer" && await new Promise((e) => setTimeout(e, 0)), i = n(), r = 0, a = d && i - l >= 16, d && h === "timer" && i - l >= 8 && (c = !0), e?.(i - l), h;
 	};
 }
 function se() {
@@ -23327,7 +23327,7 @@ function* kS(e, t) {
 	return i;
 }
 async function AS(e, t, n, r) {
-	let i = () => globalThis.performance?.now?.() ?? Date.now(), a = oe(), o = i();
+	let i = () => globalThis.performance?.now?.() ?? Date.now(), a = oe(void 0, ae() && "adaptive"), o = i();
 	for (;;) {
 		if (t?.aborted) throw t.reason ?? new DOMException("Aborted", "AbortError");
 		let s = r?.step, c = s ? i() : 0, l = e.next(), u = i();
@@ -24207,23 +24207,24 @@ function* PC(e) {
 		e.towardEntityId ?? null,
 		e.origin ?? null,
 		tf(e, t)
-	] : null;
-	for (let [i, a] of [...e].sort((e, t) => e.assistantSeq - t.assistantSeq).entries()) {
-		i % 64 == 0 && (yield);
-		let e = JSON.stringify([a.subjectEntityId, a.layer]), o = [
-			a,
-			a.before,
-			a.after
-		].some((e) => e?.origin === "manual") ? null : JSON.stringify([
-			a.action,
-			a.origin ?? null,
-			r(a.before, a.layer),
-			r(a.after, a.layer)
-		]), s = t.get(e);
-		o && s?.key === o && s.value.floorId !== a.floorId && s.value.assistantSeq < a.assistantSeq && n.add(s.value), t.set(e, {
-			key: o,
-			value: a
-		});
+	] : null, i = (e) => {
+		let t = e.value;
+		return e.key ??= JSON.stringify([
+			t.action,
+			t.origin ?? null,
+			r(t.before, t.layer),
+			r(t.after, t.layer)
+		]);
+	}, a = (e, t) => typeof e == "string" && typeof t == "string" && e !== t;
+	for (let [r, o] of [...e].sort((e, t) => e.assistantSeq - t.assistantSeq).entries()) {
+		r % 64 == 0 && (yield);
+		let e = t.get(o.subjectEntityId);
+		if (e || t.set(o.subjectEntityId, e = /* @__PURE__ */ new Map()), o.origin === "manual" || o.before?.origin === "manual" || o.after?.origin === "manual") {
+			e.delete(o.layer);
+			continue;
+		}
+		let s = e.get(o.layer), c = s?.value, l = { value: o };
+		c && c.floorId !== o.floorId && c.assistantSeq < o.assistantSeq && c.action === o.action && !a(c.before?.text, o.before?.text) && !a(c.after?.text, o.after?.text) && i(s) === i(l) && n.add(c), e.set(o.layer, l);
 	}
 	return e.filter((e) => !n.has(e));
 }
@@ -34966,7 +34967,7 @@ function rN(e, t, n, r) {
 		}
 		if (!Number.isFinite(i) || i < 0 || a.storageMs != null) return;
 		let f = (e) => Math.max(0, i - e);
-		e === "start" && Number.isSafeInteger(d) && (a.requestId = d), e === "queued" && (o = i, a.pending = "queue", t.phase === "open" && d?.first && (a.queueAtStart = nN(d))), e === "dequeued" && o != null && (a.queueMs = f(o), a.pending = "dispatch"), e === "pairedPeople" && (a.pairedPeople = !0), e === "webLock" && (s = i, a.pending = "lock"), e === "entered" && (s != null && (a.lockMs = f(s)), a.pending = "dispatch"), e === "nativeStart" && (c = i, a.pending = "native"), e === "nativeEnd" && c != null && (a.nativeMs = f(c), l = i, a.pending = "return"), e === "timer" && (a.timeoutAt = a.pending, a.timeoutMs = i), e === "settled" && (a.storageMs = i, l != null && (a.returnMs = f(l)), a.pending = "settled");
+		e === "start" && Number.isSafeInteger(d) && (a.requestId = d), e === "queued" && (o = i, a.pending = "queue", t.phase === "open" && d?.first && (a.queueAtStart = nN(d))), e === "dequeued" && o != null && (a.queueMs = f(o), a.pending = "dispatch"), e === "pairedPeople" && (a.pairedPeople = !0, a.peopleJoin = s == null ? "active" : "waiting"), e === "webLock" && (s = i, a.pending = "lock"), e === "entered" && (s != null && (a.lockMs = f(s)), a.pending = "dispatch"), e === "nativeStart" && (c = i, a.pending = "native"), e === "nativeEnd" && c != null && (a.nativeMs = f(c), l = i, a.pending = "return"), e === "timer" && (a.timeoutAt = a.pending, a.timeoutMs = i), e === "settled" && (a.storageMs = i, l != null && (a.returnMs = f(l)), a.pending = "settled");
 	};
 }
 function iN(e, t, n) {
@@ -35135,6 +35136,31 @@ function dN(e, t, n) {
 			...t
 		}));
 	}
+	if (e.peopleReads?.length) {
+		let t = {
+			projection: "身份投影",
+			recall: "召回",
+			history: "历史整理",
+			bridge: "公共接口",
+			refresh: "人物刷新",
+			operation: "人物操作",
+			direct: "其他入口"
+		};
+		o.开档人物读取 = e.peopleReads.map((e) => [
+			Object.hasOwn(t, e.source) ? t[e.source] : "其他入口",
+			e.sameChat ? "同档" : "归属未确认",
+			e.shared ? "合并等锁请求" : e.submitted ? "独立读取" : "未观测到读取",
+			e.sameRevision === !0 ? "与上次成功读取的版本号相同" : e.sameRevision === !1 ? "版本号已变化" : null,
+			sN(e, {
+				atMs: "开始于",
+				queueMs: "排队",
+				lockMs: "浏览器锁",
+				nativeMs: "存储调用",
+				totalMs: "总计"
+			}),
+			e.outcome === "failed" ? "未成功" : e.outcome === "absent" ? "无记录" : null
+		].filter(Boolean).join("，")), e.omittedPeopleReads && o.开档人物读取.push("另有 " + e.omittedPeopleReads + " 笔未展开");
+	}
 	e.rootReads?.length && (o.开档根读取 = e.rootReads.map((e) => {
 		let t = e.timeoutAt ?? e.pending, n = e.queueAtStart, r = {
 			read: "读取",
@@ -35147,6 +35173,7 @@ function dN(e, t, n) {
 		return [
 			"请求 #" + (e.requestId ?? "未发起"),
 			e.pairedPeople && "与本档人物资料共用读锁",
+			e.peopleJoin === "waiting" ? "等锁时加入" : e.peopleJoin === "active" ? "读取中加入" : null,
 			sN(e, {
 				storageMs: "存储总计",
 				queueMs: "排队",
@@ -35321,7 +35348,7 @@ function dN(e, t, n) {
 			blocked: "目录复核未通过"
 		};
 		return (f[e.phase] ?? "核验") + " " + t + (m[e.exit] ? "，" + m[e.exit] : "") + (n ? "，" + n : "") + (e.swipeGate || e.swipeCheck || e.swipeScope ? "，" + GM(e) : "") + (Object.hasOwn(r, e.headRecheck) ? "，后台登记重叠，" + r[e.headRecheck] + (e.headRecheckMs == null ? "" : "（含等待 " + e.headRecheckMs + "ms）") : "") + (e.bodyRows == null || e.reusedRows == null ? "" : "，正文计算复用 " + e.reusedRows + "/" + e.bodyRows);
-	}));
+	})), n?.reselectionReason && Object.hasOwn(m, n.reselectionReason) && (o.正文重试 = "上次未生成正文，旧回执未通过。" + m[n.reselectionReason] + "，转入一次重新选材流程");
 	let h = n?.timeOutcome;
 	h && (o.最终时间项 = (h.accepted ? "通过" : "未提交") + "，选中 " + h.selected + "，保留 " + h.retained + "，移除 " + h.removed + (h.blocked ? "，拦截 " + h.blocked : "") + (h.added ? "，新增 " + h.added : "") + (m[h.reason] ? "，" + m[h.reason] : "") + (h.unselectedCount ? "，未选中提醒 " + h.unselectedCount : "") + (h.proof === "counterfactual" ? "，去掉提醒后复选一致" : h.proof === "unproven" ? "，未证实提醒可独立移除" : "") + (/^[a-f0-9]{12}$/u.test(h.evidenceTag) ? "，证据 " + h.evidenceTag : "")), h?.receiptSourceReuse && h?.selectionReuse && h?.timeProjectionReuse && (o.冻结回执复用 = "正文与来源" + (h.receiptSourceReuse === "allowed" ? "可复用" : "未放行") + "，选材" + (h.selectionReuse === "allowed" ? "可复用" : "未放行") + "，原时间投影" + (h.timeProjectionReuse === "hit" ? "命中" : "未命中"));
 	let g = h?.batchStats;
@@ -36603,6 +36630,40 @@ function XN() {
 		endGeneration(e, t, n) {
 			let r = l(), i = r?.data.send;
 			!i || i.endMs != null || i.generation !== t?.id || (i.endMs = RN() - r.start, i.endedAt = Date.now(), !e && i.generation && i.cutoffMs == null && (a?.(), a = qN(i)), e ? i.interrupted = !0 : i.interceptorEndMs != null && (i.afterInterceptorMs = Math.max(0, i.endMs - i.interceptorEndMs), i.observedHttp = IN(r.start, i, n)));
+		},
+		peopleRead(e, t) {
+			let n = l();
+			if (!n || !e || n.data.send || n.target && n.target !== e) return;
+			let { data: r, start: i } = n, a = BN(i);
+			if (r.status && (t !== "refresh" || a > r.totalMs + 2e3)) return;
+			let o = r.peopleReads ??= [];
+			if (o.length >= 8) {
+				r.omittedPeopleReads = (r.omittedPeopleReads ?? 0) + 1;
+				return;
+			}
+			let s = {
+				source: [
+					"projection",
+					"recall",
+					"history",
+					"bridge",
+					"refresh",
+					"operation"
+				].includes(t) ? t : "direct",
+				atMs: a,
+				sameChat: n.target === e
+			};
+			o.push(s);
+			let c, u, d;
+			return {
+				mark(e) {
+					let t = RN();
+					e === "queued" && (c = t), e === "dequeued" && c != null && (s.queueMs = zN(t - c)), e === "webLock" && (u = t), e === "entered" && u != null && (s.lockMs = zN(t - u)), e === "sharedPeople" && (s.shared = !0), e === "nativeStart" && (d = t, s.submitted = !0), e === "nativeEnd" && d != null && (s.nativeMs = zN(t - d));
+				},
+				finish(t, n) {
+					m?.data === r && m.target === e && (s.sameChat = !0, s.submitted && t === "ok" && Number.isSafeInteger(n) && (m.peopleRevision != null && (s.sameRevision = m.peopleRevision === n), m.peopleRevision = n)), s.outcome = ["ok", "absent"].includes(t) ? t : "failed", s.totalMs = Math.max(0, BN(i) - a);
+				}
+			};
 		},
 		query() {
 			return aN(l()?.data.send);
@@ -38054,26 +38115,45 @@ function HF(e, t, n, r, i, a) {
 }
 var UF = /* @__PURE__ */ new WeakMap();
 async function WF(e, t, n, r = "maintenance", i, a, o, s, c) {
-	let l = e[SF] ??= /* @__PURE__ */ new Map(), u = HF(l, t, r, i, o, s), d = l.get(t) ?? Promise.resolve(), f = c?.root && UF.get(d);
+	let l = e[SF] ??= /* @__PURE__ */ new Map(), u = HF(l, t, r, i, o, s), d = l.get(t) ?? Promise.resolve(), f = c && UF.get(d);
 	if (f && f.store === c.store && f.collection === c.collection) {
-		UF.delete(d);
-		try {
-			u.phase("dequeued"), TF(a), u.phase("pairedPeople"), u.phase("entered");
-			let e = n();
-			return f.drain = e.then(() => {}, () => {}), await e;
+		if (c.root && !f.joined) try {
+			u.phase("dequeued"), TF(a), f.joined = !0;
+			let e = async () => (TF(a), u.phase("pairedPeople"), u.phase("entered"), n());
+			if (f.waiting) return u.phase("webLock"), await new Promise((t, n) => {
+				f.admit = () => {
+					f.drain = e().then(t, n);
+				}, f.pending.catch(n);
+			});
+			let t = e();
+			return f.drain = t.then(() => {}, () => {}), await t;
+		} finally {
+			u.phase("leaving"), u.done();
+		}
+		if (c.people && f.waiting && !f.follower && typeof structuredClone == "function") try {
+			TF(a), f.follower = { signal: a }, u.phase("sharedPeople");
+			let e = await f.pending;
+			return TF(a), structuredClone(e);
 		} finally {
 			u.phase("leaving"), u.done();
 		}
 	}
 	let p = async () => {
-		u.phase("entered"), c?.people && UF.set(h, c);
-		try {
+		if (u.phase("entered"), !c?.people) try {
 			return await n();
 		} finally {
-			c?.people && (UF.delete(h), c.drain && await c.drain), u.phase("leaving");
+			u.phase("leaving");
 		}
-	}, m = d.catch(() => {}).then(() => (u.phase("dequeued"), a && TF(a), e.navigator?.locks?.request ? (u.phase("webLock"), e.navigator.locks.request(t, p)) : p())), h = m.then(() => {}, () => {}).finally(() => {
-		u.done(), l.get(t) === h && l.delete(t);
+		c.waiting = !1, UF.set(h, c);
+		try {
+			return c.admit?.(), await n(c.follower && { get aborted() {
+				return a?.aborted && c.follower.signal?.aborted;
+			} });
+		} finally {
+			UF.delete(h), c.drain && await c.drain, u.phase("leaving");
+		}
+	}, m = d.catch(() => {}).then(() => (u.phase("dequeued"), a && TF(a), e.navigator?.locks?.request ? (u.phase("webLock"), c?.people && (c.waiting = !0, c.pending = m, UF.set(h, c)), e.navigator.locks.request(t, p)) : p())), h = m.then(() => {}, () => {}).finally(() => {
+		c?.people && UF.delete(h), u.done(), l.get(t) === h && l.delete(t);
 	});
 	return l.set(t, h), m;
 }
@@ -38588,61 +38668,61 @@ function KF({ globalRef: e = globalThis, writePages: t = !0, labAdapter: n = nul
 			store: w,
 			collection: m[2]
 		} : null, M = O ? Promise.all([u(T, IF(m[2])), d(IF(m[3]))]) : null;
-		return M?.catch(() => {}), WF(e, E, async () => {
-			TF(b);
-			let e = m.length === 5 && m[4] === "permanent";
-			if (m[0] === "records" && ([3, 4].includes(m.length) || e)) {
-				if (e && g !== "DELETE") throw wF(405, "Unsupported method");
-				let t = IF(m[2]), n = IF(m[3]), [i, o] = M ? await M : [await u(T, t), await d(n)];
-				g === "GET" && TF(b);
-				let s = g === "PUT" && (a.ttSummaryWriteMark || a.ttTimeMark && n.startsWith("v3-time-batch-")) && w.insert ? /* @__PURE__ */ new Map() : null, l = await v(w, i, o, T, t, n, s, D, null, g === "GET" ? b : null);
+		return M?.catch(() => {}), WF(e, E, async (e = b) => {
+			TF(e);
+			let t = m.length === 5 && m[4] === "permanent";
+			if (m[0] === "records" && ([3, 4].includes(m.length) || t)) {
+				if (t && g !== "DELETE") throw wF(405, "Unsupported method");
+				let n = IF(m[2]), i = IF(m[3]), [o, s] = M ? await M : [await u(T, n), await d(i)];
+				g === "GET" && TF(e);
+				let l = g === "PUT" && (a.ttSummaryWriteMark || a.ttTimeMark && i.startsWith("v3-time-batch-")) && w.insert ? /* @__PURE__ */ new Map() : null, f = await v(w, o, s, T, n, i, l, D, null, g === "GET" ? e : null);
 				if (g === "GET") {
-					if (!l?.current) throw wF(404, "Record not found");
-					return l.current;
+					if (!f?.current) throw wF(404, "Record not found");
+					return f.current;
 				}
 				if (!["PUT", "DELETE"].includes(g)) throw wF(405, "Unsupported method");
-				let f;
+				let p;
 				try {
-					f = JSON.parse(a.body);
+					p = JSON.parse(a.body);
 				} catch {
 					throw wF(400, "Invalid JSON");
 				}
-				if (g === "PUT") return x(w, i, o, l, T, t, n, f, b, null, a.ttCoreProof, D, s);
-				let p = LF(f?.expectedRevision);
-				if (g === "DELETE" && !l?.current) throw wF(404, "Record not found");
-				let _ = l.current?.revision ?? 0;
-				if (_ !== p) throw wF(409, "Revision conflict");
-				if (e) return l.current = null, TF(b), l.trash.length ? await w.setJson({
-					...c(i, o),
-					value: jF(l)
-				}) : (r.set(w.versionOwner ?? w, {}), await w.deleteJson(c(i, o))), {
+				if (g === "PUT") return x(w, o, s, f, T, n, i, p, b, null, a.ttCoreProof, D, l);
+				let _ = LF(p?.expectedRevision);
+				if (g === "DELETE" && !f?.current) throw wF(404, "Record not found");
+				let y = f.current?.revision ?? 0;
+				if (y !== _) throw wF(409, "Revision conflict");
+				if (t) return f.current = null, TF(b), f.trash.length ? await w.setJson({
+					...c(o, s),
+					value: jF(f)
+				}) : (r.set(w.versionOwner ?? w, {}), await w.deleteJson(c(o, s))), {
 					permanentlyDeleted: !0,
-					deletedRevision: _
+					deletedRevision: y
 				};
-				let y = (/* @__PURE__ */ new Date()).toISOString(), S = l.current, C = `${S.generationId}-${S.revision}`, E = {
-					trashId: C,
+				let S = (/* @__PURE__ */ new Date()).toISOString(), C = f.current, E = `${C.generationId}-${C.revision}`, O = {
+					trashId: E,
 					namespace: T,
-					collection: t,
-					recordId: n,
-					generationId: S.generationId,
-					revision: S.revision,
-					originalPath: `${T}/${t}/${n}.json`,
-					deletedAt: y,
-					deletedRevision: S.revision,
+					collection: n,
+					recordId: i,
+					generationId: C.generationId,
+					revision: C.revision,
+					originalPath: `${T}/${n}/${i}.json`,
+					deletedAt: S,
+					deletedRevision: C.revision,
 					expiresAt: new Date(Date.now() + 2592e6).toISOString(),
-					envelope: S
-				}, O = l.trash.find((e) => e.trashId === C);
-				if (O && JSON.stringify(O.envelope) !== JSON.stringify(S)) throw wF(409, "Trash conflict");
-				O || l.trash.push(E), l.current = null;
-				let k = {
-					trashId: C,
-					deletedAt: (O ?? E).deletedAt,
-					deletedRevision: S.revision
+					envelope: C
+				}, k = f.trash.find((e) => e.trashId === E);
+				if (k && JSON.stringify(k.envelope) !== JSON.stringify(C)) throw wF(409, "Trash conflict");
+				k || f.trash.push(O), f.current = null;
+				let A = {
+					trashId: E,
+					deletedAt: (k ?? O).deletedAt,
+					deletedRevision: C.revision
 				};
-				return TF(b), await h(w, await d(T), i, o, [O ?? E], b, t), TF(b), await w.setJson({
-					...c(i, o),
-					value: jF(l)
-				}), k;
+				return TF(b), await h(w, await d(T), o, s, [k ?? O], b, n), TF(b), await w.setJson({
+					...c(o, s),
+					value: jF(f)
+				}), A;
 			}
 			if (m[0] === "trash" && (m.length === 2 && g === "GET" || m.length === 4 && m[3] === "restore" && g === "POST")) {
 				let e = await w.listTables({ namespace: CP });
@@ -41795,7 +41875,7 @@ async function CL({ store: e, targetIdentity: t, cachedReachable: n = null, getR
 }
 //#endregion
 //#region manifest.json
-var wL = "2.1.0-tt-perf.35", TL = "PERF-NOTES.md", EL = /* @__PURE__ */ new WeakMap(), DL = 24, OL = 48, kL = 96, AL = /* @__PURE__ */ "single.multi.before.after.unknown.incomplete.sharedFloor.sharedItem.stableRows.titleOnly.metadata.content.added.deleted.manual.paused.resumed.clockSettings.rebound.timeChanged.budgetChanged.lateWrite.scored.ranked.cut.state.place.bindings.prequel.rankingUnknown.stateInputs.oldChanged.oldRead.oldRows.oldInvalid.newChanged.newRead.newRows.newInvalid.detailLimit.sourceBlocked.selectionBlocked.projectionMiss.accepted.notReselected.replayMs".split(".");
+var wL = "2.1.0-tt-perf.36", TL = "PERF-NOTES.md", EL = /* @__PURE__ */ new WeakMap(), DL = 24, OL = 48, kL = 96, AL = /* @__PURE__ */ "single.multi.before.after.unknown.incomplete.sharedFloor.sharedItem.stableRows.titleOnly.metadata.content.added.deleted.manual.paused.resumed.clockSettings.rebound.timeChanged.budgetChanged.lateWrite.scored.ranked.cut.state.place.bindings.prequel.rankingUnknown.stateInputs.oldChanged.oldRead.oldRows.oldInvalid.newChanged.newRead.newRows.newInvalid.detailLimit.sourceBlocked.selectionBlocked.projectionMiss.accepted.notReselected.replayMs".split(".");
 function jL(e) {
 	if (!e || typeof e != "object") return;
 	let t = {};
@@ -42898,7 +42978,7 @@ function KR(e) {
 		"commitBodyMatchMs",
 		"commitAuxiliaryMs"
 	]);
-	e?.timeOutcome && (t.timeOutcome = XL(e.timeOutcome)), e?.modelAudit && (t.modelAudit = kR(e.modelAudit));
+	e?.reselectionReason && (t.reselectionReason = XL({ reason: e.reselectionReason }).reason), e?.timeOutcome && (t.timeOutcome = XL(e.timeOutcome)), e?.modelAudit && (t.modelAudit = kR(e.modelAudit));
 	let n = e?.recallWork;
 	return e?.commitParts && (t.commitParts = LR(e.commitParts, [
 		"start",
@@ -51578,46 +51658,48 @@ function tW(e, t) {
 		updatedAt: e.updatedAt
 	});
 }
-function nW({ client: e } = {}) {
+function nW({ client: e, ttTiming: t = null } = {}) {
 	if (!e || typeof e.get != "function" || typeof e.put != "function") throw TypeError("人物工作区需要 record/CAS client");
-	let t = (e) => `chat-${e}`;
-	async function n(n) {
-		if (!He(n?.chatId)) throw FU("QQJ_PEOPLE_IDENTITY_INVALID", "当前聊天身份不可用。");
+	let n = (e) => `chat-${e}`;
+	async function r(r, i = "direct") {
+		if (!He(r?.chatId)) throw FU("QQJ_PEOPLE_IDENTITY_INVALID", "当前聊天身份不可用。");
+		let a = t?.peopleRead?.(r.chatId, i);
 		try {
-			let r = await e.get(t(n.chatId), AU);
-			if (!Number.isSafeInteger(r?.revision) || r.revision < 1) throw FU("QQJ_PEOPLE_WORKSPACE_INVALID", "人物工作区版本无效。");
-			return Object.freeze({
-				data: tW(r.data, n.chatId),
-				revision: r.revision
+			let t = await e.get(n(r.chatId), AU, a && { ttShardMark: a.mark });
+			if (!Number.isSafeInteger(t?.revision) || t.revision < 1) throw FU("QQJ_PEOPLE_WORKSPACE_INVALID", "人物工作区版本无效。");
+			let i = Object.freeze({
+				data: tW(t.data, r.chatId),
+				revision: t.revision
 			});
+			return a?.finish("ok", i.revision), i;
 		} catch (e) {
-			if (e?.status === 404) return Object.freeze({
+			if (a?.finish(e?.status === 404 ? "absent" : "failed"), e?.status === 404) return Object.freeze({
 				data: null,
 				revision: 0
 			});
 			throw e;
 		}
 	}
-	async function r(n, r, i, { signal: a } = {}) {
+	async function i(t, r, i, { signal: a } = {}) {
 		if (!Number.isSafeInteger(i) || i < 0) throw FU("QQJ_PEOPLE_REVISION_INVALID", "人物工作区版本无效。");
-		let o = tW(r, n?.chatId), s = await e.put(t(n.chatId), AU, o, i, { signal: a });
+		let o = tW(r, t?.chatId), s = await e.put(n(t.chatId), AU, o, i, { signal: a });
 		if (!Number.isSafeInteger(s?.revision) || s.revision !== i + 1) throw FU("QQJ_PEOPLE_WORKSPACE_INVALID", "人物工作区写入回读版本无效。");
 		return Object.freeze({
-			data: tW(s.data, n.chatId),
+			data: tW(s.data, t.chatId),
 			revision: s.revision
 		});
 	}
-	let i = (e) => `v3-people-snapshot-${e}`;
-	async function a(n, r) {
+	let a = (e) => `v3-people-snapshot-${e}`;
+	async function o(t, r) {
 		try {
-			let i = await e.get(t(n.chatId), r), a = i?.data;
-			if (a?.schemaVersion !== 1 || a?.kind !== "qqj-v3-frozen-people-snapshot" || a.chatId !== n.chatId || typeof a.sourceChatId != "string" || !Number.isSafeInteger(a.sourceRevision) || a.sourceRevision < 0) throw FU("QQJ_PEOPLE_SNAPSHOT_INVALID", "冻结人物资料快照无效。");
+			let i = await e.get(n(t.chatId), r), a = i?.data;
+			if (a?.schemaVersion !== 1 || a?.kind !== "qqj-v3-frozen-people-snapshot" || a.chatId !== t.chatId || typeof a.sourceChatId != "string" || !Number.isSafeInteger(a.sourceRevision) || a.sourceRevision < 0) throw FU("QQJ_PEOPLE_SNAPSHOT_INVALID", "冻结人物资料快照无效。");
 			return Object.freeze({
 				id: r,
 				revision: i.revision,
 				data: Object.freeze({
 					...a,
-					workspace: tW(a.workspace, n.chatId)
+					workspace: tW(a.workspace, t.chatId)
 				})
 			});
 		} catch (e) {
@@ -51625,50 +51707,50 @@ function nW({ client: e } = {}) {
 			throw e;
 		}
 	}
-	async function o(n, { sourceChatId: r, sourceRevision: o, workspace: s, id: c = i(r), signal: l } = {}) {
+	async function s(t, { sourceChatId: r, sourceRevision: i, workspace: s, id: c = a(r), signal: l } = {}) {
 		let u = {
 			schemaVersion: 1,
 			kind: "qqj-v3-frozen-people-snapshot",
-			chatId: n.chatId,
+			chatId: t.chatId,
 			sourceChatId: r,
-			sourceRevision: o,
+			sourceRevision: i,
 			workspace: tW({
 				...structuredClone(s),
-				chatId: n.chatId
-			}, n.chatId)
+				chatId: t.chatId
+			}, t.chatId)
 		};
 		try {
-			let r = await e.put(t(n.chatId), c, u, 0, { signal: l });
+			let r = await e.put(n(t.chatId), c, u, 0, { signal: l });
 			return Object.freeze({
 				id: c,
 				revision: r.revision,
 				data: Object.freeze({
 					...u,
-					workspace: tW(r.data.workspace, n.chatId)
+					workspace: tW(r.data.workspace, t.chatId)
 				})
 			});
 		} catch (e) {
 			if (e?.status !== 409) throw e;
-			let t = await a(n, c);
-			if (!t || JSON.stringify(t.data) !== JSON.stringify(u)) throw FU("QQJ_PEOPLE_SNAPSHOT_CONFLICT", "冻结人物资料快照已变化，未覆盖旧资料。");
-			return t;
+			let n = await o(t, c);
+			if (!n || JSON.stringify(n.data) !== JSON.stringify(u)) throw FU("QQJ_PEOPLE_SNAPSHOT_CONFLICT", "冻结人物资料快照已变化，未覆盖旧资料。");
+			return n;
 		}
 	}
-	async function s(e, t, n = [], r = null) {
+	async function c(e, t, n = [], r = null) {
 		let i = [];
 		for (let r of n) {
-			let n = await a(e, r);
+			let n = await o(e, r);
 			if (!n) throw FU("QQJ_PEOPLE_SNAPSHOT_MISSING", "已有冻结人物资料快照缺失，搬家未继续。");
-			let s = await o(t, {
+			let a = await s(t, {
 				id: r,
 				sourceChatId: n.data.sourceChatId,
 				sourceRevision: n.data.sourceRevision,
 				workspace: n.data.workspace
 			});
-			i.push(s.id);
+			i.push(a.id);
 		}
 		if (r?.data) {
-			let n = await o(t, {
+			let n = await s(t, {
 				sourceChatId: e.chatId,
 				sourceRevision: r.revision,
 				workspace: r.data
@@ -51678,11 +51760,11 @@ function nW({ client: e } = {}) {
 		return Object.freeze([...new Set(i)]);
 	}
 	return Object.freeze({
-		read: n,
-		put: r,
-		readSnapshot: a,
-		putSnapshot: o,
-		copySnapshots: s
+		read: r,
+		put: i,
+		readSnapshot: o,
+		putSnapshot: s,
+		copySnapshots: c
 	});
 }
 function rW(e) {
@@ -52587,7 +52669,7 @@ function EW({ store: e, session: t, foundationRuntime: n, foundationStore: r, ho
 		return n && B(), n;
 	}
 	async function _e(t) {
-		let n = await e.read(t.identity);
+		let n = await e.read(t.identity, t.kind === "loading" ? "refresh" : "operation");
 		return U(t), n;
 	}
 	async function ve(t, n, { expectedRevision: r = null } = {}) {
@@ -66090,7 +66172,7 @@ function vX({ resolver: e, compactClient: t, isEnabled: n = () => !0 } = {}) {
 					...e.config,
 					excludeParams: Object.freeze([...e.config.excludeParams || []])
 				})
-			} : e, u?.kind === "independent" && (l.totalAttempts = 1 + ($o(u.config?.qqjRetryCount) ?? 2), l.remaining = Math.max(0, l.totalAttempts - l.used), i.set(l, u));
+			} : e, u?.kind === "independent" && (l.totalAttempts = l.singleSelection ? 1 : 1 + ($o(u.config?.qqjRetryCount) ?? 2), l.remaining = Math.max(0, l.totalAttempts - l.used), i.set(l, u));
 		}
 		if (u.kind === "unavailable") throw pX(u);
 		if (u.kind !== "independent") throw Error("API 路由类型不受支持");
@@ -69694,7 +69776,7 @@ function KZ({ localForage: e, accountHandleProvider: t, originProvider: n = () =
 		}
 		let H = 0, U = 0, W = 0, ee = R && oe((e) => {
 			W++, H += e, U = Math.max(U, e);
-		}), G = Date.now(), K = 0, q = 0, J = 0, Y = null, X = R, Z = -1, te = 0, ne = 0, re = () => !globalThis.document?.hidden && r.foreground(), ie = R ? () => globalThis.document?.hidden || Date.now() - G < 7 ? null : ee().then(() => {
+		}, "adaptive"), G = Date.now(), K = 0, q = 0, J = 0, Y = null, X = R, Z = -1, te = 0, ne = 0, re = () => !globalThis.document?.hidden && r.foreground(), ie = R ? () => globalThis.document?.hidden || Date.now() - G < 7 ? null : ee().then(() => {
 			G = Date.now();
 		}) : null;
 		function se() {
@@ -92480,7 +92562,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 		} finally {
 			--Ie;
 		}
-		return ot("prequelSaved"), Object.freeze({
+		return ut("prequelSaved"), Object.freeze({
 			hostChatId: o,
 			text: i.trim() ? i : ""
 		});
@@ -93372,7 +93454,31 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 		};
 		e.stopConfirmation ? e.stopConfirmation.then((e) => r(e !== !1), () => r(!1)) : r(e.hostStop === "requested");
 	}
-	async function rt(e, i, a, o) {
+	let rt = null;
+	function it(e, t) {
+		if (e?.length === t + 1) return !0;
+		let n = e?.[t + 1];
+		return e?.length === t + 2 && n?.is_user === !1 && !n.is_system && typeof n.mes == "string" && !n.mes.trim() && !n.swipes?.some((e) => e?.trim?.());
+	}
+	function at(e) {
+		if (!(!e || e.token !== j || e.hasText || !ae() || !["normal", "regenerate"].includes(e.type) || R?.status !== "ready" || !X || Y?.owner !== X)) try {
+			let { chat: e } = t.snapshot(), n = R.userMessageIndex;
+			e?.[n] === X.userMessage && it(e, n) && (rt = X);
+		} catch {}
+	}
+	function ot(e, n, r, i) {
+		if (!n || n !== Y?.owner || n !== e.retryOwner || !e.checkingReply || !e.queryContext.latestUserText || !te() || P !== e || e.token !== j || e.controller.signal.aborted || e.hostStop) return !1;
+		let a = [
+			"batchInputsChanged",
+			"selectionInputChanged",
+			"budgetExceeded",
+			"selectionContextChanged"
+		].includes(i) || i === "dependencyUnknown" && e.timePresence && [...e.timePresence.values()].includes(!1);
+		if (!(a || i === "sourceChanged" && e.receiptSourcesReady) || (a || e.timeProof) && !e.timeProof?.(e.projectionStart)?.matched) return !1;
+		let o = t.snapshot(), s = r.userMessageIndex;
+		return b4(o) === n.chatId && x4(o) === n.hostChatId && o.chat?.[s] === n.userMessage && n.userMessage.mes === n.userText && it(o.chat, s) && D4(o, e.sanitizerOptions) === e.liveFrameKey;
+	}
+	async function st(e, i, a, o) {
 		let c = aT.has(o) ? o : o === void 0 ? "normal" : String(o ?? "normal"), u = W.find((e) => e.token === null && e.type === c), d, f;
 		if (te() && aT.has(c)) {
 			try {
@@ -93380,7 +93486,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 			} catch (e) {
 				f = e;
 			}
-			if (st(d?.chat, c)) return Ne();
+			if (dt(d?.chat, c)) return Ne();
 		}
 		let p = n?.intercept?.(c, u?.startTiming), _ = te() && aT.has(c) ? q.intercept(u?.trace, c) : null, v = ++j;
 		if (P) {
@@ -93416,7 +93522,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 			},
 			recallTokenLimit: Yo(typeof h == "function" ? h() : h)
 		};
-		if (R = null, z = null, V = null, X = null, r && d) try {
+		if (R = null, z = null, V = null, X = null, c === "regenerate" && ae() && u && !u.stopped && (y.retryOwner = rt), rt = null, r && d) try {
 			y.finishHistory = r.start(b4(d));
 		} catch {}
 		P = y, B = null, ye();
@@ -93439,7 +93545,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 				}[e] ?? "生成前召回条件已变化";
 				if (n?.injectionText?.trim() && P === y && y.token === j && te() && !y.controller.signal.aborted && !u?.stopped) {
 					let n = t.snapshot(), r = w4(n);
-					return x4(n) !== y.hostChatId || b4(n) !== y.chatId ? at(y, b, "chatChanged") : r?.message !== y.user.message || r.index !== y.user.index || r.message.mes !== y.userText ? at(y, b, "userChanged") : (tt(y), at(y, b, e));
+					return x4(n) !== y.hostChatId || b4(n) !== y.chatId ? lt(y, b, "chatChanged") : r?.message !== y.user.message || r.index !== y.user.index || r.message.mes !== y.userText ? lt(y, b, "userChanged") : (tt(y), lt(y, b, e));
 				}
 				try {
 					g?.({
@@ -93448,7 +93554,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 					});
 				} catch {}
 			}
-			return at(y, b, e);
+			return lt(y, b, e);
 		}, T = Array.isArray(e) ? e : [];
 		e = null;
 		for (let e = 0; e < (y.transportBudget.totalAttempts ?? 2); e += 1) {
@@ -93467,14 +93573,14 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 			y.phase = "input", y.vectorResult = null, y.modelAudit = null, y.timeChoice = y.timeProof = null, y.contextSize = i, y.frozenCheck = y.liveReceipt = y.verifyExcluded = !1, y.batchSelection = null, y.batchBudgetChanged = !1, y.pairSeed = y.pairBody = y.selectionGate = null, y.pairVerified = y.pairAttempted = !1, y.pairRuns = y.pairMs = 0, y.confirmedTimeRemoval = null, y.diagnostics.push(r);
 			let a = !1, o = y.monitor = ae() ? GR(b, y.controller.signal) : null, h = y.trace = _?.(e + 1, y.transportBudget, y.controller.signal);
 			try {
-				if (u?.stopped) return at(y, b, "stopped");
-				if (!te()) return it(y, "disabled", b);
-				if (!aT.has(c)) return it(y, ["quiet", "impersonate"].includes(c) ? c : "unsupportedGenerationType", b);
+				if (u?.stopped) return lt(y, b, "stopped");
+				if (!te()) return ct(y, "disabled", b);
+				if (!aT.has(c)) return ct(y, ["quiet", "impersonate"].includes(c) ? c : "unsupportedGenerationType", b);
 				if (e === 0 && f) throw f;
 				let a = e === 0 && d ? d : t.snapshot();
 				d = null;
 				let p = hn(T, a.chat), _ = w4(a);
-				if (!_) return it(y, "emptyUserInput", b);
+				if (!_) return ct(y, "emptyUserInput", b);
 				y.user = _, y.chatId = b4(a), o?.observeTasks(n?.indexTimeline?.(y.chatId)), y.hostChatId = x4(a), y.userText = _.message.mes, y.sanitizerOptions = ne(), y.liveFrameKey = D4(a, y.sanitizerOptions), y.locationReferenceSnapshot = O4(a, y.sanitizerOptions, m(), ["swipe", "regenerate"].includes(c) ? _.index : void 0), ye(), $(y, "queryContext");
 				let E = /* @__PURE__ */ new Map(), M = x({
 					coreChat: p,
@@ -93531,7 +93637,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 						};
 						if (K4(U, n, H, W)) {
 							let e = t.snapshot(), n = w4(e);
-							return b4(e) !== y.chatId || x4(e) !== y.hostChatId ? at(y, b, "chatChanged") : n?.message !== _.message || n?.message?.mes !== y.userText ? at(y, b, "userChanged") : D4(e, y.sanitizerOptions) === y.liveFrameKey ? it(y, "recentBodyOnly", b) : at(y, b, "narrativeChanged");
+							return b4(e) !== y.chatId || x4(e) !== y.hostChatId ? lt(y, b, "chatChanged") : n?.message !== _.message || n?.message?.mes !== y.userText ? lt(y, b, "userChanged") : D4(e, y.sanitizerOptions) === y.liveFrameKey ? ct(y, "recentBodyOnly", b) : lt(y, b, "narrativeChanged");
 						}
 					}
 				}
@@ -93542,7 +93648,34 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 						...e,
 						bodyMatch: n
 					};
-				}), y.batchBudgetChanged = !!y.batchSelection && (y.contextSize !== y.batchSelection.contextSize || y.recallTokenLimit !== y.batchSelection.tokenLimit), G = await He(L, a, y, M, b), !G)) return w("selectedRefsChanged", L);
+				}), y.batchBudgetChanged = !!y.batchSelection && (y.contextSize !== y.batchSelection.contextSize || y.recallTokenLimit !== y.batchSelection.tokenLimit), G = await He(L, a, y, M, b), !G)) {
+					let t = b.timeOutcome?.reason;
+					if (e || !ot(y, V, L, t)) return w("selectedRefsChanged", L);
+					b.reselectionReason = t, delete b.preparationAttempts, delete b.sourceReadAttempts, delete b.timeOutcome, Object.assign(y.transportBudget, {
+						singleSelection: !0,
+						remaining: 1,
+						totalAttempts: 1
+					}), Object.assign(y, {
+						frozenCheck: !1,
+						liveReceipt: !1,
+						verifyExcluded: !1,
+						sourcesOnly: !1,
+						originalProjection: null,
+						projectionExit: null,
+						timePresence: null,
+						confirmedTimeRemoval: null,
+						batchSelection: null,
+						batchBudgetChanged: !1,
+						pairSeed: null,
+						pairBody: null,
+						pairVerified: !1,
+						pairAttempted: !1,
+						pairRuns: 0,
+						pairMs: 0,
+						selectionGate: null,
+						receiptSourcesReady: !1
+					}), ZL(y, null, null), U = null;
+				}
 				if (G) {
 					let { manualReceipt: e, commitStarted: t } = G;
 					L = G.receipt, G.unavailable && (L = {
@@ -93598,19 +93731,21 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 				let [q, J] = await Promise.all([W && H.core === p ? W : q4(p, K, S, m(), E), S(M.text)]);
 				y.coreBodyWitness = q, y.sanitizerOptions = K, o?.mark("source"), y.phase = r.phase = "source", ye(), $(y, "source");
 				let Z = Date.now(), re = await ve(a, K, {
-					fresh: e > 0,
+					fresh: e > 0 || !!b.reselectionReason,
 					operation: y,
 					preparedSource: U
-				}), Q = re;
+				});
+				if (b.reselectionReason && (re?.status !== "ready" || re.chatId !== L.chatId || re.narrativeGeneration !== L.narrativeGeneration || re.rootRevision < L.rootRevision || re.readiness?.status === "unknown" || !LL(re.timeProjection)?.inspect?.(y.projectionStart)?.matched)) return w("selectedRefsChanged", L);
+				let Q = re;
 				if (re?.status === "ready" && ($(y, "bodyWitness"), Q = Object.freeze({
 					...re,
 					bodyMatch: await J4(re, q, a, K, S, m(), y.locationReferenceSnapshot)
 				})), Q?.status === "ready" && ($(y, "qianshiProgress"), Q = await he(Q, M, a)), b.sourceMs = ee + Date.now() - Z, Q?.sourceReadAttempts && (b.sourceReadAttempts = wT(Q.sourceReadAttempts)), Q?.status === "ready" && (r.coverage = wT(Q.coverage)), Q.status !== "ready") {
 					let e = Q.status === "uninitialized" ? "uninitialized" : Q.status === "timeout" ? "memoryPreparationTimeout" : Q.sourceReadAttempts?.exitPoint === "memoryPreparationFailed" ? "memoryPreparationFailed" : Q.status === "stale" ? "sourceStale" : "sourceUnavailable", t = se(Q);
 					if (t) throw t;
-					if (e === "sourceStale") return at(y, b, e);
+					if (e === "sourceStale") return lt(y, b, e);
 					let n = ze(y);
-					if (!n.ok) return at(y, b, n.reason);
+					if (!n.ok) return lt(y, b, n.reason);
 					if (y.prequelCommitted = n.committed, Q.status !== "uninitialized") {
 						let e = s(Q.error, { fallback: Q.error ? "记忆来源读取失败。" : "" });
 						try {
@@ -93620,7 +93755,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 							});
 						} catch {}
 					}
-					return it(y, e, b);
+					return ct(y, e, b);
 				}
 				let ce = oe(Q);
 				if (Q.readiness?.status === "unknown" && Q.readiness.hostConfirmed !== !0) {
@@ -93631,7 +93766,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 						});
 					} catch {}
 					let e = ze(y);
-					return e.ok ? (y.prequelCommitted = e.committed, it(y, ce.length ? ce : ["memoryNotReady", "coverageUnconfirmed"], b)) : at(y, b, e.reason);
+					return e.ok ? (y.prequelCommitted = e.committed, ct(y, ce.length ? ce : ["memoryNotReady", "coverageUnconfirmed"], b)) : lt(y, b, e.reason);
 				}
 				ce.length && (Q = Object.freeze({
 					...Q,
@@ -93643,9 +93778,9 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 					y.prequelSelection.estimatedTokens,
 					y.prequelSelection.estimatedCharacters
 				])) : J, fe = ue ? await S(JSON.stringify([de, le])) : de, ge = await S(JSON.stringify([fe, y.locationReferenceSnapshot])), _e = Q.timeProjection?.fingerprint ? await S(JSON.stringify([ge, Q.timeProjection.fingerprint])) : ge, be = t.snapshot(), xe = w4(be);
-				if (v !== j || y.controller.signal.aborted) return at(y, b);
-				if (b4(be) !== Q.chatId) return at(y, b, "chatChanged");
-				if (xe?.index !== _.index || xe?.message !== N.userMessage || await S(xe?.message?.mes) !== I) return at(y, b, "userChanged");
+				if (v !== j || y.controller.signal.aborted) return lt(y, b);
+				if (b4(be) !== Q.chatId) return lt(y, b, "chatChanged");
+				if (xe?.index !== _.index || xe?.message !== N.userMessage || await S(xe?.message?.mes) !== I) return lt(y, b, "userChanged");
 				y.phase = r.phase = "selecting", r.selectionStatus = "incomplete", $(y, "semanticQuery"), ye();
 				let Se = Date.now(), Te, Ee = Q.qianshiProgress?.text ? `\n\n${Jw(Q.qianshiProgress)}`.length : 0, De = Zw(Q.qianshiProgress);
 				o?.mark("history");
@@ -93677,7 +93812,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 				} finally {
 					b.selectorMs = Date.now() - Se;
 				}
-				if (o?.mark("verify"), v !== j || y.controller.signal.aborted) return at(y, b);
+				if (o?.mark("verify"), v !== j || y.controller.signal.aborted) return lt(y, b);
 				Object.hasOwn(Te, "qianshiProgress") && ($(y, "qianshiSeal"), Q = Object.freeze({
 					...Q,
 					qianshiProgress: await me(Te.qianshiProgress)
@@ -93826,7 +93961,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 						let t = await LL(Q.timeProjection)?.recordTurn?.(je, a, y.contextSize, y.recallTokenLimit);
 						t && (e.turn = t);
 					}
-					if (v !== j || y.controller.signal.aborted) return at(y, b);
+					if (v !== j || y.controller.signal.aborted) return lt(y, b);
 				}
 				je.completionStatus = je.injectionText ? "ready" : "empty", r.selectionStatus = "completed", r.coverage = wT(je.coverage), r.stages = wT(je.stages), r.selectorDiagnostic = wT(je.selectorDiagnostic);
 				let Me = Date.now();
@@ -93850,7 +93985,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 					if (Ze(y, "final"), je = {
 						...Pe.receipt,
 						timings: QT(b)
-					}, typeof D == "function" && ($(y, "deletionWitness"), je.qianshiDeletionWitness = await jT(je, Pe.deletedEvents ?? Q.qianshiDeletedEvents ?? [], S)), r.stages = wT(je.stages), r.selectorDiagnostic = wT(je.selectorDiagnostic), v !== j || y.controller.signal.aborted) return at(y, b);
+					}, typeof D == "function" && ($(y, "deletionWitness"), je.qianshiDeletionWitness = await jT(je, Pe.deletedEvents ?? Q.qianshiDeletedEvents ?? [], S)), r.stages = wT(je.stages), r.selectorDiagnostic = wT(je.selectorDiagnostic), v !== j || y.controller.signal.aborted) return lt(y, b);
 					$(y, "receiptSeal");
 					let e = o?.section("seal");
 					Fe = Object.freeze({
@@ -93859,7 +93994,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 					}), e?.();
 					break;
 				} catch (t) {
-					if (v !== j || y.controller.signal.aborted) return at(y, b);
+					if (v !== j || y.controller.signal.aborted) return lt(y, b);
 					if (t?.name === "AbortError" || (Ce(v), y.prequelCommitted = !1, z = null, e === 1)) throw t;
 				} finally {
 					Ze(y, "receipt"), y.commitMark = null, b.commitMs = Date.now() - Me;
@@ -93876,7 +94011,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 						text: "当前聊天仍有摘要或人物状态缺口；本轮没有找到可注入的已保存记忆，正文继续生成。"
 					});
 				} catch {}
-				if (v !== j || y.controller.signal.aborted) return at(y, b);
+				if (v !== j || y.controller.signal.aborted) return lt(y, b);
 				if (!tR(y, Fe, "sealed")) return w("selectedRefsChanged", Fe);
 				h?.stamp("commitPassMs"), b.commitMs = Date.now() - Me, o?.end(), y.phase = r.phase = "receipt";
 				let Ie = typeof Pe.snapshot.context?.saveChat == "function" ? "saving" : "sessionOnly", Le = Object.freeze({
@@ -93911,11 +94046,11 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 				}
 				return ye(), Ne();
 			} catch (n) {
-				if (o?.end(), v !== j || y.controller.signal.aborted) return at(y, b);
+				if (o?.end(), v !== j || y.controller.signal.aborted) return lt(y, b);
 				if (n?.code === "V3_RECALL_QUERY_EMPTY") {
 					let e = t.snapshot(), n = w4(e);
-					if (b4(e) !== y.chatId || x4(e) !== y.hostChatId) return at(y, b, "chatChanged");
-					if (n?.index !== y.user.index || n.message !== y.user.message || n.message.mes !== y.userText) return at(y, b, "userChanged");
+					if (b4(e) !== y.chatId || x4(e) !== y.hostChatId) return lt(y, b, "chatChanged");
+					if (n?.index !== y.user.index || n.message !== y.user.message || n.message.mes !== y.userText) return lt(y, b, "userChanged");
 				}
 				Ce(v), y.prequelCommitted = !1, z = null;
 				let i = Fc(n?.taskMetadata), l = n?.name === "AbortError", u = Object.freeze({
@@ -93983,8 +94118,8 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 			}
 		}
 	}
-	function it(e, t, n) {
-		if (e.monitor?.end(), e.token !== j) return at(e, n);
+	function ct(e, t, n) {
+		if (e.monitor?.end(), e.token !== j) return lt(e, n);
 		n.totalMs = Date.now() - e.started, n.preparationAttempts?.at(-1)?.status !== "ready" && [
 			"identity",
 			"root",
@@ -94013,7 +94148,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 			createdAt: y4(O)
 		}), e.prequelCommitted && (z = Re(e)), Te(e), P = null, ye(), Ne();
 	}
-	function at(e, t, n = Ee(e)) {
+	function lt(e, t, n = Ee(e)) {
 		return e.monitor?.end(), P === e && (P = null, Ce(e.token), ae() && (["chatChanged", "userChanged"].includes(n) || n === "sourceStale" && !e.finalVerification) && tt(e), je(e, n, "finalSafetyGuard")), e.token === j && (R = Object.freeze({
 			status: "stale",
 			userMessageIndex: e.user?.index ?? null,
@@ -94034,21 +94169,22 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 			createdAt: y4(O)
 		}), z = null, Te(e), nt(e, n), ye()), Ne();
 	}
-	function ot(e = "invalidated", t = "runtimeInvalidate") {
+	function ut(e = "invalidated", t = "runtimeInvalidate") {
+		rt = null;
 		let n = P;
 		P = null, K.clear(), q.clear(), j += 1, n && (ae() && !["stopped", "disabled"].includes(e) && tt(n), je(n, e, t), n.controller.abort(C4.has(e) ? e : "superseded")), ["qianshiManuallyDeleted", "timeManuallyEdited"].includes(e) || (Y = null), W.length = 0, N = 0, ee = null, G = null, Ce(), R = null, z = null, V = null, X = null, B = null, ye();
 	}
-	function st(e, t) {
+	function dt(e, t) {
 		return gn(e, t) || !!(G && G.chat === e && (t === void 0 || t === "normal" && !G.stopped && e[G.index] === G.message));
 	}
-	function ct() {
+	function ft() {
 		try {
-			return st(t.snapshot().chat);
+			return dt(t.snapshot().chat);
 		} catch {
 			return !1;
 		}
 	}
-	function lt(e) {
+	function pt(e) {
 		if (ee = null, _n()) try {
 			let { chat: n } = t.snapshot();
 			e === n?.length - 1 && fn(n, e) && (ee = {
@@ -94058,13 +94194,13 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 			});
 		} catch {}
 	}
-	function ut(e, r, i) {
+	function mt(e, r, i) {
 		if (i === !0) return;
 		let a = ee;
 		ee = null, G = null;
 		try {
 			let { chat: n } = t.snapshot();
-			if (e === "normal" && r?.automatic_trigger === !0 && a && a.chat === n && a.index === n.length - 1 && a.message === n[a.index] && fn(n, a.index) && _n() && (G = a), st(n, e)) return;
+			if (e === "normal" && r?.automatic_trigger === !0 && a && a.chat === n && a.index === n.length - 1 && a.message === n[a.index] && fn(n, a.index) && _n() && (G = a), dt(n, e)) return;
 		} catch {}
 		let o = String(e ?? "normal"), s = W.at(-1), c = o === "continue" && s && !s.stopped ? s.chainId : ++M;
 		W.push({
@@ -94077,7 +94213,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 			requestDiagnosticId: te() && aT.has(o) ? K.start() : null
 		});
 	}
-	function dt(e, t = "stopped") {
+	function ht(e, t = "stopped") {
 		if (!e || P?.token !== e.token) return !1;
 		let n = P, r = ke(e.sourceEvent ?? "GENERATION_STOPPED"), i = Ae(n);
 		je(n, t, r, i);
@@ -94108,14 +94244,14 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 			createdAt: y4(O)
 		}), z = null, Te(n), ye(), !0;
 	}
-	function ft() {
-		if (ee = null, G && (G.stopped = !0), ct()) return;
+	function gt() {
+		if (ee = null, G && (G.stopped = !0), ft()) return;
 		let e = [...W].reverse().find((e) => e.token === P?.token) ?? [...W].reverse().find((e) => e.token === F) ?? W.at(-1);
 		if ((!e || e.startTiming) && n?.endGeneration?.(!0, e?.startTiming), !e) {
 			F !== null && Ce(F);
 			return;
 		}
-		K.finish(e.requestDiagnosticId), q.end(e.trace, !0), !dt(e && {
+		K.finish(e.requestDiagnosticId), at(e), q.end(e.trace, !0), !ht(e && {
 			...e,
 			sourceEvent: "GENERATION_STOPPED"
 		}) && F === e.token && Ce(e.token);
@@ -94127,9 +94263,9 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 			N = Math.min(2 ** 53 - 1, N + 1);
 		}
 	}
-	function pt() {
+	function _t() {
 		ee = null;
-		let e = ct();
+		let e = ft();
 		if (G = null, e) return;
 		if (N > 0) {
 			--N;
@@ -94137,25 +94273,25 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 		}
 		let t = W[0], r = (t ? W.filter((e) => e.chainId === t.chainId) : []).at(-1) ?? null;
 		if (K.finish(r?.requestDiagnosticId), q.end(r?.trace, !1, () => K.snapshot(r?.requestDiagnosticId)), (!r || r.startTiming) && n?.endGeneration?.(!1, r?.startTiming, () => K.snapshot(r?.requestDiagnosticId)), t) for (let e = W.length - 1; e >= 0; --e) W[e].chainId === t.chainId && W.splice(e, 1);
-		r?.stopped || dt(r && {
+		r?.stopped || (at(r), !ht(r && {
 			...r,
 			sourceEvent: "GENERATION_ENDED"
-		}) || (r && F === r.token ? Ce(r.token, { preserveSnapshot: !0 }) : !r && F !== null && !P && Ce(F, { preserveSnapshot: !0 }));
+		}) && (r && F === r.token ? Ce(r.token, { preserveSnapshot: !0 }) : !r && F !== null && !P && Ce(F, { preserveSnapshot: !0 })));
 	}
-	function mt({ eventSource: e, eventTypes: n = {} } = {}) {
+	function vt({ eventSource: e, eventTypes: n = {} } = {}) {
 		if (!e?.on) return;
 		let r = (t, r) => {
 			let i = n[t];
 			i && e.on(i, r);
 		};
-		r("MESSAGE_SENT", lt), r("GENERATION_STARTED", ut), r("GENERATION_STOPPED", ft), r("GENERATION_ENDED", pt);
+		r("MESSAGE_SENT", pt), r("GENERATION_STARTED", mt), r("GENERATION_STOPPED", gt), r("GENERATION_ENDED", _t);
 		let i = (e) => {
 			let t = W.at(-1);
-			t?.trace && !t.stopped && q.host(t.trace, e);
+			t && e === "text" && (t.hasText = !0), t?.trace && !t.stopped && q.host(t.trace, e);
 		};
 		r("GENERATE_AFTER_DATA", (e, t) => {
 			t !== !0 && i("data");
-		}), r("CHAT_COMPLETION_SETTINGS_READY", () => i("settings")), r("STREAM_TOKEN_RECEIVED", (e) => i(typeof e == "string" && e.length ? "text" : "event")), r("CHAT_CHANGED", () => ot("chatChanged", "CHAT_CHANGED")), r("CHAT_RENAMED", () => ot("chatChanged", "CHAT_RENAMED"));
+		}), r("CHAT_COMPLETION_SETTINGS_READY", () => i("settings")), r("STREAM_TOKEN_RECEIVED", (e) => i(typeof e == "string" && e.length ? "text" : "event")), r("CHAT_CHANGED", () => ut("chatChanged", "CHAT_CHANGED")), r("CHAT_RENAMED", () => ut("chatChanged", "CHAT_RENAMED"));
 		for (let e of [
 			"MESSAGE_EDITED",
 			"MESSAGE_DELETED",
@@ -94174,7 +94310,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 			}
 		});
 	}
-	async function ht() {
+	async function yt() {
 		try {
 			let e = j;
 			if (!te() || P || R) return Ne();
@@ -94220,13 +94356,13 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 			return A?.warn?.("[qianqianjie] V3 persisted recall receipt ignored", { code: CT(e?.code ?? e?.name ?? "V3_RECALL_RECEIPT_RESTORE_FAILED", 120) }), Ne();
 		}
 	}
-	async function gt(e) {
-		return H = e === !0, H || ot("disabled", "runtimeDisabled"), Ne();
+	async function bt(e) {
+		return H = e === !0, H || ut("disabled", "runtimeDisabled"), Ne();
 	}
-	function _t() {
+	function xt() {
 		return Ce(), R = null, z = null, V = null, X = null, B = null, ye(), Ne();
 	}
-	function vt(e, t) {
+	function St(e, t) {
 		let n = () => P?.type === "normal" && (!P.chatId || P.chatId === e);
 		return !e || !n() || t.aborted ? null : new Promise((e) => {
 			let r = () => {
@@ -94239,12 +94375,12 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 	}
 	return Object.freeze({
 		getSendTimeline: q.snapshot,
-		intercept: rt,
-		bind: mt,
-		setEnabled: gt,
-		clearCurrent: _t,
-		restorePersistedReceipt: ht,
-		waitForNormalRecall: vt,
+		intercept: st,
+		bind: vt,
+		setEnabled: bt,
+		clearCurrent: xt,
+		restorePersistedReceipt: yt,
+		waitForNormalRecall: St,
 		...r && { getRecallHistory: () => r.read(b4(t.snapshot())) },
 		getActivityState: () => ({
 			busy: P !== null,
@@ -94256,7 +94392,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 		getState: Ne,
 		getPromptSnapshot: Pe,
 		readStudioRewriteRecall: Ue,
-		invalidate: ot,
+		invalidate: ut,
 		subscribe(e) {
 			return U.add(e), () => U.delete(e);
 		}
@@ -98627,33 +98763,36 @@ var t5 = (e, t, { updateCurrent: n = !1 } = {}) => {
 	sanitizerOptions: j8,
 	newUuid: b8,
 	hasTimeFloorReference: (e, t) => u5.hasFloorReference(e, t)
-}), f5 = nW({ client: M8 }), p5 = nd({ client: M8 }), m5 = ne({ client: M8 }), h5, g5 = async (e, { includePlaces: t = !0, allowUnavailable: n = !1, allowUnavailablePlaces: r = !1, onPartial: i = null } = {}) => {
-	let a = e ?? Y8.identity(), o = h5?.getState?.(), s = {}, c = () => Fd({
-		...s.people?.status === "fulfilled" ? s.people.value : {},
-		...s.places?.status === "fulfilled" ? s.places.value : {},
-		unavailableSources: ["people", ...t ? ["places"] : []].filter((e) => s[e]?.status !== "fulfilled")
-	}), l = async (e, t) => {
+}), f5 = nW({
+	client: M8,
+	ttTiming: N8
+}), p5 = nd({ client: M8 }), m5 = ne({ client: M8 }), h5, g5 = async (e, { includePlaces: t = !0, allowUnavailable: n = !1, allowUnavailablePlaces: r = !1, onPartial: i = null } = {}, a = "projection") => {
+	let o = e ?? Y8.identity(), s = h5?.getState?.(), c = {}, l = () => Fd({
+		...c.people?.status === "fulfilled" ? c.people.value : {},
+		...c.places?.status === "fulfilled" ? c.places.value : {},
+		unavailableSources: ["people", ...t ? ["places"] : []].filter((e) => c[e]?.status !== "fulfilled")
+	}), u = async (e, t) => {
 		try {
 			let r = await t();
-			return s[e] = {
+			return c[e] = {
 				status: "fulfilled",
 				value: r
-			}, n && i?.(c()), r;
+			}, n && i?.(l()), r;
 		} catch (t) {
-			throw s[e] = { status: "rejected" }, t;
+			throw c[e] = { status: "rejected" }, t;
 		}
-	}, [u, d] = await Promise.allSettled([l("people", async () => o?.chatId === a.chatId && o.status === "ready" && !o.lastError ? h5.getIdentityProjection() : (await f5.read(a)).data), t ? l("places", async () => {
-		let e = await p5.read(a);
+	}, [d, f] = await Promise.allSettled([u("people", async () => s?.chatId === o.chatId && s.status === "ready" && !s.lastError ? h5.getIdentityProjection() : (await f5.read(o, a)).data), t ? u("places", async () => {
+		let e = await p5.read(o);
 		return {
 			placeWorkspace: Lu(e.data, { filterWorldInfoSources: n5.filterWorldInfoSources }),
 			placeWorkspaceRevision: e.revision
 		};
 	}) : Promise.resolve(null)]);
 	if (!n) {
-		if (u.status === "rejected") throw u.reason;
-		if (d.status === "rejected" && !r) throw d.reason;
+		if (d.status === "rejected") throw d.reason;
+		if (f.status === "rejected" && !r) throw f.reason;
 	}
-	return c();
+	return l();
 }, _5 = pI({ headers: () => y8()?.getRequestHeaders?.() ?? {} }), v5 = vL({
 	ttTiming: N8,
 	currentRoot: () => d5.getReachable()?.root,
@@ -98827,7 +98966,7 @@ globalThis.addEventListener?.("beforeunload", () => {
 	recallTokenLimit: () => S8.get().recallTokenLimit,
 	notifyUser: (e) => globalThis.toastr?.[e?.kind]?.(e?.text),
 	sanitizerOptions: j8,
-	identityProjectionProvider: g5,
+	identityProjectionProvider: (e, t) => g5(e, t, "recall"),
 	timeProjectionProvider: (e, t) => b5.recallProjection(e, t),
 	qianshiProgressProvider: async (e, t) => {
 		let n = Array.isArray(t?.selectedEventIds) || Array.isArray(t?.selectedMatterIds), r = e?.timeProjection, i = n ? null : r?.currentBodyWitness ? {
@@ -98962,7 +99101,7 @@ var F5 = jJ({
 	generateTimeTask: W8.generateRecallTask,
 	isTimeEvolutionEnabled: () => S8.isEnabled() && S8.get().timeEvolutionEnabled === !0,
 	filterWorldInfoSources: n5.filterWorldInfoSources,
-	identityProjectionProvider: g5,
+	identityProjectionProvider: (e, t) => g5(e, t, "history"),
 	qianshiExternalReferenceProvider: (e, t) => S8.get().timeEvolutionEnabled ? b5.getQianshiReferencesForChat(e, t) : [],
 	persistAnchors: an,
 	fetchImpl: globalThis.fetch
@@ -99128,7 +99267,7 @@ var G5 = [
 	},
 	isEnabled: S8.isEnabled,
 	sanitizerOptions: j8,
-	identityProjectionProvider: g5,
+	identityProjectionProvider: (e, t) => g5(e, t, "bridge"),
 	readWorldInfoProvider: async () => ({
 		status: "ready",
 		worldbook: (await Dc(x8(), {

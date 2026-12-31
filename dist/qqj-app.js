@@ -9386,6 +9386,7 @@ function nd({ client: e } = {}) {
 	return Object.freeze({
 		read: n,
 		put: r,
+		startOpeningRead: (e) => t.has(e.chatId) ? null : n(e),
 		copy: i,
 		invalidate(e) {
 			e ? t.delete(e) : t.clear();
@@ -35220,6 +35221,13 @@ function dN(e, t, n) {
 			displayYieldMs: "其中让行",
 			identityOverlapMs: "身份读取与整理重叠",
 			snapshotBuildMs: "快照"
+		},
+		开档身份分项: {
+			placeAheadMs: "地点提前读取（可与恢复重叠）",
+			placeAheadFailedMs: "地点提前读取失败",
+			identityPeopleMs: "人物",
+			identityPlaceMs: "地点等候与过滤",
+			identityDeriveMs: "身份推导"
 		}
 	})) {
 		let n = sN(s, t);
@@ -35349,10 +35357,30 @@ function dN(e, t, n) {
 		};
 		return (f[e.phase] ?? "核验") + " " + t + (m[e.exit] ? "，" + m[e.exit] : "") + (n ? "，" + n : "") + (e.swipeGate || e.swipeCheck || e.swipeScope ? "，" + GM(e) : "") + (Object.hasOwn(r, e.headRecheck) ? "，后台登记重叠，" + r[e.headRecheck] + (e.headRecheckMs == null ? "" : "（含等待 " + e.headRecheckMs + "ms）") : "") + (e.bodyRows == null || e.reusedRows == null ? "" : "，正文计算复用 " + e.reusedRows + "/" + e.bodyRows);
 	})), n?.reselectionReason && Object.hasOwn(m, n.reselectionReason) && (o.正文重试 = "上次未生成正文，旧回执未通过。" + m[n.reselectionReason] + "，转入一次重新选材流程");
-	let h = n?.timeOutcome;
-	h && (o.最终时间项 = (h.accepted ? "通过" : "未提交") + "，选中 " + h.selected + "，保留 " + h.retained + "，移除 " + h.removed + (h.blocked ? "，拦截 " + h.blocked : "") + (h.added ? "，新增 " + h.added : "") + (m[h.reason] ? "，" + m[h.reason] : "") + (h.unselectedCount ? "，未选中提醒 " + h.unselectedCount : "") + (h.proof === "counterfactual" ? "，去掉提醒后复选一致" : h.proof === "unproven" ? "，未证实提醒可独立移除" : "") + (/^[a-f0-9]{12}$/u.test(h.evidenceTag) ? "，证据 " + h.evidenceTag : "")), h?.receiptSourceReuse && h?.selectionReuse && h?.timeProjectionReuse && (o.冻结回执复用 = "正文与来源" + (h.receiptSourceReuse === "allowed" ? "可复用" : "未放行") + "，选材" + (h.selectionReuse === "allowed" ? "可复用" : "未放行") + "，原时间投影" + (h.timeProjectionReuse === "hit" ? "命中" : "未命中"));
-	let g = h?.batchStats;
-	if (g) {
+	let h = n?.retryComparison;
+	h && (o.旧回执核对 = [
+		{
+			duplicate: "提醒标识重复",
+			absent: "原提醒不在当前候选中",
+			text: "提醒文字不同",
+			source: "提醒来源不同",
+			correction: "时间修订项不同",
+			missingProof: "原输入凭据不全",
+			count: "候选数量不同",
+			inputs: "候选内容或顺序未通过核对"
+		}[h.cause],
+		"时间批次 " + (h.previous ?? "未知") + " → " + (h.current ?? "未知"),
+		"提醒候选 " + (h.oldInputs ?? "未知") + " → " + (h.newInputs ?? "未知"),
+		h.latest && "最近一批为" + {
+			automatic: "自动处理",
+			manual: "人工编辑",
+			review: "补查或评估"
+		}[h.latest]
+	].filter(Boolean).join("，"));
+	let g = n?.timeOutcome;
+	g && (o.最终时间项 = (g.accepted ? "通过" : "未提交") + "，选中 " + g.selected + "，保留 " + g.retained + "，移除 " + g.removed + (g.blocked ? "，拦截 " + g.blocked : "") + (g.added ? "，新增 " + g.added : "") + (m[g.reason] ? "，" + m[g.reason] : "") + (g.unselectedCount ? "，未选中提醒 " + g.unselectedCount : "") + (g.proof === "counterfactual" ? "，去掉提醒后复选一致" : g.proof === "unproven" ? "，未证实提醒可独立移除" : "") + (/^[a-f0-9]{12}$/u.test(g.evidenceTag) ? "，证据 " + g.evidenceTag : "")), g?.receiptSourceReuse && g?.selectionReuse && g?.timeProjectionReuse && (o.冻结回执复用 = "正文与来源" + (g.receiptSourceReuse === "allowed" ? "可复用" : "未放行") + "，选材" + (g.selectionReuse === "allowed" ? "可复用" : "未放行") + "，原时间投影" + (g.timeProjectionReuse === "hit" ? "命中" : "未命中"));
+	let _ = g?.batchStats;
+	if (_) {
 		let e = Object.entries({
 			titleOnly: "仅标题",
 			metadata: "元数据",
@@ -35370,16 +35398,16 @@ function dN(e, t, n) {
 			sharedFloor: "共用楼层",
 			sharedItem: "共用记录",
 			stableRows: "未见变化的记录"
-		}).filter(([e]) => Number.isSafeInteger(g[e]) && g[e] > 0).map(([e, t]) => t + " " + g[e]);
-		if (Number.isSafeInteger(g.scored) && Number.isSafeInteger(g.ranked) && e.push("首次评分 " + g.scored + "，筛选后 " + g.ranked), g.detailLimit) {
+		}).filter(([e]) => Number.isSafeInteger(_[e]) && _[e] > 0).map(([e, t]) => t + " " + _[e]);
+		if (Number.isSafeInteger(_.scored) && Number.isSafeInteger(_.ranked) && e.push("首次评分 " + _.scored + "，筛选后 " + _.ranked), _.detailLimit) {
 			let t = (e) => Number.isSafeInteger(e) ? e : "未知", n = (e, n) => t(e) + " → " + t(n);
-			e.push("批次数 " + n(g.before, g.after), "含事项变更 " + n(g.oldChanged, g.newChanged) + " 批", "变更记录 " + n(g.oldRows, g.newRows) + " 条", "含正文阅读 " + n(g.oldRead, g.newRead) + " 批", "无效批次 " + n(g.oldInvalid, g.newInvalid), "大档仅汇总，未逐条分类");
-		} else (g.unknown || g.incomplete) && e.push("资料不足");
-		let t = h.selectionProof === "bounded-replay" ? "本地复选一致，已通过最终核验" : h.selectionGate === "limit" ? "本地复选达到上限" : h.pairRuns === 1 ? "已复选，最终未放行" : h.selectionGate === "different" ? "评分输入或上下文不同，未重新选材" : "仅供排查，未重新选材";
-		o.提醒批次核对 = (g.multi ? "多批" : g.single ? "单批" : "批次不详") + "，" + (e.join("，") || "未观察到分类变化") + "。" + t + "。";
+			e.push("批次数 " + n(_.before, _.after), "含事项变更 " + n(_.oldChanged, _.newChanged) + " 批", "变更记录 " + n(_.oldRows, _.newRows) + " 条", "含正文阅读 " + n(_.oldRead, _.newRead) + " 批", "无效批次 " + n(_.oldInvalid, _.newInvalid), "大档仅汇总，未逐条分类");
+		} else (_.unknown || _.incomplete) && e.push("资料不足");
+		let t = g.selectionProof === "bounded-replay" ? "本地复选一致，已通过最终核验" : g.selectionGate === "limit" ? "本地复选达到上限" : g.pairRuns === 1 ? "已复选，最终未放行" : g.selectionGate === "different" ? "评分输入或上下文不同，未重新选材" : "仅供排查，未重新选材";
+		o.提醒批次核对 = (_.multi ? "多批" : _.single ? "单批" : "批次不详") + "，" + (e.join("，") || "未观察到分类变化") + "。" + t + "。";
 	}
-	let _ = n?.modelAudit;
-	if (_) {
+	let v = n?.modelAudit;
+	if (v) {
 		let e = {
 			same: "时间投影未见差异",
 			head: "目录版本递增，投影指纹未变",
@@ -35397,7 +35425,7 @@ function dN(e, t, n) {
 			apiTimeout: "向量接口超时",
 			unavailable: "向量不可用",
 			disabled: "向量未启用"
-		}, n = _.difference, r = _.points ?? {}, i = [e[n?.kind] ?? e.unknown, t[_.query] ?? "向量查询状态不明"], a = {
+		}, n = v.difference, r = v.points ?? {}, i = [e[n?.kind] ?? e.unknown, t[v.query] ?? "向量查询状态不明"], a = {
 			replace: "批次编号被替换",
 			reorder: "批次顺序变化",
 			shorter: "批次数减少",
@@ -35414,14 +35442,14 @@ function dN(e, t, n) {
 			Object.hasOwn(e, n.writer) && i.push(e[n.writer]), n.priorFailure && i.push("上轮有未完成项"), n.sameAttempt != null && i.push(n.sameAttempt ? "本批与上次准备签名一致" : "本批与上次准备签名不同"), n.empty && i.push("其中 " + n.empty + " 批无事项变更" + (n.body ? "（含正文阅读记录 " + n.body + " 批）" : "")), n.edits && i.push("含事项变更 " + n.edits + " 批"), n.manual && i.push("手动编辑 " + n.manual + " 批"), n.partial && i.push("部分处理 " + n.partial + " 批");
 		} else Object.hasOwn(a, n?.layout) && i.push(a[n.layout]);
 		n?.records && i.push("原有批次记录版本变化"), n?.coverageChanged != null && i.push(n.coverageChanged ? "正文阅读范围或版本变化" : "正文阅读范围及版本未变");
-		let s = _.coverage;
+		let s = v.coverage;
 		if (s?.status === "read-index-representation-only") i.push("已读区间并集相同，仅分段或读取顺序变化，含阅读记录的批次 " + s.before.readBatches + " → " + s.after.readBatches);
 		else if (s?.status === "coverage-change") {
 			i.push("覆盖新增 " + s.addedFloors + " 个来源楼、" + s.addedRecords + " 条阅读记录"), s.removedRecords && i.push("覆盖移出 " + s.removedFloors + " 个来源楼、" + s.removedRecords + " 条阅读记录");
 			let e = s.after;
 			e?.coverageStart != null && i.push("已读边界 AI #" + e.coverageStart + " 至 #" + e.coverageEnd + "（含间隔）"), i.push(s.selectedDependency === "touch" ? "触碰选中来源" : s.selectedDependency === "possible-background" ? "可能触碰背景来源，需核对" : s.selectedDependency === "no-overlap" ? "已查来源未见重叠，不能据此复用" : "与选中来源的关系待核");
 		} else n?.directory && n.coverageChanged == null && i.push("阅读范围资料不足");
-		n?.floorsChanged && i.push("来源楼集合变化"), n?.dependenciesChanged && i.push("批次依赖变化"), _.timeProjectionReuse === "miss" && i.push("已重算时间投影"), (n?.selected || n?.unselected) && i.push("选中项变化 " + n.selected + "，未选项变化 " + n.unselected), n?.bindings && i.push("来源绑定变化"), n?.order && n.kind !== "order" && i.push("提醒顺序变化"), n?.rankInput && i.push("评分输入变化"), n?.added && i.push("新增 " + n.added), n?.removed && i.push("移出投影 " + n.removed), r.request?.root != null && [
+		n?.floorsChanged && i.push("来源楼集合变化"), n?.dependenciesChanged && i.push("批次依赖变化"), v.timeProjectionReuse === "miss" && i.push("已重算时间投影"), (n?.selected || n?.unselected) && i.push("选中项变化 " + n.selected + "，未选项变化 " + n.unselected), n?.bindings && i.push("来源绑定变化"), n?.order && n.kind !== "order" && i.push("提醒顺序变化"), n?.rankInput && i.push("评分输入变化"), n?.added && i.push("新增 " + n.added), n?.removed && i.push("移出投影 " + n.removed), r.request?.root != null && [
 			r.response,
 			r.commit,
 			r.inject,
@@ -35437,8 +35465,8 @@ function dN(e, t, n) {
 			r.sealed
 		].some((e) => e && e.index !== "unknown" && (e.index !== r.request.index || e.load !== r.request.load)) && i.push("索引状态或加载编号变化"), o.模型选材核对 = i.join("，") + "。本项仅用于排查，不额外请求模型。";
 	}
-	let v = n?.recallWork;
-	if (v?.intervals?.length) {
+	let y = n?.recallWork;
+	if (y?.intervals?.length) {
 		let e = {
 			history: "历史",
 			semantic: "向量",
@@ -35457,11 +35485,11 @@ function dN(e, t, n) {
 			seal: "回执封签",
 			...KM
 		};
-		o.召回分段 = v.intervals.filter((t) => e[t.phase]).sort((e, t) => e.fromMs - t.fromMs).map((t) => (t.parent ? (e[t.parent] ?? "上层") + "内的" : "") + e[t.phase] + " " + t.fromMs + "–" + t.toMs + " ms"), o.阶段内让行 = Object.entries(v.pauses ?? {}).filter(([t]) => e[t]).map(([t, n]) => e[t] + " " + n.count + " 次，共 " + oN(n.waitMs) + "，最长 " + oN(n.peakMs)), o.计时口径 = "相对本次召回开始。让行和子阶段已计入上层，重叠区间不累加。" + (v.omittedReturns || v.omittedIntervals ? "区间明细已截断，阶段合计包含全部记录。" : "");
+		o.召回分段 = y.intervals.filter((t) => e[t.phase]).sort((e, t) => e.fromMs - t.fromMs).map((t) => (t.parent ? (e[t.parent] ?? "上层") + "内的" : "") + e[t.phase] + " " + t.fromMs + "–" + t.toMs + " ms"), o.阶段内让行 = Object.entries(y.pauses ?? {}).filter(([t]) => e[t]).map(([t, n]) => e[t] + " " + n.count + " 次，共 " + oN(n.waitMs) + "，最长 " + oN(n.peakMs)), o.计时口径 = "相对本次召回开始。让行和子阶段已计入上层，重叠区间不累加。" + (y.omittedReturns || y.omittedIntervals ? "区间明细已截断，阶段合计包含全部记录。" : "");
 	}
 	d?.waitCount && (o.最近观测的选材让行 = fN(d, d, "等待恢复 " + oN(d.waitMs))), d?.receiptTime && (o.最近观测的回执时间核验 = fN(d, d.receiptTime, "复核共 " + oN(d.receiptTime.elapsedMs))), pN(o, r, e.timeline, !0), e.sendCount > 1 && e.send && pN(o, e.send, e.timeline, !1);
-	let y = e.send ?? r;
-	return o.正文请求 = y.http?.status === "resourceCandidate" ? "浏览器候选，拦截结束到发起 " + oN(y.http.fetchStartMs - y.interceptorEndMs) + (y.http.responseWaitMs == null ? "" : "，请求到响应 " + oN(y.http.responseWaitMs)) : y.http?.status === "ambiguous" ? "多个候选，无法确定" : "未观测到唯一请求", o;
+	let b = e.send ?? r;
+	return o.正文请求 = b.http?.status === "resourceCandidate" ? "浏览器候选，拦截结束到发起 " + oN(b.http.fetchStartMs - b.interceptorEndMs) + (b.http.responseWaitMs == null ? "" : "，请求到响应 " + oN(b.http.responseWaitMs)) : b.http?.status === "ambiguous" ? "多个候选，无法确定" : "未观测到唯一请求", o;
 }
 function fN(e, t, n) {
 	let r = Object.entries({
@@ -41875,7 +41903,7 @@ async function CL({ store: e, targetIdentity: t, cachedReachable: n = null, getR
 }
 //#endregion
 //#region manifest.json
-var wL = "2.1.0-tt-perf.37", TL = "PERF-NOTES.md", EL = /* @__PURE__ */ new WeakMap(), DL = 24, OL = 48, kL = 96, AL = /* @__PURE__ */ "single.multi.before.after.unknown.incomplete.sharedFloor.sharedItem.stableRows.titleOnly.metadata.content.added.deleted.manual.paused.resumed.clockSettings.rebound.timeChanged.budgetChanged.lateWrite.scored.ranked.cut.state.place.bindings.prequel.rankingUnknown.stateInputs.oldChanged.oldRead.oldRows.oldInvalid.newChanged.newRead.newRows.newInvalid.detailLimit.sourceBlocked.selectionBlocked.projectionMiss.accepted.notReselected.replayMs".split(".");
+var wL = "2.1.0-tt-perf.38", TL = "PERF-NOTES.md", EL = /* @__PURE__ */ new WeakMap(), DL = 24, OL = 48, kL = 96, AL = /* @__PURE__ */ "single.multi.before.after.unknown.incomplete.sharedFloor.sharedItem.stableRows.titleOnly.metadata.content.added.deleted.manual.paused.resumed.clockSettings.rebound.timeChanged.budgetChanged.lateWrite.scored.ranked.cut.state.place.bindings.prequel.rankingUnknown.stateInputs.oldChanged.oldRead.oldRows.oldInvalid.newChanged.newRead.newRows.newInvalid.detailLimit.sourceBlocked.selectionBlocked.projectionMiss.accepted.notReselected.replayMs".split(".");
 function jL(e) {
 	if (!e || typeof e != "object") return;
 	let t = {};
@@ -42009,7 +42037,7 @@ function PL(e, t, n, r, i) {
 //#region src/v3/recall-time-audit.js
 var FL = /* @__PURE__ */ new WeakMap();
 function IL(e, t, n, r, i = null, a) {
-	let o = Object.freeze({});
+	let o = Object.freeze({}), s = a?.stored?.head, c = a?.stored?.batches?.at(-1), l = s?.lastRun, u = c?.manualEdit ? "manual" : c?.signature && c.signature === s?.lastAttemptSignature && l?.cutoffFloorId && l.cutoffFloorId === c.cutoffFloorId && l?.cutoffAssistantSeq === c.cutoffAssistantSeq && ["completed", "empty"].includes(l?.status) ? l.manual || c.currentReview ? "review" : "automatic" : void 0;
 	FL.set(e, {
 		inspect: t,
 		headRevision: n,
@@ -42019,6 +42047,7 @@ function IL(e, t, n, r, i = null, a) {
 		recordTurn: a?.recordTurn,
 		pair: a?.pair,
 		parts: a?.parts,
+		latestBatch: u,
 		batchCount: a?.covered ? a.stored.batches.length : null
 	}), ML(o, a, e);
 }
@@ -42978,8 +43007,38 @@ function KR(e) {
 		"commitBodyMatchMs",
 		"commitAuxiliaryMs"
 	]);
-	e?.reselectionReason && (t.reselectionReason = XL({ reason: e.reselectionReason }).reason), e?.timeOutcome && (t.timeOutcome = XL(e.timeOutcome)), e?.modelAudit && (t.modelAudit = kR(e.modelAudit));
-	let n = e?.recallWork;
+	e?.reselectionReason && (t.reselectionReason = XL({ reason: e.reselectionReason }).reason);
+	let n = e?.retryComparison;
+	if ([
+		"duplicate",
+		"absent",
+		"text",
+		"source",
+		"correction",
+		"missingProof",
+		"count",
+		"inputs"
+	].includes(n?.cause)) {
+		t.retryComparison = {
+			cause: n.cause,
+			...[
+				"automatic",
+				"review",
+				"manual"
+			].includes(n.latest) && { latest: n.latest }
+		};
+		for (let e of [
+			"previous",
+			"current",
+			"oldInputs",
+			"newInputs"
+		]) {
+			let r = n[e];
+			Number.isSafeInteger(r) && r >= 0 && r <= 1e6 && (t.retryComparison[e] = r);
+		}
+	}
+	e?.timeOutcome && (t.timeOutcome = XL(e.timeOutcome)), e?.modelAudit && (t.modelAudit = kR(e.modelAudit));
+	let r = e?.recallWork;
 	return e?.commitParts && (t.commitParts = LR(e.commitParts, [
 		"start",
 		"source",
@@ -42990,28 +43049,28 @@ function KR(e) {
 		"refs",
 		"final",
 		"receipt"
-	])), n?.stages && (t.recallWork = {
-		...Array.isArray(n.intervals) && { intervals: WR(n.intervals, !1) },
-		...Array.isArray(n.returns) && { returns: WR(n.returns, !0) },
-		...LR(n, ["omittedReturns", "omittedIntervals"]),
-		...n.longTasks && { longTasks: Object.fromEntries(BR.filter((e) => n.longTasks[e]).map((e) => [e, LR(n.longTasks[e], [
+	])), r?.stages && (t.recallWork = {
+		...Array.isArray(r.intervals) && { intervals: WR(r.intervals, !1) },
+		...Array.isArray(r.returns) && { returns: WR(r.returns, !0) },
+		...LR(r, ["omittedReturns", "omittedIntervals"]),
+		...r.longTasks && { longTasks: Object.fromEntries(BR.filter((e) => r.longTasks[e]).map((e) => [e, LR(r.longTasks[e], [
 			"count",
 			"totalMs",
 			"peakMs"
 		])])) },
-		...n.steps && { steps: Object.fromEntries(zR.filter((e) => n.steps[e]).map((e) => [e, LR(n.steps[e], [
+		...r.steps && { steps: Object.fromEntries(zR.filter((e) => r.steps[e]).map((e) => [e, LR(r.steps[e], [
 			"count",
 			"peakMs",
 			"fromMs",
 			"toMs"
 		])])) },
-		...n.pauses && { pauses: Object.fromEntries(zR.filter((e) => n.pauses[e]).map((e) => {
-			let { methods: t } = n.pauses[e], r = LR(n.pauses[e], [
+		...r.pauses && { pauses: Object.fromEntries(zR.filter((e) => r.pauses[e]).map((e) => {
+			let { methods: t } = r.pauses[e], n = LR(r.pauses[e], [
 				"count",
 				"waitMs",
 				"peakMs"
 			]);
-			return t && (r.methods = Object.fromEntries(RR.filter((e) => t[e]).map((e) => [e, LR(t[e], [
+			return t && (n.methods = Object.fromEntries(RR.filter((e) => t[e]).map((e) => [e, LR(t[e], [
 				"count",
 				"waitMs",
 				"peakMs",
@@ -43019,13 +43078,13 @@ function KR(e) {
 				"toMs",
 				"before",
 				"after"
-			])]))), [e, r];
+			])]))), [e, n];
 		})) },
-		stages: LR(n.stages, BR),
-		hidden: n.hidden === !0,
-		...LR(n, ["maxHeartbeatGapMs", "localMs"]),
-		from: BR.includes(n.from) ? n.from : null,
-		to: BR.includes(n.to) ? n.to : null
+		stages: LR(r.stages, BR),
+		hidden: r.hidden === !0,
+		...LR(r, ["maxHeartbeatGapMs", "localMs"]),
+		from: BR.includes(r.from) ? r.from : null,
+		to: BR.includes(r.to) ? r.to : null
 	}), Array.isArray(e?.timeProjections) && (t.timeProjections = e.timeProjections.slice(0, 3).map((e) => ({
 		phase: [
 			"source",
@@ -62902,42 +62961,42 @@ function lJ({ client: e, contextProvider: t, isEnabled: n = !0, coreRecordCache:
 			throw e;
 		}
 	}
-	async function L({ mode: t = Kq.full, ttOpen: n, ttCommit: a, traceRoot: o, openingScan: s, deferProjectionCache: c = null, allowRecallCseFallback: l = !1, identity: f = null, bypassCache: p = !1, signal: m = null } = {}, h = null) {
-		return Object.values(Kq).includes(t) || Zq("V3_STORE_READ_MODE_INVALID"), x(async (f, _) => {
-			_.ttOpen = n, _.openingRoot = !!s, _.ttCommit = a;
-			let v = !1, y = (e, t, n = null) => {
+	async function L({ mode: t = Kq.full, ttOpen: n, ttCommit: a, traceRoot: o, openingScan: s, onCachedRestore: c, deferProjectionCache: l = null, allowRecallCseFallback: f = !1, identity: p = null, bypassCache: m = !1, signal: h = null } = {}, _ = null) {
+		return Object.values(Kq).includes(t) || Zq("V3_STORE_READ_MODE_INVALID"), x(async (p, v) => {
+			v.ttOpen = n, v.openingRoot = !!s, v.ttCommit = a;
+			let y = !1, x = (e, t, n = null) => {
 				let r = String(t).startsWith("v3-") ? String(t) : `${qq[e] ?? ""}${t}`, i = Yq.has(e) ? e : null;
-				return D(f, r, tJ(e), "missing", i && (!p || v) ? {
-					operation: _,
-					witness: _.cacheWitness,
-					manifest: _.cacheManifest,
+				return D(p, r, tJ(e), "missing", i && (!m || y) ? {
+					operation: v,
+					witness: v.cacheWitness,
+					manifest: v.cacheManifest,
 					recordType: i
-				} : null, n, _);
-			}, x = n && RN(), S;
+				} : null, n, v);
+			}, S = n && RN(), T;
 			try {
-				S = await D(f, Gq, Ir, "uninitialized", null, null, _, o ?? n?.rootRead);
+				T = await D(p, Gq, Ir, "uninitialized", null, null, v, o ?? n?.rootRead);
 			} finally {
-				n?.stage?.("rootReadMs", x);
+				n?.stage?.("rootReadMs", S);
 			}
 			if (s) {
 				let e = RN(), i = await s;
-				if (i === null || b(_) !== "current") return { status: "stale" };
-				let a = Math.min(e, i) - x;
-				if (a > 0 && n?.addStage?.("scanRootOverlapMs", a), _.cacheVersion && !rJ(_.cacheVersion, r.captureIdentityVersion(f))) return L({
+				if (i === null || b(v) !== "current") return { status: "stale" };
+				let a = Math.min(e, i) - S;
+				if (a > 0 && n?.addStage?.("scanRootOverlapMs", a), v.cacheVersion && !rJ(v.cacheVersion, r.captureIdentityVersion(p))) return L({
 					mode: t,
 					ttOpen: n,
-					signal: m,
-					deferProjectionCache: c,
+					signal: h,
+					deferProjectionCache: l,
 					bypassCache: !0
 				});
 			}
-			if (S.status !== "ready") return S;
-			let T = S.data, E = null, k = null;
-			if (T.migrationDescriptorId) {
-				let r = qq.migrationDescriptor + T.migrationDescriptorId, a = null;
-				if (s && ae() && T.headCheckpointId && typeof e.getMany == "function" && !i.has(d(f, r))) {
-					let t = RN(), i = [r, qq.checkpoint + T.headCheckpointId], o = await e.getMany(u(f), i, {
-						signal: _.signal,
+			if (T.status !== "ready") return T;
+			let E = T.data, k = null, A = null;
+			if (E.migrationDescriptorId) {
+				let r = qq.migrationDescriptor + E.migrationDescriptorId, a = null;
+				if (s && ae() && E.headCheckpointId && typeof e.getMany == "function" && !i.has(d(p, r))) {
+					let t = RN(), i = [r, qq.checkpoint + E.headCheckpointId], o = await e.getMany(u(p), i, {
+						signal: v.signal,
 						ttBatchSource: "open",
 						ttBatchType: "openingMetadata"
 					});
@@ -62945,54 +63004,54 @@ function lJ({ client: e, contextProvider: t, isEnabled: n = !0, coreRecordCache:
 						200,
 						404,
 						500
-					].includes(o[t].status))) && Zq("V3_STORE_BATCH_RESPONSE_INVALID"), [a, k] = o;
+					].includes(o[t].status))) && Zq("V3_STORE_BATCH_RESPONSE_INVALID"), [a, A] = o;
 				}
-				let o = n && RN(), c = a ? await D(f, r, gm, "missing", null, a, _) : await g(f, r, gm, _);
-				n?.stage?.("migrationReadMs", o), (c.status !== "ready" || c.data.id !== T.migrationDescriptorId) && Zq("V3_STORE_MIGRATION_DESCRIPTOR_MISSING"), E = c.data, ae() && t === Kq.projection && E.frozenFloorIds.length && (_.frozenIds = new Set(E.frozenFloorIds));
+				let o = n && RN(), c = a ? await D(p, r, gm, "missing", null, a, v) : await g(p, r, gm, v);
+				n?.stage?.("migrationReadMs", o), (c.status !== "ready" || c.data.id !== E.migrationDescriptorId) && Zq("V3_STORE_MIGRATION_DESCRIPTOR_MISSING"), k = c.data, ae() && t === Kq.projection && k.frozenFloorIds.length && (v.frozenIds = new Set(k.frozenFloorIds));
 			}
-			if (!T.headCheckpointId) return {
-				...S,
+			if (!E.headCheckpointId) return {
+				...T,
 				checkpoint: null,
 				floors: [],
 				indexes: [],
-				...E ? { migrationDescriptor: E } : {}
+				...k ? { migrationDescriptor: k } : {}
 			};
-			let A = n && RN(), j = await y("checkpoint", T.headCheckpointId, k);
-			n?.stage?.("checkpointReadMs", A), j.status !== "ready" && Zq("V3_STORE_CHECKPOINT_MISSING");
-			let M = j.data;
-			(M.narrativeGeneration !== T.narrativeGeneration || !M.capabilities.foundationReady) && Zq("V3_STORE_CHECKPOINT_MISMATCH");
-			let N = n && RN(), P = await y("run", M.runId);
-			if (n?.stage?.("runReadMs", N), P.status !== "ready" && Zq("V3_STORE_RUN_MISSING"), _.cacheScope && S.generationId && (_.cacheWitness = iJ(T, S), v = !!(h && h.scope === _.cacheScope && rJ(h.witness, _.cacheWitness) && rJ(h.version, _.cacheVersion) && h.proof === S.rawEnvelope?.coreProof), !p)) {
+			let j = n && RN(), M = await x("checkpoint", E.headCheckpointId, A);
+			n?.stage?.("checkpointReadMs", j), M.status !== "ready" && Zq("V3_STORE_CHECKPOINT_MISSING");
+			let N = M.data;
+			(N.narrativeGeneration !== E.narrativeGeneration || !N.capabilities.foundationReady) && Zq("V3_STORE_CHECKPOINT_MISMATCH");
+			let P = n && RN(), F = await x("run", N.runId);
+			if (n?.stage?.("runReadMs", P), F.status !== "ready" && Zq("V3_STORE_RUN_MISSING"), v.cacheScope && T.generationId && (v.cacheWitness = iJ(E, T), y = !!(_ && _.scope === v.cacheScope && rJ(_.witness, v.cacheWitness) && rJ(_.version, v.cacheVersion) && _.proof === T.rawEnvelope?.coreProof), !m)) {
 				let e = n && RN();
 				try {
-					_.cacheManifest = await r?.readManifest?.(_.cacheScope, _.cacheWitness) ?? null;
+					v.cacheManifest = await r?.readManifest?.(v.cacheScope, v.cacheWitness) ?? null;
 				} catch {
-					_.cacheManifest = null;
+					v.cacheManifest = null;
 				}
 				n?.stage?.("cacheManifestMs", e);
 			}
-			let F = T.sourceSnapshotFingerprint === null || M.sourceSnapshotFingerprint === null || P.data.inputSnapshotFingerprint === null, I = F ? Kq.full : t, R = I === Kq.full ? M.producedRefs.indexes : I === Kq.runtime ? M.producedRefs.indexes.filter((e) => String(e).startsWith("v3-index-floorOrder-") || String(e).startsWith("v3-index-fingerprint-")) : M.producedRefs.indexes.filter((e) => String(e).startsWith("v3-index-floorOrder-")), z = S.rawEnvelope?.coreProof, B = !p && ae() && !F && _.cacheScope && _.cacheWitness && typeof z == "string" && /^v1:[0-9a-f]{64}$/.test(z), V = n?.data && ae() ? n.data.reuse ??= { status: p ? "bypass" : _.cacheManifest ? "exact" : B ? "cold" : "noProof" } : null;
-			if (B && !_.cacheManifest) {
+			let I = E.sourceSnapshotFingerprint === null || N.sourceSnapshotFingerprint === null || F.data.inputSnapshotFingerprint === null, R = I ? Kq.full : t, z = R === Kq.full ? N.producedRefs.indexes : R === Kq.runtime ? N.producedRefs.indexes.filter((e) => String(e).startsWith("v3-index-floorOrder-") || String(e).startsWith("v3-index-fingerprint-")) : N.producedRefs.indexes.filter((e) => String(e).startsWith("v3-index-floorOrder-")), B = T.rawEnvelope?.coreProof, V = !m && ae() && !I && v.cacheScope && v.cacheWitness && typeof B == "string" && /^v1:[0-9a-f]{64}$/.test(B), H = n?.data && ae() ? n.data.reuse ??= { status: m ? "bypass" : v.cacheManifest ? "exact" : V ? "cold" : "noProof" } : null;
+			if (c && H?.status === "exact" && !_ && !h?.aborted && t === Kq.projection && N.producedRefs.floors.length >= 512 && c(p.chatId), V && !v.cacheManifest) {
 				let e = n && RN();
 				try {
-					_.cacheManifest = await r?.priorCandidates?.(_.cacheScope, _.cacheWitness);
+					v.cacheManifest = await r?.priorCandidates?.(v.cacheScope, v.cacheWitness);
 				} catch {
-					_.cacheManifest = null;
+					v.cacheManifest = null;
 				}
-				n?.stage?.("cachePriorMs", e), _.cacheManifest && (_.provisional = /* @__PURE__ */ new Map(), V && (V.status = "checking"));
+				n?.stage?.("cachePriorMs", e), v.cacheManifest && (v.provisional = /* @__PURE__ */ new Map(), H && (H.status = "checking"));
 			}
-			_.pause = n && M.producedRefs.floors.length >= 64 ? Uq(n) : null, n?.graphPhase?.(!1);
-			let H = n && RN(), U = !l && !F ? await w(_, f, M.producedRefs, y) : null, W = U?.floor ?? await C(_, M.producedRefs.floors, "floor", f, (e, t) => y("floor", e, t));
-			W.some((e) => e.status !== "ready") && Zq("V3_STORE_FLOOR_MISSING");
-			let ee = await C(_, R, "index", f, (e, t) => y("index", e, t)), G = ee.some((e) => e.status === "missing");
-			ee.some((e) => !["ready", "missing"].includes(e.status)) && Zq("V3_STORE_INDEX_UNAVAILABLE"), G && !F && Zq("V3_STORE_INDEX_MISSING");
-			let K = U?.floorMemory ?? await C(_, M.producedRefs.floorMemories, "floorMemory", f, (e, t) => y("floorMemory", e, t));
-			K.some((e) => e.status !== "ready") && Zq("V3_STORE_FLOOR_MEMORY_MISSING");
-			let q = U?.entity ?? await C(_, M.producedRefs.entities, "entity", f, (e, t) => y("entity", e, t));
-			q.some((e) => e.status !== "ready") && Zq("V3_STORE_ENTITY_MISSING");
-			let J, Y, X, Z = !1, te = !1, ne = !1;
-			if (l) {
-				let e = T.baselineId ? await C(_, [T.baselineId], "baseline", f, (e, t) => y("baseline", e, t), { settled: !0 }) : [], t = await C(_, M.producedRefs.stateDeltas, "stateDelta", f, (e, t) => y("stateDelta", e, t), { settled: !0 }), n = await C(_, M.producedRefs.currentStates, "currentState", f, (e, t) => y("currentState", e, t), { settled: !0 }), r = [
+			v.pause = n && N.producedRefs.floors.length >= 64 ? Uq(n) : null, n?.graphPhase?.(!1);
+			let U = n && RN(), W = !f && !I ? await w(v, p, N.producedRefs, x) : null, ee = W?.floor ?? await C(v, N.producedRefs.floors, "floor", p, (e, t) => x("floor", e, t));
+			ee.some((e) => e.status !== "ready") && Zq("V3_STORE_FLOOR_MISSING");
+			let G = await C(v, z, "index", p, (e, t) => x("index", e, t)), K = G.some((e) => e.status === "missing");
+			G.some((e) => !["ready", "missing"].includes(e.status)) && Zq("V3_STORE_INDEX_UNAVAILABLE"), K && !I && Zq("V3_STORE_INDEX_MISSING");
+			let q = W?.floorMemory ?? await C(v, N.producedRefs.floorMemories, "floorMemory", p, (e, t) => x("floorMemory", e, t));
+			q.some((e) => e.status !== "ready") && Zq("V3_STORE_FLOOR_MEMORY_MISSING");
+			let J = W?.entity ?? await C(v, N.producedRefs.entities, "entity", p, (e, t) => x("entity", e, t));
+			J.some((e) => e.status !== "ready") && Zq("V3_STORE_ENTITY_MISSING");
+			let Y, X, Z, te = !1, ne = !1, re = !1;
+			if (f) {
+				let e = E.baselineId ? await C(v, [E.baselineId], "baseline", p, (e, t) => x("baseline", e, t), { settled: !0 }) : [], t = await C(v, N.producedRefs.stateDeltas, "stateDelta", p, (e, t) => x("stateDelta", e, t), { settled: !0 }), n = await C(v, N.producedRefs.currentStates, "currentState", p, (e, t) => x("currentState", e, t), { settled: !0 }), r = [
 					...e,
 					...t,
 					...n
@@ -63005,154 +63064,154 @@ function lJ({ client: e, contextProvider: t, isEnabled: n = !0, coreRecordCache:
 				].find((e) => e.status === "rejected" && e.reason?.validationPath === "chatId");
 				if (i) throw i.reason;
 				let a = (e) => e.filter((e) => e.status === "fulfilled" && e.value?.status === "ready").map((e) => e.value), o = (e) => e.some((e) => e.status === "rejected" || e.value?.status !== "ready");
-				Z = o(e), te = o(t), ne = o(n), [J] = a(e), Y = a(t), X = a(n);
+				te = o(e), ne = o(t), re = o(n), [Y] = a(e), X = a(t), Z = a(n);
 			} else {
 				let e = n && RN();
-				J = T.baselineId ? await y("baseline", T.baselineId) : null, J && J.status !== "ready" && Zq("V3_STORE_BASELINE_MISSING"), n?.stage?.("baselineReadMs", e), Y = U?.stateDelta ?? await C(_, M.producedRefs.stateDeltas, "stateDelta", f, (e, t) => y("stateDelta", e, t)), Y.some((e) => e.status !== "ready") && Zq("V3_STORE_STATE_DELTA_MISSING");
+				Y = E.baselineId ? await x("baseline", E.baselineId) : null, Y && Y.status !== "ready" && Zq("V3_STORE_BASELINE_MISSING"), n?.stage?.("baselineReadMs", e), X = W?.stateDelta ?? await C(v, N.producedRefs.stateDeltas, "stateDelta", p, (e, t) => x("stateDelta", e, t)), X.some((e) => e.status !== "ready") && Zq("V3_STORE_STATE_DELTA_MISSING");
 				let t = n && RN();
-				X = await C(_, M.producedRefs.currentStates, "currentState", f, (e, t) => y("currentState", e, t)), n?.stage?.("currentStateReadMs", t), X.some((e) => e.status !== "ready") && Zq("V3_STORE_CURRENT_STATE_MISSING");
+				Z = await C(v, N.producedRefs.currentStates, "currentState", p, (e, t) => x("currentState", e, t)), n?.stage?.("currentStateReadMs", t), Z.some((e) => e.status !== "ready") && Zq("V3_STORE_CURRENT_STATE_MISSING");
 			}
-			let re = (e = null) => (V && _.provisional && (V.status = "fallback", V.discarded = _.cacheHits), L({
+			let ie = (e = null) => (H && v.provisional && (H.status = "fallback", H.discarded = v.cacheHits), L({
 				mode: t,
-				allowRecallCseFallback: l,
-				identity: f,
+				allowRecallCseFallback: f,
+				identity: p,
 				bypassCache: !0,
-				signal: m,
-				deferProjectionCache: c,
+				signal: h,
+				deferProjectionCache: l,
 				ttOpen: n,
 				ttCommit: a,
 				traceRoot: o
 			}, e));
-			if ((_.provisional && _.cacheHits || v) && await Wq(T, S.revision, {
-				floorResults: W,
-				memoryResults: K,
-				entityResults: q,
-				deltaResults: Y
-			}, m) !== z) {
-				if (!v) return re({
-					scope: _.cacheScope,
-					witness: _.cacheWitness,
-					version: _.cacheVersion,
-					proof: z
+			if ((v.provisional && v.cacheHits || y) && await Wq(E, T.revision, {
+				floorResults: ee,
+				memoryResults: q,
+				entityResults: J,
+				deltaResults: X
+			}, h) !== B) {
+				if (!y) return ie({
+					scope: v.cacheScope,
+					witness: v.cacheWitness,
+					version: v.cacheVersion,
+					proof: B
 				});
-				v = !1;
+				y = !1;
 			}
-			n?.stage?.("recordLoadMs", H), n?.graphPhase?.(!0);
-			let ie = n && RN(), oe = ee.filter((e) => e.status === "ready").map((e) => e.data), se = ee.filter((e) => e.status === "ready").map((e) => e.recordId), Q = R.length === M.producedRefs.indexes.length, ce = Q && F && !oJ(T, oe, se), le = sJ(W.map((e) => e.data), oe), ue = K.map((e) => e.data), de = Z || te ? [] : Y.map((e) => e.data), fe;
+			n?.stage?.("recordLoadMs", U), n?.graphPhase?.(!0);
+			let oe = n && RN(), se = G.filter((e) => e.status === "ready").map((e) => e.data), Q = G.filter((e) => e.status === "ready").map((e) => e.recordId), ce = z.length === N.producedRefs.indexes.length, le = ce && I && !oJ(E, se, Q), ue = sJ(ee.map((e) => e.data), se), de = q.map((e) => e.data), fe = te || ne ? [] : X.map((e) => e.data), pe;
 			try {
-				fe = Qi(q.map((e) => e.data), le, ue, de);
+				pe = Qi(J.map((e) => e.data), ue, de, fe);
 			} catch (e) {
-				if (_.cacheHits > 0 && !p) return re();
+				if (v.cacheHits > 0 && !m) return ie();
 				throw e;
 			}
-			n?.stage?.("graphPrepareMs", ie);
-			let pe = n && RN();
-			_.pause && await _.pause();
-			let me = {
-				root: T,
-				pauseValidation: _.pause,
-				checkpoint: M,
-				run: P.data,
-				floors: le,
-				floorMemories: K.some((e) => e.openingCopy) ? K.map((e) => e.openingCopy ?? e.data) : ue,
-				entities: fe,
-				indexes: oe,
-				indexKeys: se,
-				allowMissingIndexes: !Q || G && F,
+			n?.stage?.("graphPrepareMs", oe);
+			let me = n && RN();
+			v.pause && await v.pause();
+			let he = {
+				root: E,
+				pauseValidation: v.pause,
+				checkpoint: N,
+				run: F.data,
+				floors: ue,
+				floorMemories: q.some((e) => e.openingCopy) ? q.map((e) => e.openingCopy ?? e.data) : de,
+				entities: pe,
+				indexes: se,
+				indexKeys: Q,
+				allowMissingIndexes: !ce || K && I,
 				allowLegacySnapshot: !0
-			}, he = !1;
-			if (l) try {
-				if (Z || te) throw TypeError("V3_RECALL_CSE_RECORD_UNAVAILABLE");
+			}, ge = !1;
+			if (f) try {
+				if (te || ne) throw TypeError("V3_RECALL_CSE_RECORD_UNAVAILABLE");
 				try {
-					if (ne) throw TypeError("V3_RECALL_CURRENT_STATE_UNAVAILABLE");
+					if (re) throw TypeError("V3_RECALL_CURRENT_STATE_UNAVAILABLE");
 					await gl({
-						...me,
-						baseline: J?.data ?? null,
-						stateDeltas: de,
-						currentStates: X.map((e) => e.data)
+						...he,
+						baseline: Y?.data ?? null,
+						stateDeltas: fe,
+						currentStates: Z.map((e) => e.data)
 					});
 				} catch {
 					let e = {
-						...M,
+						...N,
 						producedRefs: {
-							...M.producedRefs,
+							...N.producedRefs,
 							currentStates: []
 						}
 					};
 					await gl({
-						...me,
+						...he,
 						checkpoint: e,
-						baseline: J?.data ?? null,
-						stateDeltas: de,
+						baseline: Y?.data ?? null,
+						stateDeltas: fe,
 						currentStates: []
-					}), X = [];
+					}), Z = [];
 				}
 			} catch {
-				if (_.cacheHits > 0 && !p) return re();
-				await $i(me), J = null, Y = [], X = [], he = !0;
+				if (v.cacheHits > 0 && !m) return ie();
+				await $i(he), Y = null, X = [], Z = [], ge = !0;
 			}
 			else try {
 				await gl({
-					...me,
-					baseline: J?.data ?? null,
-					stateDeltas: de,
-					currentStates: X.map((e) => e.data)
+					...he,
+					baseline: Y?.data ?? null,
+					stateDeltas: fe,
+					currentStates: Z.map((e) => e.data)
 				});
 			} catch (e) {
-				if (_.cacheHits > 0 && !p) return re();
+				if (v.cacheHits > 0 && !m) return ie();
 				throw e;
 			}
-			_.pause && await _.pause(), n?.stage?.("graphCheckMs", pe);
-			let ge = n && RN(), _e;
+			v.pause && await v.pause(), n?.stage?.("graphCheckMs", me);
+			let _e = n && RN(), ve;
 			try {
-				_e = cJ({
-					openingGraph: n && !l && !he && V?.status === "exact" ? me : null,
-					root: T,
-					rootRevision: S.revision,
-					checkpoint: M,
-					runResult: P,
-					floorResults: W,
-					memoryResults: K,
-					entityResults: q,
-					baselineResult: J,
-					deltaResults: Y,
-					currentStateResults: X,
-					indexResults: ee,
-					indexesMissing: G,
-					manifestNeedsReseal: ce,
-					indexesComplete: Q,
-					readMode: I,
-					cseUnavailable: he,
-					migrationDescriptor: E
+				ve = cJ({
+					openingGraph: n && !f && !ge && H?.status === "exact" ? he : null,
+					root: E,
+					rootRevision: T.revision,
+					checkpoint: N,
+					runResult: F,
+					floorResults: ee,
+					memoryResults: q,
+					entityResults: J,
+					baselineResult: Y,
+					deltaResults: X,
+					currentStateResults: Z,
+					indexResults: G,
+					indexesMissing: K,
+					manifestNeedsReseal: le,
+					indexesComplete: ce,
+					readMode: R,
+					cseUnavailable: ge,
+					migrationDescriptor: k
 				});
 			} catch (e) {
-				if (_.cacheHits > 0 && !p) return re();
+				if (v.cacheHits > 0 && !m) return ie();
 				throw e;
 			}
-			if (_.provisional) {
-				let e = await D(f, Gq, Ir, "uninitialized", null, null, _, n?.rootRead), t = r.captureIdentityVersion?.(f);
-				if (e.status !== "ready" || !rJ(iJ(e.data, e), _.cacheWitness) || e.rawEnvelope?.coreProof !== z || !rJ(t, _.cacheVersion)) return re();
+			if (v.provisional) {
+				let e = await D(p, Gq, Ir, "uninitialized", null, null, v, n?.rootRead), t = r.captureIdentityVersion?.(p);
+				if (e.status !== "ready" || !rJ(iJ(e.data, e), v.cacheWitness) || e.rawEnvelope?.coreProof !== B || !rJ(t, v.cacheVersion)) return ie();
 			}
-			_.pause && !_.provisional && V?.status === "exact" && await _.pause();
-			let ve = b(_);
-			if (ve !== "current") return { status: ve };
-			if (_.provisional) {
-				for (let [e, t] of _.provisional) i.set(e, t);
-				V && (V.status = _.cacheHits ? "verified" : "cold", V.records = _.cacheHits);
+			v.pause && !v.provisional && H?.status === "exact" && await v.pause();
+			let ye = b(v);
+			if (ye !== "current") return { status: ye };
+			if (v.provisional) {
+				for (let [e, t] of v.provisional) i.set(e, t);
+				H && (H.status = v.cacheHits ? "verified" : "cold", H.records = v.cacheHits);
 			}
-			if (n?.stage?.("graphBuildMs", ge), n?.stage("graphMs", ie), (!p || v) && _.cacheScope && _.cacheWitness && _e.status === "ready" && !ce && !he) {
+			if (n?.stage?.("graphBuildMs", _e), n?.stage("graphMs", oe), (!m || y) && v.cacheScope && v.cacheWitness && ve.status === "ready" && !le && !ge) {
 				let e = () => {
-					if (b(_) !== "current") return;
-					let e = r?.maintain?.(_.cacheScope);
-					if (n ? n.cacheJob("maintenance", e) : Promise.resolve(e).catch(() => {}), !_.cacheManifest || _.provisional || _.cacheObserved?.size) {
-						let e = r?.publish?.(_.cacheScope, _.cacheWitness, [..._.cacheObserved?.values() ?? []], aJ(M, se), _.cacheVersion, () => O(f, m));
+					if (b(v) !== "current") return;
+					let e = r?.maintain?.(v.cacheScope);
+					if (n ? n.cacheJob("maintenance", e) : Promise.resolve(e).catch(() => {}), !v.cacheManifest || v.provisional || v.cacheObserved?.size) {
+						let e = r?.publish?.(v.cacheScope, v.cacheWitness, [...v.cacheObserved?.values() ?? []], aJ(N, Q), v.cacheVersion, () => O(p, h));
 						n ? n.cacheJob("publication", e) : Promise.resolve(e).catch(() => {});
 					}
 				};
-				t === Kq.projection && typeof c == "function" ? c(e, _e) : e();
+				t === Kq.projection && typeof l == "function" ? l(e, ve) : e();
 			}
-			return Ib(_e);
-		}, f, m);
+			return Ib(ve);
+		}, p, h);
 	}
 	return Object.freeze({
 		readRoot: k,
@@ -70739,59 +70798,60 @@ function gQ({ hostAdapter: e, store: t, contextProvider: n = () => e.getContext(
 			}
 		})() ? !1 : Se(v, e);
 	}
-	async function Te(n = "inspect", { allowCached: r = !1, deferProjectionCache: i, ttOpen: a } = {}) {
+	async function Te(n = "inspect", { allowCached: r = !1, deferProjectionCache: i, ttOpen: a, onCachedRestore: o } = {}) {
 		if (!re()) return se("disabled");
-		let o = _, c = new AbortController();
-		O = c;
-		let l = !!L, u = null, d = "capture";
+		let c = _, l = new AbortController();
+		O = l;
+		let u = !!L, d = null, f = "capture";
 		try {
-			u = ce(), z(), (l || !r) && se("running"), w = u.identity.chatId, d = "scan";
-			let e = hQ(a, c.signal);
-			a && ae() && !v?.root && u.host.chat?.length >= 128 && (e.coverageRoot = { chatId: u.identity.chatId });
-			let n = X(u.host.chat, u.identity.chatId, e), s = (e) => t.readReachable({
+			d = ce(), z(), (u || !r) && se("running"), w = d.identity.chatId, f = "scan";
+			let e = hQ(a, l.signal);
+			a && ae() && !v?.root && d.host.chat?.length >= 128 && (e.coverageRoot = { chatId: d.identity.chatId });
+			let n = X(d.host.chat, d.identity.chatId, e), s = (e) => t.readReachable({
 				mode: "projection",
-				signal: c.signal,
+				signal: l.signal,
+				...o && { onCachedRestore: o },
 				...e && { openingScan: e },
 				...a && { ttOpen: a },
 				...i ? { deferProjectionCache: i } : {}
-			}), f;
+			}), p;
 			if (e.coverageRoot && !r && typeof i == "function" && globalThis.document?.hidden === !1) {
 				let e = n.then(() => {
-					if (o !== _ || c.signal.aborted) return null;
+					if (c !== _ || l.signal.aborted) return null;
 					let e = ce();
-					if (e.identity.chatId !== u.identity.chatId || e.identity.hostChatId !== u.identity.hostChatId || e.identity.characterLocator !== u.identity.characterLocator || e.identity.personaLocator !== u.identity.personaLocator) throw mQ("stale");
+					if (e.identity.chatId !== d.identity.chatId || e.identity.hostChatId !== d.identity.hostChatId || e.identity.characterLocator !== d.identity.characterLocator || e.identity.personaLocator !== d.identity.personaLocator) throw mQ("stale");
 					return RN();
 				});
-				f = Promise.all([e, s(e)]), f.catch(() => {});
+				p = Promise.all([e, s(e)]), p.catch(() => {});
 			}
-			let p = await n;
-			if (o !== _) return oe;
-			let m = Z(u.host.chat, u.identity.chatId, p);
-			if (r && !l && we(m)) return K = v.floors.length, Ce(m, v.floors, K), v.status === "needsReseal" ? (B = Object.freeze({
+			let m = await n;
+			if (c !== _) return oe;
+			let h = Z(d.host.chat, d.identity.chatId, m);
+			if (r && !u && we(h)) return K = v.floors.length, Ce(h, v.floors, K), v.status === "needsReseal" ? (B = Object.freeze({
 				code: "indexNeedsReseal",
 				assistantSeq: null,
 				messageIndex: null,
 				expectedCount: null,
 				actualCount: null
 			}), se("needsReview")) : se("ready");
-			if (oe.status !== "running" && se("running"), !f && v?.root?.chatId === u.identity.chatId && v.status !== "needsReseal" && !l && typeof t.readRoot == "function") {
-				d = "readRoot";
+			if (oe.status !== "running" && se("running"), !p && v?.root?.chatId === d.identity.chatId && v.status !== "needsReseal" && !u && typeof t.readRoot == "function") {
+				f = "readRoot";
 				let e = await t.readRoot();
-				if (o !== _) return oe;
-				if (Kr(v, e)) return K = ve(m, v.floors), Ce(m, v.floors, K), B = be(v, m), se(B ? "needsReview" : "ready");
+				if (c !== _) return oe;
+				if (Kr(v, e)) return K = ve(h, v.floors), Ce(h, v.floors, K), B = be(v, h), se(B ? "needsReview" : "ready");
 			}
-			d = "readReachable";
-			let h = f ? (await f)[1] : await s();
-			if (o !== _) return oe;
-			d = "restoreProjection";
-			let g = a && RN();
-			if (["ready", "needsReseal"].includes(h.status)) {
-				let e = [...h.floors].sort((e, t) => e.assistantSeq - t.assistantSeq);
+			f = "readReachable";
+			let g = p ? (await p)[1] : await s();
+			if (c !== _) return oe;
+			f = "restoreProjection";
+			let y = a && RN();
+			if (["ready", "needsReseal"].includes(g.status)) {
+				let e = [...g.floors].sort((e, t) => e.assistantSeq - t.assistantSeq);
 				v = {
-					...h,
-					floors: fQ(e, h.indexes)
-				}, I = pQ(h.run, "inspected");
-			} else h.status === "uninitialized" ? (v = {
+					...g,
+					floors: fQ(e, g.indexes)
+				}, I = pQ(g.run, "inspected");
+			} else g.status === "uninitialized" ? (v = {
 				root: null,
 				rootRevision: 0,
 				checkpoint: null,
@@ -70801,11 +70861,11 @@ function gQ({ hostAdapter: e, store: t, contextProvider: n = () => e.getContext(
 				entities: [],
 				indexes: []
 			}, I = null) : v = null;
-			m = Z(u.host.chat, u.identity.chatId, p);
-			let y = v?.floors ?? [], b = a ? lm(y, m) : null;
-			K = ve(m, y, null, null, b);
-			let x = Ce(m, y, K, b);
-			if (z(), B = null, v?.root && h.status === "needsReseal") return B = Object.freeze({
+			h = Z(d.host.chat, d.identity.chatId, m);
+			let b = v?.floors ?? [], x = a ? lm(b, h) : null;
+			K = ve(h, b, null, null, x);
+			let S = Ce(h, b, K, x);
+			if (z(), B = null, v?.root && g.status === "needsReseal") return B = Object.freeze({
 				code: "indexNeedsReseal",
 				assistantSeq: null,
 				messageIndex: null,
@@ -70813,24 +70873,24 @@ function gQ({ hostAdapter: e, store: t, contextProvider: n = () => e.getContext(
 				actualCount: null
 			}), se("needsReview");
 			if (v?.root) {
-				if (B = be(v, m, a ? x : null), a?.stage?.("restoreMs", g), B) return se("needsReview");
+				if (B = be(v, h, a ? S : null), a?.stage?.("restoreMs", y), B) return se("needsReview");
 				e.coverageRoot && le(e.coverageRoot, v.root);
 			}
 			return se(v?.root ? "ready" : "uninitialized");
 		} catch (t) {
-			if (c.abort(), o !== _) return oe;
-			if (u) return R = yI(t, d), L = s(t, { fallback: "读取聊天记忆失败。请稍后重试；仍失败时，请到“记忆管理”页点击“复制状态诊断”反馈。" }), se("error");
+			if (l.abort(), c !== _) return oe;
+			if (d) return R = yI(t, f), L = s(t, { fallback: "读取聊天记忆失败。请稍后重试；仍失败时，请到“记忆管理”页点击“复制状态诊断”反馈。" }), se("error");
 			if (v?.root) return oe;
 			try {
 				let t = e.snapshot();
 				w = null;
 				let n = await te(t.chat, "");
-				return o !== _ || v?.root ? oe : (K = ve(n, []), Ce(n, [], K), v = null, I = null, z(), se("uninitialized"));
+				return c !== _ || v?.root ? oe : (K = ve(n, []), Ce(n, [], K), v = null, I = null, z(), se("uninitialized"));
 			} catch {
-				return o === _ ? (R = yI(t, d), L = s(t, { fallback: "读取聊天记忆失败。请稍后重试；仍失败时，请到“记忆管理”页点击“复制状态诊断”反馈。" }), se("error")) : oe;
+				return c === _ ? (R = yI(t, f), L = s(t, { fallback: "读取聊天记忆失败。请稍后重试；仍失败时，请到“记忆管理”页点击“复制状态诊断”反馈。" }), se("error")) : oe;
 			}
 		} finally {
-			O === c && (O = null);
+			O === l && (O = null);
 		}
 	}
 	function Ee(e = "inspect", t = {}) {
@@ -79528,19 +79588,20 @@ function r0({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
 	}))), It = (e, t = J, { publish: n = !0 } = {}) => {
 		let r = Ft(e, t);
 		return st = t?.root?.chatId ?? null, r === ot ? ot : (ot = r, Pt.setIdentityProjection?.(ot, { publish: n }), ot);
-	}, Lt = async (e = null, t = J) => {
-		let n = e ?? (t?.root?.chatId ? { chatId: t.root.chatId } : null), r = typeof j == "function" ? await j(n, {
+	}, Lt = async (e = null, t = J, n = null) => {
+		let r = e ?? (t?.root?.chatId ? { chatId: t.root.chatId } : null), i = typeof j == "function" ? await j(r, {
 			allowUnavailable: !0,
-			allowUnavailablePlaces: !0
-		}) : ot, i = r?.data ?? r ?? {};
-		i.unavailableSources?.includes("people") && st === t?.root?.chatId && (i = {
+			allowUnavailablePlaces: !0,
+			...n && { openingTrace: n }
+		}) : ot, a = n && RN(), o = i?.data ?? i ?? {};
+		o.unavailableSources?.includes("people") && st === t?.root?.chatId && (o = {
 			...ot,
-			...i,
+			...o,
 			identityRedirectsByEntityId: {
 				...ot.identityRedirectsByEntityId,
-				...i.identityRedirectsByEntityId
+				...o.identityRedirectsByEntityId
 			},
-			deletedEntityIds: [.../* @__PURE__ */ new Set([...ot.deletedEntityIds, ...i.deletedEntityIds ?? []])],
+			deletedEntityIds: [.../* @__PURE__ */ new Set([...ot.deletedEntityIds, ...o.deletedEntityIds ?? []])],
 			...Object.fromEntries([
 				"manualAliasesByEntityId",
 				"reviewedAliasesByEntityId",
@@ -79548,14 +79609,14 @@ function r0({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
 				"currentNamesByEntityId"
 			].filter((e) => Object.hasOwn(ot, e)).map((e) => [e, ot[e]]))
 		});
-		let a = i.placeWorkspace ? {
-			...i,
-			placeWorkspace: Lu(i.placeWorkspace, { filterWorldInfoSources: D })
-		} : i;
-		return e ? Rd({
+		let s = o.placeWorkspace ? {
+			...o,
+			placeWorkspace: Lu(o.placeWorkspace, { filterWorldInfoSources: D })
+		} : o, c = e ? Rd({
 			...t,
-			identityProjection: a
-		}) : It(a, t);
+			identityProjection: s
+		}) : It(s, t);
+		return n?.stage("identityDeriveMs", a), c;
 	}, Rt = (e = void 0) => {
 		try {
 			return typeof I == "function" ? I(e) : null;
@@ -81868,7 +81929,7 @@ function r0({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
 			};
 			if (m) {
 				v = e.chatId;
-				let n = a$(e, t, o, r, dr, O), i = RN(), a = M ? Lt({ chatId: c.chatId }, t) : Promise.resolve(P), u = RN(), f, m, [h, y] = await Promise.all([a.then((e) => (f = RN(), s.stage("identityMs", i), e)), o$(t.floors, p, j, d, s).then((e) => (m = RN(), s.stage("displayFloorsMs", u), e))]);
+				let n = a$(e, t, o, r, dr, O), i = RN(), a = M ? Lt({ chatId: c.chatId }, t, s) : Promise.resolve(P), u = RN(), f, m, [h, y] = await Promise.all([a.then((e) => (f = RN(), s.stage("identityMs", i), e)), o$(t.floors, p, j, d, s).then((e) => (m = RN(), s.stage("displayFloorsMs", u), e))]);
 				M && s.addStage?.("identityOverlapMs", Math.max(0, Math.min(f, m) - u)), P = h, F = () => n(l.snapshot(), Ot(), E(c.chatId));
 				let b = A();
 				if (y && b === "identity" && M && d && d.retries === 0) {
@@ -82009,39 +82070,44 @@ function r0({ foundationRuntime: e, getRecallRuntime: t = null, rewriteActivity:
 		d() && (X?.floorId === null && ["load", "foundation"].includes(X.phase) && (X = null), we = "syncing", Ee = null, J || (Ce = "syncing"));
 		let f = t && RN(), p = n?.candidate, m = p && e.getState(), h = p?.root?.chatId === c && p === e.getReachable?.() && n?.status === "ready" && m?.status === "ready" && m.chatId === c && n.version?.[0] === p.rootRevision && n.version[1] === p.root.headCheckpointId && n.version[2] === p.root.narrativeGeneration && !o && !a;
 		n?.display && h && (n.display.earlyGraph = !0);
-		let g = h ? Promise.resolve(m) : u ? (async () => {
+		let g = t && !i && ae() && M?.startOpeningRead && typeof j == "function" ? (e) => {
+			if (e !== c || !d() || !Wt() || n?.waitingForSend || globalThis.document?.hidden !== !1 || de?.options.ttOpen !== t) return;
+			let r = RN(), i = M.startOpeningRead({ chatId: e });
+			i && i.then(() => t.stage("placeAheadMs", r), () => t.stage("placeAheadFailedMs", r));
+		} : null, _ = h ? Promise.resolve(m) : u ? (async () => {
 			let t = d() ? await e.recoverExcludedFloors?.(null, l) : null;
 			return t?.excludedFloorRecovery ? t : e.recoverOrphanTailAnchor(l);
 		})() : !a && o && typeof e.refreshStatus == "function" ? e.refreshStatus("manualRefresh", { verifyRoot: !0 }) : typeof e.inspect == "function" ? e.inspect("memoryRefresh", {
 			allowCached: i,
 			...t && { ttOpen: t },
+			...g && { onCachedRestore: g },
 			...r ? { deferProjectionCache: r } : {}
 		}) : e.refreshStatus();
 		await Promise.resolve(), d() && wr();
-		let _ = await g;
-		if (t?.stage("foundationMs", f), a && o && _.status === "error") return d() ? (we = "error", Ee = L1(_), J || (Ce = "error"), wr()) : ci();
-		!i && _.status === "needsReview" && _.reviewReason?.code === "markerMismatch" && _.reviewReason?.bindingIssue === "markerConflict" && typeof e.recoverOrphanTailAnchor == "function" && (_ = await e.recoverOrphanTailAnchor(l));
-		let v = !1;
-		if (a && _.status === "needsReview" && !_.excludedFloorRecovery && !_.lastError && typeof e.recoverTailDeletion == "function") {
-			let t = _;
-			_ = await e.recoverTailDeletion(), v = t.status === "needsReview" && _.status === "ready";
+		let v = await _;
+		if (t?.stage("foundationMs", f), a && o && v.status === "error") return d() ? (we = "error", Ee = L1(v), J || (Ce = "error"), wr()) : ci();
+		!i && v.status === "needsReview" && v.reviewReason?.code === "markerMismatch" && v.reviewReason?.bindingIssue === "markerConflict" && typeof e.recoverOrphanTailAnchor == "function" && (v = await e.recoverOrphanTailAnchor(l));
+		let y = !1;
+		if (a && v.status === "needsReview" && !v.excludedFloorRecovery && !v.lastError && typeof e.recoverTailDeletion == "function") {
+			let t = v;
+			v = await e.recoverTailDeletion(), y = t.status === "needsReview" && v.status === "ready";
 		}
-		if (a && o && !u && typeof e.refreshStatus == "function" && (_ = await e.refreshStatus("manualRefresh", { verifyRoot: !0 })), !d()) return ci();
-		if (!Wt() || _.status === "disabled") return J = null, Ce = "unavailable", we = "idle", Ee = null, wr();
-		let y = e.getReachable?.() ?? null, b = _.status === "needsReview" && _.chatId === c && y?.root?.chatId === c, x = a || o;
-		if (b) return Li(s, y, {
+		if (a && o && !u && typeof e.refreshStatus == "function" && (v = await e.refreshStatus("manualRefresh", { verifyRoot: !0 })), !d()) return ci();
+		if (!Wt() || v.status === "disabled") return J = null, Ce = "unavailable", we = "idle", Ee = null, wr();
+		let b = e.getReachable?.() ?? null, x = v.status === "needsReview" && v.chatId === c && b?.root?.chatId === c, S = a || o;
+		if (x) return Li(s, b, {
 			ttOpen: t,
 			task: n,
 			readOnlyReview: !0,
-			forceClocks: x
+			forceClocks: S
 		});
-		if (!["ready", "uninitialized"].includes(_.status)) return we = _.status === "error" ? "error" : "needsReview", Te = we === "needsReview" ? "foundationRead" : null, Ee = L1(_), J || (Ce = _.status === "error" ? "error" : "unavailable"), wr();
-		let S = v && X?.phase === "anchor", C = !J || !y || Number(y.rootRevision ?? 0) >= Number(J.rootRevision ?? 0) ? y : null;
-		return Li(s, _.status === "uninitialized" ? { status: "uninitialized" } : C, {
+		if (!["ready", "uninitialized"].includes(v.status)) return we = v.status === "error" ? "error" : "needsReview", Te = we === "needsReview" ? "foundationRead" : null, Ee = L1(v), J || (Ce = v.status === "error" ? "error" : "unavailable"), wr();
+		let C = y && X?.phase === "anchor", w = !J || !b || Number(b.rootRevision ?? 0) >= Number(J.rootRevision ?? 0) ? b : null;
+		return Li(s, v.status === "uninitialized" ? { status: "uninitialized" } : w, {
 			ttOpen: t,
 			task: n,
-			skipSavedAnchors: a && !S,
-			forceClocks: x
+			skipSavedAnchors: a && !C,
+			forceClocks: S
 		});
 	}
 	function Ui(t = {}) {
@@ -89116,15 +89182,35 @@ function q0(e, t) {
 	return !!n && (n.batchCount > 1 || e.renderPlan?.timeBasis?.multiBatch === !0 || e.selectionCertificate?.inputCount > 1);
 }
 async function J0(e, t, n, r) {
-	let i = e.timeDependencies, a = i.selectionCertificate, o = () => eR(r, "batchInputsChanged", "source"), s = /* @__PURE__ */ new Map();
+	let i = e.timeDependencies, a = i.selectionCertificate, o = (e = "inputs") => {
+		if (r.retryTurn && r.timings) {
+			let t = LL(n);
+			r.timings.retryComparison = {
+				cause: e,
+				previous: i.renderPlan?.timeBasis?.turn?.count,
+				current: t?.batchCount,
+				oldInputs: a?.inputCount,
+				newInputs: n.reminders?.length,
+				latest: t?.latestBatch
+			};
+		}
+		return eR(r, "batchInputsChanged", "source");
+	}, s = /* @__PURE__ */ new Map();
 	for (let e of n.reminders ?? []) {
-		if (s.has(e.itemId)) return o();
+		if (s.has(e.itemId)) return o("duplicate");
 		s.set(e.itemId, e);
 	}
 	let c = (e, t) => t && e.itemId === t.itemId && e.text === t.text && e.sourceSignature === (t.sourceSignature ?? null), l = t.timeDependencies;
-	if (l.reminders.some((e) => U0(e) && !c(e, s.get(e.itemId))) || l.corrections.some((e) => U0(e) && !c(e, n.corrections?.[e.key]))) return o();
+	for (let e of l.reminders) {
+		if (!U0(e)) continue;
+		let t = s.get(e.itemId);
+		if (!t) return o("absent");
+		if (e.text !== t.text) return o("text");
+		if (!c(e, t)) return o("source");
+	}
+	if (l.corrections.some((e) => U0(e) && !c(e, n.corrections?.[e.key]))) return o("correction");
 	if (!a?.projection || await H0(a, n)) return !0;
-	if (e === t || !l.reminders.length || s.size !== l.reminders.length || i.reminders.length !== l.reminders.length) return o();
+	if (e === t || !l.reminders.length || s.size !== l.reminders.length || i.reminders.length !== l.reminders.length) return o(a.inputs ? s.size === a.inputCount ? "inputs" : "count" : "missingProof");
 	let u = new Map(l.renderPlan?.manualTimeItems?.map((e) => [e.itemId, e.revision])), d = new Map(i.renderPlan?.manualTimeItems?.map((e) => [e.itemId, e.revision])), f = !1;
 	for (let e of i.reminders) {
 		if (c(e, s.get(e.itemId))) continue;
@@ -92664,15 +92750,15 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 		let t = e.message.extra?.[nT];
 		return [Y?.userMessage === e.message ? Y.receipt : null, t].filter((e, t, n) => e && typeof e == "object" && n.indexOf(e) === t);
 	}
-	async function He(e, t, n, r, i = null) {
-		let a = e;
-		n.frozenCheck = !0, n.sourcesOnly = !1, n.verifyExcluded = !1, n.projectionExit = null, ZL(n, a.timeDependencies, null), n.confirmedTimeRemoval = null, n.timePresence = null;
-		let o = !1, s, c = null;
-		n.monitor?.mark("receiptSummary");
-		let u = typeof l == "function" ? l() : null;
-		if (u && n.checkingReply && (u.root?.chatId !== e.chatId || u.root?.narrativeGeneration !== e.narrativeGeneration || u.rootRevision < e.rootRevision) && (n.checkingReply = !1), u && (e = u4(e, u)), n.monitor?.mark("receiptIdentity"), typeof w == "function") {
-			let i = new Map(e.timeDependencies?.renderPlan?.entityNames ?? []);
-			for (let t of e.selectedPlaces ?? []) i.has(t.placeEntityId) || i.set(t.placeEntityId, t.text.split("：")[0]);
+	async function He(e, n, r, i, a = null) {
+		let o = e;
+		r.frozenCheck = !0, r.sourcesOnly = !1, r.verifyExcluded = !1, r.projectionExit = null, ZL(r, o.timeDependencies, null), r.confirmedTimeRemoval = null, r.timePresence = null;
+		let s = !1, c, u = null;
+		r.monitor?.mark("receiptSummary");
+		let d = typeof l == "function" ? l() : null;
+		if (d && r.checkingReply && (d.root?.chatId !== e.chatId || d.root?.narrativeGeneration !== e.narrativeGeneration || d.rootRevision < e.rootRevision) && (r.checkingReply = !1), d && (e = u4(e, d)), r.monitor?.mark("receiptIdentity"), typeof w == "function") {
+			let t = new Map(e.timeDependencies?.renderPlan?.entityNames ?? []);
+			for (let n of e.selectedPlaces ?? []) t.has(n.placeEntityId) || t.set(n.placeEntityId, n.text.split("：")[0]);
 			let a = /* @__PURE__ */ new Set([...(e.selectedPlaces ?? []).map((e) => e.placeEntityId), ...(e.timeDependencies?.renderPlan?.floors ?? []).flatMap((e) => e.items.map((e) => e.placeEntityId).filter(Boolean))]), o = {
 				status: "ready",
 				chatId: e.chatId,
@@ -92681,53 +92767,57 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 				floorMemories: [],
 				currentState: [],
 				cseChanges: [],
-				entities: [...i].map(([e, t]) => ({
+				entities: [...t].map(([e, t]) => ({
 					entityId: e,
 					displayName: t,
 					entityType: a.has(e) ? "place" : "person",
 					aliases: []
 				})),
 				placeWorkspace: null
-			}, c = await pe(t, n.sanitizerOptions, {
-				operation: n,
+			}, s = await pe(n, r.sanitizerOptions, {
+				operation: r,
 				auxiliarySource: o
 			});
-			if (c?.status === "ready") {
-				s = c.identityProjection;
-				let i = wS(c, u, e, t);
-				e = await f4(e, i, r, n.controller?.signal);
+			if (s?.status === "ready") {
+				c = s.identityProjection;
+				let t = wS(s, d, e, n);
+				e = await f4(e, t, i, r.controller?.signal);
 			}
 		}
-		n.monitor?.mark("receiptState"), u && (e = c4(e, u));
-		let d = e.timeDependencies, f = d?.mode === "selected" && (d.selectionCertificate?.unselectedCount > 0 || [...d.reminders, ...d.corrections].some((e) => !e.itemId.startsWith("annual:")));
-		if (f && typeof T != "function") return eR(n, "incompleteRead", "source");
-		if (typeof T == "function" && (f || d?.renderPlan && o4(d, null).length > 0)) {
-			n.monitor?.mark("receiptTime");
-			let r = d.selectionCertificate, l = d.renderPlan?.timeBasis, f = n.user?.index, p = t.chat?.[f + 1];
-			if (n.checkingReply && n.type === "swipe" && !n.readOnly && l?.turn && r?.reason === "model" && (!u || u.status === "ready") && e.userMessageIndex === f && f + 2 === t.chat?.length && p && !p.is_user && !p.is_system && !p.is_hidden && !p.hidden && !Ct(p) && Rn(p)) {
-				let r = u ? {
+		r.monitor?.mark("receiptState"), d && (e = c4(e, d));
+		let f = e.timeDependencies, p = f?.mode === "selected" && (f.selectionCertificate?.unselectedCount > 0 || [...f.reminders, ...f.corrections].some((e) => !e.itemId.startsWith("annual:")));
+		if (p && typeof T != "function") return eR(r, "incompleteRead", "source");
+		if (typeof T == "function" && (p || f?.renderPlan && o4(f, null).length > 0)) {
+			r.monitor?.mark("receiptTime");
+			let i = f.selectionCertificate, l = f.renderPlan?.timeBasis, p = r.user?.index, m = n.chat?.[p + 1];
+			if (r.checkingReply && r.type === "swipe" && !r.readOnly && l?.turn && i?.reason === "model" && (!d || d.status === "ready") && e.userMessageIndex === p && p + 2 === n.chat?.length && m && !m.is_user && !m.is_system && !m.is_hidden && !m.hidden && !Ct(m) && Rn(m)) {
+				let t = d ? {
 					status: "ready",
 					chatId: e.chatId,
 					narrativeGeneration: e.narrativeGeneration,
-					headCheckpointId: u.root.headCheckpointId,
-					rootRevision: u.rootRevision
-				} : await pe(t, n.sanitizerOptions, { operation: n });
-				if (r?.status !== "ready" || r.chatId !== e.chatId || r.narrativeGeneration !== e.narrativeGeneration || r.rootRevision < e.rootRevision) return eR(n, "incompleteRead", "directory");
-				n.swipeGate = n.batchBudgetChanged ? "budget" : r.rootRevision === e.rootRevision ? "same" : "advanced";
-				let i = await _e(r, n, "receipt", { turn: {
-					index: f,
+					headCheckpointId: d.root.headCheckpointId,
+					rootRevision: d.rootRevision
+				} : await pe(n, r.sanitizerOptions, { operation: r });
+				if (t?.status !== "ready" || t.chatId !== e.chatId || t.narrativeGeneration !== e.narrativeGeneration || t.rootRevision < e.rootRevision) return eR(r, "incompleteRead", "directory");
+				r.swipeGate = r.batchBudgetChanged ? "budget" : t.rootRevision === e.rootRevision ? "same" : "advanced";
+				let i = await _e(t, r, "receipt", { turn: {
+					index: p,
 					revision: l.revision,
 					saved: l.turn,
-					signal: n.controller.signal,
-					context: n.contextSize,
-					limit: n.recallTokenLimit
+					signal: r.controller.signal,
+					context: r.contextSize,
+					limit: r.recallTokenLimit
 				} });
-				if (!LL(i)) return eR(n, "incompleteRead", "directory");
-				if (ZL(n, d, i), !i.turnMatched || n.batchBudgetChanged) return eR(n, "selectionContextChanged", "source");
-				o = !0;
+				if (!LL(i)) return eR(r, "incompleteRead", "directory");
+				if (ZL(r, f, i), !i.turnMatched || r.batchBudgetChanged) return eR(r, "selectionContextChanged", "source");
+				s = !0;
 			} else {
 				let l;
-				if (u?.root?.chatId === e.chatId) {
+				if (r.retryTurn && r.checkingReply && !r.readOnly && d?.status === "ready" && c && !c.unavailableSources?.length && i?.reason === "model" && !r.pairSeed) {
+					let e = await TS(d, O, null, n, r.sanitizerOptions, re(), c);
+					if (e?.status !== "ready" || e.readiness?.status === "unknown" || !st(r.retryTurn, t.snapshot())) return eR(r, "incompleteRead", "source");
+					l = ce(e, c);
+				} else if (d?.root?.chatId === e.chatId) {
 					let t = /* @__PURE__ */ new Map();
 					for (let n of e.selectedStates) {
 						let e = t.get(n.subjectEntityId) ?? {
@@ -92741,21 +92831,21 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 					l = {
 						status: "ready",
 						chatId: e.chatId,
-						headCheckpointId: u.root.headCheckpointId,
-						rootRevision: u.rootRevision,
-						narrativeGeneration: u.root.narrativeGeneration,
-						floorMemories: (u.floorMemories ?? []).map((e) => ({
+						headCheckpointId: d.root.headCheckpointId,
+						rootRevision: d.rootRevision,
+						narrativeGeneration: d.root.narrativeGeneration,
+						floorMemories: (d.floorMemories ?? []).map((e) => ({
 							...e,
 							floorMemoryId: e.id
 						})),
 						currentState: [...t.values()],
-						entities: (u.entities ?? []).map((e) => ({
+						entities: (d.entities ?? []).map((e) => ({
 							...e,
 							entityId: e.id
 						})),
-						identityProjection: n.pairSeed && s || u.identityProjection || null
+						identityProjection: r.pairSeed && c || d.identityProjection || null
 					};
-				} else l = d.selectionCertificate?.unselectedCount && !d.selectionCertificate.projection && !d.reminders.length && !d.corrections.length && !d.renderPlan?.manualTimeItems?.length ? {
+				} else l = f.selectionCertificate?.unselectedCount && !f.selectionCertificate.projection && !f.reminders.length && !f.corrections.length && !f.renderPlan?.manualTimeItems?.length ? {
 					status: "frozen",
 					chatId: e.chatId,
 					headCheckpointId: e.headCheckpointId,
@@ -92765,48 +92855,48 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 					currentState: [],
 					entities: [],
 					identityProjection: null
-				} : await pe(t, n.sanitizerOptions, { operation: n });
-				let f = null, p;
-				if (n.type === "swipe" && !n.readOnly && (n.swipeGate = u?.root?.narrativeGeneration === e.narrativeGeneration ? u?.rootRevision < e.rootRevision ? "root" : "target" : "identity"), n.monitor && !n.readOnly) f = await _e(l, n, "receipt");
+				} : await pe(n, r.sanitizerOptions, { operation: r });
+				let p = null, m;
+				if (r.type === "swipe" && !r.readOnly && (r.swipeGate = d?.root?.narrativeGeneration === e.narrativeGeneration ? d?.rootRevision < e.rootRevision ? "root" : "target" : "identity"), r.monitor && !r.readOnly) p = await _e(l, r, "receipt");
 				else try {
-					$(n, "timeProjection"), f = await W4(T(l, {
-						readOnly: n.readOnly === !0,
+					$(r, "timeProjection"), p = await W4(T(l, {
+						readOnly: r.readOnly === !0,
 						onTimeExit: (e) => {
-							p = e;
+							m = e;
 						}
-					}), n);
+					}), r);
 				} catch (e) {
-					if (n.controller.signal.aborted) throw e;
+					if (r.controller.signal.aborted) throw e;
 					A?.warn?.("[qianqianjie] frozen time projection unavailable", { code: e?.code ?? e?.name ?? "QQJ_TIME_READ_FAILED" });
 				}
-				if (ZL(n, e.timeDependencies, f), n.projectionExit = p ?? i?.timeProjections?.at(-1)?.exit, n.pairSeed && n.pairBody && e === a && f) {
-					let r = n.pairBody;
-					u && (n.pairBody = async () => {
-						if (u.status !== "ready" || u.root?.chatId !== e.chatId || u.rootRevision !== e.rootRevision || u.root.headCheckpointId !== e.headCheckpointId || u.root.narrativeGeneration !== e.narrativeGeneration || u.floors?.length > 16 || u.floorMemories?.length > 8 || u.entities?.length > 24 || u.stateDeltas?.length > 24 || typeof w == "function" && !s || s?.unavailableSources?.length || u.migrationDescriptor) return null;
-						let i = await TS(u, O, null, t, n.sanitizerOptions, re(), s);
-						return r(ce(i, s));
-					}), n.pairVerified = await T0(e, f, l, n), n.pairBody = null;
+				if (ZL(r, e.timeDependencies, p), r.projectionExit = m ?? a?.timeProjections?.at(-1)?.exit, r.pairSeed && r.pairBody && e === o && p) {
+					let t = r.pairBody;
+					d && (r.pairBody = async () => {
+						if (d.status !== "ready" || d.root?.chatId !== e.chatId || d.rootRevision !== e.rootRevision || d.root.headCheckpointId !== e.headCheckpointId || d.root.narrativeGeneration !== e.narrativeGeneration || d.floors?.length > 16 || d.floorMemories?.length > 8 || d.entities?.length > 24 || d.stateDeltas?.length > 24 || typeof w == "function" && !c || c?.unavailableSources?.length || d.migrationDescriptor) return null;
+						let i = await TS(d, O, null, n, r.sanitizerOptions, re(), c);
+						return t(ce(i, c));
+					}), r.pairVerified = await T0(e, p, l, r), r.pairBody = null;
 				}
-				if (!Y0(e, f, n, p ?? i?.timeProjections?.at(-1)?.exit)) return null;
-				if (r?.unselectedCount && !r.projection && !await H0(r, f)) return eR(n, "selectionInputChanged", "ranking");
-				if (!d.renderPlan && !i4(d, f)) return eR(n, "dependencyUnknown", "source");
-				let m = new Set(f?.pausedQianshiReminderIds ?? []), h = m.size && typeof D == "function" ? (e.timeDependencies.reminders ?? []).filter((e) => e.qianshiRef && m.has(e.itemId)) : [], g = /* @__PURE__ */ new Set();
-				if (h.length) {
-					c = await qe(e, n);
-					let { manual: t } = c, r = /* @__PURE__ */ new Set([...t?.closedMatterIds ?? [], ...t?.stoppedMatterIds ?? []]);
-					for (let e of h) r.has(e.qianshiRef.matterId) && !c.affectedMatters.has(e.qianshiRef.matterId) && g.add(e.itemId);
+				if (!Y0(e, p, r, m ?? a?.timeProjections?.at(-1)?.exit)) return null;
+				if (i?.unselectedCount && !i.projection && !await H0(i, p)) return eR(r, "selectionInputChanged", "ranking");
+				if (!f.renderPlan && !i4(f, p)) return eR(r, "dependencyUnknown", "source");
+				let h = new Set(p?.pausedQianshiReminderIds ?? []), g = h.size && typeof D == "function" ? (e.timeDependencies.reminders ?? []).filter((e) => e.qianshiRef && h.has(e.itemId)) : [], _ = /* @__PURE__ */ new Set();
+				if (g.length) {
+					u = await qe(e, r);
+					let { manual: t } = u, n = /* @__PURE__ */ new Set([...t?.closedMatterIds ?? [], ...t?.stoppedMatterIds ?? []]);
+					for (let e of g) n.has(e.qianshiRef.matterId) && !u.affectedMatters.has(e.qianshiRef.matterId) && _.add(e.itemId);
 				}
-				if (f) {
+				if (p) {
 					let t = e;
-					if (e = s4(e, l, f, g, n.timePresence), o = q0(d, f), o && !r?.unselectedCount && (!r?.projection || f.fingerprint !== "sha256:" + r.projection) && !await J0(t, e, f, n)) return null;
+					if (e = s4(e, l, p, _, r.timePresence), s = q0(f, p), s && !i?.unselectedCount && (!i?.projection || p.fingerprint !== "sha256:" + i.projection) && !await J0(t, e, p, r)) return null;
 				}
 			}
 		}
-		n.monitor?.mark("receiptSources");
-		let p = n.monitor?.section("sourceCheck"), m = await et(e, t, n, i);
-		if (p?.(), !m) return n.confirmedTimeRemoval || n.verifyExcluded || o || n.receiptSourcesReady ? eR(n, "sourceChanged", "source") : null;
-		if (m.effectiveMemory?.manualByFloor.size) {
-			let t = new Map([...m.effectiveMemory.manualByFloor].map(([e, t]) => [e, t])), n = /* @__PURE__ */ new Map();
+		r.monitor?.mark("receiptSources");
+		let m = r.monitor?.section("sourceCheck"), h = await et(e, n, r, a);
+		if (m?.(), !h) return r.confirmedTimeRemoval || r.verifyExcluded || s || r.receiptSourcesReady ? eR(r, "sourceChanged", "source") : null;
+		if (h.effectiveMemory?.manualByFloor.size) {
+			let t = new Map([...h.effectiveMemory.manualByFloor].map(([e, t]) => [e, t])), n = /* @__PURE__ */ new Map();
 			for (let [e, r] of t) {
 				let t = n.get(r.id) ?? {
 					...r,
@@ -92820,27 +92910,27 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 				floorMemories: [...n.values()]
 			});
 		}
-		if (e = await ge(e, u, t, r, n), !X0(a, e, n)) return null;
-		if (n.confirmedTimeRemoval && !await V0(a.timeDependencies.selectionCertificate, e)) return eR(n, "remainingChanged", "source");
-		let h = e !== a;
-		h && !n.readOnly && (e = {
+		if (e = await ge(e, d, n, i, r), !X0(o, e, r)) return null;
+		if (r.confirmedTimeRemoval && !await V0(o.timeDependencies.selectionCertificate, e)) return eR(r, "remainingChanged", "source");
+		let g = e !== o;
+		g && !r.readOnly && (e = {
 			...e,
 			receiptFingerprint: await S(JSON.stringify(AT(e)))
-		}), n.monitor?.mark("receiptFilter");
-		let g = Date.now();
-		typeof D == "function" && (e.qianshiProgress || (e.timeDependencies?.reminders ?? []).some((e) => e.qianshiRef) || e.selectedFloors.some((e) => e.backgroundRefs?.length)) && $(n, "deletionWitness"), c ??= await qe(e, n);
-		let _ = await Je(e, c);
-		if (n.pairVerified && (_.temporary || _.unavailable || !await w0(n, _.receipt))) return eR(n, "remainingChanged", "source");
-		if (o) {
-			let e = d.renderPlan?.limits, t = VS(n.contextSize, {}, n.recallTokenLimit), r = _.receipt.injectionText;
-			if (r.length > t.totalCharacters || (!e || t.totalTokens < e.estimatedTokenBudget || r !== a.injectionText) && th(r) > t.totalTokens) return eR(n, "budgetExceeded", "budget");
+		}), r.monitor?.mark("receiptFilter");
+		let _ = Date.now();
+		typeof D == "function" && (e.qianshiProgress || (e.timeDependencies?.reminders ?? []).some((e) => e.qianshiRef) || e.selectedFloors.some((e) => e.backgroundRefs?.length)) && $(r, "deletionWitness"), u ??= await qe(e, r);
+		let v = await Je(e, u);
+		if (r.pairVerified && (v.temporary || v.unavailable || !await w0(r, v.receipt))) return eR(r, "remainingChanged", "source");
+		if (s) {
+			let e = f.renderPlan?.limits, t = VS(r.contextSize, {}, r.recallTokenLimit), n = v.receipt.injectionText;
+			if (n.length > t.totalCharacters || (!e || t.totalTokens < e.estimatedTokenBudget || n !== o.injectionText) && th(n) > t.totalTokens) return eR(r, "budgetExceeded", "budget");
 		}
-		if (n.verifyExcluded && (_.unavailable || _.temporary || !await B0(a.timeDependencies.selectionCertificate, _.receipt, n))) return n.sourcesOnly ? eR(n, "selectionContextChanged", "budget") : eR(n, "remainingChanged", "source");
-		let v = null;
-		return h && !_.unavailable && (v = _.temporary ? _.deleted ? (await Je(e, c, { applyManual: !1 })).receipt : e : _.receipt), {
-			..._,
-			manualReceipt: v,
-			commitStarted: g
+		if (r.verifyExcluded && (v.unavailable || v.temporary || !await B0(o.timeDependencies.selectionCertificate, v.receipt, r))) return r.sourcesOnly ? eR(r, "selectionContextChanged", "budget") : eR(r, "remainingChanged", "source");
+		let y = null;
+		return g && !v.unavailable && (y = v.temporary ? v.deleted ? (await Je(e, u, { applyManual: !1 })).receipt : e : v.receipt), {
+			...v,
+			manualReceipt: y,
+			commitStarted: _
 		};
 	}
 	async function Ue({ chat: e, messageId: n, message: r } = {}) {
@@ -93078,7 +93168,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 			reason: Ee(e)
 		};
 		let a = t.snapshot(), o = w4(a);
-		if (!(e.token === j && !e.controller.signal.aborted && x4(a) === e.hostChatId && b4(a) === n.chatId && o?.index === r && o.message === i.userMessage && o.message.mes === i.userText && D4(a, e.sanitizerOptions) === e.liveFrameKey)) return e.token !== j || e.controller.signal.aborted ? {
+		if (!(e.token === j && !e.controller.signal.aborted && x4(a) === e.hostChatId && b4(a) === n.chatId && o?.index === r && o.message === i.userMessage && o.message.mes === i.userText && (!e.retryTurn || st(e.retryTurn, a)) && D4(a, e.sanitizerOptions) === e.liveFrameKey)) return e.token !== j || e.controller.signal.aborted ? {
 			ok: !1,
 			reason: Ee(e)
 		} : x4(a) !== e.hostChatId || b4(a) !== n.chatId ? {
@@ -98800,33 +98890,36 @@ var t5 = (e, t, { updateCurrent: n = !1 } = {}) => {
 }), f5 = nW({
 	client: M8,
 	ttTiming: N8
-}), p5 = nd({ client: M8 }), m5 = ne({ client: M8 }), h5, g5 = async (e, { includePlaces: t = !0, allowUnavailable: n = !1, allowUnavailablePlaces: r = !1, onPartial: i = null } = {}, a = "projection") => {
-	let o = e ?? Y8.identity(), s = h5?.getState?.(), c = {}, l = () => Fd({
-		...c.people?.status === "fulfilled" ? c.people.value : {},
-		...c.places?.status === "fulfilled" ? c.places.value : {},
-		unavailableSources: ["people", ...t ? ["places"] : []].filter((e) => c[e]?.status !== "fulfilled")
-	}), u = async (e, t) => {
+}), p5 = nd({ client: M8 }), m5 = ne({ client: M8 }), h5, g5 = async (e, { includePlaces: t = !0, allowUnavailable: n = !1, allowUnavailablePlaces: r = !1, onPartial: i = null, openingTrace: a = null } = {}, o = "projection") => {
+	let s = e ?? Y8.identity(), c = h5?.getState?.(), l = {}, u = () => Fd({
+		...l.people?.status === "fulfilled" ? l.people.value : {},
+		...l.places?.status === "fulfilled" ? l.places.value : {},
+		unavailableSources: ["people", ...t ? ["places"] : []].filter((e) => l[e]?.status !== "fulfilled")
+	}), d = async (e, t) => {
+		let r = a && RN();
 		try {
 			let r = await t();
-			return c[e] = {
+			return l[e] = {
 				status: "fulfilled",
 				value: r
-			}, n && i?.(l()), r;
+			}, n && i?.(u()), r;
 		} catch (t) {
-			throw c[e] = { status: "rejected" }, t;
+			throw l[e] = { status: "rejected" }, t;
+		} finally {
+			a?.stage(e === "places" ? "identityPlaceMs" : "identityPeopleMs", r);
 		}
-	}, [d, f] = await Promise.allSettled([u("people", async () => s?.chatId === o.chatId && s.status === "ready" && !s.lastError ? h5.getIdentityProjection() : (await f5.read(o, a)).data), t ? u("places", async () => {
-		let e = await p5.read(o);
+	}, [f, p] = await Promise.allSettled([d("people", async () => c?.chatId === s.chatId && c.status === "ready" && !c.lastError ? h5.getIdentityProjection() : (await f5.read(s, o)).data), t ? d("places", async () => {
+		let e = await p5.read(s);
 		return {
 			placeWorkspace: Lu(e.data, { filterWorldInfoSources: n5.filterWorldInfoSources }),
 			placeWorkspaceRevision: e.revision
 		};
 	}) : Promise.resolve(null)]);
 	if (!n) {
-		if (d.status === "rejected") throw d.reason;
-		if (f.status === "rejected" && !r) throw f.reason;
+		if (f.status === "rejected") throw f.reason;
+		if (p.status === "rejected" && !r) throw p.reason;
 	}
-	return l();
+	return u();
 }, _5 = pI({ headers: () => y8()?.getRequestHeaders?.() ?? {} }), v5 = vL({
 	ttTiming: N8,
 	currentRoot: () => d5.getReachable()?.root,

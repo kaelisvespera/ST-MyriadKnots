@@ -1,9 +1,9 @@
 {
   "display_name": "千千结",
   "loading_order": 999,
-  "js": "dist/qqj-app.js?v=20261231.557-d91ea7f5f956eff2",
+  "js": "dist/qqj-app.js?v=20261231.558-4e8894fe2459dbad",
   "generate_interceptor": "qqj_v3_recall_interceptor",
-  "version": "2.1.0-tt-perf.36",
+  "version": "2.1.0-tt-perf.37",
   "description": "千千结长期记忆工具",
   "author": "atonal519",
   "update_notice": "PERF-NOTES.md",

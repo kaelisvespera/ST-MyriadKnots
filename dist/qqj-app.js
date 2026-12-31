@@ -41875,7 +41875,7 @@ async function CL({ store: e, targetIdentity: t, cachedReachable: n = null, getR
 }
 //#endregion
 //#region manifest.json
-var wL = "2.1.0-tt-perf.36", TL = "PERF-NOTES.md", EL = /* @__PURE__ */ new WeakMap(), DL = 24, OL = 48, kL = 96, AL = /* @__PURE__ */ "single.multi.before.after.unknown.incomplete.sharedFloor.sharedItem.stableRows.titleOnly.metadata.content.added.deleted.manual.paused.resumed.clockSettings.rebound.timeChanged.budgetChanged.lateWrite.scored.ranked.cut.state.place.bindings.prequel.rankingUnknown.stateInputs.oldChanged.oldRead.oldRows.oldInvalid.newChanged.newRead.newRows.newInvalid.detailLimit.sourceBlocked.selectionBlocked.projectionMiss.accepted.notReselected.replayMs".split(".");
+var wL = "2.1.0-tt-perf.37", TL = "PERF-NOTES.md", EL = /* @__PURE__ */ new WeakMap(), DL = 24, OL = 48, kL = 96, AL = /* @__PURE__ */ "single.multi.before.after.unknown.incomplete.sharedFloor.sharedItem.stableRows.titleOnly.metadata.content.added.deleted.manual.paused.resumed.clockSettings.rebound.timeChanged.budgetChanged.lateWrite.scored.ranked.cut.state.place.bindings.prequel.rankingUnknown.stateInputs.oldChanged.oldRead.oldRows.oldInvalid.newChanged.newRead.newRows.newInvalid.detailLimit.sourceBlocked.selectionBlocked.projectionMiss.accepted.notReselected.replayMs".split(".");
 function jL(e) {
 	if (!e || typeof e != "object") return;
 	let t = {};
@@ -92562,7 +92562,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 		} finally {
 			--Ie;
 		}
-		return ut("prequelSaved"), Object.freeze({
+		return ft("prequelSaved"), Object.freeze({
 			hostChatId: o,
 			text: i.trim() ? i : ""
 		});
@@ -93302,7 +93302,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 		}
 		Ze(e, "refs"), k?.();
 		let B = e.monitor?.section("hostCheck"), V = t.snapshot(), H = w4(V), U = U4(R.guards, n.chatId, V), W = !U && N4(A, n.chatId, V);
-		if (!(e.token === j && !e.controller.signal.aborted && x4(V) === e.hostChatId && b4(V) === n.chatId && H?.index === u && H.message === f.userMessage && H.message === y.message && H.message.mes === f.userText && D4(V, e.sanitizerOptions) === e.liveFrameKey && W && Z4(z, V, L))) return e.token !== j || e.controller.signal.aborted ? {
+		if (!(e.token === j && !e.controller.signal.aborted && x4(V) === e.hostChatId && b4(V) === n.chatId && H?.index === u && H.message === f.userMessage && H.message === y.message && H.message.mes === f.userText && (!e.reselecting || st(e.retryTurn, V)) && D4(V, e.sanitizerOptions) === e.liveFrameKey && W && Z4(z, V, L))) return e.token !== j || e.controller.signal.aborted ? {
 			ok: !1,
 			reason: Ee(e)
 		} : b4(V) === n.chatId ? H?.index !== u || H?.message !== f.userMessage || H?.message?.mes !== f.userText ? {
@@ -93454,31 +93454,57 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 		};
 		e.stopConfirmation ? e.stopConfirmation.then((e) => r(e !== !1), () => r(!1)) : r(e.hostStop === "requested");
 	}
-	let rt = null;
+	let rt = /* @__PURE__ */ new WeakSet();
 	function it(e, t) {
 		if (e?.length === t + 1) return !0;
 		let n = e?.[t + 1];
-		return e?.length === t + 2 && n?.is_user === !1 && !n.is_system && typeof n.mes == "string" && !n.mes.trim() && !n.swipes?.some((e) => e?.trim?.());
+		return e?.length === t + 2 && n?.is_user === !1 && !n.is_system && typeof n.mes == "string" && !n.mes.trim() && (n.swipes == null || Array.isArray(n.swipes) && n.swipes.every((e) => typeof e == "string" && !e.trim()));
 	}
 	function at(e) {
-		if (!(!e || e.token !== j || e.hasText || !ae() || !["normal", "regenerate"].includes(e.type) || R?.status !== "ready" || !X || Y?.owner !== X)) try {
-			let { chat: e } = t.snapshot(), n = R.userMessageIndex;
-			e?.[n] === X.userMessage && it(e, n) && (rt = X);
+		if (!e || e.token !== j || !ae() || !V || !["normal", "regenerate"].includes(e.type)) return;
+		let { message: n, userMessageIndex: r } = V;
+		if (e.hasText) {
+			rt.add(n);
+			return;
+		}
+		try {
+			let { chat: e } = t.snapshot();
+			e?.[r] === n && !it(e, r) && rt.add(n);
 		} catch {}
 	}
-	function ot(e, n, r, i) {
-		if (!n || n !== Y?.owner || n !== e.retryOwner || !e.checkingReply || !e.queryContext.latestUserText || !te() || P !== e || e.token !== j || e.controller.signal.aborted || e.hostStop) return !1;
-		let a = [
+	function ot(e) {
+		let t = e.chat, n = t.length - (ET(t.at(-1)) ? 1 : 2), r = t[n];
+		if (!ET(r) || fn(t, n) || rt.has(r)) return null;
+		if (!it(t, n)) return rt.add(r), null;
+		let i = r.extra?.[nT], a = Y?.userMessage === r ? Y.owner : null;
+		return !a && !i ? null : {
+			chatId: b4(e),
+			hostChatId: x4(e),
+			index: n,
+			message: r,
+			text: r.mes,
+			owner: a,
+			stored: i,
+			fingerprint: i?.receiptFingerprint
+		};
+	}
+	function st(e, t) {
+		return !e || rt.has(e.message) || b4(t) !== e.chatId || x4(t) !== e.hostChatId || t.chat?.[e.index] !== e.message || e.message.mes !== e.text || !it(t.chat, e.index) ? !1 : e.owner ? Y?.owner === e.owner && e.owner.chatId === e.chatId && e.owner.hostChatId === e.hostChatId && e.owner.userText === e.text : e.message.extra?.qqj_v3_recall_receipt === e.stored && e.stored.receiptFingerprint === e.fingerprint;
+	}
+	function ct(e, n, r, i) {
+		let a = e.retryTurn;
+		if (!a || a.owner !== n || r.userMessageIndex !== a.index || r.chatId !== a.chatId || !n && r.receiptFingerprint !== a.fingerprint || !e.checkingReply || !["normal", "regenerate"].includes(r.generationType) || !e.queryContext.latestUserText || !te() || P !== e || e.token !== j || e.controller.signal.aborted || e.hostStop) return !1;
+		let o = [
 			"batchInputsChanged",
 			"selectionInputChanged",
 			"budgetExceeded",
 			"selectionContextChanged"
 		].includes(i) || i === "dependencyUnknown" && e.timePresence && [...e.timePresence.values()].includes(!1);
-		if (!(a || i === "sourceChanged" && e.receiptSourcesReady) || (a || e.timeProof) && !e.timeProof?.(e.projectionStart)?.matched) return !1;
-		let o = t.snapshot(), s = r.userMessageIndex;
-		return b4(o) === n.chatId && x4(o) === n.hostChatId && o.chat?.[s] === n.userMessage && n.userMessage.mes === n.userText && it(o.chat, s) && D4(o, e.sanitizerOptions) === e.liveFrameKey;
+		if (!(o || i === "sourceChanged" && e.receiptSourcesReady) || (o || e.timeProof) && !e.timeProof?.(e.projectionStart)?.matched) return !1;
+		let s = t.snapshot();
+		return st(a, s) && D4(s, e.sanitizerOptions) === e.liveFrameKey;
 	}
-	async function st(e, i, a, o) {
+	async function lt(e, i, a, o) {
 		let c = aT.has(o) ? o : o === void 0 ? "normal" : String(o ?? "normal"), u = W.find((e) => e.token === null && e.type === c), d, f;
 		if (te() && aT.has(c)) {
 			try {
@@ -93486,7 +93512,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 			} catch (e) {
 				f = e;
 			}
-			if (dt(d?.chat, c)) return Ne();
+			if (pt(d?.chat, c)) return Ne();
 		}
 		let p = n?.intercept?.(c, u?.startTiming), _ = te() && aT.has(c) ? q.intercept(u?.trace, c) : null, v = ++j;
 		if (P) {
@@ -93522,7 +93548,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 			},
 			recallTokenLimit: Yo(typeof h == "function" ? h() : h)
 		};
-		if (R = null, z = null, V = null, X = null, c === "regenerate" && ae() && u && !u.stopped && (y.retryOwner = rt), rt = null, r && d) try {
+		if (R = null, z = null, V = null, X = null, u?.retryTurn && !u.stopped && !u.hasText && d && st(u.retryTurn, d) && (y.retryTurn = u.retryTurn), u && (u.retryTurn = null), r && d) try {
 			y.finishHistory = r.start(b4(d));
 		} catch {}
 		P = y, B = null, ye();
@@ -93545,7 +93571,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 				}[e] ?? "生成前召回条件已变化";
 				if (n?.injectionText?.trim() && P === y && y.token === j && te() && !y.controller.signal.aborted && !u?.stopped) {
 					let n = t.snapshot(), r = w4(n);
-					return x4(n) !== y.hostChatId || b4(n) !== y.chatId ? lt(y, b, "chatChanged") : r?.message !== y.user.message || r.index !== y.user.index || r.message.mes !== y.userText ? lt(y, b, "userChanged") : (tt(y), lt(y, b, e));
+					return x4(n) !== y.hostChatId || b4(n) !== y.chatId ? dt(y, b, "chatChanged") : r?.message !== y.user.message || r.index !== y.user.index || r.message.mes !== y.userText ? dt(y, b, "userChanged") : (tt(y), dt(y, b, e));
 				}
 				try {
 					g?.({
@@ -93554,7 +93580,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 					});
 				} catch {}
 			}
-			return lt(y, b, e);
+			return dt(y, b, e);
 		}, T = Array.isArray(e) ? e : [];
 		e = null;
 		for (let e = 0; e < (y.transportBudget.totalAttempts ?? 2); e += 1) {
@@ -93573,14 +93599,14 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 			y.phase = "input", y.vectorResult = null, y.modelAudit = null, y.timeChoice = y.timeProof = null, y.contextSize = i, y.frozenCheck = y.liveReceipt = y.verifyExcluded = !1, y.batchSelection = null, y.batchBudgetChanged = !1, y.pairSeed = y.pairBody = y.selectionGate = null, y.pairVerified = y.pairAttempted = !1, y.pairRuns = y.pairMs = 0, y.confirmedTimeRemoval = null, y.diagnostics.push(r);
 			let a = !1, o = y.monitor = ae() ? GR(b, y.controller.signal) : null, h = y.trace = _?.(e + 1, y.transportBudget, y.controller.signal);
 			try {
-				if (u?.stopped) return lt(y, b, "stopped");
-				if (!te()) return ct(y, "disabled", b);
-				if (!aT.has(c)) return ct(y, ["quiet", "impersonate"].includes(c) ? c : "unsupportedGenerationType", b);
+				if (u?.stopped) return dt(y, b, "stopped");
+				if (!te()) return ut(y, "disabled", b);
+				if (!aT.has(c)) return ut(y, ["quiet", "impersonate"].includes(c) ? c : "unsupportedGenerationType", b);
 				if (e === 0 && f) throw f;
 				let a = e === 0 && d ? d : t.snapshot();
 				d = null;
 				let p = hn(T, a.chat), _ = w4(a);
-				if (!_) return ct(y, "emptyUserInput", b);
+				if (!_) return ut(y, "emptyUserInput", b);
 				y.user = _, y.chatId = b4(a), o?.observeTasks(n?.indexTimeline?.(y.chatId)), y.hostChatId = x4(a), y.userText = _.message.mes, y.sanitizerOptions = ne(), y.liveFrameKey = D4(a, y.sanitizerOptions), y.locationReferenceSnapshot = O4(a, y.sanitizerOptions, m(), ["swipe", "regenerate"].includes(c) ? _.index : void 0), ye(), $(y, "queryContext");
 				let E = /* @__PURE__ */ new Map(), M = x({
 					coreChat: p,
@@ -93637,7 +93663,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 						};
 						if (K4(U, n, H, W)) {
 							let e = t.snapshot(), n = w4(e);
-							return b4(e) !== y.chatId || x4(e) !== y.hostChatId ? lt(y, b, "chatChanged") : n?.message !== _.message || n?.message?.mes !== y.userText ? lt(y, b, "userChanged") : D4(e, y.sanitizerOptions) === y.liveFrameKey ? ct(y, "recentBodyOnly", b) : lt(y, b, "narrativeChanged");
+							return b4(e) !== y.chatId || x4(e) !== y.hostChatId ? dt(y, b, "chatChanged") : n?.message !== _.message || n?.message?.mes !== y.userText ? dt(y, b, "userChanged") : D4(e, y.sanitizerOptions) === y.liveFrameKey ? ut(y, "recentBodyOnly", b) : dt(y, b, "narrativeChanged");
 						}
 					}
 				}
@@ -93650,8 +93676,8 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 					};
 				}), y.batchBudgetChanged = !!y.batchSelection && (y.contextSize !== y.batchSelection.contextSize || y.recallTokenLimit !== y.batchSelection.tokenLimit), G = await He(L, a, y, M, b), !G)) {
 					let t = b.timeOutcome?.reason;
-					if (e || !ot(y, V, L, t)) return w("selectedRefsChanged", L);
-					b.reselectionReason = t, delete b.preparationAttempts, delete b.sourceReadAttempts, delete b.timeOutcome, Object.assign(y.transportBudget, {
+					if (e || !ct(y, V, L, t)) return w("selectedRefsChanged", L);
+					y.reselecting = !0, b.reselectionReason = t, delete b.preparationAttempts, delete b.sourceReadAttempts, delete b.timeOutcome, Object.assign(y.transportBudget, {
 						singleSelection: !0,
 						remaining: 1,
 						totalAttempts: 1
@@ -93743,9 +93769,9 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 				})), Q?.status === "ready" && ($(y, "qianshiProgress"), Q = await he(Q, M, a)), b.sourceMs = ee + Date.now() - Z, Q?.sourceReadAttempts && (b.sourceReadAttempts = wT(Q.sourceReadAttempts)), Q?.status === "ready" && (r.coverage = wT(Q.coverage)), Q.status !== "ready") {
 					let e = Q.status === "uninitialized" ? "uninitialized" : Q.status === "timeout" ? "memoryPreparationTimeout" : Q.sourceReadAttempts?.exitPoint === "memoryPreparationFailed" ? "memoryPreparationFailed" : Q.status === "stale" ? "sourceStale" : "sourceUnavailable", t = se(Q);
 					if (t) throw t;
-					if (e === "sourceStale") return lt(y, b, e);
+					if (e === "sourceStale") return dt(y, b, e);
 					let n = ze(y);
-					if (!n.ok) return lt(y, b, n.reason);
+					if (!n.ok) return dt(y, b, n.reason);
 					if (y.prequelCommitted = n.committed, Q.status !== "uninitialized") {
 						let e = s(Q.error, { fallback: Q.error ? "记忆来源读取失败。" : "" });
 						try {
@@ -93755,7 +93781,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 							});
 						} catch {}
 					}
-					return ct(y, e, b);
+					return ut(y, e, b);
 				}
 				let ce = oe(Q);
 				if (Q.readiness?.status === "unknown" && Q.readiness.hostConfirmed !== !0) {
@@ -93766,7 +93792,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 						});
 					} catch {}
 					let e = ze(y);
-					return e.ok ? (y.prequelCommitted = e.committed, ct(y, ce.length ? ce : ["memoryNotReady", "coverageUnconfirmed"], b)) : lt(y, b, e.reason);
+					return e.ok ? (y.prequelCommitted = e.committed, ut(y, ce.length ? ce : ["memoryNotReady", "coverageUnconfirmed"], b)) : dt(y, b, e.reason);
 				}
 				ce.length && (Q = Object.freeze({
 					...Q,
@@ -93778,9 +93804,10 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 					y.prequelSelection.estimatedTokens,
 					y.prequelSelection.estimatedCharacters
 				])) : J, fe = ue ? await S(JSON.stringify([de, le])) : de, ge = await S(JSON.stringify([fe, y.locationReferenceSnapshot])), _e = Q.timeProjection?.fingerprint ? await S(JSON.stringify([ge, Q.timeProjection.fingerprint])) : ge, be = t.snapshot(), xe = w4(be);
-				if (v !== j || y.controller.signal.aborted) return lt(y, b);
-				if (b4(be) !== Q.chatId) return lt(y, b, "chatChanged");
-				if (xe?.index !== _.index || xe?.message !== N.userMessage || await S(xe?.message?.mes) !== I) return lt(y, b, "userChanged");
+				if (v !== j || y.controller.signal.aborted) return dt(y, b);
+				if (b4(be) !== Q.chatId) return dt(y, b, "chatChanged");
+				if (xe?.index !== _.index || xe?.message !== N.userMessage || await S(xe?.message?.mes) !== I) return dt(y, b, "userChanged");
+				if (y.reselecting && !st(y.retryTurn, t.snapshot())) return w("narrativeChanged", L);
 				y.phase = r.phase = "selecting", r.selectionStatus = "incomplete", $(y, "semanticQuery"), ye();
 				let Se = Date.now(), Te, Ee = Q.qianshiProgress?.text ? `\n\n${Jw(Q.qianshiProgress)}`.length : 0, De = Zw(Q.qianshiProgress);
 				o?.mark("history");
@@ -93812,7 +93839,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 				} finally {
 					b.selectorMs = Date.now() - Se;
 				}
-				if (o?.mark("verify"), v !== j || y.controller.signal.aborted) return lt(y, b);
+				if (o?.mark("verify"), v !== j || y.controller.signal.aborted) return dt(y, b);
 				Object.hasOwn(Te, "qianshiProgress") && ($(y, "qianshiSeal"), Q = Object.freeze({
 					...Q,
 					qianshiProgress: await me(Te.qianshiProgress)
@@ -93961,7 +93988,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 						let t = await LL(Q.timeProjection)?.recordTurn?.(je, a, y.contextSize, y.recallTokenLimit);
 						t && (e.turn = t);
 					}
-					if (v !== j || y.controller.signal.aborted) return lt(y, b);
+					if (v !== j || y.controller.signal.aborted) return dt(y, b);
 				}
 				je.completionStatus = je.injectionText ? "ready" : "empty", r.selectionStatus = "completed", r.coverage = wT(je.coverage), r.stages = wT(je.stages), r.selectorDiagnostic = wT(je.selectorDiagnostic);
 				let Me = Date.now();
@@ -93985,7 +94012,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 					if (Ze(y, "final"), je = {
 						...Pe.receipt,
 						timings: QT(b)
-					}, typeof D == "function" && ($(y, "deletionWitness"), je.qianshiDeletionWitness = await jT(je, Pe.deletedEvents ?? Q.qianshiDeletedEvents ?? [], S)), r.stages = wT(je.stages), r.selectorDiagnostic = wT(je.selectorDiagnostic), v !== j || y.controller.signal.aborted) return lt(y, b);
+					}, typeof D == "function" && ($(y, "deletionWitness"), je.qianshiDeletionWitness = await jT(je, Pe.deletedEvents ?? Q.qianshiDeletedEvents ?? [], S)), r.stages = wT(je.stages), r.selectorDiagnostic = wT(je.selectorDiagnostic), v !== j || y.controller.signal.aborted) return dt(y, b);
 					$(y, "receiptSeal");
 					let e = o?.section("seal");
 					Fe = Object.freeze({
@@ -93994,7 +94021,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 					}), e?.();
 					break;
 				} catch (t) {
-					if (v !== j || y.controller.signal.aborted) return lt(y, b);
+					if (v !== j || y.controller.signal.aborted) return dt(y, b);
 					if (t?.name === "AbortError" || (Ce(v), y.prequelCommitted = !1, z = null, e === 1)) throw t;
 				} finally {
 					Ze(y, "receipt"), y.commitMark = null, b.commitMs = Date.now() - Me;
@@ -94011,8 +94038,8 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 						text: "当前聊天仍有摘要或人物状态缺口；本轮没有找到可注入的已保存记忆，正文继续生成。"
 					});
 				} catch {}
-				if (v !== j || y.controller.signal.aborted) return lt(y, b);
-				if (!tR(y, Fe, "sealed")) return w("selectedRefsChanged", Fe);
+				if (v !== j || y.controller.signal.aborted) return dt(y, b);
+				if (y.reselecting && !st(y.retryTurn, t.snapshot()) || !tR(y, Fe, "sealed")) return w("selectedRefsChanged", Fe);
 				h?.stamp("commitPassMs"), b.commitMs = Date.now() - Me, o?.end(), y.phase = r.phase = "receipt";
 				let Ie = typeof Pe.snapshot.context?.saveChat == "function" ? "saving" : "sessionOnly", Le = Object.freeze({
 					chatId: y.chatId,
@@ -94046,11 +94073,11 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 				}
 				return ye(), Ne();
 			} catch (n) {
-				if (o?.end(), v !== j || y.controller.signal.aborted) return lt(y, b);
+				if (o?.end(), v !== j || y.controller.signal.aborted) return dt(y, b);
 				if (n?.code === "V3_RECALL_QUERY_EMPTY") {
 					let e = t.snapshot(), n = w4(e);
-					if (b4(e) !== y.chatId || x4(e) !== y.hostChatId) return lt(y, b, "chatChanged");
-					if (n?.index !== y.user.index || n.message !== y.user.message || n.message.mes !== y.userText) return lt(y, b, "userChanged");
+					if (b4(e) !== y.chatId || x4(e) !== y.hostChatId) return dt(y, b, "chatChanged");
+					if (n?.index !== y.user.index || n.message !== y.user.message || n.message.mes !== y.userText) return dt(y, b, "userChanged");
 				}
 				Ce(v), y.prequelCommitted = !1, z = null;
 				let i = Fc(n?.taskMetadata), l = n?.name === "AbortError", u = Object.freeze({
@@ -94118,8 +94145,8 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 			}
 		}
 	}
-	function ct(e, t, n) {
-		if (e.monitor?.end(), e.token !== j) return lt(e, n);
+	function ut(e, t, n) {
+		if (e.monitor?.end(), e.token !== j) return dt(e, n);
 		n.totalMs = Date.now() - e.started, n.preparationAttempts?.at(-1)?.status !== "ready" && [
 			"identity",
 			"root",
@@ -94148,7 +94175,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 			createdAt: y4(O)
 		}), e.prequelCommitted && (z = Re(e)), Te(e), P = null, ye(), Ne();
 	}
-	function lt(e, t, n = Ee(e)) {
+	function dt(e, t, n = Ee(e)) {
 		return e.monitor?.end(), P === e && (P = null, Ce(e.token), ae() && (["chatChanged", "userChanged"].includes(n) || n === "sourceStale" && !e.finalVerification) && tt(e), je(e, n, "finalSafetyGuard")), e.token === j && (R = Object.freeze({
 			status: "stale",
 			userMessageIndex: e.user?.index ?? null,
@@ -94169,22 +94196,21 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 			createdAt: y4(O)
 		}), z = null, Te(e), nt(e, n), ye()), Ne();
 	}
-	function ut(e = "invalidated", t = "runtimeInvalidate") {
-		rt = null;
+	function ft(e = "invalidated", t = "runtimeInvalidate") {
 		let n = P;
 		P = null, K.clear(), q.clear(), j += 1, n && (ae() && !["stopped", "disabled"].includes(e) && tt(n), je(n, e, t), n.controller.abort(C4.has(e) ? e : "superseded")), ["qianshiManuallyDeleted", "timeManuallyEdited"].includes(e) || (Y = null), W.length = 0, N = 0, ee = null, G = null, Ce(), R = null, z = null, V = null, X = null, B = null, ye();
 	}
-	function dt(e, t) {
+	function pt(e, t) {
 		return gn(e, t) || !!(G && G.chat === e && (t === void 0 || t === "normal" && !G.stopped && e[G.index] === G.message));
 	}
-	function ft() {
+	function mt() {
 		try {
-			return dt(t.snapshot().chat);
+			return pt(t.snapshot().chat);
 		} catch {
 			return !1;
 		}
 	}
-	function pt(e) {
+	function ht(e) {
 		if (ee = null, _n()) try {
 			let { chat: n } = t.snapshot();
 			e === n?.length - 1 && fn(n, e) && (ee = {
@@ -94194,26 +94220,29 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 			});
 		} catch {}
 	}
-	function mt(e, r, i) {
+	function gt(e, r, i) {
 		if (i === !0) return;
 		let a = ee;
 		ee = null, G = null;
+		let o = null;
 		try {
-			let { chat: n } = t.snapshot();
-			if (e === "normal" && r?.automatic_trigger === !0 && a && a.chat === n && a.index === n.length - 1 && a.message === n[a.index] && fn(n, a.index) && _n() && (G = a), dt(n, e)) return;
+			let n = t.snapshot(), { chat: i } = n;
+			if (e === "normal" && r?.automatic_trigger === !0 && a && a.chat === i && a.index === i.length - 1 && a.message === i[a.index] && fn(i, a.index) && _n() && (G = a), pt(i, e)) return;
+			e === "regenerate" && r?.automatic_trigger !== !0 && te() && ae() && !P && (o = ot(n));
 		} catch {}
-		let o = String(e ?? "normal"), s = W.at(-1), c = o === "continue" && s && !s.stopped ? s.chainId : ++M;
+		let s = String(e ?? "normal"), c = W.at(-1), l = s === "continue" && c && !c.stopped ? c.chainId : ++M;
 		W.push({
 			token: null,
-			type: o,
-			chainId: c,
+			type: s,
+			chainId: l,
 			stopped: !1,
-			trace: te() && aT.has(o) ? q.start(o) : void 0,
-			startTiming: aT.has(o) ? n?.generationStart?.() : void 0,
-			requestDiagnosticId: te() && aT.has(o) ? K.start() : null
+			retryTurn: o,
+			trace: te() && aT.has(s) ? q.start(s) : void 0,
+			startTiming: aT.has(s) ? n?.generationStart?.() : void 0,
+			requestDiagnosticId: te() && aT.has(s) ? K.start() : null
 		});
 	}
-	function ht(e, t = "stopped") {
+	function _t(e, t = "stopped") {
 		if (!e || P?.token !== e.token) return !1;
 		let n = P, r = ke(e.sourceEvent ?? "GENERATION_STOPPED"), i = Ae(n);
 		je(n, t, r, i);
@@ -94244,14 +94273,14 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 			createdAt: y4(O)
 		}), z = null, Te(n), ye(), !0;
 	}
-	function gt() {
-		if (ee = null, G && (G.stopped = !0), ft()) return;
+	function vt() {
+		if (ee = null, G && (G.stopped = !0), mt()) return;
 		let e = [...W].reverse().find((e) => e.token === P?.token) ?? [...W].reverse().find((e) => e.token === F) ?? W.at(-1);
 		if ((!e || e.startTiming) && n?.endGeneration?.(!0, e?.startTiming), !e) {
 			F !== null && Ce(F);
 			return;
 		}
-		K.finish(e.requestDiagnosticId), at(e), q.end(e.trace, !0), !ht(e && {
+		K.finish(e.requestDiagnosticId), at(e), q.end(e.trace, !0), !_t(e && {
 			...e,
 			sourceEvent: "GENERATION_STOPPED"
 		}) && F === e.token && Ce(e.token);
@@ -94263,9 +94292,9 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 			N = Math.min(2 ** 53 - 1, N + 1);
 		}
 	}
-	function _t() {
+	function yt() {
 		ee = null;
-		let e = ft();
+		let e = mt();
 		if (G = null, e) return;
 		if (N > 0) {
 			--N;
@@ -94273,25 +94302,30 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 		}
 		let t = W[0], r = (t ? W.filter((e) => e.chainId === t.chainId) : []).at(-1) ?? null;
 		if (K.finish(r?.requestDiagnosticId), q.end(r?.trace, !1, () => K.snapshot(r?.requestDiagnosticId)), (!r || r.startTiming) && n?.endGeneration?.(!1, r?.startTiming, () => K.snapshot(r?.requestDiagnosticId)), t) for (let e = W.length - 1; e >= 0; --e) W[e].chainId === t.chainId && W.splice(e, 1);
-		r?.stopped || (at(r), !ht(r && {
+		r?.stopped || (at(r), !_t(r && {
 			...r,
 			sourceEvent: "GENERATION_ENDED"
 		}) && (r && F === r.token ? Ce(r.token, { preserveSnapshot: !0 }) : !r && F !== null && !P && Ce(F, { preserveSnapshot: !0 })));
 	}
-	function vt({ eventSource: e, eventTypes: n = {} } = {}) {
+	function bt({ eventSource: e, eventTypes: n = {} } = {}) {
 		if (!e?.on) return;
 		let r = (t, r) => {
 			let i = n[t];
 			i && e.on(i, r);
 		};
-		r("MESSAGE_SENT", pt), r("GENERATION_STARTED", mt), r("GENERATION_STOPPED", gt), r("GENERATION_ENDED", _t);
+		r("MESSAGE_SENT", ht), r("GENERATION_STARTED", gt), r("GENERATION_STOPPED", vt), r("GENERATION_ENDED", yt);
 		let i = (e) => {
 			let t = W.at(-1);
-			t && e === "text" && (t.hasText = !0), t?.trace && !t.stopped && q.host(t.trace, e);
+			if (t && e === "text" && !t.hasText) {
+				t.hasText = !0;
+				let e = t.retryTurn ?? (t.token === P?.token ? P?.retryTurn : null);
+				e && rt.add(e.message);
+			}
+			t?.trace && !t.stopped && q.host(t.trace, e);
 		};
 		r("GENERATE_AFTER_DATA", (e, t) => {
 			t !== !0 && i("data");
-		}), r("CHAT_COMPLETION_SETTINGS_READY", () => i("settings")), r("STREAM_TOKEN_RECEIVED", (e) => i(typeof e == "string" && e.length ? "text" : "event")), r("CHAT_CHANGED", () => ut("chatChanged", "CHAT_CHANGED")), r("CHAT_RENAMED", () => ut("chatChanged", "CHAT_RENAMED"));
+		}), r("CHAT_COMPLETION_SETTINGS_READY", () => i("settings")), r("STREAM_TOKEN_RECEIVED", (e) => i(typeof e == "string" && e.length ? "text" : "event")), r("CHAT_CHANGED", () => ft("chatChanged", "CHAT_CHANGED")), r("CHAT_RENAMED", () => ft("chatChanged", "CHAT_RENAMED"));
 		for (let e of [
 			"MESSAGE_EDITED",
 			"MESSAGE_DELETED",
@@ -94310,7 +94344,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 			}
 		});
 	}
-	async function yt() {
+	async function xt() {
 		try {
 			let e = j;
 			if (!te() || P || R) return Ne();
@@ -94356,13 +94390,13 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 			return A?.warn?.("[qianqianjie] V3 persisted recall receipt ignored", { code: CT(e?.code ?? e?.name ?? "V3_RECALL_RECEIPT_RESTORE_FAILED", 120) }), Ne();
 		}
 	}
-	async function bt(e) {
-		return H = e === !0, H || ut("disabled", "runtimeDisabled"), Ne();
+	async function St(e) {
+		return H = e === !0, H || ft("disabled", "runtimeDisabled"), Ne();
 	}
-	function xt() {
+	function wt() {
 		return Ce(), R = null, z = null, V = null, X = null, B = null, ye(), Ne();
 	}
-	function St(e, t) {
+	function Tt(e, t) {
 		let n = () => P?.type === "normal" && (!P.chatId || P.chatId === e);
 		return !e || !n() || t.aborted ? null : new Promise((e) => {
 			let r = () => {
@@ -94375,12 +94409,12 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 	}
 	return Object.freeze({
 		getSendTimeline: q.snapshot,
-		intercept: st,
-		bind: vt,
-		setEnabled: bt,
-		clearCurrent: xt,
-		restorePersistedReceipt: yt,
-		waitForNormalRecall: St,
+		intercept: lt,
+		bind: bt,
+		setEnabled: St,
+		clearCurrent: wt,
+		restorePersistedReceipt: xt,
+		waitForNormalRecall: Tt,
 		...r && { getRecallHistory: () => r.read(b4(t.snapshot())) },
 		getActivityState: () => ({
 			busy: P !== null,
@@ -94392,7 +94426,7 @@ function Q4({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 		getState: Ne,
 		getPromptSnapshot: Pe,
 		readStudioRewriteRecall: Ue,
-		invalidate: ut,
+		invalidate: ft,
 		subscribe(e) {
 			return U.add(e), () => U.delete(e);
 		}

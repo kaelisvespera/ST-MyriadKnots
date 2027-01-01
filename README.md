@@ -1,10 +1,8 @@
 # 千千结 · 双端性能诊断试用
 
-本地试用版 **2.1.0-tt-perf.42（构建 563）** 由 kaelisvespera 基于 [atonal519 的千千结 2.1.0](https://github.com/atonal519/ST-MyriadKnots/releases/tag/v2.1.0) 制作和维护。真机表现仍待验证。
+当前试用版 **2.1.0-tt-perf.42（构建 563）** 由 kaelisvespera 基于 [atonal519 的千千结 2.1.0](https://github.com/atonal519/ST-MyriadKnots/releases/tag/v2.1.0) 制作和维护。真机表现仍待验证。
 
 ## 试用分支的更新和安装
-
-本地构建尚未推送。以下入口目前提供 .41，等 .42 发布后再用它更新到本版。
 
 已在使用 `tt-perf-202` 的用户，请等生成、推敲改写和保存都结束后，在 TT 扩展管理中检查更新，更新后重载。手机和电脑分别更新。同一实例只启用一个千千结。
 

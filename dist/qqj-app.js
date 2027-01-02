@@ -42124,7 +42124,7 @@ async function tR({ store: e, targetIdentity: t, cachedReachable: n = null, getR
 }
 //#endregion
 //#region manifest.json
-var nR = "2.1.1-tt-perf.49", rR = "PERF-NOTES.md", iR = /* @__PURE__ */ new WeakMap(), aR = 24, oR = 48, sR = 96, cR = /* @__PURE__ */ "single.multi.before.after.unknown.incomplete.sharedFloor.sharedItem.stableRows.titleOnly.metadata.content.added.deleted.manual.paused.resumed.clockSettings.rebound.timeChanged.budgetChanged.lateWrite.scored.ranked.cut.state.place.bindings.prequel.rankingUnknown.stateInputs.oldChanged.oldRead.oldRows.oldInvalid.newChanged.newRead.newRows.newInvalid.detailLimit.sourceBlocked.selectionBlocked.projectionMiss.accepted.notReselected.replayMs".split(".");
+var nR = "2.1.1-tt-perf.50", rR = "PERF-NOTES.md", iR = /* @__PURE__ */ new WeakMap(), aR = 24, oR = 48, sR = 96, cR = /* @__PURE__ */ "single.multi.before.after.unknown.incomplete.sharedFloor.sharedItem.stableRows.titleOnly.metadata.content.added.deleted.manual.paused.resumed.clockSettings.rebound.timeChanged.budgetChanged.lateWrite.scored.ranked.cut.state.place.bindings.prequel.rankingUnknown.stateInputs.oldChanged.oldRead.oldRows.oldInvalid.newChanged.newRead.newRows.newInvalid.detailLimit.sourceBlocked.selectionBlocked.projectionMiss.accepted.notReselected.replayMs".split(".");
 function lR(e) {
 	if (!e || typeof e != "object") return;
 	let t = {};
@@ -92644,12 +92644,14 @@ function I3({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 			if (ke(t, "timeProjection"), a.aborted) throw new DOMException("Recall cancelled", "AbortError");
 			let c;
 			try {
-				let a = T(e, n === "receipt" ? {
-					readOnly: !1,
+				let a = T(e, {
 					timeCheck: s,
-					...i && { turn: i },
-					beforeMessage: t.beforeReply
-				} : { timeCheck: s });
+					beforeMessage: t.beforeReply,
+					...n === "receipt" && {
+						readOnly: !1,
+						...i && { turn: i }
+					}
+				});
 				c = await O3(r ? Promise.race([a, r]) : a, t);
 			} catch (e) {
 				if (a.aborted) throw e;
@@ -93812,7 +93814,7 @@ function I3({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 				}
 				g?.({
 					kind: "warning",
-					text: `${a}。${i}。重新召回可能产生选材和向量查询费用。普通重试和翻页仍会核对原记忆。`,
+					text: `${a}。${i}。普通翻页和重试仍会核对原记忆。如需重新召回，请先点下方按钮，再翻到新页或重新生成。可能产生选材和向量查询费用。`,
 					reselect: () => P || e.token !== j || !re() || !ut(r.turn, t.snapshot()) ? !1 : (J = r, !0)
 				});
 			} catch {}
@@ -93998,7 +94000,7 @@ function I3({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 						break;
 					}
 				}
-				if (e === 0 && d && V?.receiptFingerprint === d.fingerprint && ut(d.turn, a) && (b.reselectOnce = !0), b.reselectOnce && (V = null, H = null, b.boundReceipt = null), !N.latestUserText && !V) throw w();
+				if (e === 0 && d && V?.receiptFingerprint === d.fingerprint && ut(d.turn, a) && (b.reselectOnce = !0), b.reselectOnce && (c === "swipe" && (b.beforeReply = v.index + 1), V = null, H = null, b.boundReceipt = null), !N.latestUserText && !V) throw w();
 				let U = !N.latestUserText || b.prequelSourceText.trim() ? null : k3(a, _, c, v.index, m(), b.sanitizerOptions), W = null, ee = null, te = 0;
 				if (U && (!V || V.coverage.stableThroughAssistantSeq <= U.maximumSourceSeq)) {
 					b.phase = r.phase = "source", o?.mark("source"), ke(b, "source");
@@ -94572,7 +94574,7 @@ function I3({ store: e, hostAdapter: t, ttTiming: n = null, recallHistory: r = n
 		try {
 			let n = t.snapshot(), { chat: i } = n;
 			if (e === "normal" ? tr() : sr(i, "start"), e === "normal" && r?.automatic_trigger === !0 && a && a.chat === i && a.index === i.length - 1 && a.message === i[a.index] && mn(i, a.index) && yn() && (te = a), ht(i, e)) return;
-			e === "regenerate" && r?.automatic_trigger !== !0 && re() && !P && (o = lt(n), o && J && ut(J.turn, n) && (s = J));
+			(e === "regenerate" || e === "swipe" && J) && r?.automatic_trigger !== !0 && re() && !P && (o = lt(n), o && J && ut(J.turn, n) && (s = J));
 		} catch {}
 		let c = String(e ?? "normal"), l = W.at(-1), u = c === "continue" && l && !l.stopped ? l.chainId : ++M;
 		MT.has(c) && (J = null), W.push({
@@ -99350,7 +99352,7 @@ globalThis.addEventListener?.("beforeunload", () => {
 		r.type = "button", r.className = "menu_button", r.textContent = "下次重新召回一次", r.addEventListener("click", (t) => {
 			t.stopPropagation(), r.disabled = !0;
 			let i = e.reselect();
-			n.textContent = i ? "请在酒馆点“重新生成”。只会为这条发言重新召回一次。" : "这次提示已过期，请重新核对当前楼。";
+			n.textContent = i ? "请翻到新页，保留当前回复。也可以点“重新生成”。只为这条发言重新召回一次。" : "这次提示已过期，请重新核对当前楼。";
 		}, { once: !0 }), n.append(r);
 	},
 	sanitizerOptions: h5,
